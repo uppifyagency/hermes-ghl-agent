@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.env
+!*.env.example
+.ghl-session.json
+artifacts/
+clients/
+.DS_Store
+tmp/
