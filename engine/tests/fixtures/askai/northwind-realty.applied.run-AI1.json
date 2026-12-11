@@ -1,0 +1,619 @@
+{
+  "client": "northwind-realty",
+  "locationId": "LOC00000000000000008",
+  "run": "AI1",
+  "promptsFile": "artifacts/northwind-realty/prompts/northwind-realty.askai.prompts.md",
+  "promptTotali": 18,
+  "eseguiti": 18,
+  "riusciti": 9,
+  "falliti": 9,
+  "nomiRispettati": 1,
+  "stepGenerati": 76,
+  "workflows": [
+    {
+      "n": 1,
+      "nomeRichiesto": "01. Nuovo lead (Acquisizione)",
+      "id": "202296ee-0420-4f99-bbd5-0658d4a6e925",
+      "nomeDalBuilder": "Nuovo Lead Acquisizione",
+      "nomeRispettato": false,
+      "steps": 2,
+      "stepTypes": [
+        "create_opportunity",
+        "internal_notification"
+      ],
+      "triggers": [
+        {
+          "id": "Fk4ehLYDCgSrX4TGZEEd",
+          "type": "form_submission",
+          "masterType": "highlevel",
+          "name": "Invio form 'Form contatto sito ACQUISIZIONE'",
+          "conditions": [
+            {
+              "operator": "is-any-of",
+              "field": "form.id",
+              "value": [
+                "FkpxuGV7uRLMWzDqRbmv"
+              ],
+              "title": "Form is",
+              "type": "string",
+              "id": "812c7872-809f-4edc-9b90-e4bb64307cb5"
+            }
+          ],
+          "schedule_config": {},
+          "actions": [
+            {
+              "type": "add_to_workflow",
+              "workflow_id": "202296ee-0420-4f99-bbd5-0658d4a6e925"
+            }
+          ],
+          "workflow_id": "202296ee-0420-4f99-bbd5-0658d4a6e925",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 2,
+      "nomeRichiesto": "02. 1° colloquio - qualifica (Acquisizione)",
+      "id": "6d9c7489-c804-4d38-beb2-a00b69677d54",
+      "nomeDalBuilder": "1° Colloquio Qualifica Workflow",
+      "nomeRispettato": false,
+      "steps": 15,
+      "stepTypes": [
+        "find_opportunity",
+        "transition",
+        "internal_update_opportunity",
+        "sms",
+        "email",
+        "internal_notification",
+        "email",
+        "wait",
+        "sms",
+        "email",
+        "wait",
+        "sms",
+        "email",
+        "internal_create_opportunity",
+        "transition"
+      ],
+      "triggers": [
+        {
+          "id": "Fk2HxTJA7rKiRYCPLQjZ",
+          "type": "appointment",
+          "masterType": "highlevel",
+          "name": "Appuntamento confermato su 1° colloquio (qualifica)",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "appointment.status",
+              "value": "confirmed",
+              "title": "Appointment status is",
+              "type": "select",
+              "id": "cee55667-1d36-4954-8788-eaef070edfaa"
+            },
+            {
+              "operator": "==",
+              "field": "calendar.id",
+              "value": "Fk59KdgQ5Cqn3bVri3Qx",
+              "title": "In calendar",
+              "type": "select",
+              "id": "fea48d56-24a3-421a-9149-dac3b8f24705"
+            }
+          ],
+          "schedule_config": {},
+          "actions": [
+            {
+              "type": "add_to_workflow",
+              "workflow_id": "6d9c7489-c804-4d38-beb2-a00b69677d54"
+            }
+          ],
+          "workflow_id": "6d9c7489-c804-4d38-beb2-a00b69677d54",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 3,
+      "nomeRichiesto": "03. 2° colloquio - ROI (Acquisizione)",
+      "id": "b37e33e1-8c18-4e10-9bfa-ab542efc1505",
+      "nomeDalBuilder": "Second Interview ROI Workflow",
+      "nomeRispettato": false,
+      "steps": 13,
+      "stepTypes": [
+        "find_opportunity",
+        "transition",
+        "internal_update_opportunity",
+        "sms",
+        "email",
+        "internal_create_opportunity",
+        "wait",
+        "sms",
+        "email",
+        "wait",
+        "sms",
+        "email",
+        "transition"
+      ],
+      "triggers": [
+        {
+          "id": "FkSCPrpLaisVT7yKsZG8",
+          "type": "appointment",
+          "masterType": "highlevel",
+          "name": "Appointment Status Confirmed on '2° colloquio (ROI)' calendar",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "appointment.status",
+              "value": "confirmed",
+              "title": "Appointment status is",
+              "type": "select",
+              "id": "2a9fb78b-0456-4b1e-b689-d60b8eae0228"
+            },
+            {
+              "operator": "==",
+              "field": "calendar.id",
+              "value": "Fk5NCcSxrzykfMqb6v95",
+              "title": "In calendar",
+              "type": "select",
+              "id": "16432b62-ae66-43a3-8427-48dcceb78018"
+            }
+          ],
+          "schedule_config": {},
+          "actions": [
+            {
+              "type": "add_to_workflow",
+              "workflow_id": "b37e33e1-8c18-4e10-9bfa-ab542efc1505"
+            }
+          ],
+          "workflow_id": "b37e33e1-8c18-4e10-9bfa-ab542efc1505",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 4,
+      "nomeRichiesto": "04. Contratto inviato (Acquisizione)",
+      "id": "ef14785c-a4ee-49e4-9be8-8a5c11350c17",
+      "nomeDalBuilder": "New Workflow : 1790110924081",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 5,
+      "nomeRichiesto": "05. 3° colloquio / colloquio convalida (Acquisizione)",
+      "id": "d3cae9f9-1755-4cce-aa54-f8448a31827d",
+      "nomeDalBuilder": "3rd Interview Confirmation",
+      "nomeRispettato": false,
+      "steps": 13,
+      "stepTypes": [
+        "find_opportunity",
+        "transition",
+        "internal_update_opportunity",
+        "sms",
+        "email",
+        "internal_create_opportunity",
+        "wait",
+        "sms",
+        "email",
+        "wait",
+        "sms",
+        "email",
+        "transition"
+      ],
+      "triggers": [
+        {
+          "id": "FkRrjmLxDLeFZAi2uUyJ",
+          "type": "appointment",
+          "masterType": "highlevel",
+          "name": "Appuntamento 'Colloquio di convalida' confermato",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "appointment.status",
+              "value": "confirmed",
+              "title": "Appointment status is",
+              "type": "select",
+              "id": "c5145341-7886-4c32-aa00-b5c12eca5545"
+            }
+          ],
+          "actions": [
+            {
+              "workflow_id": "d3cae9f9-1755-4cce-aa54-f8448a31827d",
+              "type": "add_to_workflow"
+            }
+          ],
+          "workflow_id": "d3cae9f9-1755-4cce-aa54-f8448a31827d",
+          "active": false,
+          "deleted": false
+        },
+        {
+          "id": "FkrLzAa7f3GyvGcR3u6h",
+          "type": "appointment",
+          "masterType": "highlevel",
+          "name": "Appuntamento '3° colloquio' confermato",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "appointment.status",
+              "value": "confirmed",
+              "title": "Appointment status is",
+              "type": "select",
+              "id": "3b3a70b8-b890-4c61-86cb-4bf476d108cd"
+            }
+          ],
+          "actions": [
+            {
+              "workflow_id": "d3cae9f9-1755-4cce-aa54-f8448a31827d",
+              "type": "add_to_workflow"
+            }
+          ],
+          "workflow_id": "d3cae9f9-1755-4cce-aa54-f8448a31827d",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true
+    },
+    {
+      "n": 6,
+      "nomeRichiesto": "06. Contratto firmato (Acquisizione)",
+      "id": "8890dcd0-f8fa-4677-b36c-ab6428f82d73",
+      "nomeDalBuilder": "New Workflow : 1790111357920",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 7,
+      "nomeRichiesto": "Sollecito 5 giorni - 1° colloquio - qualifica (Acquisizione)",
+      "id": "0c90f043-2b6c-40c9-b198-b904ebb5bba2",
+      "nomeDalBuilder": "New Workflow : 1790111708853",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 8,
+      "nomeRichiesto": "Sollecito 5 giorni - 2° colloquio - ROI (Acquisizione)",
+      "id": "2a94bae9-bb04-4762-9f39-fef63ef2dc83",
+      "nomeDalBuilder": "New Workflow : 1790112064348",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 9,
+      "nomeRichiesto": "Sollecito 5 giorni - 3° colloquio / colloquio convalida (Acquisizione)",
+      "id": "0e555d0c-1d0d-4825-83d0-e0b7100b94bc",
+      "nomeDalBuilder": "New Workflow : 1790112419174",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 10,
+      "nomeRichiesto": "01. Nuovo lead (Agenzie)",
+      "id": "6f9874b4-c10c-4765-bacb-aa7dff39a35a",
+      "nomeDalBuilder": "New Workflow : 1790112778747",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 11,
+      "nomeRichiesto": "02. 1° colloquio (Agenzie)",
+      "id": "eb0f3956-4681-4b80-bfaa-ba411ca24e43",
+      "nomeDalBuilder": "1° Colloquio Agenzie",
+      "nomeRispettato": false,
+      "steps": 13,
+      "stepTypes": [
+        "find_opportunity",
+        "transition",
+        "internal_create_opportunity",
+        "internal_update_opportunity",
+        "sms",
+        "email",
+        "wait",
+        "sms",
+        "email",
+        "wait",
+        "sms",
+        "email",
+        "transition"
+      ],
+      "triggers": [
+        {
+          "id": "FkKi47EYhW2ZZ87jFuy4",
+          "type": "appointment",
+          "masterType": "highlevel",
+          "name": "Appointment Status: Confirmed su calendario 'Colloquio 1'",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "appointment.status",
+              "value": "confirmed",
+              "title": "Appointment status is",
+              "type": "select",
+              "id": "c190db61-d1b0-4300-bcca-1a42abf1af72"
+            },
+            {
+              "operator": "==",
+              "field": "calendar.id",
+              "value": "FkQU5ndvz8tbB2zd54FH",
+              "title": "In calendar",
+              "type": "select",
+              "id": "1b5e4a0a-be3a-4188-842a-b634fe48cfe2"
+            }
+          ],
+          "schedule_config": {},
+          "actions": [
+            {
+              "type": "add_to_workflow",
+              "workflow_id": "eb0f3956-4681-4b80-bfaa-ba411ca24e43"
+            }
+          ],
+          "workflow_id": "eb0f3956-4681-4b80-bfaa-ba411ca24e43",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 12,
+      "nomeRichiesto": "03. 2° colloquio - business plan (Agenzie)",
+      "id": "d051f600-33c6-43f5-b94e-064f4d78fceb",
+      "nomeDalBuilder": "2nd Interview Business Plan",
+      "nomeRispettato": false,
+      "steps": 13,
+      "stepTypes": [
+        "internal_create_opportunity",
+        "find_opportunity",
+        "transition",
+        "internal_update_opportunity",
+        "sms",
+        "email",
+        "event_start_date",
+        "sms",
+        "email",
+        "event_start_date",
+        "sms",
+        "email",
+        "transition"
+      ],
+      "triggers": [
+        {
+          "id": "FkNk9NDxSQUUFrVE3pWg",
+          "type": "appointment",
+          "masterType": "highlevel",
+          "name": "Appointment Status: Confirmed su calendario Colloquio 2",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "calendar.id",
+              "value": "FkA8Aeq6XkUwXBd7Msy3",
+              "title": "In calendar",
+              "type": "select",
+              "id": "f089c3c5-deca-4cd2-ad93-5d8720b9e08b"
+            },
+            {
+              "operator": "==",
+              "field": "appointment.status",
+              "value": "confirmed",
+              "title": "Appointment status is",
+              "type": "select",
+              "id": "3611f88c-f96b-45cf-aa33-e827335750a7"
+            }
+          ],
+          "schedule_config": {},
+          "actions": [
+            {
+              "type": "add_to_workflow",
+              "workflow_id": "d051f600-33c6-43f5-b94e-064f4d78fceb"
+            }
+          ],
+          "workflow_id": "d051f600-33c6-43f5-b94e-064f4d78fceb",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 13,
+      "nomeRichiesto": "05. Contratto firmato (Agenzie)",
+      "id": "e4b8ea5c-12a3-4704-82d4-8a43ff419c45",
+      "nomeDalBuilder": "New Workflow : 1790113365141",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 14,
+      "nomeRichiesto": "Auguri di compleanno",
+      "id": "d5fd7636-9eb2-4e74-904c-9f5a241eea06",
+      "nomeDalBuilder": "New Workflow : 1790113740282",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [
+        {
+          "id": "FkLStLefScuxV8Gsif7J",
+          "type": "birthday_reminder",
+          "masterType": "highlevel",
+          "name": "Promemoria compleanno (Data di nascita)",
+          "conditions": [],
+          "actions": [
+            {
+              "workflow_id": "d5fd7636-9eb2-4e74-904c-9f5a241eea06",
+              "type": "add_to_workflow"
+            }
+          ],
+          "workflow_id": "d5fd7636-9eb2-4e74-904c-9f5a241eea06",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 15,
+      "nomeRichiesto": "Auguri di Natale",
+      "id": "1fa9209a-6438-4f8b-955b-cf22e93bfd24",
+      "nomeDalBuilder": "Christmas Greetings Workflow",
+      "nomeRispettato": false,
+      "steps": 3,
+      "stepTypes": [
+        "add_notes",
+        "sms",
+        "email"
+      ],
+      "triggers": [
+        {
+          "id": "FkidAa6niS3iDC7Gc5i7",
+          "type": "scheduler_trigger",
+          "masterType": "highlevel",
+          "name": "Invio automatico il giorno di Natale",
+          "conditions": [],
+          "actions": [
+            {
+              "workflow_id": "1fa9209a-6438-4f8b-955b-cf22e93bfd24",
+              "type": "add_to_workflow"
+            }
+          ],
+          "workflow_id": "1fa9209a-6438-4f8b-955b-cf22e93bfd24",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true
+    },
+    {
+      "n": 16,
+      "nomeRichiesto": "Auguri di Capodanno",
+      "id": "de177e62-d81d-4fa4-b177-910485b1344c",
+      "nomeDalBuilder": "New Year Greetings",
+      "nomeRispettato": false,
+      "steps": 3,
+      "stepTypes": [
+        "add_notes",
+        "sms",
+        "email"
+      ],
+      "triggers": [
+        {
+          "id": "FkVB9HUAYP5ADAsHf9Ja",
+          "type": "scheduler_trigger",
+          "masterType": "highlevel",
+          "name": "Avvio 1 gennaio ogni anno",
+          "conditions": [],
+          "actions": [
+            {
+              "workflow_id": "de177e62-d81d-4fa4-b177-910485b1344c",
+              "type": "add_to_workflow"
+            }
+          ],
+          "workflow_id": "de177e62-d81d-4fa4-b177-910485b1344c",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true
+    },
+    {
+      "n": 17,
+      "nomeRichiesto": "Notifica apertura email",
+      "id": "4b04e31f-ecfb-4bee-8fe8-5dcdc1518fae",
+      "nomeDalBuilder": "Notifica apertura email",
+      "nomeRispettato": true,
+      "steps": 1,
+      "stepTypes": [
+        "internal_notification"
+      ],
+      "triggers": [
+        {
+          "id": "FkpHgKJgFyKwecC7rBKp",
+          "type": "mailgun_email_event",
+          "masterType": "highlevel",
+          "name": "Evento apertura email",
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "mailgun.event",
+              "value": "opened",
+              "title": "Event",
+              "type": "select",
+              "id": "2ed53429-43b4-4f1e-b247-ce1622a33abc"
+            }
+          ],
+          "actions": [
+            {
+              "workflow_id": "4b04e31f-ecfb-4bee-8fe8-5dcdc1518fae",
+              "type": "add_to_workflow"
+            }
+          ],
+          "workflow_id": "4b04e31f-ecfb-4bee-8fe8-5dcdc1518fae",
+          "active": false,
+          "deleted": false
+        }
+      ],
+      "ok": true
+    },
+    {
+      "n": 18,
+      "nomeRichiesto": "Notifica task in scadenza",
+      "id": "8e2deeaa-c58f-4136-bcf6-88c7616189c0",
+      "nomeDalBuilder": "New Workflow : 1790114331045",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    }
+  ],
+  "scarti": [],
+  "scelteAI": []
+}

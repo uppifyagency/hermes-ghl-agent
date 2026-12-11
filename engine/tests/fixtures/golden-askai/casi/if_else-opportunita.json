@@ -1,0 +1,127 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": "era-if_else.json",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Prova opportunita ferma",
+      "branches": [
+        {
+          "name": "In fase e non aperta",
+          "conditions": [
+            {
+              "pipeline": "{{inv.pipeline}}",
+              "stage": "{{inv.fase}}"
+            },
+            {
+              "opportunityStatus": "open",
+              "operator": "!="
+            },
+            {
+              "lastAppointment": "has_no_value"
+            }
+          ],
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo si",
+              "body": "PROVA si, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "Aperta",
+          "conditions": [
+            {
+              "opportunityStatus": "open"
+            }
+          ],
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo no",
+              "body": "PROVA no, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "nodo[0].type:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "attributes.currentRecipeType:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "attributes.if:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "attributes.version:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "attributes.noneBranchName:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "branches[0].branchType:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "segments[0].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "conditions[0].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "conditions[0].operator:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "conditions[1].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "conditions[1].operator:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "conditions[2].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "conditions[2].operator:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI non li scrive sull'if_else v2."
+    },
+    {
+      "differenza": "attributes.branches[1].",
+      "motivo": "il secondo ramo e' un ramo con condizione esplicita (status != open): sul router `branchType: none` e `branch-no` sono rifiutati. il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "ramo0[0].",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    },
+    {
+      "differenza": "ramo1[0].",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` v2 con un ramo `branch-no` senza condizioni. Non migriamo: controllaCatena() in src/run/review.mjs boccia un ramo senza routerBranch e un ramo senza condizioni, e la review e' del lead."
+    }
+  ],
+  "degeneri": []
+}

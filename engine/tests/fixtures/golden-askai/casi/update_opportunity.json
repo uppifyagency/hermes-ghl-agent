@@ -1,0 +1,18 @@
+{
+  "voce": "update_opportunity",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "update_opportunity",
+      "name": "Prova aggiorna opportunita",
+      "pipeline": "{{inv.pipeline}}",
+      "stage": "{{inv.fase}}"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

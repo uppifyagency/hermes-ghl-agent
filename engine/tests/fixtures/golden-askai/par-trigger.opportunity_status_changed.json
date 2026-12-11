@@ -1,0 +1,86 @@
+{
+  "type": "opportunity_status_changed",
+  "kind": "trigger",
+  "tipoGhl": "opportunity_status_changed",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "opportunity.status",
+        "value": "won",
+        "title": "Moved to status",
+        "type": "select",
+        "id": "moved-to-status"
+      },
+      {
+        "operator": "==",
+        "field": "opportunity.pipelineId",
+        "value": "Gestione Lead Commerciali",
+        "title": "In pipeline",
+        "type": "select",
+        "id": "<UUID_1>"
+      }
+    ],
+    "type": "opportunity_status_changed",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Cambio stato Opportunità → Won su Gestione Lead Commerciali",
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "opportunity_status_changed",
+    "name": "Cambio stato OpportunitÃ  â†’ Won su Gestione Lead Commerciali",
+    "filters": [
+      "Stato OpportunitÃ  = Won",
+      "Pipeline = Gestione Lead Commerciali"
+    ],
+    "conditions": [
+      {
+        "title": "Moved to status",
+        "type": "select",
+        "value": "won",
+        "operator": "==",
+        "field": "opportunity.status",
+        "id": "moved-to-status"
+      },
+      {
+        "title": "In pipeline",
+        "type": "select",
+        "value": "Gestione Lead Commerciali",
+        "operator": "==",
+        "field": "opportunity.pipelineId"
+      }
+    ]
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/04-parita-04-split",
+    "prompt": "\"[PARITA] 04 split\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

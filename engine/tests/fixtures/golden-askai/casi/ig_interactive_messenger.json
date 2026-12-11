@@ -1,0 +1,41 @@
+{
+  "voce": "ig_interactive_messenger",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "ig_interactive_messenger",
+      "name": "Prova ig_interactive_messenger",
+      "message": "PROVA scegli, cancellabile",
+      "timeout": 1,
+      "replyType": "dm_reply",
+      "branches": [
+        {
+          "button": "Info",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo Info",
+              "body": "PROVA Ramo Info, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "message"
+      ],
+      "errore": "senza \"message\""
+    },
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches"
+    }
+  ]
+}

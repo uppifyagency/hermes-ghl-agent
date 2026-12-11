@@ -1,0 +1,54 @@
+{
+  "voce": "internal_notification",
+  "tipo": "azione",
+  "golden": "era-internal_notification.json",
+  "passi": [
+    {
+      "type": "internal_notification",
+      "name": "Prova notifica",
+      "subject": "Prova",
+      "body": "PROVA {{contact.name}}, cancellabile",
+      "assignTo": "{{inv.utente}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.type: compilato \"email\", golden \"notification\"",
+      "motivo": "il compilatore scrive solo il canale email; Ask AI usa sempre la notifica in-app. Variante notification: famiglia 3 (parita-askai.md, internal_notification:notification)."
+    },
+    {
+      "differenza": "attributes.email",
+      "motivo": "canale email contro canale notification: vedi attributes.type."
+    },
+    {
+      "differenza": "attributes.sms:",
+      "motivo": "vedi attributes.type."
+    },
+    {
+      "differenza": "attributes.whatsapp:",
+      "motivo": "vedi attributes.type."
+    },
+    {
+      "differenza": "attributes.userType:",
+      "motivo": "vedi attributes.type: Ask AI manda a tutti (userType all); noi a un utente risolto (selectedUser)."
+    },
+    {
+      "differenza": "attributes.notification.",
+      "motivo": "vedi attributes.type."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "notifica interna senza \"body\""
+    },
+    {
+      "togli": [
+        "assignTo"
+      ],
+      "errore": "internal_notification senza \"assignTo\""
+    }
+  ]
+}

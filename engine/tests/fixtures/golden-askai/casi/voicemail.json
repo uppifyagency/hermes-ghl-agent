@@ -1,0 +1,37 @@
+{
+  "voce": "voicemail",
+  "tipo": "azione",
+  "golden": "par-voicemail.json",
+  "passi": [
+    {
+      "type": "voicemail",
+      "name": "Prova voicemail",
+      "audioUrl": "https://example.com/prova-voicemail.mp3",
+      "audioName": "prova-voicemail.mp3"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.attachment.name:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Attachment is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive. Forma dell'allegato dalla campagna 11/09 (\"Name is required., URL is required.\")."
+    },
+    {
+      "differenza": "attributes.attachment.url:",
+      "motivo": "vedi attachment.name."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "audioUrl"
+      ],
+      "errore": "voicemail senza \"audioUrl\""
+    },
+    {
+      "togli": [
+        "audioName"
+      ],
+      "errore": "voicemail senza \"audioName\""
+    }
+  ]
+}

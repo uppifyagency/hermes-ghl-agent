@@ -1,0 +1,24 @@
+{
+  "voce": "update_appointment_status",
+  "tipo": "azione",
+  "golden": "par-update_appointment_status.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "update_appointment_status",
+      "name": "Stato appuntamento: showed",
+      "status": "showed"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "status"
+      ],
+      "errore": "update_appointment_status senza \"status\" valido"
+    }
+  ]
+}

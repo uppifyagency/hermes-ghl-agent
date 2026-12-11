@@ -1,0 +1,540 @@
+{
+  "id": "d05bdfec-3397-48a5-97ad-b282bae06984",
+  "locationId": "TESTLOC0000000000001",
+  "name": "[SCARTO] askai-v3 gap-scadenza",
+  "status": "draft",
+  "version": 3,
+  "settings": {
+    "allowMultiple": false,
+    "allowMultipleOpportunity": false,
+    "stopOnResponse": false,
+    "autoMarkAsRead": false,
+    "timezone": "account",
+    "window": null
+  },
+  "templates": [
+    {
+      "id": "017ef704-7ca7-4e89-b763-1585a64e140d",
+      "order": 0,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "dynamicSpecificDate": "{{opportunity.forecast_expected_close_date}}",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 7,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "Attesa: 7 giorni prima",
+      "type": "wait",
+      "next": "97fdd02c-b55f-4963-979f-cb7e2df3e11f"
+    },
+    {
+      "id": "97fdd02c-b55f-4963-979f-cb7e2df3e11f",
+      "order": 1,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "Opportunità Open",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "Non Open",
+        "branches": [
+          {
+            "name": "Open",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "status",
+                    "conditionOperator": "==",
+                    "conditionValue": "open"
+                  }
+                ]
+              }
+            ],
+            "id": "4168d8ee-bf14-44e7-a608-4fca7a299da6",
+            "__irBranchId__": "open"
+          }
+        ],
+        "showErrors": false,
+        "branchNameError": "Branch name cannot be empty!"
+      },
+      "name": "Opportunità ancora Open - 7 giorni",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "017ef704-7ca7-4e89-b763-1585a64e140d",
+      "next": [
+        "4168d8ee-bf14-44e7-a608-4fca7a299da6",
+        "c1bdd120-d82e-59c0-97d6-7f0fdd1e8435"
+      ]
+    },
+    {
+      "id": "4168d8ee-bf14-44e7-a608-4fca7a299da6",
+      "order": 2,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "97fdd02c-b55f-4963-979f-cb7e2df3e11f",
+      "parentKey": "97fdd02c-b55f-4963-979f-cb7e2df3e11f",
+      "sibling": [
+        "c1bdd120-d82e-59c0-97d6-7f0fdd1e8435"
+      ],
+      "nodeType": "branch-yes",
+      "next": "723d6b06-4310-4290-83ce-9c9ed74ff18d"
+    },
+    {
+      "id": "723d6b06-4310-4290-83ce-9c9ed74ff18d",
+      "order": 0,
+      "attributes": {
+        "title": "Scadenza tra 7 giorni",
+        "body": "<p>Verifica la scadenza prevista dell'opportunità.</p>"
+      },
+      "name": "Scadenza tra 7 giorni",
+      "type": "task-notification",
+      "parent": "4168d8ee-bf14-44e7-a608-4fca7a299da6",
+      "parentKey": "4168d8ee-bf14-44e7-a608-4fca7a299da6",
+      "next": "edc76649-3028-442d-afd2-f54e9334f7fd",
+      "stepIndex": 1
+    },
+    {
+      "id": "edc76649-3028-442d-afd2-f54e9334f7fd",
+      "order": 1,
+      "attributes": {
+        "targetNodeId": "4008fc4b-8bab-47ed-9e09-e66ba8f10eca",
+        "type": "goto"
+      },
+      "name": "Goto",
+      "type": "goto",
+      "parentKey": "723d6b06-4310-4290-83ce-9c9ed74ff18d",
+      "parent": "4168d8ee-bf14-44e7-a608-4fca7a299da6"
+    },
+    {
+      "id": "c1bdd120-d82e-59c0-97d6-7f0fdd1e8435",
+      "order": 2,
+      "attributes": {
+        "else": true
+      },
+      "name": "Non Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "97fdd02c-b55f-4963-979f-cb7e2df3e11f",
+      "parentKey": "97fdd02c-b55f-4963-979f-cb7e2df3e11f",
+      "sibling": [
+        "4168d8ee-bf14-44e7-a608-4fca7a299da6"
+      ],
+      "nodeType": "branch-no",
+      "next": "4008fc4b-8bab-47ed-9e09-e66ba8f10eca"
+    },
+    {
+      "id": "4008fc4b-8bab-47ed-9e09-e66ba8f10eca",
+      "order": 0,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "dynamicSpecificDate": "{{opportunity.forecast_expected_close_date}}",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 3,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "Attesa: 3 giorni prima",
+      "type": "wait",
+      "next": "19967743-ca14-446f-be7e-fc221f2bac2c",
+      "parent": "c1bdd120-d82e-59c0-97d6-7f0fdd1e8435",
+      "parentKey": "c1bdd120-d82e-59c0-97d6-7f0fdd1e8435"
+    },
+    {
+      "id": "19967743-ca14-446f-be7e-fc221f2bac2c",
+      "order": 1,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "Opportunità Open",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "Non Open",
+        "branches": [
+          {
+            "name": "Open",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "status",
+                    "conditionOperator": "==",
+                    "conditionValue": "open"
+                  }
+                ]
+              }
+            ],
+            "id": "3c85806d-ab9c-4a79-8bf1-e79cf3897922",
+            "__irBranchId__": "open"
+          }
+        ],
+        "showErrors": false,
+        "branchNameError": "Branch name cannot be empty!"
+      },
+      "name": "Opportunità ancora Open - 3 giorni",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "4008fc4b-8bab-47ed-9e09-e66ba8f10eca",
+      "next": [
+        "3c85806d-ab9c-4a79-8bf1-e79cf3897922",
+        "f3c9ce8b-0943-5284-acd1-583bf2918486"
+      ],
+      "parent": "c1bdd120-d82e-59c0-97d6-7f0fdd1e8435"
+    },
+    {
+      "id": "3c85806d-ab9c-4a79-8bf1-e79cf3897922",
+      "order": 2,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "19967743-ca14-446f-be7e-fc221f2bac2c",
+      "parentKey": "19967743-ca14-446f-be7e-fc221f2bac2c",
+      "sibling": [
+        "f3c9ce8b-0943-5284-acd1-583bf2918486"
+      ],
+      "nodeType": "branch-yes",
+      "next": "925aacaf-967c-46e0-a501-a978095d7894"
+    },
+    {
+      "id": "925aacaf-967c-46e0-a501-a978095d7894",
+      "order": 0,
+      "attributes": {
+        "title": "Scadenza tra 3 giorni",
+        "body": "<p>Verifica la scadenza prevista dell'opportunità.</p>"
+      },
+      "name": "Scadenza tra 3 giorni",
+      "type": "task-notification",
+      "parent": "3c85806d-ab9c-4a79-8bf1-e79cf3897922",
+      "parentKey": "3c85806d-ab9c-4a79-8bf1-e79cf3897922",
+      "next": "b8f0ddc2-1182-48aa-8315-d8ec373fec23",
+      "stepIndex": 2
+    },
+    {
+      "id": "b8f0ddc2-1182-48aa-8315-d8ec373fec23",
+      "order": 1,
+      "attributes": {
+        "targetNodeId": "f6aa0bec-03f1-4530-a535-eed48e521826",
+        "type": "goto"
+      },
+      "name": "Goto",
+      "type": "goto",
+      "parentKey": "925aacaf-967c-46e0-a501-a978095d7894",
+      "parent": "3c85806d-ab9c-4a79-8bf1-e79cf3897922"
+    },
+    {
+      "id": "f3c9ce8b-0943-5284-acd1-583bf2918486",
+      "order": 2,
+      "attributes": {
+        "else": true
+      },
+      "name": "Non Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "19967743-ca14-446f-be7e-fc221f2bac2c",
+      "parentKey": "19967743-ca14-446f-be7e-fc221f2bac2c",
+      "sibling": [
+        "3c85806d-ab9c-4a79-8bf1-e79cf3897922"
+      ],
+      "nodeType": "branch-no",
+      "next": "f6aa0bec-03f1-4530-a535-eed48e521826"
+    },
+    {
+      "id": "f6aa0bec-03f1-4530-a535-eed48e521826",
+      "order": 0,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "dynamicSpecificDate": "{{opportunity.forecast_expected_close_date}}",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 1,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "Attesa: 1 giorno prima",
+      "type": "wait",
+      "next": "2eee6c3c-7f12-4052-89a1-0ef28682f108",
+      "parent": "f3c9ce8b-0943-5284-acd1-583bf2918486",
+      "parentKey": "f3c9ce8b-0943-5284-acd1-583bf2918486"
+    },
+    {
+      "id": "2eee6c3c-7f12-4052-89a1-0ef28682f108",
+      "order": 1,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "Opportunità Open",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "Non Open",
+        "branches": [
+          {
+            "name": "Open",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "status",
+                    "conditionOperator": "==",
+                    "conditionValue": "open"
+                  }
+                ]
+              }
+            ],
+            "id": "3ae13235-4821-410c-95f0-ebd1ac5fc9e5",
+            "__irBranchId__": "open"
+          }
+        ],
+        "showErrors": false,
+        "branchNameError": "Branch name cannot be empty!"
+      },
+      "name": "Opportunità ancora Open - 1 giorno",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "f6aa0bec-03f1-4530-a535-eed48e521826",
+      "next": [
+        "3ae13235-4821-410c-95f0-ebd1ac5fc9e5",
+        "e8429a02-9997-5c05-a2d8-87a6772416c3"
+      ],
+      "parent": "f3c9ce8b-0943-5284-acd1-583bf2918486"
+    },
+    {
+      "id": "3ae13235-4821-410c-95f0-ebd1ac5fc9e5",
+      "order": 2,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "2eee6c3c-7f12-4052-89a1-0ef28682f108",
+      "parentKey": "2eee6c3c-7f12-4052-89a1-0ef28682f108",
+      "sibling": [
+        "e8429a02-9997-5c05-a2d8-87a6772416c3"
+      ],
+      "nodeType": "branch-yes",
+      "next": "3ff6a5f0-e213-4f6f-b4aa-081948fbc12f"
+    },
+    {
+      "id": "3ff6a5f0-e213-4f6f-b4aa-081948fbc12f",
+      "order": 0,
+      "attributes": {
+        "title": "Scadenza domani",
+        "body": "<p>Verifica la scadenza prevista dell'opportunità.</p>"
+      },
+      "name": "Scadenza domani",
+      "type": "task-notification",
+      "parent": "3ae13235-4821-410c-95f0-ebd1ac5fc9e5",
+      "parentKey": "3ae13235-4821-410c-95f0-ebd1ac5fc9e5",
+      "next": "74d16224-cd38-4211-8e15-756e23481e3d",
+      "stepIndex": 3
+    },
+    {
+      "id": "74d16224-cd38-4211-8e15-756e23481e3d",
+      "order": 1,
+      "attributes": {
+        "targetNodeId": "eda1a8cb-54ab-4a40-a02b-234bc4d1de69",
+        "type": "goto"
+      },
+      "name": "Goto",
+      "type": "goto",
+      "parentKey": "3ff6a5f0-e213-4f6f-b4aa-081948fbc12f",
+      "parent": "3ae13235-4821-410c-95f0-ebd1ac5fc9e5"
+    },
+    {
+      "id": "e8429a02-9997-5c05-a2d8-87a6772416c3",
+      "order": 2,
+      "attributes": {
+        "else": true
+      },
+      "name": "Non Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "2eee6c3c-7f12-4052-89a1-0ef28682f108",
+      "parentKey": "2eee6c3c-7f12-4052-89a1-0ef28682f108",
+      "sibling": [
+        "3ae13235-4821-410c-95f0-ebd1ac5fc9e5"
+      ],
+      "nodeType": "branch-no",
+      "next": "eda1a8cb-54ab-4a40-a02b-234bc4d1de69"
+    },
+    {
+      "id": "eda1a8cb-54ab-4a40-a02b-234bc4d1de69",
+      "order": 0,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "dynamicSpecificDate": "{{opportunity.forecast_expected_close_date}}",
+        "specificDateProceed": "on",
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "Attesa: giorno della scadenza",
+      "type": "wait",
+      "next": "590f1127-96e6-4b53-a6bd-54fdb3bd3209",
+      "parent": "e8429a02-9997-5c05-a2d8-87a6772416c3",
+      "parentKey": "e8429a02-9997-5c05-a2d8-87a6772416c3"
+    },
+    {
+      "id": "590f1127-96e6-4b53-a6bd-54fdb3bd3209",
+      "order": 1,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "Opportunità Open",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "Non Open",
+        "branches": [
+          {
+            "name": "Open",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "status",
+                    "conditionOperator": "==",
+                    "conditionValue": "open"
+                  }
+                ]
+              }
+            ],
+            "id": "f90f635c-8bdb-4e2e-98b9-b258a159c384",
+            "__irBranchId__": "open"
+          }
+        ],
+        "showErrors": false,
+        "branchNameError": "Branch name cannot be empty!"
+      },
+      "name": "Opportunità ancora Open - scadenza",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "eda1a8cb-54ab-4a40-a02b-234bc4d1de69",
+      "next": [
+        "f90f635c-8bdb-4e2e-98b9-b258a159c384",
+        "9bae0f7b-2822-587f-b6a3-35bb945ce4b3"
+      ],
+      "parent": "e8429a02-9997-5c05-a2d8-87a6772416c3"
+    },
+    {
+      "id": "f90f635c-8bdb-4e2e-98b9-b258a159c384",
+      "order": 2,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "590f1127-96e6-4b53-a6bd-54fdb3bd3209",
+      "parentKey": "590f1127-96e6-4b53-a6bd-54fdb3bd3209",
+      "sibling": [
+        "9bae0f7b-2822-587f-b6a3-35bb945ce4b3"
+      ],
+      "nodeType": "branch-yes",
+      "next": "ce3f7ead-61dd-43ca-af31-4b9a597c9679"
+    },
+    {
+      "id": "ce3f7ead-61dd-43ca-af31-4b9a597c9679",
+      "order": 0,
+      "attributes": {
+        "title": "Scadenza oggi",
+        "body": "<p>Verifica la scadenza prevista dell'opportunità.</p>"
+      },
+      "name": "Scadenza oggi",
+      "type": "task-notification",
+      "parent": "f90f635c-8bdb-4e2e-98b9-b258a159c384",
+      "parentKey": "f90f635c-8bdb-4e2e-98b9-b258a159c384",
+      "stepIndex": 4
+    },
+    {
+      "id": "9bae0f7b-2822-587f-b6a3-35bb945ce4b3",
+      "order": 2,
+      "attributes": {
+        "else": true
+      },
+      "name": "Non Open",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "590f1127-96e6-4b53-a6bd-54fdb3bd3209",
+      "parentKey": "590f1127-96e6-4b53-a6bd-54fdb3bd3209",
+      "sibling": [
+        "f90f635c-8bdb-4e2e-98b9-b258a159c384"
+      ],
+      "nodeType": "branch-no"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "FkyLtP9wNeYmYqyndHdk",
+      "date_updated": "2026-11-05T07:26:58.213Z",
+      "date_added": "2026-11-05T07:26:58.213Z",
+      "deleted": false,
+      "title": "Opportunity Created",
+      "active": false,
+      "actions": [
+        {
+          "workflow_id": "d05bdfec-3397-48a5-97ad-b282bae06984",
+          "type": "add_to_workflow"
+        }
+      ],
+      "conditions": [],
+      "type": "opportunity_created",
+      "masterType": "highlevel",
+      "workflow_id": "d05bdfec-3397-48a5-97ad-b282bae06984",
+      "location_id": "TESTLOC0000000000001",
+      "name": "Opportunity Created",
+      "belongs_to": "workflow",
+      "schedule_config": {},
+      "last_conditions_change_at": "2026-11-05T07:26:58.213Z"
+    }
+  ]
+}

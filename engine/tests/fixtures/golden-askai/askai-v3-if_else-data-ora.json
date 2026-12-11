@@ -1,0 +1,142 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/test-location/askai-v3/semplice-1793863383648/readback.json",
+    "client": "test-location",
+    "richiesta": "readback.json di askai-v3: workflow salvato da Ask AI e riletto dal server",
+    "data": "2026-11-05",
+    "rilettoDalServer": true,
+    "generatoDa": "sottoalbero dello step nominato, id -> <step:N>, nomi -> <nome>"
+  },
+  "templates": [
+    {
+      "id": "<step:1>",
+      "order": 0,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "or",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "or",
+            "segments": [
+              {
+                "operator": "or",
+                "conditions": [
+                  {
+                    "conditionType": "date_time",
+                    "conditionSubType": "day_week",
+                    "conditionOperator": "==",
+                    "conditionValue": "weekend"
+                  },
+                  {
+                    "conditionType": "date_time",
+                    "conditionSubType": "time",
+                    "conditionOperator": "<",
+                    "conditionValue": "9"
+                  },
+                  {
+                    "conditionType": "date_time",
+                    "conditionSubType": "time",
+                    "conditionOperator": ">=",
+                    "conditionValue": "18"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:2>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "next": [
+        "<step:2>",
+        "<step:4>"
+      ]
+    },
+    {
+      "id": "<step:2>",
+      "order": 1,
+      "attributes": {
+        "if": false,
+        "conditionName": "<nome>",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:1>",
+      "parentKey": "<step:1>",
+      "sibling": [
+        "<step:4>"
+      ],
+      "nodeType": "branch-yes",
+      "next": "<step:3>"
+    },
+    {
+      "id": "<step:3>",
+      "order": 0,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "contact_detail",
+                    "conditionSubType": "tags",
+                    "conditionOperator": "index-of-false",
+                    "conditionValue": [
+                      "fuori-orario-avvisato"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "<esterno>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parent": "<step:2>",
+      "parentKey": "<step:2>"
+    },
+    {
+      "id": "<step:4>",
+      "order": 1,
+      "attributes": {
+        "else": true
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:1>",
+      "parentKey": "<step:1>",
+      "sibling": [
+        "<step:2>"
+      ],
+      "nodeType": "branch-no"
+    }
+  ]
+}

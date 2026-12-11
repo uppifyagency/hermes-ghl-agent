@@ -1,0 +1,24 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "`update_opportunity` senza `status` e senza fase. Il server lo salva, la review lo",
+    "approva (tutti i campi attesi ci sono: sono zero) e il canvas lo disegna. Non sposta",
+    "niente e non chiude niente: e' il workflow di chiusura che il cliente crede attivo."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Chiusura che non chiude",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "update_opportunity", "name": "Chiudi l'opportunita'" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

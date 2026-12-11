@@ -1,0 +1,70 @@
+{
+  "voce": "fb_interactive_messenger",
+  "tipo": "azione",
+  "golden": "par-fb_interactive_messenger.json",
+  "passi": [
+    {
+      "type": "fb_interactive_messenger",
+      "name": "Facebook Interactive Messenger",
+      "message": "PROVA scegli, cancellabile",
+      "timeout": 1,
+      "replyType": "comment_reply",
+      "branches": [
+        {
+          "button": "Info",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo Info",
+              "body": "PROVA Ramo Info, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia:",
+      "motivo": "Ask AI dichiara due uscite ma scrive un solo nodo transition completo e il secondo senza nome ne condizione, e non crea i nodi transition: il server respinge (\"Name is required., Condition is required., Condition Type is required.\"). Il compilatore scrive Default Timeout piu un bottone postback per ramo dello spec, coi loro nodi transition e i passi."
+    },
+    {
+      "differenza": "attributes.transitions[1].",
+      "motivo": "vedi topologia: il secondo elemento di Ask AI porta solo l id; il compilatore gli da nome, condition postback, conditionType user-defined e currentStepEnd come la classe UI tHe."
+    },
+    {
+      "differenza": "attributes.message:",
+      "motivo": "Ask AI non scrive il messaggio; la classe UI lo pretende (validateMessageTemplate su attributes.message)."
+    },
+    {
+      "differenza": "attributes.quickReplies.transitions:",
+      "motivo": "la classe UI (handleQuickRepliesAndButtons) salva sempre quickReplies: { transitions: [] } coi bottoni; Ask AI non lo scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "message"
+      ],
+      "errore": "senza \"message\""
+    },
+    {
+      "togli": [
+        "timeout"
+      ],
+      "errore": "senza \"timeout\""
+    },
+    {
+      "togli": [
+        "replyType"
+      ],
+      "errore": "senza \"replyType\""
+    },
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "voce": "manual-sms",
+  "tipo": "azione",
+  "golden": "par-manual-sms.json",
+  "passi": [
+    {
+      "type": "manual-sms",
+      "name": "Prova manual-sms",
+      "body": "PROVA richiama {{contact.first_name}}, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.body:",
+      "motivo": "Ask AI scrive body \"\" (il server lo tiene e valida): l'operatore riceve un SMS da mandare senza testo. Il compilatore pretende il testo nello spec."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "manual-sms senza \"body\""
+    }
+  ]
+}

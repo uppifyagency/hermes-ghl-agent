@@ -1,0 +1,31 @@
+{
+  "voce": "pipeline_stage_entered",
+  "tipo": "trigger",
+  "golden": "era-trigger-pipeline_stage_updated.json",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "trigger.conditions[opportunity.pipelineStageId]: in piu",
+      "motivo": "Ask AI filtra solo la pipeline e mette la fase nel nome del trigger: scatterebbe a ogni cambio di fase. Il nostro filtro sulla fase e' quello giusto."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "stage"
+      ],
+      "errore": "non esiste nella pipeline"
+    }
+  ]
+}

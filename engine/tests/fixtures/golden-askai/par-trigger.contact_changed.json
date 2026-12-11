@@ -1,0 +1,68 @@
+{
+  "type": "contact_changed",
+  "kind": "trigger",
+  "tipoGhl": "contact_changed",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [
+      {
+        "operator": "has-changed",
+        "field": "contact.assignedTo",
+        "value": "",
+        "title": "Assigned User",
+        "type": "select",
+        "id": "<UUID_1>"
+      }
+    ],
+    "type": "contact_changed",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Quando cambia il campo Email",
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "contact_changed",
+    "name": "Quando cambia il campo Email",
+    "filters": [
+      "Il campo modificato Ã¨ 'Email'"
+    ],
+    "conditions": [
+      {
+        "title": "Assigned User",
+        "type": "select",
+        "value": "",
+        "operator": "has-changed",
+        "field": "contact.assignedTo"
+      }
+    ]
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/01-parita-01-contatto",
+    "prompt": "\"[PARITA] 01 contatto\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

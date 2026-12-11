@@ -1,0 +1,25 @@
+{
+  "voce": "customer_appointment",
+  "tipo": "trigger",
+  "golden": "par-trigger.customer_appointment.json",
+  "trigger": {
+    "kind": "customer_appointment",
+    "calendar": "{{inv.calendario}}"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "calendar"
+      ],
+      "errore": "senza \"calendar\""
+    }
+  ]
+}

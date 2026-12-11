@@ -1,0 +1,44 @@
+{
+  "voce": "custom_webhook",
+  "tipo": "azione",
+  "golden": "par-custom_webhook.json",
+  "passi": [
+    {
+      "type": "custom_webhook",
+      "name": "Prova custom_webhook",
+      "url": "https://example.com/prova-webhook",
+      "method": "POST",
+      "body": "{\n  \"id\": \"{{contact.id}}\",\n  \"name\": \"{{contact.name}}\",\n  \"email\": \"{{contact.email}}\",\n  \"phone\": \"{{contact.phone}}\"\n}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.url:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"webhook-missing-url: A webhook URL is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    },
+    {
+      "differenza": "attributes.authorization",
+      "motivo": "il generatore dei golden ha oscurato authorization in formaInviata (\"[REDACTED]\"); formaAskAi dello stesso file porta { type: \"NONE\", data: null }, identico al compilato."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "url"
+      ],
+      "errore": "custom_webhook senza \"url\""
+    },
+    {
+      "togli": [
+        "method"
+      ],
+      "errore": "senza \"method\""
+    },
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "senza \"body\""
+    }
+  ]
+}

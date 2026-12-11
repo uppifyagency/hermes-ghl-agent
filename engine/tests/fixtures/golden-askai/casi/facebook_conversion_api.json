@@ -1,0 +1,28 @@
+{
+  "voce": "facebook_conversion_api",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "facebook_conversion_api",
+      "name": "Prova facebook_conversion_api",
+      "eventName": "Lead",
+      "pixelId": "000000000000000"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "eventName"
+      ],
+      "errore": "senza \"eventName\""
+    },
+    {
+      "togli": [
+        "pixelId"
+      ],
+      "errore": "senza \"pixelId\""
+    }
+  ]
+}

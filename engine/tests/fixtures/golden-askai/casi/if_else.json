@@ -1,0 +1,117 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": "era-if_else.json",
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Ha il tag?",
+      "branches": [
+        {
+          "name": "Si",
+          "hasTag": "{{inv.tag}}",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo si",
+              "body": "PROVA si, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "No",
+          "notHasTag": "{{inv.tag}}",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo no",
+              "body": "PROVA no, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "nodo[0].type:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "attributes.currentRecipeType:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "attributes.if:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "attributes.version:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "attributes.noneBranchName:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "branchType:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "segments[0].id:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "conditions[0].id:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "conditions[0].operator:",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "conditions[0].conditionType:",
+      "motivo": "le condizioni del caso (tag) e del golden (opportunita', appuntamento) sono diverse di proposito: i builder delle condizioni non di tag sono lavoro della famiglia 1."
+    },
+    {
+      "differenza": "conditions[0].conditionSubType:",
+      "motivo": "le condizioni del caso (tag) e del golden (opportunita', appuntamento) sono diverse di proposito: i builder delle condizioni non di tag sono lavoro della famiglia 1."
+    },
+    {
+      "differenza": "conditions[0].conditionOperator:",
+      "motivo": "le condizioni del caso (tag) e del golden (opportunita', appuntamento) sono diverse di proposito: i builder delle condizioni non di tag sono lavoro della famiglia 1."
+    },
+    {
+      "differenza": "conditions[1].",
+      "motivo": "le condizioni del caso (tag) e del golden (opportunita', appuntamento) sono diverse di proposito: i builder delle condizioni non di tag sono lavoro della famiglia 1."
+    },
+    {
+      "differenza": "conditions[2].",
+      "motivo": "le condizioni del caso (tag) e del golden (opportunita', appuntamento) sono diverse di proposito: i builder delle condizioni non di tag sono lavoro della famiglia 1."
+    },
+    {
+      "differenza": "attributes.branches[1].",
+      "motivo": "noi scriviamo il secondo ramo come ramo con condizione rovesciata (branchType none rifiutato dal server); Ask AI lo scrive come branch-no senza condizioni. il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "ramo0[0].",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    },
+    {
+      "differenza": "ramo1[0].",
+      "motivo": "il compilatore scrive `router` (forma provata il 10/09/2026 e rivalidata il 23/09 con prova-voce); Ask AI scrive `if_else` v2 con ramo branch-no. Migrare o no e' la decisione della famiglia 1 (if_else completo)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches deve essere un array"
+    }
+  ]
+}

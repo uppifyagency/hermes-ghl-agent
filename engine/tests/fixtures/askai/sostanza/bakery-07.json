@@ -1,0 +1,368 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/07-ai-bis-01-1-non-risposto-scadenza-lavorativa-vendita",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 01.1 Non risposto - Scadenza lavorativa Vendita\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 260-269\nVoce non governata dal compilatore: Il wait non documenta ore lavorative e il registro appuntamenti non offre un selettore dell'identità pratica.\nPreparare solo un workflow interno draft da Nuova richiesta in Vendita: dopo 24 ore lavorative dalla richiesta, se manca un appuntamento della pratica esatta e resta in Nuova richiesta, spostare in Non risposto. Calendario lavorativo da confermare. Nessun invio: il principale Non risposto - Vendita contiene WhatsApp come SMS ed email. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+    "name": "[AI-bis] 01.1 Non risposto - Scadenza lavorativa Vendita",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "974cf7d1-3955-4061-be0a-f85dbaf683e8",
+        "order": 0,
+        "attributes": {
+          "type": "time",
+          "startAfter": {
+            "when": "after",
+            "type": "hours",
+            "value": 24
+          },
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attesa 24 ore — [[DA CONFERMARE: calendario lavorativo e verifica appuntamento della pratica esatta]]",
+        "type": "wait"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "Fknwj4vEBtPysJUgvJuK",
+        "type": "opportunity_created",
+        "masterType": "highlevel",
+        "name": "Nuova richiesta in Vendita",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkqBSPqT9w7DwY26HxTx",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "51138d84-fcf4-4b18-b258-fb1f5d543d68"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "cbaff2df-079d-4288-8493-16e4bf574f95",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "36953071-382c-42b3-b811-7ca4792d2ee6"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "974cf7d1-3955-4061-be0a-f85dbaf683e8",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "hours",
+                "value": 24
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attesa 24 ore — [[DA CONFERMARE: calendario lavorativo]]",
+            "type": "wait",
+            "next": "f4faf301-57d9-42c7-8965-55b3c470305f"
+          },
+          {
+            "id": "f4faf301-57d9-42c7-8965-55b3c470305f",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Verifica appuntamento assente e stato Nuova richiesta",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Nessuna azione",
+              "branches": [
+                {
+                  "id": "cb3a5a29-f878-4ea5-915e-7fafaf542c1f",
+                  "name": "Sposta in Non risposto",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": []
+                    }
+                  ]
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica pratica e stato — [[DA CONFERMARE: selettore dell'identità pratica]]",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "974cf7d1-3955-4061-be0a-f85dbaf683e8",
+            "next": [
+              "cb3a5a29-f878-4ea5-915e-7fafaf542c1f",
+              "79e111a4-b20e-5379-bf61-33cdf8f563b8"
+            ]
+          },
+          {
+            "id": "cb3a5a29-f878-4ea5-915e-7fafaf542c1f",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Sposta in Non risposto",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "f4faf301-57d9-42c7-8965-55b3c470305f",
+            "parentKey": "f4faf301-57d9-42c7-8965-55b3c470305f",
+            "sibling": [
+              "79e111a4-b20e-5379-bf61-33cdf8f563b8"
+            ],
+            "nodeType": "branch-yes",
+            "next": "a4beb331-3d28-4448-8dd9-21908b805f5e"
+          },
+          {
+            "id": "a4beb331-3d28-4448-8dd9-21908b805f5e",
+            "order": 3,
+            "attributes": {
+              "__customInputFields__": [
+                {
+                  "filterField": "pipelineId",
+                  "value": "FkqBSPqT9w7DwY26HxTx",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                },
+                {
+                  "filterField": "pipelineStageId",
+                  "value": "28d6f81c-b179-4759-8d57-6e66b373f8c0",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                }
+              ],
+              "type": "internal_update_opportunity"
+            },
+            "name": "Sposta pratica in Non risposto",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "parent": "cb3a5a29-f878-4ea5-915e-7fafaf542c1f",
+            "parentKey": "cb3a5a29-f878-4ea5-915e-7fafaf542c1f"
+          },
+          {
+            "id": "79e111a4-b20e-5379-bf61-33cdf8f563b8",
+            "order": 4,
+            "attributes": {
+              "else": true
+            },
+            "name": "Nessuna azione",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "f4faf301-57d9-42c7-8965-55b3c470305f",
+            "parentKey": "f4faf301-57d9-42c7-8965-55b3c470305f",
+            "sibling": [
+              "cb3a5a29-f878-4ea5-915e-7fafaf542c1f"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "opportunity_created",
+            "masterType": "highlevel",
+            "name": "Nuova richiesta in Vendita",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.pipelineId",
+                "operator": "==",
+                "value": "FkqBSPqT9w7DwY26HxTx",
+                "title": "In pipeline",
+                "type": "select"
+              },
+              {
+                "field": "opportunity.pipelineStageId",
+                "operator": "==",
+                "value": "cbaff2df-079d-4288-8493-16e4bf574f95",
+                "title": "Pipeline stage",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Nuova richiesta in Vendita",
+            "workflowId": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+            "workflow_id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 01.1 Non risposto - Scadenza lavorativa Vendita",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "93312d48-4cf9-4de1-98c4-807eeacd57f6"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 01.1 Non risposto - Scadenza lavorativa Vendita\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti.",
+            "reason": "Il workflow modificato è solo quello aperto per questa richiesta; gli altri workflow restano invariati."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Workflow interno da Nuova richiesta in Vendita.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Dopo 24 ore lavorative dalla richiesta, aggiungi un wait di 24 ore lavorative con [[DA CONFERMARE: calendario lavorativo]].",
+            "reason": "Il passo di attesa è impostato su 24 ore fisse. Conferma il calendario lavorativo: il passo disponibile non può applicarlo automaticamente."
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Dopo il wait, valuta insieme se manca un appuntamento della pratica esatta, usando [[DA CONFERMARE: selettore dell'identità pratica]], e se resta in Nuova richiesta; solo nel ramo in cui entrambe le condizioni sono vere sposta la pratica in Non risposto. Nei rami che non soddisfano le condizioni non effettuare spostamenti.",
+            "reason": "Choose the condition on the canvas before using this step. (attributes.branches) Completa la condizione con il selettore dell'identità pratica e la verifica dell'assenza di appuntamento prima di usare il ramo che sposta la pratica in Non risposto."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "974cf7d1-3955-4061-be0a-f85dbaf683e8",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "hours",
+                "value": 24
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attesa 24 ore — [[DA CONFERMARE: calendario lavorativo e verifica appuntamento della pratica esatta]]",
+            "type": "wait"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "opportunity_created",
+            "masterType": "highlevel",
+            "name": "Nuova richiesta in Vendita",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "FkqBSPqT9w7DwY26HxTx",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "51138d84-fcf4-4b18-b258-fb1f5d543d68"
+              },
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineStageId",
+                "value": "cbaff2df-079d-4288-8493-16e4bf574f95",
+                "title": "Pipeline stage",
+                "type": "select",
+                "id": "36953071-382c-42b3-b811-7ca4792d2ee6"
+              }
+            ],
+            "active": true,
+            "title": "Nuova richiesta in Vendita",
+            "workflowId": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+            "workflow_id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+            "location_id": "LOC00000000000000006",
+            "id": "Fknwj4vEBtPysJUgvJuK",
+            "actions": [
+              {
+                "workflow_id": "93312d48-4cf9-4de1-98c4-807eeacd57f6",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 01.1 Non risposto - Scadenza lavorativa Vendita",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "93312d48-4cf9-4de1-98c4-807eeacd57f6"
+        },
+        "outcome": "complete",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Correggi il nodo if_else ‘Verifica pratica e stato — [[DA CONFERMARE: selettore dell'identità pratica]]’: configura condizioni reali con Vendita/Nuova richiesta e assenza appuntamento della pratica esatta, così che il ramo “Sposta in Non risposto” abbia condizioni valide e sposti la pratica solo quando entrambe sono soddisfatte. Se la verifica dell’appuntamento della pratica esatta non è configurabile, crea invece una variante salvabile senza spostamento automatico, mantenendo trigger e attesa e annotando [[DA CONFERMARE: calendario lavorativo e verifica appuntamento della pratica esatta]] per review umana; le 24 ore fisse non soddisfano le ore lavorative.",
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

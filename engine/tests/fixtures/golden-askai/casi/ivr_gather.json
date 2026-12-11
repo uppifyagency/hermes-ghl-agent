@@ -1,0 +1,47 @@
+{
+  "voce": "ivr_gather",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "ivr_gather",
+      "name": "Prova ivr_gather",
+      "message": "Press 1 for sales",
+      "language": "en-US",
+      "numDigits": 1,
+      "branches": [
+        {
+          "name": "Vendite",
+          "digits": "1",
+          "steps": [
+            {
+              "type": "ivr_hangup",
+              "name": "Chiudi"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "message"
+      ],
+      "errore": "ivr_gather senza \"message\""
+    },
+    {
+      "togli": [
+        "numDigits"
+      ],
+      "errore": "senza \"numDigits\""
+    },
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Nuova prenotazione dopo un attesa, con un tag azzerato all ingresso. Usala quando la fonte chiede di avvisare qualcuno se il contatto non ha prenotato (di nuovo) entro un tempo dopo un messaggio con il link al calendario. lastAppointment has_no_value non basta: guarda qualunque appuntamento passato. Il workflow del trigger appointment di quel calendario aggiunge il tag (add_contact_tag, il tag in setup.tags); questo workflow toglie lo stesso tag come primo passo, manda il messaggio, aspetta, e un if_else con notTag avvisa nel ramo Non ha prenotato; il ramo Ha prenotato resta vuoto. Conta solo le prenotazioni di quel calendario fatte dopo l ingresso; che il tag arrivi prima del controllo e dedotto, l esecuzione non e provata.",
+  "trigger": { "kind": "pipeline_stage_entered", "pipeline": "{{inv.pipeline}}", "stage": "{{inv.fase}}" },
+  "passi": [
+    { "type": "remove_contact_tag", "name": "Azzera la prenotazione precedente", "tags": ["{{inv.tag}}"] },
+    { "type": "sms", "name": "Messaggio con il link", "body": "PROVA abbiamo provato a chiamarti, prenota qui, cancellabile" },
+    { "type": "wait", "name": "Attendi un giorno", "value": 1, "unit": "days" },
+    {
+      "type": "if_else",
+      "name": "Ha prenotato di nuovo?",
+      "branches": [
+        { "name": "Non ha prenotato", "conditions": [{ "notTag": "{{inv.tag}}" }],
+          "steps": [ { "type": "internal_notification", "name": "Avvisa il referente", "channel": "app", "title": "PROVA richiamare, cancellabile", "body": "PROVA {{contact.name}} non ha prenotato, cancellabile", "assignTo": "{{inv.utente}}" } ] },
+        { "name": "Ha prenotato", "conditions": [{ "tag": "{{inv.tag}}" }], "steps": [] }
+      ]
+    }
+  ]
+}

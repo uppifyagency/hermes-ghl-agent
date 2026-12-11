@@ -1,0 +1,26 @@
+{
+  "client": "Fixture",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Manca `run`. Non e' un dettaglio di forma: `run` e' il pezzo di nome di ogni artifact",
+    "e il prefisso di ogni workflow. Senza, `run.mjs` scriveva `plan.run-undefined.json` e",
+    "prefissava `[undefined] `, mentre `review.mjs` ha `spec.run || 'A'` scritto dentro:",
+    "la review confrontava il server con il piano della run A, cioe' con il lavoro di un",
+    "altro giorno, e lo dichiarava conforme.",
+    "Quattro livelli verdi su una review che ha guardato il file sbagliato."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Workflow qualsiasi",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "add_notes", "name": "Nota", "body": "niente di strano in questo workflow" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

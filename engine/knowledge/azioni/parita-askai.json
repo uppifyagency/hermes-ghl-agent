@@ -1,0 +1,3931 @@
+{
+  "generatoIl": "2026-09-24",
+  "generatoDa": "scripts/parita-askai.mjs",
+  "catalogo": {
+    "fonte": "artifacts/test-location/ai-builder/actionConfigs.json",
+    "catturatoIl": "2026-09-23",
+    "azioni": 66
+  },
+  "fontiAskAi": [
+    {
+      "fonte": "golden-askai",
+      "dir": "tests/fixtures/golden-askai",
+      "prova": true
+    },
+    {
+      "fonte": "askai-era-2026-09-23",
+      "dir": "artifacts/northwind-realty/askai",
+      "prova": true
+    },
+    {
+      "fonte": "askai-era-archivio",
+      "dir": "artifacts/_archivio",
+      "prova": true
+    },
+    {
+      "fonte": "askai-test-location",
+      "dir": "artifacts/test-location/askai",
+      "prova": true
+    },
+    {
+      "fonte": "askai-test-location-era",
+      "dir": "artifacts/test-location/askai-northwind-realty",
+      "prova": true
+    },
+    {
+      "fonte": "askai-cattura-catalogo",
+      "dir": "artifacts/test-location/ai-builder",
+      "prova": false
+    },
+    {
+      "fonte": "askai-lane-ritirata-09-09",
+      "dir": "artifacts/test-location/askAi",
+      "prova": false
+    }
+  ],
+  "sintesi": {
+    "azioni": {
+      "perimetro": 75,
+      "coperte": 73,
+      "parziali": 1,
+      "mancantiConForma": 1,
+      "diCuiSoloTipo": 0,
+      "mancantiSenzaForma": 1,
+      "stati": {
+        "provata-dal-vivo": 64,
+        "valida-solo-con-integrazione": 9,
+        "collegata-non-provata": 1,
+        "non-ricostruibile": 1
+      }
+    },
+    "trigger": {
+      "perimetro": 21,
+      "coperte": 20,
+      "parziali": 0,
+      "mancantiConForma": 0,
+      "diCuiSoloTipo": 0,
+      "mancantiSenzaForma": 1,
+      "stati": {
+        "provata-dal-vivo": 20,
+        "valida-solo-con-integrazione": 0,
+        "collegata-non-provata": 0,
+        "non-ricostruibile": 1
+      }
+    },
+    "totale": 96
+  },
+  "voci": [
+    {
+      "type": "add_appointment_booking_ai_bot",
+      "kind": "action",
+      "nomeUI": "Eliza AI appointment booking",
+      "categoria": "eliza",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "add_appointment_booking_ai_bot",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/05-parita2-05-eliza-google/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-add_appointment_booking_ai_bot.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Calendar is required.; Timeout Time is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "add_appointment_booking_ai_bot"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "add_contact_tag",
+      "kind": "action",
+      "nomeUI": "Add contact tag",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 10
+      },
+      "inCompilatore": true,
+      "spec": "add_contact_tag",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/10-parita-10-pianificato/generation.sse.txt",
+        "readback": "artifacts/test-location/askai/PAR/10-parita-10-pianificato/readback.json",
+        "validate": {
+          "status": 200,
+          "errore": null
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "find_contact",
+          "find_opportunity-pipeline"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "add_notes",
+      "kind": "action",
+      "nomeUI": "Add notes",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 9
+      },
+      "inCompilatore": true,
+      "spec": "add_notes",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-23/artifacts-northwind-realty/askai/AI1/15-auguri-di-natale/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-23/artifacts-northwind-realty/askai/AI1/15-auguri-di-natale/readback.json",
+        "validate": {
+          "status": 200,
+          "errore": null
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "add_notes"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "add_to_affiliate_campaign",
+      "kind": "action",
+      "nomeUI": "Add to affiliate campaign",
+      "categoria": "affiliate",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "add_to_affiliate_campaign",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/02-parita2-02-affiliate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-add_to_affiliate_campaign.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Campaign is required."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "add_to_affiliate_campaign"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Affiliate Campaign 'PROVAcampagna0001'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "add_to_affiliate_manager",
+      "kind": "action",
+      "nomeUI": "Add to affiliate manager",
+      "categoria": "affiliate",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "add_to_affiliate_manager",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/02-parita2-02-affiliate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-add_to_affiliate_manager.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Action validation failed: add_to_affiliate_campaign (<UUID_1>): Campaign is required.; remove_from_affiliate_campaign (<UUID_2>): Campaign is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "add_to_affiliate_manager"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "add_to_workflow",
+      "kind": "action",
+      "nomeUI": "Add to workflow",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "add_to_workflow",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/05-parita-05-webhook/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-add_to_workflow.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Workflow is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "add_to_workflow"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ai_agent",
+      "kind": "action",
+      "nomeUI": "AI Agent",
+      "categoria": "workflow_ai",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "ai_agent",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/04-parita2-04-ai/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-ai_agent.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Workflow structure is invalid: Multi-path node has 1 entry in next - at least 2 required"
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ai_agent"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "array_functions",
+      "kind": "action",
+      "nomeUI": "Array formatter",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "array_functions",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/03-parita-03-formattatori/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-array_functions.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Action is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "array_functions-testo",
+          "array_functions"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "assign_user",
+      "kind": "action",
+      "nomeUI": "Assign user",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "assign_contact",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/assign_user.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "assign_contact"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "call",
+      "kind": "action",
+      "nomeUI": "Call",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "call",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/06-parita2-06-chiamate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-call.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Action validation failed: voicemail (<UUID_1>): Attachment is required.; slack_message (<UUID_2>): ID has an invalid value. Please choose a valid option."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "call"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "chatgpt",
+      "kind": "action",
+      "nomeUI": "GPT Powered by OpenAI",
+      "categoria": "external_ai_models",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "chatgpt",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/chatgpt.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "chatgpt"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "conversation_ai",
+      "kind": "action",
+      "nomeUI": "Conversations AI",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "conversation_ai",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/04-parita2-04-ai/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-conversation_ai.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "multipath-too-few-branches: Multi-path node has 1 entry in next - at least 2 required; Question is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "conversation_ai"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "copy_contact_to_subaccount",
+      "kind": "action",
+      "nomeUI": "Copy contact",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "copy_contact_to_subaccount",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/08-parita2-08-valori/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-copy_contact_to_subaccount.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "copy-contact-missing-locations: Select at least one sub-account."
+        }
+      },
+      "stato": "collegata-non-provata",
+      "prova": null,
+      "costo": null,
+      "motivo": "copia un contatto in un'altra location: serve una destinazione in locations.allow.json con allowWrite e copyContactsFrom (verificaCopia in contatto.mjs), che test-location non ha. Provata solo offline (famiglia1-rami.test.mjs)."
+    },
+    {
+      "type": "create_opportunity",
+      "kind": "action",
+      "nomeUI": "Create/update opportunity",
+      "categoria": "opportunity",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 12
+      },
+      "inCompilatore": true,
+      "spec": "create_opportunity",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/01-01-nuovo-lead-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/01-01-nuovo-lead-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Form 'Form contatto sito ACQUISIZIONE'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "create_opportunity",
+          "goto-in-multipath"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "create_update_contact",
+      "kind": "action",
+      "nomeUI": "Create contact",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "create_update_contact",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-create_update_contact.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-create_update_contact.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "create_update_contact"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "custom_code",
+      "kind": "action",
+      "nomeUI": "Custom code",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "custom_code",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/custom_code.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "array_functions-testo",
+          "array_functions"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "custom_webhook",
+      "kind": "action",
+      "nomeUI": "Custom webhook",
+      "categoria": "send_data",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "custom_webhook",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/05-parita-05-webhook/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-custom_webhook.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "webhook-missing-url: A webhook URL is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "custom_webhook"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "datetime_formatter",
+      "kind": "action",
+      "nomeUI": "Date/time formatter",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "datetime_formatter",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/03-parita-03-formattatori/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-datetime_formatter.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Action is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "datetime_formatter-confronto",
+          "datetime_formatter"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "dnd_contact",
+      "kind": "action",
+      "nomeUI": "Enable/disable DND",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "dnd_contact",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/dnd_contact.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "dnd_contact"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "drip",
+      "kind": "action",
+      "nomeUI": "Drip",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "drip",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-drip.json",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Pipeline 'Gestione Lead Commerciali'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-drip.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Pipeline 'Gestione Lead Commerciali'."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "drip"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "email",
+      "kind": "action",
+      "nomeUI": "Send email",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 45
+      },
+      "inCompilatore": true,
+      "spec": "email",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '1° colloquio (qualifica)'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "email",
+          "find_opportunity-ramo-vuoto",
+          "find_opportunity"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "event_start_date",
+      "kind": "action",
+      "nomeUI": "Set event start date",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 5
+      },
+      "inCompilatore": true,
+      "spec": "event_start_date",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-event_start_date.json",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-event_start_date.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "event_start_date"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "facebook_add_to_custom_audience",
+      "kind": "action",
+      "nomeUI": "Add to Facebook custom audience",
+      "categoria": "marketing",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "facebook_add_to_custom_audience",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-facebook_add_to_custom_audience.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "fb-audience-missing-account-id: A Facebook ad account must be selected.; fb-audience-missing-audience-id: A custom audience must be selected.; ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "facebook_add_to_custom_audience"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Integration 'facebook'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "facebook_conversion_api",
+      "kind": "action",
+      "nomeUI": "Meta conversion API",
+      "categoria": "marketing",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "facebook_conversion_api",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/facebook_conversion_api.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "facebook_conversion_api"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "facebook_remove_from_custom_audience",
+      "kind": "action",
+      "nomeUI": "Remove from Facebook custom audience",
+      "categoria": "marketing",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "facebook_remove_from_custom_audience",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-facebook_remove_from_custom_audience.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "fb-audience-missing-account-id: A Facebook ad account must be selected.; fb-audience-missing-audience-id: A custom audience must be selected.; ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "facebook_remove_from_custom_audience"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Integration 'facebook'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "fb_interactive_messenger",
+      "kind": "action",
+      "nomeUI": "Facebook interactive messenger",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "fb_interactive_messenger",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-fb_interactive_messenger.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Name is required.; Condition is required.; Condition Type is required.; ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "fb_interactive_messenger"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Integration 'facebook'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "find_contact",
+      "kind": "action",
+      "nomeUI": "Find contact",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "find_contact",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-find_contact.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-find_contact.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "find_contact-ramo-vuoto",
+          "find_contact"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "find_opportunity",
+      "kind": "action",
+      "nomeUI": "Find Opportunity",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 19
+      },
+      "inCompilatore": true,
+      "spec": "find_opportunity",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '1° colloquio (qualifica)'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "find_opportunity-pipeline",
+          "find_opportunity-ramo-vuoto",
+          "find_opportunity",
+          "goto-in-multipath",
+          "if_else-annidato"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "google_adword",
+      "kind": "action",
+      "nomeUI": "Google Ads",
+      "categoria": "marketing",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "google_adword",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/google_adword.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "google_adword"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "google_analytics",
+      "kind": "action",
+      "nomeUI": "Google Analytics",
+      "categoria": "marketing",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "google_analytics",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/05-parita2-05-eliza-google/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-google_analytics.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Action validation failed: add_appointment_booking_ai_bot (<UUID_1>): Calendar is required., Timeout Time is required.; google_sheets (<UUID_2>): ID has an invalid value. Please choose a valid option."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "google_analytics"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "google_sheets",
+      "kind": "action",
+      "nomeUI": "Google Sheets",
+      "categoria": "send_data",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": false,
+      "spec": null,
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/05-parita2-05-eliza-google/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-google_sheets.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ID has an invalid value. Please choose a valid option.; ASSET_INTEGRATION_NOT_CONNECTED: Required google integration is not connected for this location."
+        }
+      },
+      "stato": "non-ricostruibile",
+      "prova": null,
+      "costo": "alto",
+      "motivo": "non ricostruibile senza un account Google e un foglio collegati alla location: Ask AI prende auto-save 400 \"ID has an invalid value\" (PAR2 05), e la forma dipende dalle colonne del foglio (sheetHeaders), che su test-location non esiste."
+    },
+    {
+      "type": "if_else",
+      "kind": "action",
+      "nomeUI": "If/Else",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 8
+      },
+      "inCompilatore": "parziale",
+      "spec": "if_else",
+      "notaCompilatore": "il compilatore scrive `router` (condizioni di tag, opportunita', campi); Ask AI scrive `if_else` v2 con ramo branch-no",
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-24/askai/AI1/03-02-1-colloquio-qualifica-sollecito-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-24/askai/AI1/03-02-1-colloquio-qualifica-sollecito-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Pipeline 'Acquisizione'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "struttura-ad-albero"
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "if_else-annidato",
+          "if_else-opportunita",
+          "if_else-ramo-vuoto",
+          "if_else"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": "medio",
+      "motivo": "il compilatore scrive `router` (provato dal vivo, anche con condizioni di opportunita' e annidato), non `if_else` v2 di Ask AI: stesso effetto sul canvas, forma diversa. Migrare vuol dire rifare i rami con branch-no e la verifica visuale degli operatori."
+    },
+    {
+      "type": "ig_interactive_messenger",
+      "kind": "action",
+      "nomeUI": "Instagram interactive messenger",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "ig_interactive_messenger",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/ig_interactive_messenger.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ig_interactive_messenger"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "instagram-dm",
+      "kind": "action",
+      "nomeUI": "Instagram DM",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "instagram-dm",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/instagram-dm.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "instagram-dm"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "internal_create_opportunity",
+      "kind": "action",
+      "nomeUI": "Create Opportunity (interna)",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 16
+      },
+      "inCompilatore": true,
+      "spec": "internal_create_opportunity",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '1° colloquio (qualifica)'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "internal_create_opportunity"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "internal_notification:notification",
+      "kind": "action",
+      "nomeUI": "Internal notification",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 54
+      },
+      "inCompilatore": true,
+      "spec": "internal_notification",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-internal_notification.notification.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-internal_notification.notification.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "internal_notification-app"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "internal_update_opportunity",
+      "kind": "action",
+      "nomeUI": "Update Opportunity",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 25
+      },
+      "inCompilatore": true,
+      "spec": "update_opportunity",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '1° colloquio (qualifica)'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "update_opportunity"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ivr_collect_voicemail",
+      "kind": "action",
+      "nomeUI": "Record Voicemail (IVR)",
+      "categoria": "ivr",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "ivr_collect_voicemail",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/07-parita2-07-ivr/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-ivr_collect_voicemail.json",
+        "esito": "proposta",
+        "validate": {
+          "esito": "assente",
+          "nota": "validate verde solo sul guscio vuoto"
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ivr_collect_voicemail"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ivr_connect_call",
+      "kind": "action",
+      "nomeUI": "Connect Call (IVR)",
+      "categoria": "ivr",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "ivr_connect_call",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/ivr_connect_call.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ivr_connect_call"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ivr_gather",
+      "kind": "action",
+      "nomeUI": "Gather Input (IVR)",
+      "categoria": "ivr",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "ivr_gather",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/05-05-3-colloquio-colloquio-convalida-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/05-05-3-colloquio-colloquio-convalida-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '3° colloquio', Calendar 'Colloquio di convalida'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ivr_gather"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ivr_hangup",
+      "kind": "action",
+      "nomeUI": "End Call (IVR)",
+      "categoria": "ivr",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "ivr_hangup",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/ivr_hangup.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-ivr_hangup.json",
+        "esito": "proposta",
+        "validate": {
+          "esito": "assente",
+          "nota": "validate verde solo sul guscio vuoto"
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ivr_gather",
+          "ivr_hangup"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ivr_say",
+      "kind": "action",
+      "nomeUI": "Say/Play (IVR)",
+      "categoria": "ivr",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "ivr_say",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/07-parita2-07-ivr/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-ivr_say.json",
+        "esito": "proposta",
+        "validate": {
+          "esito": "assente",
+          "nota": "validate verde solo sul guscio vuoto"
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "ivr_say"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "manual-sms",
+      "kind": "action",
+      "nomeUI": "Manual action to SMS",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "manual-sms",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-manual-sms.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-manual-sms.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "manual-sms"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "math_operation",
+      "kind": "action",
+      "nomeUI": "Math operation",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "math_operation",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/math_operation.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-math_operation.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Action validation failed: datetime_formatter (<UUID_1>): Action is required.; number_formatter (<UUID_2>): Action is required.; array_functions (<UUID_3>): Action is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "math_operation"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "membership_grant_offer",
+      "kind": "action",
+      "nomeUI": "Course grant offer",
+      "categoria": "membership",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "membership_grant_offer",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/03-parita2-03-membership/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-membership_grant_offer.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Offer is required."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "membership_grant_offer"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Membership Offer 'PROVAofferta0001'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "membership_revoke_offer",
+      "kind": "action",
+      "nomeUI": "Course revoke offer",
+      "categoria": "membership",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "membership_revoke_offer",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/03-parita2-03-membership/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-membership_revoke_offer.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Offer is required."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "membership_revoke_offer"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Membership Offer 'PROVAofferta0001'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "messenger",
+      "kind": "action",
+      "nomeUI": "Facebook Messenger",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "messenger",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-messenger.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "messenger"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Integration 'facebook'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "number_formatter",
+      "kind": "action",
+      "nomeUI": "Number formatter",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "number_formatter",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/03-parita-03-formattatori/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-number_formatter.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Action is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "number_formatter"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "remove_assigned_user",
+      "kind": "action",
+      "nomeUI": "Remove assigned user",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "remove_assigned_user",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-remove_assigned_user.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-remove_assigned_user.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "find_contact-ramo-vuoto",
+          "find_contact",
+          "remove_assigned_user"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "remove_contact_tag",
+      "kind": "action",
+      "nomeUI": "Remove contact tag",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 3
+      },
+      "inCompilatore": true,
+      "spec": "remove_contact_tag",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/remove_contact_tag.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "remove_contact_tag"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "remove_from_affiliate_campaign",
+      "kind": "action",
+      "nomeUI": "Remove from affiliate campaign",
+      "categoria": "affiliate",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "remove_from_affiliate_campaign",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/02-parita2-02-affiliate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-remove_from_affiliate_campaign.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Campaign is required."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "remove_from_affiliate_campaign"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Referenced asset(s) missing from this location: Affiliate Campaign 'PROVAcampagna0001'."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "remove_from_workflow",
+      "kind": "action",
+      "nomeUI": "Remove from workflow",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "remove_from_workflow",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "remove_from_workflow"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "remove_opportunity",
+      "kind": "action",
+      "nomeUI": "Remove opportunity",
+      "categoria": "opportunity",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "remove_opportunity",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/remove_opportunity.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-remove_opportunity.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Opportunity To Be Found is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "remove_opportunity"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "respond_on_comment",
+      "kind": "action",
+      "nomeUI": "Respond on comment",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "respond_on_comment",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/respond_on_comment.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "respond_on_comment"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "review_request",
+      "kind": "action",
+      "nomeUI": "Send review request",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "review_request",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-review_request.json",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "forma-del-valore"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-review_request.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "review_request"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "send_to_eliza",
+      "kind": "action",
+      "nomeUI": "Send to Eliza",
+      "categoria": "eliza",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "send_to_eliza",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/05-parita2-05-eliza-google/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "sconosciuta"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-send_to_eliza.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Action validation failed: add_appointment_booking_ai_bot (<UUID_1>): Calendar is required., Timeout Time is required.; google_sheets (<UUID_2>): ID has an invalid value. Please choose a valid option."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "send_to_eliza"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "slack_message",
+      "kind": "action",
+      "nomeUI": "Slack",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "slack_message",
+      "notaCompilatore": "bloccata: id azione Slack non verificato",
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/06-parita2-06-chiamate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-slack_message.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ID has an invalid value. Please choose a valid option."
+        }
+      },
+      "stato": "valida-solo-con-integrazione",
+      "prova": {
+        "casi": [
+          "slack_message"
+        ],
+        "data": "2026-09-23",
+        "erroreServer": "validate 400: Action validation failed for slack_message (65283b58-66ea-4c86-995b-e1dd073e8fdf): ID has an invalid value \"send_message_to_channel\". Please choose a valid option."
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "sms",
+      "kind": "action",
+      "nomeUI": "Send SMS",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 46
+      },
+      "inCompilatore": true,
+      "spec": "sms",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '1° colloquio (qualifica)'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "conversation_ai",
+          "drip",
+          "event_start_date",
+          "find_opportunity-pipeline",
+          "goto-in-multipath",
+          "goto",
+          "if_else-annidato",
+          "if_else-opportunita",
+          "if_else",
+          "ig_interactive_messenger",
+          "sms",
+          "trigger-appointment",
+          "trigger-birthday_reminder-anticipo",
+          "trigger-birthday_reminder",
+          "trigger-contact_changed",
+          "trigger-contact_created",
+          "trigger-custom_date_reminder",
+          "trigger-customer_appointment",
+          "trigger-customer_reply",
+          "trigger-form_submitted",
+          "trigger-inbound_webhook",
+          "trigger-invoice",
+          "trigger-mailgun_email_event",
+          "trigger-opportunity_created",
+          "trigger-opportunity_decay",
+          "trigger-opportunity_status_changed",
+          "trigger-payment_received",
+          "trigger-pipeline_stage_entered-abandoned",
+          "trigger-pipeline_stage_entered-any",
+          "trigger-pipeline_stage_entered-lost",
+          "trigger-pipeline_stage_entered-won",
+          "trigger-pipeline_stage_entered",
+          "trigger-scheduler_trigger",
+          "trigger-tag_added",
+          "trigger-task_added",
+          "trigger-task_due_date_reminder-anticipo",
+          "trigger-task_due_date_reminder",
+          "wait-appointment-ore",
+          "wait-appointment",
+          "wait-overdue",
+          "wait-specific_date",
+          "wait",
+          "wait_condition",
+          "workflow_split-ramo-vuoto",
+          "workflow_split"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "stripe_one_time_charge",
+      "kind": "action",
+      "nomeUI": "Stripe one time payment",
+      "categoria": "payments",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "stripe_one_time_charge",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/03-parita2-03-membership/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-stripe_one_time_charge.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Amount is required.; Currency is required.; Description is required.; Stripe Customer is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "stripe_one_time_charge"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "task-notification",
+      "kind": "action",
+      "nomeUI": "Add Task",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 19
+      },
+      "inCompilatore": true,
+      "spec": "task (alias task-notification)",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-test-location-era",
+        "percorso": "artifacts/test-location/askai-northwind-realty/01-01-nuovo-lead-acquisizione/generation.sse.txt",
+        "readback": "artifacts/test-location/askai-northwind-realty/01-01-nuovo-lead-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Form 'Form contatto sito ACQUISIZIONE'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "task"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "transition",
+      "kind": "action",
+      "nomeUI": "Ramo (nodo di un multi-path)",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 24
+      },
+      "inCompilatore": true,
+      "spec": "find_contact",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-transition.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-transition.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "conversation_ai",
+          "find_contact-ramo-vuoto",
+          "find_contact",
+          "find_opportunity-pipeline",
+          "find_opportunity-ramo-vuoto",
+          "find_opportunity",
+          "goto-in-multipath",
+          "if_else-annidato",
+          "ig_interactive_messenger",
+          "ivr_gather",
+          "wait_condition",
+          "workflow_split-ramo-vuoto",
+          "workflow_split"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "update_affiliate",
+      "kind": "action",
+      "nomeUI": "Update affiliate",
+      "categoria": "affiliate",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "update_affiliate",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/02-parita2-02-affiliate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-update_affiliate.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Action validation failed: add_to_affiliate_campaign (<UUID_1>): Campaign is required.; remove_from_affiliate_campaign (<UUID_2>): Campaign is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "update_affiliate"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "update_appointment_status",
+      "kind": "action",
+      "nomeUI": "Update appointment status",
+      "categoria": "appointments",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "update_appointment_status",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-update_appointment_status.json",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-update_appointment_status.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "update_appointment_status"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "update_contact_field",
+      "kind": "action",
+      "nomeUI": "Update contact field",
+      "categoria": "contact",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "update_contact_field",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR/01-parita-01-contatto/generation.sse.txt",
+        "readback": "artifacts/test-location/askai/PAR/01-parita-01-contatto/readback.json",
+        "validate": {
+          "status": 200,
+          "errore": null
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "update_contact_field"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "update_custom_value",
+      "kind": "action",
+      "nomeUI": "Update custom value",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "update_custom_value",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/08-parita2-08-valori/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "asset-della-location-assente"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-update_custom_value.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Custom Value is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "update_custom_value"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "voicemail",
+      "kind": "action",
+      "nomeUI": "Voicemail",
+      "categoria": "communication",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "voicemail",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/06-parita2-06-chiamate/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "rifiutata",
+        "causa": "campo-obbligatorio-ignoto"
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-voicemail.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Attachment is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "voicemail"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "wait:appointment",
+      "kind": "action",
+      "nomeUI": "Wait step",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 15
+      },
+      "inCompilatore": true,
+      "spec": "wait",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-wait.appointment.json",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-wait.appointment.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "wait-appointment-ore",
+          "wait-appointment"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "wait:condition",
+      "kind": "action",
+      "nomeUI": "Wait step",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "wait_condition",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-wait.condition.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-wait.condition.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "wait_condition"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "wait:overdue",
+      "kind": "action",
+      "nomeUI": "Wait step",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 5
+      },
+      "inCompilatore": true,
+      "spec": "wait",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/11-parita2-11-overdue/generation.sse.txt"
+      },
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-wait.overdue.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Workflow has invalid node values: A webhook URL is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "wait-overdue"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "wait:specific_date",
+      "kind": "action",
+      "nomeUI": "Wait step",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 7
+      },
+      "inCompilatore": true,
+      "spec": "wait",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-wait.specific_date.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-wait.specific_date.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "wait-specific_date"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "wait:time",
+      "kind": "action",
+      "nomeUI": "Wait step",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 26
+      },
+      "inCompilatore": true,
+      "spec": "wait",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/04-04-contratto-inviato-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/04-04-contratto-inviato-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Pipeline 'Acquisizione'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "goto",
+          "wait"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "webhook",
+      "kind": "action",
+      "nomeUI": "Webhook",
+      "categoria": "send_data",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "webhook",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/webhook.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "webhook"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "workflow_ai_generate_image",
+      "kind": "action",
+      "nomeUI": "AI image generation",
+      "categoria": "external_ai_models",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "workflow_ai_generate_image",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/04-parita2-04-ai/generation.sse.txt"
+      },
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-workflow_ai_generate_image.json",
+        "esito": "rifiutata",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "Prompt: String must contain at least 1 character(s)"
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "workflow_ai_generate_image"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "workflow_goal",
+      "kind": "action",
+      "nomeUI": "Workflow goal",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "goal (alias workflow_goal)",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/workflow_goal.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "goal"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "workflow_split",
+      "kind": "action",
+      "nomeUI": "Split",
+      "categoria": "internal",
+      "inAskAi": {
+        "catalogo": true,
+        "catture": 0
+      },
+      "inCompilatore": true,
+      "spec": "workflow_split",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "campagna-2026-09-11",
+        "percorso": "artifacts/test-location/azioni/workflow_split.json"
+      },
+      "esempioAskAi": null,
+      "campagna": {
+        "verdetto": "piena",
+        "causa": null
+      },
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "workflow_split-ramo-vuoto",
+          "workflow_split"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "appointment",
+      "kind": "trigger",
+      "nomeUI": "Appointment Status",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 19
+      },
+      "inCompilatore": true,
+      "spec": "appointment",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Calendar '1° colloquio (qualifica)'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-appointment",
+          "wait-appointment-ore",
+          "wait-appointment"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "birthday_reminder",
+      "kind": "trigger",
+      "nomeUI": "Birthday Reminder",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 4
+      },
+      "inCompilatore": true,
+      "spec": "birthday_reminder",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.birthday_reminder.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.birthday_reminder.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-birthday_reminder-anticipo",
+          "trigger-birthday_reminder"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "contact_changed",
+      "kind": "trigger",
+      "nomeUI": "Contact Changed",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "contact_changed",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.contact_changed.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.contact_changed.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-contact_changed"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "contact_created",
+      "kind": "trigger",
+      "nomeUI": "Contact Created",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "contact_created",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-cattura-catalogo",
+        "percorso": "artifacts/test-location/ai-builder/build-workflow.response.txt"
+      },
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "add_notes",
+          "array_functions-testo",
+          "array_functions",
+          "assign_contact",
+          "assign_opportunity",
+          "contact_engagement_score",
+          "datetime_formatter-confronto",
+          "datetime_formatter",
+          "dnd_contact",
+          "event_start_date",
+          "generate_booking_link",
+          "goal",
+          "math_operation",
+          "number_formatter",
+          "remove_contact_tag",
+          "remove_from_workflow",
+          "task",
+          "trigger-contact_created",
+          "update_appointment_status",
+          "update_contact_field",
+          "update_custom_value",
+          "update_opportunity",
+          "wait-specific_date",
+          "wait",
+          "wait_condition",
+          "webhook"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "contact_tag",
+      "kind": "trigger",
+      "nomeUI": "Contact Tag",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 14
+      },
+      "inCompilatore": true,
+      "spec": "tag_added",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/AITEST/01-prova-askai-sollecito-referente-5-giorni/generation.sse.txt",
+        "readback": "artifacts/test-location/askai/AITEST/01-prova-askai-sollecito-referente-5-giorni/readback.json",
+        "validate": {
+          "status": 200,
+          "errore": null
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "add_to_workflow",
+          "create_update_contact",
+          "drip",
+          "find_contact-ramo-vuoto",
+          "find_contact",
+          "if_else-annidato",
+          "internal_create_opportunity",
+          "remove_assigned_user",
+          "trigger-tag_added",
+          "workflow_split-ramo-vuoto",
+          "workflow_split"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "custom_date_reminder",
+      "kind": "trigger",
+      "nomeUI": "Custom Date Reminder",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "custom_date_reminder",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.custom_date_reminder.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.custom_date_reminder.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-custom_date_reminder"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "customer_appointment",
+      "kind": "trigger",
+      "nomeUI": "Customer Booked Appointment",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "customer_appointment",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.customer_appointment.json",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_CALENDAR_NOT_FOUND: Referenced Calendar does not exist or does not belong to this location."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.customer_appointment.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_CALENDAR_NOT_FOUND: Referenced Calendar does not exist or does not belong to this location."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-customer_appointment"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "customer_reply",
+      "kind": "trigger",
+      "nomeUI": "Customer Replied",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "customer_reply",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.customer_reply.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.customer_reply.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-customer_reply"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "form_submission",
+      "kind": "trigger",
+      "nomeUI": "Form Submitted",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 7
+      },
+      "inCompilatore": true,
+      "spec": "form_submitted",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/01-01-nuovo-lead-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/01-01-nuovo-lead-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Form 'Form contatto sito ACQUISIZIONE'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-form_submitted"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "inbound_webhook",
+      "kind": "trigger",
+      "nomeUI": "Inbound Webhook",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 3
+      },
+      "inCompilatore": true,
+      "spec": "inbound_webhook",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.inbound_webhook.json",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Workflow has invalid node values: A webhook URL is required."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.inbound_webhook.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "non-raggiunta",
+          "status": 400,
+          "errore": "Workflow has invalid node values: A webhook URL is required."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-inbound_webhook"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "invoice",
+      "kind": "trigger",
+      "nomeUI": "Invoice",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "invoice",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.invoice.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.invoice.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-invoice",
+          "wait-overdue"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "ivr_incoming_call",
+      "kind": "trigger",
+      "nomeUI": "IVR, chiamata in arrivo",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": false,
+      "spec": null,
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-test-location",
+        "percorso": "artifacts/test-location/askai/PAR2/07-parita2-07-ivr/generation.sse.txt"
+      },
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.ivr_incoming_call.json",
+        "esito": "proposta",
+        "validate": {
+          "esito": "assente",
+          "nota": "validate verde solo sul guscio vuoto"
+        }
+      },
+      "stato": "non-ricostruibile",
+      "prova": null,
+      "costo": "alto",
+      "motivo": "non ricostruibile su test-location: e' il trigger dei workflow IVR, vuole un numero di telefono della location in inbound_number (validazione della UI), e Ask AI non l'ha mai salvato (PAR2 07, salvataggio-ui-assente). Le azioni IVR si scrivono e si validano anche senza (avviso in controllaWorkflow)."
+    },
+    {
+      "type": "mailgun_email_event",
+      "kind": "trigger",
+      "nomeUI": "Email Events",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 4
+      },
+      "inCompilatore": true,
+      "spec": "mailgun_email_event",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/17-notifica-apertura-email/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/17-notifica-apertura-email/readback.json",
+        "validate": {
+          "status": 200,
+          "errore": null
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-mailgun_email_event"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "opportunity_created",
+      "kind": "trigger",
+      "nomeUI": "Opportunity Created",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "opportunity_created",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.opportunity_created.json",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.opportunity_created.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-opportunity_created"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "opportunity_decay",
+      "kind": "trigger",
+      "nomeUI": "Stale Opportunities",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "opportunity_decay",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.opportunity_decay.json",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.opportunity_decay.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-opportunity_decay"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "opportunity_status_changed",
+      "kind": "trigger",
+      "nomeUI": "Opportunity Status Changed",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "opportunity_status_changed",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.opportunity_status_changed.json",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.opportunity_status_changed.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "respinta",
+          "status": 400,
+          "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-opportunity_status_changed"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "payment_received",
+      "kind": "trigger",
+      "nomeUI": "Payment Received",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 1
+      },
+      "inCompilatore": true,
+      "spec": "payment_received",
+      "notaCompilatore": null,
+      "formaVera": null,
+      "esempioAskAi": {
+        "fonte": "askai-lane-ritirata-09-09",
+        "percorso": "artifacts/test-location/askAi/07-askai-07-acquisto-effettuato-gestione-lead-commerciali/generation.sse.jsonl"
+      },
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-payment_received"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "pipeline_stage_updated",
+      "kind": "trigger",
+      "nomeUI": "Pipeline Stage Changed",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 34
+      },
+      "inCompilatore": true,
+      "spec": "pipeline_stage_entered",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "askai-era-archivio",
+        "percorso": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/04-04-contratto-inviato-acquisizione/generation.sse.txt",
+        "readback": "artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/04-04-contratto-inviato-acquisizione/readback.json",
+        "validate": {
+          "status": 400,
+          "errore": "Referenced asset(s) missing from this location: Pipeline 'Acquisizione'."
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": null,
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "find_opportunity-pipeline",
+          "find_opportunity-ramo-vuoto",
+          "find_opportunity",
+          "if_else-opportunita",
+          "remove_opportunity",
+          "trigger-pipeline_stage_entered-abandoned",
+          "trigger-pipeline_stage_entered-any",
+          "trigger-pipeline_stage_entered-lost",
+          "trigger-pipeline_stage_entered-won",
+          "trigger-pipeline_stage_entered"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "scheduler_trigger",
+      "kind": "trigger",
+      "nomeUI": "Scheduler",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 6
+      },
+      "inCompilatore": true,
+      "spec": "scheduler_trigger",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.scheduler_trigger.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.scheduler_trigger.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-scheduler_trigger"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "task_added",
+      "kind": "trigger",
+      "nomeUI": "Task Added",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 2
+      },
+      "inCompilatore": true,
+      "spec": "task_added",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.task_added.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.task_added.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-task_added"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    },
+    {
+      "type": "task_due_date_reminder",
+      "kind": "trigger",
+      "nomeUI": "Task Due Date Reminder",
+      "categoria": null,
+      "inAskAi": {
+        "catalogo": false,
+        "catture": 4
+      },
+      "inCompilatore": true,
+      "spec": "task_due_date_reminder",
+      "notaCompilatore": null,
+      "formaVera": {
+        "fonte": "golden-askai",
+        "percorso": "tests/fixtures/golden-askai/par-trigger.task_due_date_reminder.json",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "esempioAskAi": null,
+      "campagna": null,
+      "golden": {
+        "percorso": "tests/fixtures/golden-askai/par-trigger.task_due_date_reminder.json",
+        "esito": "riletta",
+        "validate": {
+          "esito": "valida",
+          "status": 200
+        }
+      },
+      "stato": "provata-dal-vivo",
+      "prova": {
+        "casi": [
+          "trigger-task_due_date_reminder-anticipo",
+          "trigger-task_due_date_reminder"
+        ],
+        "data": "2026-09-23"
+      },
+      "costo": null,
+      "motivo": null
+    }
+  ],
+  "vociSoloCompilatore": [
+    {
+      "type": "contact_engagement_score",
+      "kind": "action",
+      "spec": "contact_engagement_score",
+      "stato": "provata-dal-vivo",
+      "casi": [
+        "contact_engagement_score"
+      ]
+    },
+    {
+      "type": "calendars_generate_one_time_booking_link",
+      "kind": "action",
+      "spec": "generate_booking_link",
+      "stato": "provata-dal-vivo",
+      "casi": [
+        "generate_booking_link"
+      ]
+    },
+    {
+      "type": "internal-add-opportunity-owner",
+      "kind": "action",
+      "spec": "assign_opportunity (alias assign_user)",
+      "stato": "provata-dal-vivo",
+      "casi": [
+        "assign_opportunity"
+      ]
+    },
+    {
+      "type": "router",
+      "kind": "action",
+      "spec": "if_else",
+      "stato": "provata-dal-vivo",
+      "casi": [
+        "if_else-annidato",
+        "if_else-opportunita",
+        "if_else-ramo-vuoto",
+        "if_else"
+      ]
+    },
+    {
+      "type": "goto",
+      "kind": "action",
+      "spec": "goto",
+      "stato": "provata-dal-vivo",
+      "casi": [
+        "goto-in-multipath",
+        "goto"
+      ]
+    },
+    {
+      "type": "internal_notification:email",
+      "kind": "action",
+      "spec": "internal_notification",
+      "stato": "provata-dal-vivo",
+      "casi": [
+        "internal_notification"
+      ]
+    }
+  ]
+}

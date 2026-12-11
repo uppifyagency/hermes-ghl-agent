@@ -1,0 +1,14 @@
+{
+  "voce": "goto",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    { "type": "wait", "name": "Attendi", "value": 1, "unit": "days" },
+    { "type": "sms", "name": "Prova SMS", "body": "PROVA, cancellabile" },
+    { "type": "goto", "name": "Prova Go To", "to": "Attendi" }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    { "togli": ["to"], "errore": "goto senza \"to\"" }
+  ]
+}

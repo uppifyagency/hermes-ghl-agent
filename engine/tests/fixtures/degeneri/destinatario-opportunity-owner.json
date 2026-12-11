@@ -1,0 +1,25 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Una notifica al proprietario della pratica scritta come opportunity_owner. Il compilatore",
+    "lo cercava come nome di persona, non lo trovava e ripiegava sull utente di servizio con un",
+    "avviso: su brightsmile AI-bis gli avvisi al referente del reparto finivano a Automation Acme Agency.",
+    "La strada provata e la ricetta ricetta-referente-per-reparto."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Avviso al proprietario della pratica",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "internal_notification", "name": "Avvisa il referente", "channel": "app", "title": "Nuova pratica", "body": "Nuova pratica per {{contact.name}}.", "assignTo": "opportunity_owner" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

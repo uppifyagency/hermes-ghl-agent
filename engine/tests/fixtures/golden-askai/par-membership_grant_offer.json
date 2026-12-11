@@ -1,0 +1,47 @@
+{
+  "type": "membership_grant_offer",
+  "kind": "action",
+  "tipoGhl": "membership_grant_offer",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Offer is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: membership_grant_offer (<UUID_1>): Offer is required.; stripe_one_time_charge (<UUID_2>): Amount is required., Currency is required., Description is required., Stripe Customer is required.; membership_revoke_offer (<UUID_3>): Offer is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "membership_grant_offer",
+    "id": "<UUID_1>",
+    "name": "Grant Default Membership Offer",
+    "next": "<UUID_2>",
+    "attributes": {
+      "type": "membership_grant_offer"
+    },
+    "order": 0
+  },
+  "formaAskAi": {
+    "type": "membership_grant_offer",
+    "id": "<UUID_1>",
+    "name": "Grant Default Membership Offer",
+    "next": "<UUID_2>",
+    "attributes": {
+      "type": "membership_grant_offer"
+    },
+    "parentKey": null,
+    "order": 0
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/03-parita2-03-membership",
+    "prompt": "\"[PARITA2] 03 membership\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

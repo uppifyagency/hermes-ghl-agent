@@ -1,0 +1,37 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/northwind-realty/askai/AI1/01-01-nuovo-lead-acquisizione/traffico.json",
+    "richiesta": "POST validate-workflows dopo auto-save (documento riletto)",
+    "data": "2026-09-23",
+    "validateDelWorkflow": {
+      "status": 400,
+      "valid": false,
+      "errori": [
+        {
+          "ruleId": "ASSET_FORM_NOT_FOUND",
+          "assetType": "form",
+          "source": "trigger",
+          "triggerType": "form_submission",
+          "severity": "error"
+        }
+      ]
+    },
+    "rilettoDalServer": true
+  },
+  "templates": [
+    {
+      "type": "create_opportunity",
+      "id": "<step:1>",
+      "name": "<nome>",
+      "attributes": {
+        "pipeline_id": "<pipeline:1>",
+        "pipeline_stage_id": "<fase:1>",
+        "opportunity_name": "{{contact.name}}",
+        "opportunity_source": "default",
+        "monetary_value": "",
+        "opportunity_status": "open"
+      },
+      "order": 0
+    }
+  ]
+}

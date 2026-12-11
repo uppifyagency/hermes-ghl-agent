@@ -1,0 +1,67 @@
+{
+  "type": "opportunity_created",
+  "kind": "trigger",
+  "tipoGhl": "opportunity_created",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: datetime_formatter (<UUID_1>): Action is required.; number_formatter (<UUID_2>): Action is required.; array_functions (<UUID_3>): Action is required."
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "type": "opportunity_created",
+    "masterType": "highlevel",
+    "name": "Nuova opportunità su Gestione Lead Commerciali",
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "opportunity.pipelineId",
+        "value": "Gestione Lead Commerciali",
+        "title": "In pipeline",
+        "type": "select",
+        "id": "<UUID_4>"
+      }
+    ],
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "workflow_id": "<WORKFLOW_ID>",
+    "active": false,
+    "deleted": false
+  },
+  "formaAskAi": {
+    "type": "opportunity_created",
+    "name": "Nuova opportunitÃ  su Gestione Lead Commerciali",
+    "filters": [
+      "pipeline = 'Gestione Lead Commerciali'"
+    ],
+    "conditions": [
+      {
+        "title": "In pipeline",
+        "type": "select",
+        "value": "Gestione Lead Commerciali",
+        "operator": "==",
+        "field": "opportunity.pipelineId"
+      }
+    ]
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/03-parita-03-formattatori",
+    "prompt": "\"[PARITA] 03 formattatori\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

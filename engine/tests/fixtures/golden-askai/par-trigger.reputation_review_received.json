@@ -1,0 +1,48 @@
+{
+  "type": "reputation_review_received",
+  "kind": "trigger",
+  "tipoGhl": "reputation_review_received",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "valida",
+    "status": 200,
+    "fonte": "artifacts/test-location/prova-voce/trigger-reputation_review_received.json"
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "type": "reputation_review_received",
+    "masterType": "internal",
+    "name": "Valutazione da 1 a 3",
+    "conditions": [
+      {
+        "operator": "between",
+        "field": "review.rating",
+        "value": [
+          1,
+          3
+        ],
+        "title": "Review Rating",
+        "type": "numerical",
+        "id": "review.rating"
+      }
+    ],
+    "schedule_config": {},
+    "actions": [
+      {
+        "workflow_id": "<UUID_1>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "workflow_id": "<UUID_1>",
+    "active": false,
+    "deleted": false
+  },
+  "provenienza": {
+    "client": "oak-street-bakery",
+    "run": "AI-bisR",
+    "cartella": "artifacts/oak-street-bakery/askai/AI-bisR/12-ai-bis-riepilogo-giornaliero-dell-ufficio",
+    "prompt": "\"[AI-bis] Riepilogo giornaliero dell'ufficio\".",
+    "data": "2026-10-26"
+  }
+}

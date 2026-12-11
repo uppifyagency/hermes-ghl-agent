@@ -1,0 +1,24 @@
+{
+  "voce": "custom_code",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "custom_code",
+      "name": "Prova codice",
+      "code": "return { ok: true };"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "code"
+      ],
+      "errore": "custom_code senza \"code\""
+    }
+  ]
+}

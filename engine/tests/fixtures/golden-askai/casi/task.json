@@ -1,0 +1,39 @@
+{
+  "voce": "task",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "task",
+      "name": "Prova task",
+      "title": "PROVA richiama, cancellabile",
+      "assignTo": "{{inv.utente}}",
+      "dueDateMinuti": 60,
+      "body": "PROVA dettagli del task, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "title"
+      ],
+      "errore": "task senza \"title\""
+    },
+    {
+      "togli": [
+        "assignTo"
+      ],
+      "errore": "task senza \"assignTo\""
+    },
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "task senza \"body\""
+    }
+  ]
+}

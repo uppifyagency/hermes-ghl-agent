@@ -1,0 +1,110 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/northwind-realty/askai/AI1/03-02-1-colloquio-qualifica-sollecito-acquisizione/traffico.json",
+    "richiesta": "POST validate-workflows dopo auto-save (documento riletto)",
+    "data": "2026-09-23",
+    "validateDelWorkflow": {
+      "status": 400,
+      "valid": false,
+      "errori": [
+        {
+          "ruleId": "ASSET_PIPELINE_NOT_FOUND",
+          "assetType": "pipeline",
+          "source": "trigger",
+          "triggerType": "pipeline_stage_updated",
+          "severity": "error"
+        }
+      ]
+    },
+    "rilettoDalServer": true
+  },
+  "templates": [
+    {
+      "type": "if_else",
+      "id": "<step:1>",
+      "name": "<nome>",
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<NOME fase, non id>"
+                  },
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "status",
+                    "conditionOperator": "!=",
+                    "conditionValue": "open"
+                  },
+                  {
+                    "conditionType": "contact_detail",
+                    "conditionSubType": "last_appointment",
+                    "conditionOperator": "has_no_value"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:2>"
+          }
+        ],
+        "if": true,
+        "operator": "and",
+        "conditionName": "<nome>",
+        "version": 2,
+        "noneBranchName": "None"
+      },
+      "parentKey": "<esterno>",
+      "nodeType": "condition-node",
+      "cat": "conditions",
+      "next": [
+        "<step:2>",
+        "<step:3>"
+      ],
+      "order": 1
+    },
+    {
+      "type": "if_else",
+      "id": "<step:2>",
+      "name": "<nome>",
+      "parentKey": "<step:1>",
+      "parent": "<step:1>",
+      "nodeType": "branch-yes",
+      "cat": "conditions",
+      "sibling": [
+        "<step:3>"
+      ],
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "order": 2
+    },
+    {
+      "type": "if_else",
+      "id": "<step:3>",
+      "name": "None",
+      "parentKey": "<step:1>",
+      "parent": "<step:1>",
+      "nodeType": "branch-no",
+      "cat": "conditions",
+      "sibling": [
+        "<step:2>"
+      ],
+      "attributes": {
+        "else": true
+      },
+      "order": 2
+    }
+  ]
+}

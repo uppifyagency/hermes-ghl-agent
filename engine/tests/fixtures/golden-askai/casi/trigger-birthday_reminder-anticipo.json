@@ -1,0 +1,23 @@
+{
+  "voce": "birthday_reminder",
+  "tipo": "trigger",
+  "golden": "par-trigger.birthday_reminder.json",
+  "trigger": {
+    "kind": "birthday_reminder",
+    "daysBefore": 3
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "trigger.conditions[contact.dateOfBirth]: in piu",
+      "motivo": "Ask AI scrive questo trigger sempre senza condizioni, anche quando il prompt da' la configurazione (par-trigger, fase 2). La condizione viene dalla cattura del PUT /trigger dell'editor su test-location, 23/09/2026 (artifacts/test-location/ui/f4-salva-*)."
+    }
+  ],
+  "degeneri": []
+}

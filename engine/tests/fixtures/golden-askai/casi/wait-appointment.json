@@ -1,0 +1,29 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": "era-wait-appointment.json",
+  "trigger": {
+    "kind": "appointment",
+    "calendar": "{{inv.calendario}}",
+    "status": "confirmed"
+  },
+  "passi": [
+    {
+      "type": "wait",
+      "name": "Attendi fino a 1 giorno prima dell'appuntamento",
+      "appointment": {
+        "when": "before",
+        "value": 1,
+        "unit": "days"
+      },
+      "ifPassed": "next"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l'attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

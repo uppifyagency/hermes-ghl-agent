@@ -1,0 +1,21 @@
+{
+  "voce": "messenger",
+  "tipo": "azione",
+  "golden": "par-messenger.json",
+  "passi": [
+    {
+      "type": "messenger",
+      "name": "Prova messenger",
+      "body": "Ciao da Messenger"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "messenger senza \"body\""
+    }
+  ]
+}

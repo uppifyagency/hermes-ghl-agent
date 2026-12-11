@@ -1,0 +1,38 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "nessuno: fixture",
+  "run": "RIRUN",
+  "generated_by": "fixture per provare dal vivo il cancello sulla ri-run (src/run/rirun.mjs)",
+  "_perche": [
+    "Il cancello sulla ri-run decide se riscrivere un workflow che esiste gia'. I suoi rami",
+    "si provano offline in tests/rirun.test.mjs, ma la parte che nessun test offline copre e'",
+    "il giro completo: leggere lo stato dal server, calcolarne l'impronta, ritrovarla uguale",
+    "al giro dopo. Serve un account vero, e serve che sia piccolo:",
+    "rilanciare i 26 workflow di consegna per provare un cancello e' un uso sbagliato di 6 minuti.",
+    "Due workflow, un trigger, nomi con prefisso [RIRUN] — si cancellano con:",
+    "  node bin/ghl.mjs cleanup --client test-location --pattern '^\\[RIRUN\\]' --apply",
+    "SOLO su test-location. Non e' uno spec di consegna e non va usato su un account cliente."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "uno",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "no-recensione" },
+      "steps": [
+        { "type": "add_contact_tag", "name": "Tagga", "tags": ["no-recensione"] },
+        { "type": "wait", "name": "Aspetta un giorno", "value": 1, "unit": "days" }
+      ]
+    },
+    {
+      "name": "due",
+      "source_section": "fixture",
+      "trigger": { "kind": "manual", "note": "nessun trigger: serve il caso senza trigger" },
+      "steps": [
+        { "type": "add_notes", "name": "Nota", "body": "fixture del cancello sulla ri-run" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

@@ -1,0 +1,55 @@
+{
+  "voce": "internal_create_opportunity",
+  "tipo": "azione",
+  "golden": "era-internal_create_opportunity.json",
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "internal_create_opportunity",
+      "name": "Prova crea opportunita interna",
+      "pipeline": "{{inv.pipeline}}",
+      "stage": "{{inv.fase}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.pipelineStageId: manca",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    },
+    {
+      "differenza": "nodo[0].attributes.name: manca",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    },
+    {
+      "differenza": "nodo[0].attributes.monetaryValue: manca",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    },
+    {
+      "differenza": "nodo[0].attributes.status: manca",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    },
+    {
+      "differenza": "nodo[0].attributes.__customInputFields__[",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    },
+    {
+      "differenza": "nodo[0].attributes.type: in piu'",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    },
+    {
+      "differenza": "nodo[0].attributes.__customInputs__: in piu'",
+      "motivo": "Ask AI scrive fase, stato, nome e valore come attributi diretti. Il server li rilegge, ma l'editor non li mostra e al primo salvataggio da UI li cancella: noi li mettiamo in __customInputFields__, con type e __customInputs__ negli attributes, nella forma catturata dal pannello su test-location il 06/10/2026 (tests/fixtures/golden-ui/opportunita.json)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "stage"
+      ],
+      "errore": "senza \"pipeline\" e \"stage\""
+    }
+  ]
+}

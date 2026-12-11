@@ -1,0 +1,13 @@
+{
+  "voce": "add_to_affiliate_manager",
+  "tipo": "azione",
+  "golden": "par-add_to_affiliate_manager.json",
+  "passi": [
+    {
+      "type": "add_to_affiliate_manager",
+      "name": "Prova add_to_affiliate_manager"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

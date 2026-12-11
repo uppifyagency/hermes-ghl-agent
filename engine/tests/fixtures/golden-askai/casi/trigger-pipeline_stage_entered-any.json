@@ -1,0 +1,14 @@
+{
+  "voce": "pipeline_stage_entered",
+  "tipo": "trigger",
+  "golden": null,
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}",
+    "status": "any"
+  },
+  "passi": [
+    { "type": "sms", "name": "Prova", "body": "PROVA status any, cancellabile" }
+  ]
+}

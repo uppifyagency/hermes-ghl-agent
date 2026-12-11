@@ -1,0 +1,41 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": "par-wait.appointment.json",
+  "trigger": {
+    "kind": "appointment",
+    "calendar": "{{inv.calendario}}",
+    "status": "confirmed"
+  },
+  "passi": [
+    {
+      "type": "wait",
+      "name": "Attendi fino a 1 ora prima dell'evento",
+      "appointment": {
+        "when": "before",
+        "value": 1,
+        "unit": "hours"
+      },
+      "ifPassed": "next"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l'attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.appointmentStartAfter.distributed.hours:",
+      "motivo": "Ask AI lascia distributed a zero con value 1 hours: la UI lo segna come offset mancante (checkForAppointmentOffsetError nel bundle) e al salvataggio ricalcola value da distributed, cioe' 0. Noi scriviamo distributed coerente con value, come il golden ERA (days 1, distributed.days 1)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "appointment"
+      ],
+      "errore": "attesa senza durata utile"
+    }
+  ]
+}

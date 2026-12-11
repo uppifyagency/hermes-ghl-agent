@@ -1,0 +1,50 @@
+{
+  "type": "custom_date_reminder",
+  "kind": "trigger",
+  "tipoGhl": "custom_date_reminder",
+  "esito": "riletta",
+  "soloTipo": true,
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [],
+    "type": "custom_date_reminder",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Promemoria 1 giorno prima della Data Evento alle 09:00",
+    "match_year": false,
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "custom_date_reminder",
+    "name": "Promemoria 1 giorno prima della Data Evento alle 09:00",
+    "filters": [],
+    "conditions": []
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/09-parita-09-data-evento",
+    "prompt": "\"[PARITA] 09 data evento\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

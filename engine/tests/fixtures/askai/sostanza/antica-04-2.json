@@ -1,0 +1,866 @@
+{
+  "source": "harbor-bistro/askai/AI1R/06-ai1-04-2-stima-consegnata-promemoria-ogni-sette-giorni",
+  "prompt": "Crea un workflow chiamato \"[AI1] 04.2 Stima consegnata - promemoria ogni sette giorni\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 122\nVoce non governata dal compilatore: Ciclo con condizione fase e goto non esprimibile nel router governato: goto nei rami if_else vietato e fase non leggibile in wait_condition.\nWorkflow draft solo interno sull'ingresso Acquisizione incarico / Stima consegnata: il principale crea già task al giorno dieci. Questo workflow aspetta diciassette giorni dall'ingresso, verifica che la medesima opportunità sia ancora in Stima consegnata e crea task Risentire il proprietario al suo agente. Ripete attesa sette giorni e controllo fase finché resta in fase; all'uscita termina. Nessun messaggio al proprietario e nessun invio stima. Non ricominciare il conteggio all'ingresso di un'altra fase.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+    "name": "[AI1] 04.2 Stima consegnata - promemoria ogni sette giorni",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+        "order": 0,
+        "attributes": {
+          "type": "time",
+          "startAfter": {
+            "when": "after",
+            "type": "days",
+            "value": 17
+          },
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi 17 giorni",
+        "type": "wait",
+        "next": "bb1d86a0-70c4-4efd-9525-340dfde68fed"
+      },
+      {
+        "id": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Opportunità ancora in Stima consegnata",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Esci",
+          "branches": [
+            {
+              "name": "Stima consegnata",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineId",
+                      "conditionOperator": "==",
+                      "conditionValue": "Fkwnxm4u3ZPzSkFZFFk7"
+                    },
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineStageId",
+                      "conditionOperator": "==",
+                      "conditionValue": "c64bc03e-dfd9-4a77-b416-5f5588088e24"
+                    }
+                  ]
+                }
+              ],
+              "id": "455a59ae-2070-453b-9442-4d48eed89202",
+              "__irBranchId__": "stima consegnata"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Verifica fase Stima consegnata — da rivedere",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+        "next": [
+          "455a59ae-2070-453b-9442-4d48eed89202",
+          "e63d006b-657f-5a7c-a987-5855533f560f"
+        ]
+      },
+      {
+        "id": "455a59ae-2070-453b-9442-4d48eed89202",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Stima consegnata",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+        "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+        "sibling": [
+          "e63d006b-657f-5a7c-a987-5855533f560f"
+        ],
+        "nodeType": "branch-yes",
+        "next": "3f6d006a-31e6-490c-853b-710a90b98511"
+      },
+      {
+        "id": "3f6d006a-31e6-490c-853b-710a90b98511",
+        "order": 0,
+        "attributes": {
+          "type": "time",
+          "startAfter": {
+            "when": "after",
+            "type": "days",
+            "value": 7
+          },
+          "loopIdentified": false,
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi 7 giorni — ciclo da rivedere",
+        "type": "wait",
+        "parent": "455a59ae-2070-453b-9442-4d48eed89202",
+        "parentKey": "455a59ae-2070-453b-9442-4d48eed89202"
+      },
+      {
+        "id": "e63d006b-657f-5a7c-a987-5855533f560f",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Esci",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+        "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+        "sibling": [
+          "455a59ae-2070-453b-9442-4d48eed89202"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkbXfNyn7h74DYvvccEW",
+        "type": "pipeline_stage_updated",
+        "masterType": "highlevel",
+        "name": "Ingresso: Acquisizione incarico / Stima consegnata",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "Fkwnxm4u3ZPzSkFZFFk7",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "bd253961-4115-432b-87f9-6041298e0e4f"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "c64bc03e-dfd9-4a77-b416-5f5588088e24",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "247d4285-cdc5-4722-81bd-6498d2101474"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 17
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 17 giorni",
+            "type": "wait",
+            "next": "bb1d86a0-70c4-4efd-9525-340dfde68fed"
+          },
+          {
+            "id": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Opportunità ancora in Stima consegnata",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Esci",
+              "branches": [
+                {
+                  "name": "Stima consegnata",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": []
+                    }
+                  ],
+                  "id": "9337797e-420b-49bf-96f9-2b7845531137",
+                  "__irBranchId__": "stima consegnata"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica fase Stima consegnata",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+            "next": [
+              "9337797e-420b-49bf-96f9-2b7845531137",
+              "e63d006b-657f-5a7c-a987-5855533f560f"
+            ]
+          },
+          {
+            "id": "9337797e-420b-49bf-96f9-2b7845531137",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Stima consegnata",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "sibling": [
+              "e63d006b-657f-5a7c-a987-5855533f560f"
+            ],
+            "nodeType": "branch-yes",
+            "next": "f5e02267-b846-415d-a21a-9919bf331bfc"
+          },
+          {
+            "id": "f5e02267-b846-415d-a21a-9919bf331bfc",
+            "order": 3,
+            "attributes": {
+              "title": "Risentire il proprietario — [[DA CONFERMARE: nome della persona]]",
+              "assignedTo": "LOC00000000000000003",
+              "body": "<p>[[DA CONFERMARE: nome della persona]]</p>",
+              "workplace": "",
+              "list": "",
+              "status": "",
+              "type": "add_task"
+            },
+            "name": "Risentire il proprietario",
+            "type": "add_task",
+            "workflowsActionType": "INTERNAL",
+            "parent": "9337797e-420b-49bf-96f9-2b7845531137",
+            "parentKey": "9337797e-420b-49bf-96f9-2b7845531137",
+            "next": "3f6d006a-31e6-490c-853b-710a90b98511"
+          },
+          {
+            "id": "3f6d006a-31e6-490c-853b-710a90b98511",
+            "order": 4,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 7
+              },
+              "loopIdentified": true,
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 7 giorni",
+            "type": "wait",
+            "parentKey": "f5e02267-b846-415d-a21a-9919bf331bfc",
+            "parent": "f5e02267-b846-415d-a21a-9919bf331bfc"
+          },
+          {
+            "id": "e63d006b-657f-5a7c-a987-5855533f560f",
+            "order": 5,
+            "attributes": {
+              "else": true
+            },
+            "name": "Esci",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "sibling": [
+              "9337797e-420b-49bf-96f9-2b7845531137"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso: Acquisizione incarico / Stima consegnata",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.pipelineId",
+                "operator": "==",
+                "value": "Fkwnxm4u3ZPzSkFZFFk7",
+                "title": "In pipeline",
+                "type": "select"
+              },
+              {
+                "field": "opportunity.pipelineStageId",
+                "operator": "==",
+                "value": "c64bc03e-dfd9-4a77-b416-5f5588088e24",
+                "title": "Pipeline stage",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso: Acquisizione incarico / Stima consegnata",
+            "workflowId": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "location_id": "LOC00000000000000007",
+            "actions": [
+              {
+                "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 04.2 Stima consegnata - promemoria ogni sette giorni",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 04.2 Stima consegnata - promemoria ogni sette giorni\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "satisfied",
+            "sourceText": "Fonte: riga 122. Workflow solo interno sull'ingresso Acquisizione incarico / Stima consegnata; non ricominciare il conteggio all'ingresso di un'altra fase.",
+            "reason": null
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Questo workflow aspetta diciassette giorni dall'ingresso.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Dopo i diciassette giorni, verifica che la medesima opportunità sia ancora in Stima consegnata. Se resta in fase, crea il task \"Risentire il proprietario\" al suo agente; se la persona non è fra gli utenti della location, assegnalo all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo. Poi ripete attesa sette giorni e controllo della fase finché resta in fase; all'uscita termina. Nessun messaggio al proprietario e nessun invio stima. Preserva l'intento del ciclo anche se la fonte segnala che il goto nei rami if_else è vietato e la fase non è leggibile in wait_condition.",
+            "reason": "Due date must be completed on the canvas. (attributes.dueDate) Choose the condition on the canvas before using this step. (attributes.branches) Space must be completed on the canvas. (attributes.workplace) List must be completed on the canvas. (attributes.list) Status must be completed on the canvas. (attributes.status) Completa il controllo della fase dell'opportunità nel ramo “Stima consegnata” e i campi obbligatori dell'attività: spazio, lista, stato e scadenza. Il ritorno ciclico al controllo non è disponibile, quindi l'attesa di 7 giorni resta senza un nuovo controllo automatico."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 17
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 17 giorni",
+            "type": "wait",
+            "next": "bb1d86a0-70c4-4efd-9525-340dfde68fed"
+          },
+          {
+            "id": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Opportunità ancora in Stima consegnata",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Esci",
+              "branches": [
+                {
+                  "name": "Stima consegnata",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "Fkwnxm4u3ZPzSkFZFFk7"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "c64bc03e-dfd9-4a77-b416-5f5588088e24"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "a90166e8-b531-40b1-a9bd-8330c2e6fc10",
+                  "__irBranchId__": "stima consegnata"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica fase Stima consegnata",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+            "next": [
+              "a90166e8-b531-40b1-a9bd-8330c2e6fc10",
+              "e63d006b-657f-5a7c-a987-5855533f560f"
+            ]
+          },
+          {
+            "id": "a90166e8-b531-40b1-a9bd-8330c2e6fc10",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Stima consegnata",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "sibling": [
+              "e63d006b-657f-5a7c-a987-5855533f560f"
+            ],
+            "nodeType": "branch-yes",
+            "next": "f5e02267-b846-415d-a21a-9919bf331bfc"
+          },
+          {
+            "id": "f5e02267-b846-415d-a21a-9919bf331bfc",
+            "order": 3,
+            "attributes": {
+              "title": "Risentire il proprietario — [[DA CONFERMARE: nome della persona]]",
+              "assignedTo": "LOC00000000000000003",
+              "body": "<p>[[DA CONFERMARE: nome della persona]]</p><p>[[DA CONFERMARE: scadenza]]</p>",
+              "workplace": "",
+              "list": "",
+              "status": "",
+              "type": "add_task"
+            },
+            "name": "Risentire il proprietario",
+            "type": "add_task",
+            "workflowsActionType": "INTERNAL",
+            "parent": "a90166e8-b531-40b1-a9bd-8330c2e6fc10",
+            "parentKey": "a90166e8-b531-40b1-a9bd-8330c2e6fc10",
+            "next": "3f6d006a-31e6-490c-853b-710a90b98511"
+          },
+          {
+            "id": "3f6d006a-31e6-490c-853b-710a90b98511",
+            "order": 4,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 7
+              },
+              "loopIdentified": true,
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 7 giorni",
+            "type": "wait",
+            "parentKey": "f5e02267-b846-415d-a21a-9919bf331bfc",
+            "parent": "f5e02267-b846-415d-a21a-9919bf331bfc"
+          },
+          {
+            "id": "e63d006b-657f-5a7c-a987-5855533f560f",
+            "order": 5,
+            "attributes": {
+              "else": true
+            },
+            "name": "Esci",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "sibling": [
+              "a90166e8-b531-40b1-a9bd-8330c2e6fc10"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso: Acquisizione incarico / Stima consegnata",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "Fkwnxm4u3ZPzSkFZFFk7",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "bd253961-4115-432b-87f9-6041298e0e4f"
+              },
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineStageId",
+                "value": "c64bc03e-dfd9-4a77-b416-5f5588088e24",
+                "title": "Pipeline stage",
+                "type": "select",
+                "id": "247d4285-cdc5-4722-81bd-6498d2101474"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso: Acquisizione incarico / Stima consegnata",
+            "workflowId": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "location_id": "LOC00000000000000007",
+            "id": "FkbXfNyn7h74DYvvccEW",
+            "actions": [
+              {
+                "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 04.2 Stima consegnata - promemoria ogni sette giorni",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Correggi «Verifica fase Stima consegnata» (if_else): nel ramo “Stima consegnata” verifica che la medesima opportunità sia in Acquisizione incarico / Stima consegnata.",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "setup_required",
+            "sourceText": "Correggi «Risentire il proprietario» (add_task): usa una scadenza valida e inserisci [[DA CONFERMARE: scadenza]] nel testo.",
+            "reason": "Due date must be completed on the canvas. (attributes.dueDate) Space must be completed on the canvas. (attributes.workplace) List must be completed on the canvas. (attributes.list) Status must be completed on the canvas. (attributes.status) Il task richiede una scadenza valida, ma la configurazione disponibile non pubblica il formato della durata. Completa la scadenza nel task sul canvas."
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Se controllo, task o ciclo non sono configurabili, salva una variante del resto mantenendo il trigger filtrato e l’attesa di 17 giorni; lascia controllo, task e ciclo pendenti per review.",
+            "reason": "Il trigger resta filtrato su Acquisizione incarico / Stima consegnata e l’attesa di 17 giorni resta invariata. Il task rimane da completare sul canvas."
+          },
+          {
+            "id": "req_04",
+            "disposition": "already_satisfied",
+            "sourceText": "Non modificare altri workflow.",
+            "reason": "Le modifiche riguardano solo questo workflow."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 17
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 17 giorni",
+            "type": "wait",
+            "next": "bb1d86a0-70c4-4efd-9525-340dfde68fed"
+          },
+          {
+            "id": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Opportunità ancora in Stima consegnata",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Esci",
+              "branches": [
+                {
+                  "name": "Stima consegnata",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "Fkwnxm4u3ZPzSkFZFFk7"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "c64bc03e-dfd9-4a77-b416-5f5588088e24"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "455a59ae-2070-453b-9442-4d48eed89202",
+                  "__irBranchId__": "stima consegnata"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica fase Stima consegnata — da rivedere",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "5be30f03-4742-4f74-b204-fb5261b8f6dc",
+            "next": [
+              "455a59ae-2070-453b-9442-4d48eed89202",
+              "e63d006b-657f-5a7c-a987-5855533f560f"
+            ]
+          },
+          {
+            "id": "455a59ae-2070-453b-9442-4d48eed89202",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Stima consegnata",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "sibling": [
+              "e63d006b-657f-5a7c-a987-5855533f560f"
+            ],
+            "nodeType": "branch-yes",
+            "next": "3f6d006a-31e6-490c-853b-710a90b98511"
+          },
+          {
+            "id": "3f6d006a-31e6-490c-853b-710a90b98511",
+            "order": 3,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 7
+              },
+              "loopIdentified": true,
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 7 giorni — ciclo da rivedere",
+            "type": "wait",
+            "parent": "455a59ae-2070-453b-9442-4d48eed89202",
+            "parentKey": "455a59ae-2070-453b-9442-4d48eed89202"
+          },
+          {
+            "id": "e63d006b-657f-5a7c-a987-5855533f560f",
+            "order": 4,
+            "attributes": {
+              "else": true
+            },
+            "name": "Esci",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "parentKey": "bb1d86a0-70c4-4efd-9525-340dfde68fed",
+            "sibling": [
+              "455a59ae-2070-453b-9442-4d48eed89202"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso: Acquisizione incarico / Stima consegnata",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "Fkwnxm4u3ZPzSkFZFFk7",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "bd253961-4115-432b-87f9-6041298e0e4f"
+              },
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineStageId",
+                "value": "c64bc03e-dfd9-4a77-b416-5f5588088e24",
+                "title": "Pipeline stage",
+                "type": "select",
+                "id": "247d4285-cdc5-4722-81bd-6498d2101474"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso: Acquisizione incarico / Stima consegnata",
+            "workflowId": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+            "location_id": "LOC00000000000000007",
+            "id": "FkbXfNyn7h74DYvvccEW",
+            "actions": [
+              {
+                "workflow_id": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 04.2 Stima consegnata - promemoria ogni sette giorni",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "68d74c0b-2c4a-4d72-a23a-f1161794f6ec"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Se la scadenza non è configurabile, rimuovi il nodo «Risentire il proprietario» che blocca il salvataggio per la Due Date non valida.",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Salva il trigger di aggiornamento della fase pipeline filtrato su Acquisizione incarico / Stima consegnata.",
+            "reason": "Il trigger Pipeline stage updated è già filtrato sulla pipeline Acquisizione incarico e sulla fase Stima consegnata."
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Salva l'attesa 17 giorni.",
+            "reason": "L'attesa di 17 giorni è già presente e configurata."
+          },
+          {
+            "id": "req_04",
+            "disposition": "already_satisfied",
+            "sourceText": "Lascia esplicitamente pendente per review il task «Risentire il proprietario»; non sostituirlo con invii.",
+            "reason": "Il task Risentire il proprietario è stato rimosso come richiesto e resta da ricreare e configurare dopo la review."
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Lascia esplicitamente pendente per review il controllo della medesima opportunità in Acquisizione incarico / Stima consegnata; non sostituirlo con invii.",
+            "reason": "Il controllo resta sul canvas per review: conferma che verifichi la medesima opportunità in Acquisizione incarico / Stima consegnata prima di usarlo."
+          },
+          {
+            "id": "req_06",
+            "disposition": "setup_required",
+            "sourceText": "Lascia esplicitamente pendente per review il ciclo ogni 7 giorni; non sostituirlo con invii.",
+            "reason": "L'attesa di 7 giorni resta sul canvas per review; il collegamento che ripete automaticamente il controllo non è configurato."
+          },
+          {
+            "id": "req_07",
+            "disposition": "already_satisfied",
+            "sourceText": "Rileggi i passi salvati.",
+            "reason": "I passi salvati sono stati riletti: trigger filtrato, attesa di 17 giorni, controllo e attesa di 7 giorni."
+          },
+          {
+            "id": "req_08",
+            "disposition": "already_satisfied",
+            "sourceText": "Non modificare altri workflow.",
+            "reason": "Sono state modificate solo le informazioni del workflow corrente."
+          }
+        ]
+      }
+    }
+  ]
+}

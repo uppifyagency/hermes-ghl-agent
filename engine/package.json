@@ -1,0 +1,29 @@
+{
+  "name": "@hermes-ghl-agent/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic engine that turns a client spec into GoHighLevel workflows, written as drafts only and proven by read-back.",
+  "bin": {
+    "ghl": "bin/ghl.mjs"
+  },
+  "exports": {
+    "./compile": "./src/compile/compile.mjs",
+    "./author": "./src/author/authoring.mjs",
+    "./run/locks": "./src/run/locks.mjs",
+    "./run/run-lock": "./src/run/run-lock.mjs",
+    "./ghl/guard": "./src/ghl/guard.mjs",
+    "./paths": "./src/paths.mjs",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "ghl": "node bin/ghl.mjs",
+    "test": "sh scripts/test.sh"
+  },
+  "dependencies": {
+    "playwright": "^1.64.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "voce": "create_update_contact",
+  "tipo": "azione",
+  "golden": "par-create_update_contact.json",
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "create_update_contact",
+      "name": "Prova crea contatto",
+      "fields": [
+        {
+          "field": "email",
+          "value": "prova-voce@example.invalid"
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "fields"
+      ],
+      "errore": "create_update_contact senza \"fields\""
+    }
+  ]
+}

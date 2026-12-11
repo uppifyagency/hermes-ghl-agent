@@ -1,0 +1,53 @@
+{
+  "type": "call",
+  "kind": "action",
+  "tipoGhl": "call",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "non-raggiunta",
+    "status": 400,
+    "errore": "Action validation failed: voicemail (<UUID_1>): Attachment is required.; slack_message (<UUID_2>): ID has an invalid value. Please choose a valid option."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: voicemail (<UUID_1>): Attachment is required.; slack_message (<UUID_2>): ID has an invalid value. Please choose a valid option."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "call",
+    "id": "<UUID_3>",
+    "name": "Chiama il contatto e collega utente assegnato",
+    "next": "<UUID_1>",
+    "attributes": {
+      "timeout": 30,
+      "whisper_message": "Stai per connetterti con un rappresentante.",
+      "disable_detect_voicemail": false,
+      "call_connect": true
+    },
+    "order": 0
+  },
+  "formaAskAi": {
+    "type": "call",
+    "id": "<UUID_3>",
+    "name": "Chiama il contatto e collega utente assegnato",
+    "next": "<UUID_1>",
+    "attributes": {
+      "timeout": 30,
+      "whisper_message": "Stai per connetterti con un rappresentante.",
+      "disable_detect_voicemail": false,
+      "call_connect": true
+    },
+    "parentKey": null,
+    "order": 0
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/06-parita2-06-chiamate",
+    "prompt": "\"[PARITA2] 06 chiamate\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

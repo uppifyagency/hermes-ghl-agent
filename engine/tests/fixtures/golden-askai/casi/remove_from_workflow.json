@@ -1,0 +1,26 @@
+{
+  "voce": "remove_from_workflow",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "remove_from_workflow",
+      "name": "Prova esci dal workflow",
+      "workflowIds": [
+        "{{inv.workflowId}}"
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "workflowIds"
+      ],
+      "errore": "remove_from_workflow senza \"workflowIds\""
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "voce": "task_due_date_reminder",
+  "tipo": "trigger",
+  "golden": "par-trigger.task_due_date_reminder.json",
+  "trigger": {
+    "kind": "task_due_date_reminder",
+    "daysBefore": 1
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "trigger.conditions[task.dueDate]: in piu",
+      "motivo": "Ask AI scrive questo trigger sempre senza condizioni, anche quando il prompt da' la configurazione (par-trigger, fase 2). La condizione viene dalla cattura del PUT /trigger dell'editor su test-location, 23/09/2026 (artifacts/test-location/ui/f4-salva-*)."
+    }
+  ],
+  "degeneri": []
+}

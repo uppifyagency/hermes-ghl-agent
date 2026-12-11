@@ -1,0 +1,25 @@
+{
+  "voce": "trigger_link",
+  "tipo": "trigger",
+  "golden": "u12-trigger_link.json",
+  "trigger": {
+    "kind": "trigger_link",
+    "linkId": "trigger-link-fixture-001"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "linkId"
+      ],
+      "errore": "senza \"linkId\""
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "source": "artifacts/test-location/askai-v3/invalid-1791999733679",
+  "exchange": {
+    "id": 517,
+    "t": 1791999767108,
+    "method": "POST",
+    "url": "https://backend.leadconnectorhq.com/workflow/TESTLOC0000000000001/v3/ai/message",
+    "requestHeaders": {
+      "accept": "*/*",
+      "channel": "APP",
+      "content-type": "application/json",
+      "x-workflow-id": "749fdbc9-dec0-4705-89df-8c40a801545d"
+    },
+    "requestBody": "{\"sessionId\":\"ID-40900b19396b\",\"messages\":\"invalid\",\"state\":{}}",
+    "resourceType": "fetch",
+    "response": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": "{\"error\":\"Invalid request\",\"details\":[{\"code\":\"[REDACTED]\",\"expected\":\"array\",\"received\":\"string\",\"path\":[\"messages\"],\"message\":\"Expected array, received string\"}]}",
+      "complete": true,
+      "failure": null,
+      "t": 1791999767329
+    }
+  },
+  "readback": {
+    "id": "749fdbc9-dec0-4705-89df-8c40a801545d",
+    "locationId": "TESTLOC0000000000001",
+    "name": "[SCARTO] askai-v3 invalid 1791999733719",
+    "status": "draft",
+    "version": 2,
+    "settings": {
+      "allowMultiple": false,
+      "allowMultipleOpportunity": false,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null,
+      "senderAddress": null
+    },
+    "templates": [],
+    "triggers": []
+  }
+}

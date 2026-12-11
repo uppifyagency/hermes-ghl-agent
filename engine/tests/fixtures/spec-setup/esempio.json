@@ -1,0 +1,30 @@
+{
+  "client": "Cliente Esempio",
+  "run": "AI1",
+  "source_doc": "client-docs/cliente-esempio/documento-operativo.md",
+  "setup": {
+    "pipelines": [
+      { "name": "Pipeline Esempio", "stages": ["Nuovo lead", "Appuntamento fissato", "Contratto firmato"] }
+    ],
+    "tags": ["esempio-lead-caldo"],
+    "custom_fields": [
+      { "name": "Note esempio", "dataType": "TEXT", "model": "contact" },
+      { "name": "Origine esempio", "dataType": "SINGLE_OPTIONS", "model": "contact", "options": ["sito", "passaparola"] }
+    ],
+    "lost_reasons": ["Esempio: non interessato"],
+    "calendars": [
+      { "name": "Calendario Esempio", "duration_minutes": 30, "type": "round_robin", "users": ["Utente Esempio"],
+        "buffer_minutes": 0, "booking_window_days": 30,
+        "hours": { "days": [1, 2, 3, 4, 5], "from": "09:00", "to": "18:00" } }
+    ],
+    "forms": [
+      { "name": "Form Esempio", "fields": [
+        { "tag": "first_name", "label": "Nome", "required": true },
+        { "tag": "email", "label": "Email", "required": true },
+        { "tag": "phone", "label": "Telefono" } ] }
+    ]
+  },
+  "workflows": [
+    { "name": "01. Nuovo lead (Pipeline Esempio)", "steps": [{ "type": "wait", "name": "segnaposto", "value": 1, "unit": "days" }] }
+  ]
+}

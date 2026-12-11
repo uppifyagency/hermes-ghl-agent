@@ -1,0 +1,18 @@
+{
+  "trigger": {
+    "type": "trigger_link",
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "link.id",
+        "value": "trigger-link-fixture-001",
+        "title": "Trigger link",
+        "type": "select"
+      }
+    ]
+  },
+  "provenienza": {
+    "fonte": "knowledge/trigger/confermati.md:118-123",
+    "nota": "Forma confermata dalla cattura UI e dalla rilettura server; fixture offline U12."
+  }
+}

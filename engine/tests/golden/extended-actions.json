@@ -1,0 +1,44 @@
+{
+  "name": "Extended actions",
+  "steps": [
+    {
+      "type": "update_contact_field",
+      "workflowsActionType": null,
+      "attributes": {
+        "type": "update_contact_field",
+        "actionType": "update_field_data",
+        "fields": [
+          {
+            "field": "FkgPicCmS4nfzd7B4AdV",
+            "value": "Roma",
+            "title": "Destinazione",
+            "type": "TEXT"
+          }
+        ]
+      }
+    },
+    {
+      "type": "dnd_contact",
+      "workflowsActionType": null,
+      "attributes": {
+        "type": "dnd_contact",
+        "dnd_contact": "enable"
+      }
+    },
+    {
+      "type": "contact_engagement_score",
+      "workflowsActionType": "INTERNAL",
+      "attributes": {
+        "operator": "Add",
+        "points": 3
+      }
+    },
+    {
+      "type": "calendars_generate_one_time_booking_link",
+      "workflowsActionType": "INTERNAL",
+      "attributes": {
+        "calendarId": "Fk6A7KfTygpa6AdzayhN"
+      }
+    }
+  ]
+}

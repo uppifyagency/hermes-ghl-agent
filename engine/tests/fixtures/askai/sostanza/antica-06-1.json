@@ -1,0 +1,196 @@
+{
+  "source": "harbor-bistro/askai/AI1R/05-ai1-06-1-incarico-firmato-firma-documento",
+  "prompt": "Crea un workflow chiamato \"[AI1] 06.1 Incarico firmato - Firma documento\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 139\nVoce non governata dal compilatore: Evento firma documento specifico non presente nei trigger governati.\nWorkflow draft interno sulla firma effettiva del contratto incarico, non su un tag inventato: sposta esatta pratica Acquisizione incarico in Incarico firmato. Il principale di fase già invia SMS ed email, imposta Vinto e crea Immobile / Incarico acquisito. Preserva identità contatto, agente e indirizzo nel passaggio tra pratiche; non selezionare automaticamente l'ultima pratica se il contatto ha più immobili.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "d58e63b8-ea01-41be-b287-06eba6a63773",
+    "name": "[AI1] 06.1 Incarico firmato - Firma documento",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "47b23701-1856-4035-b86e-11c90d00b585",
+        "order": 0,
+        "attributes": {
+          "__customInputFields__": [
+            {
+              "filterField": "pipelineId",
+              "value": "Fkwnxm4u3ZPzSkFZFFk7",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            },
+            {
+              "filterField": "pipelineStageId",
+              "value": "b49a72f7-ff58-4130-8a66-55bf35035075",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            }
+          ],
+          "type": "internal_update_opportunity"
+        },
+        "name": "Sposta pratica in Incarico firmato",
+        "type": "internal_update_opportunity",
+        "workflowsActionType": "INTERNAL"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkaBuBwt42pMij62Y3sG",
+        "type": "proposal_estimate_update",
+        "masterType": "internal",
+        "name": "Firma documento completata",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "status",
+            "value": "SIGNED",
+            "title": "Status",
+            "type": "select",
+            "id": "status"
+          },
+          {
+            "operator": "==",
+            "field": "recipientType",
+            "value": "contact",
+            "title": "Recipient type",
+            "type": "select",
+            "id": "recipientType"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "d58e63b8-ea01-41be-b287-06eba6a63773",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "d58e63b8-ea01-41be-b287-06eba6a63773",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "47b23701-1856-4035-b86e-11c90d00b585",
+            "order": 0,
+            "attributes": {
+              "__customInputFields__": [
+                {
+                  "filterField": "pipelineId",
+                  "value": "Fkwnxm4u3ZPzSkFZFFk7",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                },
+                {
+                  "filterField": "pipelineStageId",
+                  "value": "b49a72f7-ff58-4130-8a66-55bf35035075",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                }
+              ],
+              "type": "internal_update_opportunity"
+            },
+            "name": "Sposta pratica in Incarico firmato",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "proposal_estimate_update",
+            "masterType": "internal",
+            "name": "Firma documento completata",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "status",
+                "operator": "==",
+                "value": "SIGNED",
+                "title": "Status",
+                "type": "select"
+              },
+              {
+                "field": "recipientType",
+                "operator": "==",
+                "value": "contact",
+                "title": "Recipient type",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Firma documento completata",
+            "workflowsTriggerType": "INTERNAL",
+            "workflowId": "d58e63b8-ea01-41be-b287-06eba6a63773",
+            "workflow_id": "d58e63b8-ea01-41be-b287-06eba6a63773",
+            "location_id": "LOC00000000000000007",
+            "actions": [
+              {
+                "workflow_id": "d58e63b8-ea01-41be-b287-06eba6a63773",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 06.1 Incarico firmato - Firma documento",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "d58e63b8-ea01-41be-b287-06eba6a63773"
+        },
+        "outcome": "complete",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 06.1 Incarico firmato - Firma documento\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "satisfied",
+            "sourceText": "Fonte: riga 139. Workflow draft interno sulla firma effettiva del contratto incarico, non su un tag inventato. Voce non governata dal compilatore: Evento firma documento specifico non presente nei trigger governati.",
+            "reason": null
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Sposta esatta pratica Acquisizione incarico in Incarico firmato. Preserva identità contatto, agente e indirizzo nel passaggio tra pratiche; non selezionare automaticamente l'ultima pratica se il contatto ha più immobili. Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "already_satisfied",
+            "sourceText": "Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria. Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono. Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.",
+            "reason": "La fonte non indica un messaggio WhatsApp, un tag o un testo aggiuntivo da configurare in questo workflow."
+          },
+          {
+            "id": "req_05",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti: il principale di fase già invia SMS ed email, imposta Vinto e crea Immobile / Incarico acquisito.",
+            "reason": "Il workflow principale non è stato modificato."
+          }
+        ]
+      }
+    }
+  ]
+}

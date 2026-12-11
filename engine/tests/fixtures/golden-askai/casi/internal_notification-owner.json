@@ -1,0 +1,16 @@
+{
+  "voce": "internal_notification",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "internal_notification",
+      "name": "Prova internal_notification contact_owner",
+      "subject": "Prova contact_owner",
+      "body": "PROVA {{contact.name}}, cancellabile",
+      "assignTo": "contact_owner"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

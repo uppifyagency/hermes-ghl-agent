@@ -1,0 +1,5095 @@
+{
+ "provenance": "artifacts/sunrise-energy, run AI1, letti il 2026-10-04: recovery-plan e recovery-budget delle 10:44Z, inventory e plan delle 10:45Z",
+ "spec": {
+  "client": "solare meridiano s.r.l.",
+  "run": "AI1",
+  "source_doc": "client-docs/sunrise-energy/documento-operativo.md",
+  "source_sha256": "d7d691791940af8b58732a916b95424c6c5a9f59841d5cdce6d3ac87e5e199f7",
+  "setup": {
+   "pipelines": [
+    {
+     "name": "Pipeline di Vendita",
+     "stages": [
+      "Nuovo Lead da chiamare",
+      "In gestione Agent AI",
+      "No Risposta 1",
+      "No Risposta 2",
+      "No risposta 3",
+      "No Risposta 4",
+      "No Risposta 5",
+      "Appuntamento Prenotato",
+      "Appuntamento Cancellato",
+      "Appuntamento No show",
+      "Follow up post Appuntamento",
+      "Creazione Offerta",
+      "Offerta Inviata/In attesa",
+      "Offerta Rifiutata",
+      "Contratto Firmato"
+     ]
+    },
+    {
+     "name": "Upsell",
+     "stages": [
+      "Upsell",
+      "Non Interessato",
+      "Interessato",
+      "Acquisto effettuato"
+     ]
+    }
+   ],
+   "tags": [
+    "A",
+    "B",
+    "recensione",
+    "no recensione",
+    "perso definitivamente",
+    "Appuntamento Prenotato",
+    "risposta sul preventivo",
+    "interesse upsell",
+    "modulo di contatto compilato",
+    "Nuovo Lead da chiamare",
+    "No Risposta 1",
+    "No Risposta 2",
+    "No risposta 3",
+    "No Risposta 4",
+    "No Risposta 5",
+    "Appuntamento Cancellato",
+    "Appuntamento No show",
+    "Follow up post Appuntamento",
+    "Creazione Offerta",
+    "Offerta Inviata/In attesa",
+    "Offerta Rifiutata",
+    "Contratto Firmato",
+    "In gestione Agent AI",
+    "Recupero Lead - interrotto",
+    "Referral - modulo compilato",
+    "Azioni post Vendita - Recensione",
+    "Azioni post Vendita - Referral",
+    "Azioni post Vendita - Upsell",
+    "Referral - opportunità vinta",
+    "Recupero Lead - A",
+    "Recupero Lead - B"
+   ],
+   "custom_fields": [
+    {
+     "name": "contattato",
+     "dataType": "SINGLE_OPTIONS",
+     "model": "contact",
+     "options": [
+      "SI",
+      "NO"
+     ]
+    },
+    {
+     "name": "numero no risposta",
+     "dataType": "NUMERICAL",
+     "model": "contact"
+    },
+    {
+     "name": "esito Offerta",
+     "dataType": "SINGLE_OPTIONS",
+     "model": "contact",
+     "options": [
+      "Offerta Rifiutata",
+      "Contratto Firmato"
+     ]
+    },
+    {
+     "name": "Azioni post Vendita",
+     "dataType": "MULTIPLE_OPTIONS",
+     "model": "contact",
+     "options": [
+      "Recensione",
+      "Referral",
+      "Upsell"
+     ]
+    },
+    {
+     "name": "upsell",
+     "dataType": "TEXT",
+     "model": "contact"
+    },
+    {
+     "name": "Nome e cognome segnalatore",
+     "dataType": "TEXT",
+     "model": "contact"
+    },
+    {
+     "name": "Indirizzo mail segnalatore",
+     "dataType": "TEXT",
+     "model": "contact"
+    },
+    {
+     "name": "Numero di telefono segnalatore",
+     "dataType": "PHONE",
+     "model": "contact"
+    },
+    {
+     "name": "Indirizzo mail contatto da segnalare",
+     "dataType": "TEXT",
+     "model": "contact"
+    },
+    {
+     "name": "Numero di telefono contatto da segnalare",
+     "dataType": "PHONE",
+     "model": "contact"
+    },
+    {
+     "name": "Nome e cognome contatto da segnalare",
+     "dataType": "TEXT",
+     "model": "contact"
+    },
+    {
+     "name": "Recupero Lead - primo invio",
+     "dataType": "DATE",
+     "model": "contact"
+    },
+    {
+     "name": "Upsell - primo invio",
+     "dataType": "DATE",
+     "model": "contact"
+    },
+    {
+     "name": "Non Interessato - primo invio",
+     "dataType": "DATE",
+     "model": "contact"
+    },
+    {
+     "name": "Referral - secondo invio",
+     "dataType": "DATE",
+     "model": "contact"
+    },
+    {
+     "name": "Black Friday",
+     "dataType": "DATE",
+     "model": "contact"
+    }
+   ],
+   "lost_reasons": [
+    "no risposta",
+    "app cancellato",
+    "app no show",
+    "No risposta Preventivo",
+    "preventivo rifiutato"
+   ],
+   "calendars": [
+    {
+     "name": "Appuntamento",
+     "duration_minutes": 30,
+     "type": "round_robin",
+     "users": [
+      "Giacomo Foti"
+     ]
+    }
+   ],
+   "forms": [
+    {
+     "name": "Modulo di contatto",
+     "fields": [
+      {
+       "tag": "first_name",
+       "label": "Nome",
+       "required": true
+      },
+      {
+       "tag": "last_name",
+       "label": "Cognome",
+       "required": true
+      },
+      {
+       "tag": "email",
+       "label": "Indirizzo mail",
+       "required": true
+      },
+      {
+       "tag": "phone",
+       "label": "Numero di telefono",
+       "required": true
+      }
+     ]
+    },
+    {
+     "name": "Referral (segnalatori)",
+     "fields": [
+      {
+       "tag": "first_name",
+       "label": "Nome contatto da segnalare",
+       "required": true
+      },
+      {
+       "tag": "last_name",
+       "label": "Cognome contatto da segnalare",
+       "required": true
+      },
+      {
+       "tag": "email",
+       "label": "Indirizzo mail contatto da segnalare",
+       "required": true
+      },
+      {
+       "tag": "phone",
+       "label": "Numero di telefono contatto da segnalare",
+       "required": true
+      }
+     ]
+    }
+   ],
+   "custom_values": [],
+   "user_map": {}
+  },
+  "workflows": [
+   {
+    "name": "Nuovo Lead da chiamare",
+    "source_section": "documento-operativo.md:L120-L147; referente L115-L116; fasi L44-L102",
+    "trigger": {
+     "kind": "contact_created"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Comunicazione introduttiva richiesta; email e WhatsApp sono predisposti come alternative da approvare, non una sequenza di solleciti."
+    },
+    "steps": [
+     {
+      "type": "internal_create_opportunity",
+      "name": "Crea nuova opportunità commerciale",
+      "pipeline": "Pipeline di Vendita",
+      "stage": "Nuovo Lead da chiamare"
+     },
+     {
+      "type": "assign_contact",
+      "name": "Assegna al referente del processo",
+      "user": "Giacomo Foti"
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Inizializza contattato",
+      "fields": [
+       {
+        "field": "contattato",
+        "value": [
+         "NO"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "sms",
+      "name": "Introduzione WhatsApp",
+      "body": "Ciao {{contact.first_name}}, abbiamo ricevuto la tua richiesta a solare meridiano. A breve un consulente ti contatterà."
+     },
+     {
+      "type": "email",
+      "name": "Introduzione email",
+      "subject": "Abbiamo ricevuto la tua richiesta",
+      "body": "Ciao {{contact.first_name}}, abbiamo ricevuto la tua richiesta a solare meridiano. A breve un consulente ti contatterà."
+     },
+     {
+      "type": "internal_notification",
+      "name": "Nuovo lead da chiamare",
+      "channel": "app",
+      "title": "Nuovo lead da chiamare",
+      "body": "{{contact.name}}: prendi in carico la richiesta ed effettua il tentativo di chiamata.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Prima chiamata",
+      "title": "Chiama il nuovo lead",
+      "body": "Effettua il tentativo di chiamata, aggiorna contattato e sposta l'opportunità nella fase corrispondente all'esito.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "50 minuti dalla generazione del lead",
+      "value": 50,
+      "unit": "minutes"
+     },
+     {
+      "type": "if_else",
+      "name": "Verifica fase a 50 minuti",
+      "branches": [
+       {
+        "name": "Ancora da chiamare",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Nuovo Lead da chiamare"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Sollecito a 50 minuti",
+          "channel": "app",
+          "title": "Lead ancora da chiamare",
+          "body": "{{contact.name}}: sono passati 50 minuti. Chiama e aggiorna la pipeline.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Chiama o sposta in pipeline",
+          "title": "Verifica chiamata e fase del lead",
+          "body": "Effettua la chiamata o aggiorna la pipeline con l'esito già ottenuto.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "wait",
+          "name": "Completa un'ora dalla generazione",
+          "value": 10,
+          "unit": "minutes"
+         },
+         {
+          "type": "if_else",
+          "name": "Verifica fase a un'ora",
+          "branches": [
+           {
+            "name": "Ancora da chiamare a un'ora",
+            "conditions": [
+             {
+              "pipeline": "Pipeline di Vendita",
+              "stage": "Nuovo Lead da chiamare"
+             },
+             {
+              "opportunityStatus": "open"
+             }
+            ],
+            "steps": [
+             {
+              "type": "update_opportunity",
+              "name": "Passa alla gestione AI, alias VI da confermare",
+              "pipeline": "Pipeline di Vendita",
+              "stage": "In gestione Agent AI"
+             }
+            ]
+           },
+           {
+            "name": "Opportunità conclusa",
+            "conditions": [
+             {
+              "opportunityStatus": "open",
+              "operator": "!="
+             }
+            ],
+            "steps": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "No Risposta 1",
+    "source_section": "documento-operativo.md:L166-L177",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "No Risposta 1"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Un solo avviso del tentativo, predisposto sui canali alternativi della fonte. Il sollecito interno a 48 ore è condizionato alla fase ancora corrente."
+    },
+    "steps": [
+     {
+      "type": "update_contact_field",
+      "name": "Registra primo tentativo senza risposta",
+      "fields": [
+       {
+        "field": "numero no risposta",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "type": "add_notes",
+      "name": "Nota tentativo 1",
+      "body": "Tentativo di chiamata senza risposta n. 1. Orario effettivo chiamata: [[DA CONFERMARE: timestamp evento telefonico]]; la data della nota registra l'ingresso nella fase, non prova l'orario della chiamata."
+     },
+     {
+      "type": "sms",
+      "name": "Avviso WhatsApp tentativo 1",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "email",
+      "name": "Avviso email tentativo 1",
+      "subject": "Abbiamo provato a contattarti",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "internal_notification",
+      "name": "Richiama dopo tentativo 1",
+      "channel": "app",
+      "title": "No Risposta 1",
+      "body": "{{contact.name}} non ha risposto: programma un nuovo tentativo.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Chiamata dopo No Risposta 1",
+      "title": "Richiama il lead",
+      "body": "Effettua un nuovo tentativo e aggiorna fase e campo contattato.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "48 ore dall'ingresso, unità da ratificare",
+      "value": 48,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Ancora in No Risposta 1?",
+      "branches": [
+       {
+        "name": "Ancora nella fase",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "No Risposta 1"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Sollecito No Risposta 1",
+          "channel": "app",
+          "title": "No Risposta 1 da 48 ore",
+          "body": "{{contact.name}} è ancora nella fase: verifica e richiama.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Verifica No Risposta 1 a 48 ore",
+          "title": "Richiama e verifica la pipeline",
+          "body": "Il lead è ancora in No Risposta 1 dopo 48 ore.",
+          "assignTo": "Giacomo Foti"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "No Risposta 2",
+    "source_section": "documento-operativo.md:L179-L190",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "No Risposta 2"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Un solo avviso del tentativo, su canali alternativi da ratificare; il sollecito interno verifica fase e stato."
+    },
+    "steps": [
+     {
+      "type": "update_contact_field",
+      "name": "Registra secondo tentativo senza risposta",
+      "fields": [
+       {
+        "field": "numero no risposta",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "type": "add_notes",
+      "name": "Nota tentativo 2",
+      "body": "Tentativo senza risposta n. 2. Orario della chiamata: [[DA CONFERMARE: timestamp telefonico]]; la nota registra l'ingresso nella fase."
+     },
+     {
+      "type": "sms",
+      "name": "Avviso WhatsApp tentativo 2",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "email",
+      "name": "Avviso email tentativo 2",
+      "subject": "Abbiamo provato a contattarti",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "internal_notification",
+      "name": "Richiama dopo tentativo 2",
+      "channel": "app",
+      "title": "No Risposta 2",
+      "body": "{{contact.name}} non ha risposto: programma un nuovo tentativo.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Chiamata dopo No Risposta 2",
+      "title": "Richiama il lead",
+      "body": "Effettua un nuovo tentativo e aggiorna fase e contattato.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "48 ore dall'ingresso, unità da ratificare",
+      "value": 48,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Ancora in No Risposta 2?",
+      "branches": [
+       {
+        "name": "Ancora nella fase",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "No Risposta 2"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Sollecito No Risposta 2",
+          "channel": "app",
+          "title": "No Risposta 2 da 48 ore",
+          "body": "{{contact.name}} è ancora nella fase: verifica e richiama.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Verifica No Risposta 2 a 48 ore",
+          "title": "Richiama e verifica la pipeline",
+          "body": "Il lead è ancora in No Risposta 2 dopo 48 ore.",
+          "assignTo": "Giacomo Foti"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "No risposta 3",
+    "source_section": "documento-operativo.md:L192-L203",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "No risposta 3"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Un avviso del tentativo sui canali alternativi richiesti, con sollecito interno solo nella fase corrente."
+    },
+    "steps": [
+     {
+      "type": "update_contact_field",
+      "name": "Registra terzo tentativo senza risposta",
+      "fields": [
+       {
+        "field": "numero no risposta",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "type": "add_notes",
+      "name": "Nota tentativo 3",
+      "body": "Tentativo senza risposta n. 3. Orario della chiamata: [[DA CONFERMARE: timestamp telefonico]]; la nota registra l'ingresso nella fase."
+     },
+     {
+      "type": "sms",
+      "name": "Avviso WhatsApp tentativo 3",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "email",
+      "name": "Avviso email tentativo 3",
+      "subject": "Abbiamo provato a contattarti",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "internal_notification",
+      "name": "Richiama dopo tentativo 3",
+      "channel": "app",
+      "title": "No risposta 3",
+      "body": "{{contact.name}} non ha risposto: programma un nuovo tentativo.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Chiamata dopo No risposta 3",
+      "title": "Richiama il lead",
+      "body": "Effettua un nuovo tentativo e aggiorna fase e contattato.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "48 ore dall'ingresso, unità da ratificare",
+      "value": 48,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Ancora in No risposta 3?",
+      "branches": [
+       {
+        "name": "Ancora nella fase",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "No risposta 3"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Sollecito No risposta 3",
+          "channel": "app",
+          "title": "No risposta 3 da 48 ore",
+          "body": "{{contact.name}} è ancora nella fase: verifica e richiama.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Verifica No risposta 3 a 48 ore",
+          "title": "Richiama e verifica la pipeline",
+          "body": "Il lead è ancora in No risposta 3 dopo 48 ore.",
+          "assignTo": "Giacomo Foti"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "No Risposta 4",
+    "source_section": "documento-operativo.md:L205-L216",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "No Risposta 4"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Avviso del singolo tentativo sui canali richiesti; sollecito interno condizionato alla permanenza nella fase."
+    },
+    "steps": [
+     {
+      "type": "update_contact_field",
+      "name": "Registra quarto tentativo senza risposta",
+      "fields": [
+       {
+        "field": "numero no risposta",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "type": "add_notes",
+      "name": "Nota tentativo 4",
+      "body": "Tentativo senza risposta n. 4. Orario della chiamata: [[DA CONFERMARE: timestamp telefonico]]; la nota registra l'ingresso nella fase."
+     },
+     {
+      "type": "sms",
+      "name": "Avviso WhatsApp tentativo 4",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "email",
+      "name": "Avviso email tentativo 4",
+      "subject": "Abbiamo provato a contattarti",
+      "body": "Ciao {{contact.first_name}}, abbiamo provato a chiamarti dal numero [[DA CONFERMARE: numero chiamante]]. Riproveremo nelle prossime ore."
+     },
+     {
+      "type": "internal_notification",
+      "name": "Richiama dopo tentativo 4",
+      "channel": "app",
+      "title": "No Risposta 4",
+      "body": "{{contact.name}} non ha risposto: programma un nuovo tentativo.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Chiamata dopo No Risposta 4",
+      "title": "Richiama il lead",
+      "body": "Effettua un nuovo tentativo e aggiorna fase e contattato.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "48 ore dall'ingresso, unità da ratificare",
+      "value": 48,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Ancora in No Risposta 4?",
+      "branches": [
+       {
+        "name": "Ancora nella fase",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "No Risposta 4"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Sollecito No Risposta 4",
+          "channel": "app",
+          "title": "No Risposta 4 da 48 ore",
+          "body": "{{contact.name}} è ancora nella fase: verifica e richiama.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Verifica No Risposta 4 a 48 ore",
+          "title": "Richiama e verifica la pipeline",
+          "body": "Il lead è ancora in No Risposta 4 dopo 48 ore.",
+          "assignTo": "Giacomo Foti"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "No Risposta 5",
+    "source_section": "documento-operativo.md:L218-L229; L162-L164",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "No Risposta 5"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Avviso dell'ultimo tentativo sui canali previsti; non sono previsti ulteriori messaggi in questo workflow."
+    },
+    "steps": [
+     {
+      "type": "update_contact_field",
+      "name": "Registra quinto tentativo senza risposta",
+      "fields": [
+       {
+        "field": "numero no risposta",
+        "value": 5
+       }
+      ]
+     },
+     {
+      "type": "add_notes",
+      "name": "Nota ultimo tentativo",
+      "body": "Tentativo senza risposta n. 5, limite massimo raggiunto. Orario chiamata: [[DA CONFERMARE: timestamp telefonico]]."
+     },
+     {
+      "type": "sms",
+      "name": "Ultimo tentativo WhatsApp",
+      "body": "Ciao {{contact.first_name}}, abbiamo effettuato l'ultimo tentativo di chiamata. Se vuoi riprendere il contatto puoi risponderci qui."
+     },
+     {
+      "type": "email",
+      "name": "Ultimo tentativo email",
+      "subject": "Ultimo tentativo di contatto",
+      "body": "Ciao {{contact.first_name}}, abbiamo effettuato l'ultimo tentativo di chiamata. Se vuoi riprendere il contatto puoi rispondere a questa email."
+     },
+     {
+      "type": "internal_notification",
+      "name": "Limite cinque tentativi",
+      "channel": "app",
+      "title": "Raggiunti cinque tentativi senza risposta",
+      "body": "{{contact.name}}: cinque tentativi senza risposta. Verifica gli esiti delle chiamate AI e la presa in carico.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Verifica cinque tentativi",
+      "title": "Verifica lead dopo cinque tentativi",
+      "body": "Numero tentativi senza risposta uguale a cinque. Controlla le note e l'esito.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "update_opportunity",
+      "name": "Perso per no risposta",
+      "pipeline": "Pipeline di Vendita",
+      "stage": "No Risposta 5",
+      "status": "lost",
+      "lostReason": "no risposta"
+     },
+     {
+      "type": "wait",
+      "name": "15 giorni dall'ultimo tentativo",
+      "value": 15,
+      "unit": "days"
+     },
+     {
+      "type": "internal_notification",
+      "name": "Recall commerciale a 15 giorni",
+      "channel": "app",
+      "title": "Recall dopo ultimo tentativo",
+      "body": "{{contact.name}}: sono passati 15 giorni dall'ultimo tentativo. Valuta il ricontatto.",
+      "assignTo": "contact_owner"
+     }
+    ]
+   },
+   {
+    "name": "Appuntamento Prenotato",
+    "source_section": "documento-operativo.md:L231-L251",
+    "trigger": {
+     "kind": "appointment",
+     "calendar": "Appuntamento",
+     "status": "new"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Conferma e reminder ancorati all'appuntamento. La cancellazione/no-show rimuove il segnale Appuntamento Prenotato; i reminder sono condizionati a quel segnale. La semplice risposta non annulla l'appuntamento."
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Segnale di prenotazione",
+      "tags": [
+       "Appuntamento Prenotato",
+       "Recupero Lead - interrotto"
+      ]
+     },
+     {
+      "type": "internal_notification",
+      "name": "Notifica prenotazione",
+      "channel": "app",
+      "title": "Appuntamento prenotato",
+      "body": "{{contact.name}} ha prenotato un appuntamento: verifica i dettagli nel calendario.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "sms",
+      "name": "Conferma WhatsApp",
+      "body": "Ciao {{contact.first_name}}, la prenotazione del tuo appuntamento con solare meridiano è confermata. Data e ora: [[DA CONFERMARE: variabili del calendario Appuntamento]]."
+     },
+     {
+      "type": "email",
+      "name": "Conferma email",
+      "subject": "Conferma della prenotazione",
+      "body": "Ciao {{contact.first_name}}, la prenotazione del tuo appuntamento con solare meridiano è confermata. Data e ora: [[DA CONFERMARE: variabili del calendario Appuntamento]]."
+     },
+     {
+      "type": "workflow_split",
+      "name": "A-B Test reminder, percentuali da confermare",
+      "branches": [
+       {
+        "name": "A",
+        "percent": 50,
+        "steps": [
+         {
+          "type": "remove_contact_tag",
+          "name": "Rimuovi etichetta B",
+          "tags": [
+           "B"
+          ]
+         },
+         {
+          "type": "add_contact_tag",
+          "name": "Etichetta A",
+          "tags": [
+           "A"
+          ]
+         },
+         {
+          "type": "wait",
+          "name": "Un giorno prima dell'appuntamento",
+          "appointment": {
+           "when": "before",
+           "value": 1,
+           "unit": "days"
+          },
+          "ifPassed": "next"
+         },
+         {
+          "type": "if_else",
+          "name": "Appuntamento A ancora prenotato",
+          "branches": [
+           {
+            "name": "Prenotato",
+            "hasTag": "Appuntamento Prenotato",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Reminder A un giorno prima WhatsApp",
+              "body": "Ciao {{contact.first_name}}, ti ricordiamo il tuo appuntamento di domani con solare meridiano. Dettagli: [[DA CONFERMARE: data, ora e modalità]]."
+             },
+             {
+              "type": "email",
+              "name": "Reminder A un giorno prima email",
+              "subject": "Promemoria del tuo appuntamento",
+              "body": "Ciao {{contact.first_name}}, ti ricordiamo il tuo appuntamento di domani con solare meridiano. Dettagli: [[DA CONFERMARE: data, ora e modalità]]."
+             },
+             {
+              "type": "wait",
+              "name": "Un'ora prima dell'appuntamento A",
+              "appointment": {
+               "when": "before",
+               "value": 1,
+               "unit": "hours"
+              },
+              "ifPassed": "next"
+             },
+             {
+              "type": "if_else",
+              "name": "Appuntamento A ancora valido a un'ora",
+              "branches": [
+               {
+                "name": "Prenotato",
+                "hasTag": "Appuntamento Prenotato",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Reminder A un'ora prima WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, il tuo appuntamento con solare meridiano è tra un'ora. Dettagli: [[DA CONFERMARE: data, ora e modalità]]."
+                 },
+                 {
+                  "type": "email",
+                  "name": "Reminder A un'ora prima email",
+                  "subject": "Il tuo appuntamento è tra un'ora",
+                  "body": "Ciao {{contact.first_name}}, il tuo appuntamento con solare meridiano è tra un'ora. Dettagli: [[DA CONFERMARE: data, ora e modalità]]."
+                 },
+                 {
+                  "type": "internal_notification",
+                  "name": "Reminder interno A un'ora prima",
+                  "channel": "app",
+                  "title": "Appuntamento tra un'ora",
+                  "body": "Appuntamento con {{contact.name}} tra un'ora: consulta il calendario.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "wait",
+                  "name": "30 minuti dopo appuntamento A",
+                  "appointment": {
+                   "when": "after",
+                   "value": 30,
+                   "unit": "minutes"
+                  },
+                  "ifPassed": "next"
+                 },
+                 {
+                  "type": "internal_notification",
+                  "name": "Aggiorna pipeline dopo appuntamento A",
+                  "channel": "app",
+                  "title": "Aggiorna l'esito dell'appuntamento",
+                  "body": "Sono passati 30 minuti dall'appuntamento con {{contact.name}}. Sposta il lead nella fase corretta.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "task",
+                  "name": "Spostamento pipeline dopo appuntamento A",
+                  "title": "Aggiorna la fase del lead",
+                  "body": "Registra l'esito dell'appuntamento e sposta il lead nella fase corrispondente.",
+                  "assignTo": "Giacomo Foti"
+                 }
+                ]
+               },
+               {
+                "name": "Non più prenotato",
+                "notHasTag": "Appuntamento Prenotato",
+                "steps": []
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "name": "Non più prenotato",
+            "notHasTag": "Appuntamento Prenotato",
+            "steps": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "B",
+        "percent": 50,
+        "steps": [
+         {
+          "type": "remove_contact_tag",
+          "name": "Rimuovi etichetta A",
+          "tags": [
+           "A"
+          ]
+         },
+         {
+          "type": "add_contact_tag",
+          "name": "Etichetta B",
+          "tags": [
+           "B"
+          ]
+         },
+         {
+          "type": "wait",
+          "name": "Un giorno prima dell'appuntamento B",
+          "appointment": {
+           "when": "before",
+           "value": 1,
+           "unit": "days"
+          },
+          "ifPassed": "next"
+         },
+         {
+          "type": "if_else",
+          "name": "Appuntamento B ancora prenotato",
+          "branches": [
+           {
+            "name": "Prenotato",
+            "hasTag": "Appuntamento Prenotato",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Reminder B un giorno prima WhatsApp",
+              "body": "Ciao {{contact.first_name}}, ti ricordiamo il tuo appuntamento di domani con solare meridiano. Dettagli: [[DA CONFERMARE: data, ora e modalità]]."
+             },
+             {
+              "type": "email",
+              "name": "Reminder B un giorno prima email",
+              "subject": "Promemoria del tuo appuntamento",
+              "body": "Ciao {{contact.first_name}}, ti ricordiamo il tuo appuntamento di domani con solare meridiano. Dettagli: [[DA CONFERMARE: data, ora e modalità]]."
+             },
+             {
+              "type": "wait",
+              "name": "Un'ora prima dell'appuntamento B",
+              "appointment": {
+               "when": "before",
+               "value": 1,
+               "unit": "hours"
+              },
+              "ifPassed": "next"
+             },
+             {
+              "type": "if_else",
+              "name": "Appuntamento B ancora valido a un'ora",
+              "branches": [
+               {
+                "name": "Prenotato",
+                "hasTag": "Appuntamento Prenotato",
+                "steps": [
+                 {
+                  "type": "internal_notification",
+                  "name": "Reminder interno B un'ora prima",
+                  "channel": "app",
+                  "title": "Appuntamento tra un'ora",
+                  "body": "Appuntamento con {{contact.name}} tra un'ora: consulta il calendario.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "wait",
+                  "name": "30 minuti dopo appuntamento B",
+                  "appointment": {
+                   "when": "after",
+                   "value": 30,
+                   "unit": "minutes"
+                  },
+                  "ifPassed": "next"
+                 },
+                 {
+                  "type": "internal_notification",
+                  "name": "Aggiorna pipeline dopo appuntamento B",
+                  "channel": "app",
+                  "title": "Aggiorna l'esito dell'appuntamento",
+                  "body": "Sono passati 30 minuti dall'appuntamento con {{contact.name}}. Sposta il lead nella fase corretta.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "task",
+                  "name": "Spostamento pipeline dopo appuntamento B",
+                  "title": "Aggiorna la fase del lead",
+                  "body": "Registra l'esito dell'appuntamento e sposta il lead nella fase corrispondente.",
+                  "assignTo": "Giacomo Foti"
+                 }
+                ]
+               },
+               {
+                "name": "Non più prenotato",
+                "notHasTag": "Appuntamento Prenotato",
+                "steps": []
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "name": "Non più prenotato",
+            "notHasTag": "Appuntamento Prenotato",
+            "steps": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Appuntamento Prenotato - vendita",
+    "source_section": "documento-operativo.md:L231-L251; pertinenza L330, L334, L549",
+    "trigger": {
+     "kind": "appointment",
+     "calendar": "Appuntamento",
+     "status": "new"
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Pertinenza alla vendita",
+      "branches": [
+       {
+        "name": "Vendita in corso",
+        "conditions": [
+         {
+          "notTag": "Contratto Firmato"
+         },
+         {
+          "notTag": "Azioni post Vendita - Upsell"
+         }
+        ],
+        "steps": [
+         {
+          "type": "update_opportunity",
+          "name": "Registra appuntamento in vendita",
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Appuntamento Prenotato",
+          "status": "open"
+         }
+        ]
+       },
+       {
+        "name": "Contratto già firmato",
+        "conditions": [
+         {
+          "tag": "Contratto Firmato"
+         }
+        ],
+        "steps": []
+       },
+       {
+        "name": "Cliente in Upsell",
+        "conditions": [
+         {
+          "tag": "Azioni post Vendita - Upsell"
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Follow up post Appuntamento",
+    "source_section": "documento-operativo.md:L281-L289",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "Follow up post Appuntamento"
+    },
+    "steps": [
+     {
+      "type": "wait",
+      "name": "48 ore dall'ingresso nella fase",
+      "value": 48,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Follow up ancora pertinente",
+      "branches": [
+       {
+        "name": "Ancora in follow up",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Follow up post Appuntamento"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Monitoraggio post appuntamento",
+          "channel": "app",
+          "title": "Follow up post Appuntamento",
+          "body": "{{contact.name}}: chiama e monitora la situazione.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Chiamata post appuntamento",
+          "title": "Chiama il lead dopo l'appuntamento",
+          "body": "Monitora la situazione e aggiorna la pipeline.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "sms",
+          "name": "Avviso chiamata WhatsApp",
+          "body": "Ciao {{contact.first_name}}, riceverai una chiamata da un consulente di solare meridiano per fare il punto dopo il nostro appuntamento."
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Appuntamento Cancellato",
+    "source_section": "documento-operativo.md:L253-L265",
+    "trigger": {
+     "kind": "appointment",
+     "calendar": "Appuntamento",
+     "status": "cancelled"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "La prenotazione genera il tag Appuntamento Prenotato. Ogni wait_condition termina sul tag; solo il timeout continua. La fonte richiede l'assenza di nuova prenotazione, non l'assenza di risposta."
+    },
+    "steps": [
+     {
+      "type": "remove_contact_tag",
+      "name": "Azzera prenotazione cancellata",
+      "tags": [
+       "Appuntamento Prenotato"
+      ]
+     },
+     {
+      "type": "if_else",
+      "name": "Pertinenza alla vendita",
+      "branches": [
+       {
+        "name": "Vendita in corso",
+        "conditions": [
+         {
+          "notTag": "Contratto Firmato"
+         },
+         {
+          "notTag": "Azioni post Vendita - Upsell"
+         }
+        ],
+        "steps": [
+         {
+          "type": "update_opportunity",
+          "name": "Registra cancellazione",
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Appuntamento Cancellato",
+          "status": "open"
+         },
+         {
+          "type": "wait_condition",
+          "name": "30 minuti dalla cancellazione senza riprenotazione",
+          "tag": "Appuntamento Prenotato",
+          "timeout": {
+           "value": 30,
+           "unit": "minutes"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "generate_booking_link",
+              "name": "Prepara link riprenotazione",
+              "calendar": "Appuntamento"
+             },
+             {
+              "type": "sms",
+              "name": "Riprenotazione WhatsApp",
+              "body": "Ciao {{contact.first_name}}, puoi scegliere un nuovo appuntamento con solare meridiano qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+             },
+             {
+              "type": "email",
+              "name": "Riprenotazione email",
+              "subject": "Riprogrammiamo il tuo appuntamento",
+              "body": "Ciao {{contact.first_name}}, puoi scegliere un nuovo appuntamento con solare meridiano qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+             },
+             {
+              "type": "wait_condition",
+              "name": "48 ore senza nuova prenotazione",
+              "tag": "Appuntamento Prenotato",
+              "timeout": {
+               "value": 48,
+               "unit": "hours"
+              },
+              "branches": [
+               {
+                "when": "timeout",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Sollecito cancellato 48 ore WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, vuoi riprogrammare il nostro appuntamento? Puoi prenotare qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                 },
+                 {
+                  "type": "email",
+                  "name": "Sollecito cancellato 48 ore email",
+                  "subject": "Un nuovo appuntamento",
+                  "body": "Ciao {{contact.first_name}}, vuoi riprogrammare il nostro appuntamento? Puoi prenotare qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                 },
+                 {
+                  "type": "internal_notification",
+                  "name": "Verifica cancellazione a 48 ore",
+                  "channel": "app",
+                  "title": "Appuntamento non riprenotato",
+                  "body": "{{contact.name}}: verifica la situazione dopo la cancellazione.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "task",
+                  "name": "Verifica situazione cancellato",
+                  "title": "Verifica la riprenotazione",
+                  "body": "Il lead non ha prenotato un nuovo appuntamento.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "wait_condition",
+                  "name": "Successivi 3 giorni, ancora da confermare",
+                  "tag": "Appuntamento Prenotato",
+                  "timeout": {
+                   "value": 3,
+                   "unit": "days"
+                  },
+                  "branches": [
+                   {
+                    "when": "timeout",
+                    "steps": [
+                     {
+                      "type": "sms",
+                      "name": "Follow up cancellato 3 giorni WhatsApp",
+                      "body": "Ciao {{contact.first_name}}, ti va di fissare un nuovo appuntamento? Ecco il calendario: [[DA CONFERMARE: link calendario Appuntamento]]."
+                     },
+                     {
+                      "type": "email",
+                      "name": "Follow up cancellato 3 giorni email",
+                      "subject": "Riprogrammiamo il confronto",
+                      "body": "Ciao {{contact.first_name}}, ti va di fissare un nuovo appuntamento? Ecco il calendario: [[DA CONFERMARE: link calendario Appuntamento]]."
+                     },
+                     {
+                      "type": "internal_notification",
+                      "name": "Chiamata cancellato dopo 3 giorni",
+                      "channel": "app",
+                      "title": "Chiama il lead per riprenotare",
+                      "body": "{{contact.name}} non ha riprenotato: effettua una chiamata.",
+                      "assignTo": "Giacomo Foti"
+                     },
+                     {
+                      "type": "task",
+                      "name": "Chiama cancellato dopo 3 giorni",
+                      "title": "Chiama il lead",
+                      "body": "Aiuta il lead a riprogrammare l'appuntamento.",
+                      "assignTo": "Giacomo Foti"
+                     },
+                     {
+                      "type": "wait_condition",
+                      "name": "Successivi 2 giorni, ancora da confermare",
+                      "tag": "Appuntamento Prenotato",
+                      "timeout": {
+                       "value": 2,
+                       "unit": "days"
+                      },
+                      "branches": [
+                       {
+                        "when": "timeout",
+                        "steps": [
+                         {
+                          "type": "sms",
+                          "name": "Ultimo follow up cancellato WhatsApp",
+                          "body": "Ciao {{contact.first_name}}, se vuoi riprendere il confronto puoi prenotare qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                         },
+                         {
+                          "type": "email",
+                          "name": "Ultimo follow up cancellato email",
+                          "subject": "Vuoi riprendere il confronto?",
+                          "body": "Ciao {{contact.first_name}}, se vuoi riprendere il confronto puoi prenotare qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                         },
+                         {
+                          "type": "internal_notification",
+                          "name": "Chiamata ultimo follow up cancellato",
+                          "channel": "app",
+                          "title": "Ultimo follow up senza prenotazione",
+                          "body": "{{contact.name}}: chiama per riprogrammare l'appuntamento.",
+                          "assignTo": "Giacomo Foti"
+                         },
+                         {
+                          "type": "task",
+                          "name": "Chiamata finale cancellato",
+                          "title": "Chiama il lead",
+                          "body": "Il lead non ha ancora riprenotato.",
+                          "assignTo": "Giacomo Foti"
+                         },
+                         {
+                          "type": "wait_condition",
+                          "name": "2 giorni dall'ultimo follow up",
+                          "tag": "Appuntamento Prenotato",
+                          "timeout": {
+                           "value": 2,
+                           "unit": "days"
+                          },
+                          "branches": [
+                           {
+                            "when": "timeout",
+                            "steps": [
+                             {
+                              "type": "if_else",
+                              "name": "Cancellazione ancora aperta",
+                              "branches": [
+                               {
+                                "name": "Ancora cancellato",
+                                "conditions": [
+                                 {
+                                  "pipeline": "Pipeline di Vendita",
+                                  "stage": "Appuntamento Cancellato"
+                                 },
+                                 {
+                                  "opportunityStatus": "open"
+                                 }
+                                ],
+                                "steps": [
+                                 {
+                                  "type": "update_opportunity",
+                                  "name": "Perso per app cancellato",
+                                  "pipeline": "Pipeline di Vendita",
+                                  "stage": "Appuntamento Cancellato",
+                                  "status": "lost",
+                                  "lostReason": "app cancellato"
+                                 },
+                                 {
+                                  "type": "wait",
+                                  "name": "3 settimane dalla perdita",
+                                  "value": 21,
+                                  "unit": "days"
+                                 },
+                                 {
+                                  "type": "internal_notification",
+                                  "name": "Recall cancellato",
+                                  "channel": "app",
+                                  "title": "Recall a tre settimane dalla perdita",
+                                  "body": "{{contact.name}}: ricontatta dopo la perdita per app cancellato.",
+                                  "assignTo": "contact_owner"
+                                 },
+                                 {
+                                  "type": "task",
+                                  "name": "Recall commerciale cancellato",
+                                  "title": "Chiama per recall",
+                                  "body": "Sono passate tre settimane dalla perdita per app cancellato.",
+                                  "assignTo": "contact_owner"
+                                 }
+                                ]
+                               },
+                               {
+                                "name": "Opportunità già conclusa",
+                                "conditions": [
+                                 {
+                                  "opportunityStatus": "open",
+                                  "operator": "!="
+                                 }
+                                ],
+                                "steps": []
+                               }
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Contratto già firmato",
+        "conditions": [
+         {
+          "tag": "Contratto Firmato"
+         }
+        ],
+        "steps": []
+       },
+       {
+        "name": "Cliente in Upsell",
+        "conditions": [
+         {
+          "tag": "Azioni post Vendita - Upsell"
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Appuntamento No show",
+    "source_section": "documento-operativo.md:L267-L279",
+    "trigger": {
+     "kind": "appointment",
+     "calendar": "Appuntamento",
+     "status": "noshow"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Ogni attesa verifica il segnale di nuova prenotazione e termina se presente; soltanto i timeout continuano. La mancata risposta non è una condizione imposta da questa sezione."
+    },
+    "steps": [
+     {
+      "type": "remove_contact_tag",
+      "name": "Azzera prenotazione no show",
+      "tags": [
+       "Appuntamento Prenotato"
+      ]
+     },
+     {
+      "type": "if_else",
+      "name": "Pertinenza alla vendita",
+      "branches": [
+       {
+        "name": "Vendita in corso",
+        "conditions": [
+         {
+          "notTag": "Contratto Firmato"
+         },
+         {
+          "notTag": "Azioni post Vendita - Upsell"
+         }
+        ],
+        "steps": [
+         {
+          "type": "update_opportunity",
+          "name": "Registra no show",
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Appuntamento No show",
+          "status": "open"
+         },
+         {
+          "type": "wait_condition",
+          "name": "30 minuti dal no show senza prenotazione",
+          "tag": "Appuntamento Prenotato",
+          "timeout": {
+           "value": 30,
+           "unit": "minutes"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "generate_booking_link",
+              "name": "Prepara calendario dopo no show",
+              "calendar": "Appuntamento"
+             },
+             {
+              "type": "sms",
+              "name": "Riprenotazione no show WhatsApp",
+              "body": "Ciao {{contact.first_name}}, non siamo riusciti a incontrarci. Puoi scegliere un nuovo appuntamento qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+             },
+             {
+              "type": "email",
+              "name": "Riprenotazione no show email",
+              "subject": "Fissiamo un nuovo appuntamento",
+              "body": "Ciao {{contact.first_name}}, non siamo riusciti a incontrarci. Puoi scegliere un nuovo appuntamento qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+             },
+             {
+              "type": "wait_condition",
+              "name": "72 ore senza nuova prenotazione",
+              "tag": "Appuntamento Prenotato",
+              "timeout": {
+               "value": 72,
+               "unit": "hours"
+              },
+              "branches": [
+               {
+                "when": "timeout",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Sollecito no show 72 ore WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, vuoi riprogrammare il nostro appuntamento? Calendario: [[DA CONFERMARE: link calendario Appuntamento]]."
+                 },
+                 {
+                  "type": "email",
+                  "name": "Sollecito no show 72 ore email",
+                  "subject": "Riprogrammiamo il confronto",
+                  "body": "Ciao {{contact.first_name}}, vuoi riprogrammare il nostro appuntamento? Calendario: [[DA CONFERMARE: link calendario Appuntamento]]."
+                 },
+                 {
+                  "type": "internal_notification",
+                  "name": "Verifica no show a 72 ore",
+                  "channel": "app",
+                  "title": "No show senza nuova prenotazione",
+                  "body": "{{contact.name}}: verifica la situazione.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "task",
+                  "name": "Verifica situazione no show",
+                  "title": "Verifica la riprenotazione",
+                  "body": "Il lead non ha prenotato un nuovo appuntamento.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "wait_condition",
+                  "name": "Successivi 2 giorni, primo follow up",
+                  "tag": "Appuntamento Prenotato",
+                  "timeout": {
+                   "value": 2,
+                   "unit": "days"
+                  },
+                  "branches": [
+                   {
+                    "when": "timeout",
+                    "steps": [
+                     {
+                      "type": "sms",
+                      "name": "Primo follow up no show WhatsApp",
+                      "body": "Ciao {{contact.first_name}}, ti va di fissare un nuovo appuntamento? Prenota qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                     },
+                     {
+                      "type": "email",
+                      "name": "Primo follow up no show email",
+                      "subject": "Un nuovo appuntamento",
+                      "body": "Ciao {{contact.first_name}}, ti va di fissare un nuovo appuntamento? Prenota qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                     },
+                     {
+                      "type": "internal_notification",
+                      "name": "Chiamata primo follow up no show",
+                      "channel": "app",
+                      "title": "Chiama il lead dopo no show",
+                      "body": "{{contact.name}} non ha riprenotato: chiama.",
+                      "assignTo": "Giacomo Foti"
+                     },
+                     {
+                      "type": "task",
+                      "name": "Chiama dopo primo follow up no show",
+                      "title": "Chiama il lead",
+                      "body": "Aiuta il lead a riprogrammare l'appuntamento.",
+                      "assignTo": "Giacomo Foti"
+                     },
+                     {
+                      "type": "wait_condition",
+                      "name": "Successivi 2 giorni, secondo follow up",
+                      "tag": "Appuntamento Prenotato",
+                      "timeout": {
+                       "value": 2,
+                       "unit": "days"
+                      },
+                      "branches": [
+                       {
+                        "when": "timeout",
+                        "steps": [
+                         {
+                          "type": "sms",
+                          "name": "Ultimo follow up no show WhatsApp",
+                          "body": "Ciao {{contact.first_name}}, puoi riprendere il confronto prenotando qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                         },
+                         {
+                          "type": "email",
+                          "name": "Ultimo follow up no show email",
+                          "subject": "Vuoi riprendere il confronto?",
+                          "body": "Ciao {{contact.first_name}}, puoi riprendere il confronto prenotando qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+                         },
+                         {
+                          "type": "internal_notification",
+                          "name": "Chiamata ultimo follow up no show",
+                          "channel": "app",
+                          "title": "Ultimo follow up dopo no show",
+                          "body": "{{contact.name}}: chiama per riprogrammare.",
+                          "assignTo": "Giacomo Foti"
+                         },
+                         {
+                          "type": "task",
+                          "name": "Chiamata finale no show",
+                          "title": "Chiama il lead",
+                          "body": "Il lead non ha ancora riprenotato.",
+                          "assignTo": "Giacomo Foti"
+                         },
+                         {
+                          "type": "wait_condition",
+                          "name": "2 giorni dall'ultimo follow up no show",
+                          "tag": "Appuntamento Prenotato",
+                          "timeout": {
+                           "value": 2,
+                           "unit": "days"
+                          },
+                          "branches": [
+                           {
+                            "when": "timeout",
+                            "steps": [
+                             {
+                              "type": "if_else",
+                              "name": "No show ancora aperto",
+                              "branches": [
+                               {
+                                "name": "Ancora no show",
+                                "conditions": [
+                                 {
+                                  "pipeline": "Pipeline di Vendita",
+                                  "stage": "Appuntamento No show"
+                                 },
+                                 {
+                                  "opportunityStatus": "open"
+                                 }
+                                ],
+                                "steps": [
+                                 {
+                                  "type": "update_opportunity",
+                                  "name": "Perso per app no show",
+                                  "pipeline": "Pipeline di Vendita",
+                                  "stage": "Appuntamento No show",
+                                  "status": "lost",
+                                  "lostReason": "app no show"
+                                 },
+                                 {
+                                  "type": "wait",
+                                  "name": "3 settimane dalla perdita no show",
+                                  "value": 21,
+                                  "unit": "days"
+                                 },
+                                 {
+                                  "type": "internal_notification",
+                                  "name": "Recall no show",
+                                  "channel": "app",
+                                  "title": "Recall a tre settimane dalla perdita",
+                                  "body": "{{contact.name}}: ricontatta dopo la perdita per app no show.",
+                                  "assignTo": "contact_owner"
+                                 },
+                                 {
+                                  "type": "task",
+                                  "name": "Recall commerciale no show",
+                                  "title": "Chiama per recall",
+                                  "body": "Sono passate tre settimane dalla perdita per app no show.",
+                                  "assignTo": "contact_owner"
+                                 }
+                                ]
+                               },
+                               {
+                                "name": "Opportunità già conclusa",
+                                "conditions": [
+                                 {
+                                  "opportunityStatus": "open",
+                                  "operator": "!="
+                                 }
+                                ],
+                                "steps": []
+                               }
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Contratto già firmato",
+        "conditions": [
+         {
+          "tag": "Contratto Firmato"
+         }
+        ],
+        "steps": []
+       },
+       {
+        "name": "Cliente in Upsell",
+        "conditions": [
+         {
+          "tag": "Azioni post Vendita - Upsell"
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Creazione Offerta",
+    "source_section": "documento-operativo.md:L291-L298",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "Creazione Offerta"
+    },
+    "steps": [
+     {
+      "type": "internal_notification",
+      "name": "Richiesta creazione offerta",
+      "channel": "app",
+      "title": "Creazione Offerta",
+      "body": "{{contact.name}}: crea l'offerta da inviare al lead.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Crea offerta",
+      "title": "Crea l'offerta per il lead",
+      "body": "Dopo la creazione del preventivo sposta manualmente l'opportunità in Offerta Inviata/In attesa.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "48 ore, unità da confermare",
+      "value": 48,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Offerta ancora da creare",
+      "branches": [
+       {
+        "name": "Ancora in Creazione Offerta",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Creazione Offerta"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "internal_notification",
+          "name": "Sollecito creazione a 48 ore",
+          "channel": "app",
+          "title": "Offerta ancora da creare",
+          "body": "{{contact.name}} è ancora in Creazione Offerta: verifica il preventivo.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Verifica creazione offerta",
+          "title": "Completa la creazione dell'offerta",
+          "body": "Verifica il preventivo e aggiorna manualmente la fase quando pronto.",
+          "assignTo": "Giacomo Foti"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Offerta Rifiutata",
+    "source_section": "documento-operativo.md:L314-L323",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "Offerta Rifiutata"
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Rifiuto è riscontro sul preventivo",
+      "tags": [
+       "risposta sul preventivo"
+      ]
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Registra esito offerta rifiutata",
+      "fields": [
+       {
+        "field": "esito Offerta",
+        "value": [
+         "Offerta Rifiutata"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "internal_notification",
+      "name": "Verifica riformulazione",
+      "channel": "app",
+      "title": "Offerta Rifiutata",
+      "body": "{{contact.name}}: verifica una possibile riformulazione del preventivo.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "task",
+      "name": "Valuta riformulazione preventivo",
+      "title": "Verifica una riformulazione dell'offerta",
+      "body": "Valuta il rifiuto e una possibile nuova proposta, senza inventare condizioni economiche.",
+      "assignTo": "Giacomo Foti"
+     },
+     {
+      "type": "wait",
+      "name": "7 giorni dall'ingresso in Offerta Rifiutata",
+      "value": 7,
+      "unit": "days"
+     },
+     {
+      "type": "if_else",
+      "name": "Rifiuto ancora corrente",
+      "branches": [
+       {
+        "name": "Ancora rifiutata e aperta",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Offerta Rifiutata"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "update_opportunity",
+          "name": "Perso per preventivo rifiutato",
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Offerta Rifiutata",
+          "status": "lost",
+          "lostReason": "preventivo rifiutato"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità già conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Offerta Inviata/In attesa",
+    "source_section": "documento-operativo.md:L300-L312",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "Offerta Inviata/In attesa"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Mancata risposta sul preventivo governata dal tag risposta sul preventivo, alimentato dal workflow customer_reply solo nella fase pertinente. Ogni wait_condition termina sul tag; il ramo timeout conserva la sequenza. Rifiuto e firma alimentano lo stesso segnale."
+    },
+    "steps": [
+     {
+      "type": "remove_contact_tag",
+      "name": "Nuova offerta, azzera risposta precedente",
+      "tags": [
+       "risposta sul preventivo"
+      ]
+     },
+     {
+      "type": "wait_condition",
+      "name": "2 giorni dall'ingresso senza risposta",
+      "tag": "risposta sul preventivo",
+      "timeout": {
+       "value": 2,
+       "unit": "days"
+      },
+      "branches": [
+       {
+        "when": "timeout",
+        "steps": [
+         {
+          "type": "sms",
+          "name": "Primo riscontro preventivo WhatsApp",
+          "body": "Ciao {{contact.first_name}}, hai avuto modo di leggere il preventivo di solare meridiano? Ci farebbe piacere ricevere un tuo riscontro."
+         },
+         {
+          "type": "email",
+          "name": "Primo riscontro preventivo email",
+          "subject": "Un riscontro sul preventivo",
+          "body": "Ciao {{contact.first_name}}, hai avuto modo di leggere il preventivo di solare meridiano? Ci farebbe piacere ricevere un tuo riscontro."
+         },
+         {
+          "type": "wait_condition",
+          "name": "Ulteriori 2 giorni senza risposta, ancora da confermare",
+          "tag": "risposta sul preventivo",
+          "timeout": {
+           "value": 2,
+           "unit": "days"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Riscontro preventivo dopo 2 giorni WhatsApp",
+              "body": "Ciao {{contact.first_name}}, possiamo chiarire qualche punto del preventivo? Rispondici per fare il punto insieme."
+             },
+             {
+              "type": "email",
+              "name": "Riscontro preventivo dopo 2 giorni email",
+              "subject": "Possiamo chiarire il preventivo?",
+              "body": "Ciao {{contact.first_name}}, possiamo chiarire qualche punto del preventivo? Rispondici per fare il punto insieme."
+             },
+             {
+              "type": "internal_notification",
+              "name": "Monitora preventivo secondo invio",
+              "channel": "app",
+              "title": "Preventivo senza riscontro",
+              "body": "{{contact.name}} non ha risposto sul preventivo: monitora la situazione.",
+              "assignTo": "Giacomo Foti"
+             },
+             {
+              "type": "task",
+              "name": "Monitora situazione preventivo",
+              "title": "Monitora il riscontro sul preventivo",
+              "body": "Verifica il riscontro sul preventivo e contatta il lead se opportuno.",
+              "assignTo": "Giacomo Foti"
+             },
+             {
+              "type": "wait_condition",
+              "name": "Un giorno fino a 3 giorni dal primo invio, ancora da confermare",
+              "tag": "risposta sul preventivo",
+              "timeout": {
+               "value": 1,
+               "unit": "days"
+              },
+              "branches": [
+               {
+                "when": "timeout",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Follow up preventivo 3 giorni WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, vorremmo conoscere il tuo riscontro sulla proposta. Hai domande o preferisci parlarne con un consulente?"
+                 },
+                 {
+                  "type": "email",
+                  "name": "Follow up preventivo 3 giorni email",
+                  "subject": "Il tuo riscontro sulla proposta",
+                  "body": "Ciao {{contact.first_name}}, vorremmo conoscere il tuo riscontro sulla proposta. Hai domande o preferisci parlarne con un consulente?"
+                 },
+                 {
+                  "type": "internal_notification",
+                  "name": "Preventivo senza risposta dopo 3 giorni",
+                  "channel": "app",
+                  "title": "Follow up preventivo",
+                  "body": "{{contact.name}}: nessun riscontro sul preventivo.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "task",
+                  "name": "Verifica preventivo dopo 3 giorni",
+                  "title": "Verifica il riscontro sul preventivo",
+                  "body": "Il lead non ha ancora fornito una risposta.",
+                  "assignTo": "Giacomo Foti"
+                 },
+                 {
+                  "type": "wait_condition",
+                  "name": "Due giorni fino a 5 giorni dal primo invio, ancora da confermare",
+                  "tag": "risposta sul preventivo",
+                  "timeout": {
+                   "value": 2,
+                   "unit": "days"
+                  },
+                  "branches": [
+                   {
+                    "when": "timeout",
+                    "steps": [
+                     {
+                      "type": "sms",
+                      "name": "Follow up preventivo 5 giorni WhatsApp",
+                      "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto sul preventivo? Siamo disponibili per un chiarimento."
+                     },
+                     {
+                      "type": "email",
+                      "name": "Follow up preventivo 5 giorni email",
+                      "subject": "Riprendiamo il confronto sul preventivo?",
+                      "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto sul preventivo? Siamo disponibili per un chiarimento."
+                     },
+                     {
+                      "type": "internal_notification",
+                      "name": "Preventivo senza risposta dopo 5 giorni",
+                      "channel": "app",
+                      "title": "Preventivo ancora senza risposta",
+                      "body": "{{contact.name}}: verifica il mancato riscontro.",
+                      "assignTo": "Giacomo Foti"
+                     },
+                     {
+                      "type": "task",
+                      "name": "Verifica preventivo dopo 5 giorni",
+                      "title": "Verifica il mancato riscontro",
+                      "body": "Il lead non ha ancora fornito una risposta sul preventivo.",
+                      "assignTo": "Giacomo Foti"
+                     },
+                     {
+                      "type": "wait_condition",
+                      "name": "Due giorni fino a 7 giorni dal primo invio, ancora da confermare",
+                      "tag": "risposta sul preventivo",
+                      "timeout": {
+                       "value": 2,
+                       "unit": "days"
+                      },
+                      "branches": [
+                       {
+                        "when": "timeout",
+                        "steps": [
+                         {
+                          "type": "if_else",
+                          "name": "Offerta ancora in attesa",
+                          "branches": [
+                           {
+                            "name": "Ancora aperta nella fase",
+                            "conditions": [
+                             {
+                              "pipeline": "Pipeline di Vendita",
+                              "stage": "Offerta Inviata/In attesa"
+                             },
+                             {
+                              "opportunityStatus": "open"
+                             }
+                            ],
+                            "steps": [
+                             {
+                              "type": "update_opportunity",
+                              "name": "Perso per No risposta Preventivo",
+                              "pipeline": "Pipeline di Vendita",
+                              "stage": "Offerta Inviata/In attesa",
+                              "status": "lost",
+                              "lostReason": "No risposta Preventivo"
+                             }
+                            ]
+                           },
+                           {
+                            "name": "Opportunità già conclusa",
+                            "conditions": [
+                             {
+                              "opportunityStatus": "open",
+                              "operator": "!="
+                             }
+                            ],
+                            "steps": []
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Offerta Inviata/In attesa - riscontro",
+    "source_section": "documento-operativo.md:L301-L312 (controllo mancata risposta)",
+    "trigger": {
+     "kind": "customer_reply",
+     "any": true
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Risposta durante l'attesa del preventivo",
+      "branches": [
+       {
+        "name": "Offerta in attesa",
+        "conditions": [
+         {
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Offerta Inviata/In attesa"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "add_contact_tag",
+          "name": "Registra risposta sul preventivo",
+          "tags": [
+           "risposta sul preventivo"
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Opportunità non aperta",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Contratto Firmato",
+    "source_section": "documento-operativo.md:L325-L334",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Pipeline di Vendita",
+     "stage": "Contratto Firmato"
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Firma conclude attesa preventivo",
+      "tags": [
+       "risposta sul preventivo"
+      ]
+     },
+     {
+      "type": "update_opportunity",
+      "name": "Contratto vinto",
+      "pipeline": "Pipeline di Vendita",
+      "stage": "Contratto Firmato",
+      "status": "won"
+     },
+     {
+      "type": "add_contact_tag",
+      "name": "Segna contratto firmato",
+      "tags": [
+       "Contratto Firmato"
+      ]
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Registra esito Offerta",
+      "fields": [
+       {
+        "field": "esito Offerta",
+        "value": [
+         "Contratto Firmato"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Recensione",
+    "source_section": "documento-operativo.md:L337-L364; attivazione L334",
+    "trigger": {
+     "kind": "manual"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Il tag recensione interrompe il sollecito con wait_condition. La richiesta initiale è inoltre condizionata all'assenza di recensione. La fonte non stabilisce un ulteriore termine dopo il secondo invio."
+    },
+    "steps": [
+     {
+      "type": "wait",
+      "name": "24 ore dall'ingresso in Recensione",
+      "value": 24,
+      "unit": "hours"
+     },
+     {
+      "type": "if_else",
+      "name": "Recensione già presente",
+      "branches": [
+       {
+        "name": "Già recensito",
+        "hasTag": "recensione",
+        "steps": []
+       },
+       {
+        "name": "Senza recensione",
+        "notHasTag": "recensione",
+        "steps": [
+         {
+          "type": "sms",
+          "name": "Richiesta recensione WhatsApp",
+          "body": "Ciao {{contact.first_name}}, grazie per aver scelto solare meridiano. Ti va di raccontare la tua esperienza? Puoi lasciare una recensione qui: [[DA CONFERMARE: link recensioni]]."
+         },
+         {
+          "type": "email",
+          "name": "Richiesta recensione email",
+          "subject": "Raccontaci la tua esperienza",
+          "body": "Ciao {{contact.first_name}}, grazie per aver scelto solare meridiano. Ti va di raccontare la tua esperienza? Puoi lasciare una recensione qui: [[DA CONFERMARE: link recensioni]]."
+         },
+         {
+          "type": "wait_condition",
+          "name": "7 giorni dalla richiesta senza recensione, ancora da ratificare",
+          "tag": "recensione",
+          "timeout": {
+           "value": 7,
+           "unit": "days"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Sollecito recensione WhatsApp",
+              "body": "Ciao {{contact.first_name}}, se vuoi condividere la tua esperienza con solare meridiano puoi farlo qui: [[DA CONFERMARE: link recensioni]]. Grazie!"
+             },
+             {
+              "type": "email",
+              "name": "Sollecito recensione email",
+              "subject": "Vuoi condividere la tua esperienza?",
+              "body": "Ciao {{contact.first_name}}, se vuoi condividere la tua esperienza con solare meridiano puoi farlo qui: [[DA CONFERMARE: link recensioni]]. Grazie!"
+             },
+             {
+              "type": "internal_notification",
+              "name": "Recensione mancante a 7 giorni",
+              "channel": "app",
+              "title": "Recensione non ricevuta",
+              "body": "{{contact.name}} non ha lasciato una recensione: verifica con il cliente.",
+              "assignTo": "contact_owner"
+             },
+             {
+              "type": "task",
+              "name": "Verifica recensione mancante",
+              "title": "Verifica la recensione con il cliente",
+              "body": "Il cliente non ha lasciato una recensione dopo la richiesta.",
+              "assignTo": "contact_owner"
+             },
+             {
+              "type": "add_contact_tag",
+              "name": "Fine flusso senza recensione",
+              "tags": [
+               "no recensione"
+              ]
+             },
+             {
+              "type": "internal_notification",
+              "name": "Fine flusso recensione",
+              "channel": "app",
+              "title": "Fine flusso: no recensione",
+              "body": "{{contact.name}} conclude il flusso senza recensione registrata. Il termine dopo il sollecito è da confermare.",
+              "assignTo": "contact_owner"
+             },
+             {
+              "type": "task",
+              "name": "Gestisci fine flusso senza recensione",
+              "title": "Gestisci cliente senza recensione",
+              "body": "Verifica l'esito del flusso e l'eventuale recensione successiva.",
+              "assignTo": "contact_owner"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Compleanno",
+    "source_section": "documento-operativo.md:L442-L447",
+    "trigger": {
+     "kind": "birthday_reminder"
+    },
+    "steps": [
+     {
+      "type": "sms",
+      "name": "Auguri WhatsApp compleanno",
+      "body": "Ciao {{contact.first_name}}, buon compleanno da solare meridiano! Ti auguriamo una bella giornata."
+     }
+    ]
+   },
+   {
+    "name": "Natale",
+    "source_section": "documento-operativo.md:L449-L454",
+    "trigger": {
+     "kind": "scheduler_trigger",
+     "cron": "0 9 25 12 *"
+    },
+    "steps": [
+     {
+      "type": "email",
+      "name": "Auguri email Natale",
+      "subject": "Buon Natale da solare meridiano",
+      "body": "Ciao {{contact.first_name}}, ti auguriamo un sereno Natale. Un saluto da solare meridiano."
+     }
+    ]
+   },
+   {
+    "name": "Capodanno",
+    "source_section": "documento-operativo.md:L456-L461",
+    "trigger": {
+     "kind": "scheduler_trigger",
+     "cron": "0 9 1 1 *"
+    },
+    "steps": [
+     {
+      "type": "email",
+      "name": "Auguri email Capodanno",
+      "subject": "Buon anno da solare meridiano",
+      "body": "Ciao {{contact.first_name}}, buon anno! Ti auguriamo un nuovo anno ricco di occasioni positive."
+     }
+    ]
+   },
+   {
+    "name": "Black Friday",
+    "source_section": "documento-operativo.md:L463-L468",
+    "trigger": {
+     "kind": "custom_date_reminder",
+     "field": "Black Friday"
+    },
+    "steps": [
+     {
+      "type": "email",
+      "name": "Auguri email Black Friday",
+      "subject": "Un saluto per il Black Friday",
+      "body": "Ciao {{contact.first_name}}, un saluto da solare meridiano in occasione del Black Friday."
+     }
+    ]
+   },
+   {
+    "name": "Recupero Lead",
+    "source_section": "documento-operativo.md:L382-L410",
+    "trigger": {
+     "kind": "opportunity_status_changed",
+     "pipeline": "Pipeline di Vendita",
+     "status": "lost"
+    },
+    "steps": [
+     {
+      "type": "remove_contact_tag",
+      "name": "Nuovo ciclo di recupero",
+      "tags": [
+       "Recupero Lead - interrotto",
+       "perso definitivamente",
+       "Recupero Lead - A",
+       "Recupero Lead - B"
+      ]
+     },
+     {
+      "type": "workflow_split",
+      "name": "A-B Test recupero, percentuali da confermare",
+      "branches": [
+       {
+        "name": "A",
+        "percent": 50,
+        "steps": [
+         {
+          "type": "remove_contact_tag",
+          "name": "Azzera precedente B recupero",
+          "tags": [
+           "B"
+          ]
+         },
+         {
+          "type": "add_contact_tag",
+          "name": "Recupero A",
+          "tags": [
+           "A",
+           "Recupero Lead - A"
+          ]
+         },
+         {
+          "type": "custom_code",
+          "name": "Tre mesi di calendario dalla perdita",
+          "code": "const d = new Date(); const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+3); const last = new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate(); d.setUTCDate(Math.min(day,last)); output = { date: d.toISOString().slice(0,10) };"
+         },
+         {
+          "type": "update_contact_field",
+          "name": "Data primo invio recupero A",
+          "fields": [
+           {
+            "field": "Recupero Lead - primo invio",
+            "value": "{{custom_code.1.output.date}}"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "B",
+        "percent": 50,
+        "steps": [
+         {
+          "type": "remove_contact_tag",
+          "name": "Azzera precedente A recupero",
+          "tags": [
+           "A"
+          ]
+         },
+         {
+          "type": "add_contact_tag",
+          "name": "Recupero B",
+          "tags": [
+           "B",
+           "Recupero Lead - B"
+          ]
+         },
+         {
+          "type": "custom_code",
+          "name": "Un mese di calendario dalla perdita",
+          "code": "const d = new Date(); const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+1); const last = new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate(); d.setUTCDate(Math.min(day,last)); output = { date: d.toISOString().slice(0,10) };"
+         },
+         {
+          "type": "update_contact_field",
+          "name": "Data primo invio recupero B",
+          "fields": [
+           {
+            "field": "Recupero Lead - primo invio",
+            "value": "{{custom_code.2.output.date}}"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Recupero Lead - follow up",
+    "source_section": "documento-operativo.md:L389-L405; ingresso perso L387; etichette L409-L410",
+    "trigger": {
+     "kind": "custom_date_reminder",
+     "field": "Recupero Lead - primo invio"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Interruzione eseguibile su nuova prenotazione o riapertura tramite Recupero Lead - interrotto. Ogni timeout controlla quel tag; le risposte senza prenotazione non sono uscite richieste dalla fonte. Assunzioni sulle ancore riportate in open_questions."
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Recupero ancora pertinente, gruppo assegnato",
+      "branches": [
+       {
+        "name": "A ancora perso",
+        "conditions": [
+         {
+          "tag": "Recupero Lead - A"
+         },
+         {
+          "notTag": "Recupero Lead - interrotto"
+         },
+         {
+          "opportunityStatus": "lost"
+         }
+        ],
+        "steps": [
+         {
+          "type": "generate_booking_link",
+          "name": "Calendario recupero A",
+          "calendar": "Appuntamento"
+         },
+         {
+          "type": "sms",
+          "name": "Recupero A dopo tre mesi WhatsApp",
+          "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto con solare meridiano? Puoi prenotare qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+         },
+         {
+          "type": "email",
+          "name": "Recupero A dopo tre mesi email",
+          "subject": "Riprendiamo il confronto?",
+          "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto con solare meridiano? Puoi prenotare qui: [[DA CONFERMARE: link calendario Appuntamento]]."
+         },
+         {
+          "type": "wait_condition",
+          "name": "A giorno 7 dal primo invio",
+          "tag": "Recupero Lead - interrotto",
+          "timeout": {
+           "value": 7,
+           "unit": "days"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Recupero A giorno 7 WhatsApp",
+              "body": "Ciao {{contact.first_name}}, se vuoi fissare un appuntamento con solare meridiano puoi farlo qui: [[DA CONFERMARE: link calendario]]."
+             },
+             {
+              "type": "email",
+              "name": "Recupero A giorno 7 email",
+              "subject": "Un nuovo appuntamento",
+              "body": "Ciao {{contact.first_name}}, se vuoi fissare un appuntamento con solare meridiano puoi farlo qui: [[DA CONFERMARE: link calendario]]."
+             },
+             {
+              "type": "wait_condition",
+              "name": "A altri 8 giorni, scadenza 15",
+              "tag": "Recupero Lead - interrotto",
+              "timeout": {
+               "value": 8,
+               "unit": "days"
+              },
+              "branches": [
+               {
+                "when": "timeout",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Recupero A giorno 15 WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, ti va di riprendere il confronto? Calendario: [[DA CONFERMARE: link calendario]]."
+                 },
+                 {
+                  "type": "email",
+                  "name": "Recupero A giorno 15 email",
+                  "subject": "Vuoi riprendere il confronto?",
+                  "body": "Ciao {{contact.first_name}}, ti va di riprendere il confronto? Calendario: [[DA CONFERMARE: link calendario]]."
+                 },
+                 {
+                  "type": "wait_condition",
+                  "name": "A altri 15 giorni, scadenza 30",
+                  "tag": "Recupero Lead - interrotto",
+                  "timeout": {
+                   "value": 15,
+                   "unit": "days"
+                  },
+                  "branches": [
+                   {
+                    "when": "timeout",
+                    "steps": [
+                     {
+                      "type": "sms",
+                      "name": "Recupero A giorno 30 WhatsApp",
+                      "body": "Ciao {{contact.first_name}}, siamo disponibili per riprendere il confronto. Prenotazioni: [[DA CONFERMARE: link calendario]]."
+                     },
+                     {
+                      "type": "email",
+                      "name": "Recupero A giorno 30 email",
+                      "subject": "Riprendiamo il contatto",
+                      "body": "Ciao {{contact.first_name}}, siamo disponibili per riprendere il confronto. Prenotazioni: [[DA CONFERMARE: link calendario]]."
+                     },
+                     {
+                      "type": "wait_condition",
+                      "name": "A altri 30 giorni, scadenza 60",
+                      "tag": "Recupero Lead - interrotto",
+                      "timeout": {
+                       "value": 30,
+                       "unit": "days"
+                      },
+                      "branches": [
+                       {
+                        "when": "timeout",
+                        "steps": [
+                         {
+                          "type": "sms",
+                          "name": "Recupero A giorno 60 WhatsApp",
+                          "body": "Ciao {{contact.first_name}}, vuoi fissare un nuovo appuntamento? [[DA CONFERMARE: link calendario]]."
+                         },
+                         {
+                          "type": "email",
+                          "name": "Recupero A giorno 60 email",
+                          "subject": "Un'occasione per risentirci",
+                          "body": "Ciao {{contact.first_name}}, vuoi fissare un nuovo appuntamento? [[DA CONFERMARE: link calendario]]."
+                         },
+                         {
+                          "type": "wait_condition",
+                          "name": "A altri 60 giorni, scadenza 120",
+                          "tag": "Recupero Lead - interrotto",
+                          "timeout": {
+                           "value": 60,
+                           "unit": "days"
+                          },
+                          "branches": [
+                           {
+                            "when": "timeout",
+                            "steps": [
+                             {
+                              "type": "add_contact_tag",
+                              "name": "A perso definitivamente senza prenotazione",
+                              "tags": [
+                               "perso definitivamente"
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "B ancora perso",
+        "conditions": [
+         {
+          "tag": "Recupero Lead - B"
+         },
+         {
+          "notTag": "Recupero Lead - interrotto"
+         },
+         {
+          "opportunityStatus": "lost"
+         }
+        ],
+        "steps": [
+         {
+          "type": "generate_booking_link",
+          "name": "Calendario recupero B",
+          "calendar": "Appuntamento"
+         },
+         {
+          "type": "sms",
+          "name": "Recupero B dopo un mese WhatsApp",
+          "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto con solare meridiano? Puoi prenotare qui: [[DA CONFERMARE: link calendario]]."
+         },
+         {
+          "type": "email",
+          "name": "Recupero B dopo un mese email",
+          "subject": "Riprendiamo il confronto?",
+          "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto con solare meridiano? Puoi prenotare qui: [[DA CONFERMARE: link calendario]]."
+         },
+         {
+          "type": "wait_condition",
+          "name": "B primo giorno 7",
+          "tag": "Recupero Lead - interrotto",
+          "timeout": {
+           "value": 7,
+           "unit": "days"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Recupero B primo sollecito WhatsApp",
+              "body": "Ciao {{contact.first_name}}, vuoi prenotare un appuntamento? [[DA CONFERMARE: link calendario]]."
+             },
+             {
+              "type": "email",
+              "name": "Recupero B primo sollecito email",
+              "subject": "Un nuovo appuntamento",
+              "body": "Ciao {{contact.first_name}}, vuoi prenotare un appuntamento? [[DA CONFERMARE: link calendario]]."
+             },
+             {
+              "type": "wait_condition",
+              "name": "B secondo intervallo 7 giorni, ambiguità L401",
+              "tag": "Recupero Lead - interrotto",
+              "timeout": {
+               "value": 7,
+               "unit": "days"
+              },
+              "branches": [
+               {
+                "when": "timeout",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Recupero B secondo sollecito WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, possiamo riprendere il confronto? Calendario: [[DA CONFERMARE: link calendario]]."
+                 },
+                 {
+                  "type": "email",
+                  "name": "Recupero B secondo sollecito email",
+                  "subject": "Riprendiamo il confronto",
+                  "body": "Ciao {{contact.first_name}}, possiamo riprendere il confronto? Calendario: [[DA CONFERMARE: link calendario]]."
+                 },
+                 {
+                  "type": "wait_condition",
+                  "name": "B un giorno fino alla scadenza 15",
+                  "tag": "Recupero Lead - interrotto",
+                  "timeout": {
+                   "value": 1,
+                   "unit": "days"
+                  },
+                  "branches": [
+                   {
+                    "when": "timeout",
+                    "steps": [
+                     {
+                      "type": "sms",
+                      "name": "Recupero B giorno 15 WhatsApp",
+                      "body": "Ciao {{contact.first_name}}, ti va di prenotare un appuntamento? [[DA CONFERMARE: link calendario]]."
+                     },
+                     {
+                      "type": "email",
+                      "name": "Recupero B giorno 15 email",
+                      "subject": "Vuoi fissare un appuntamento?",
+                      "body": "Ciao {{contact.first_name}}, ti va di prenotare un appuntamento? [[DA CONFERMARE: link calendario]]."
+                     },
+                     {
+                      "type": "wait_condition",
+                      "name": "B altri 15 giorni, scadenza 30",
+                      "tag": "Recupero Lead - interrotto",
+                      "timeout": {
+                       "value": 15,
+                       "unit": "days"
+                      },
+                      "branches": [
+                       {
+                        "when": "timeout",
+                        "steps": [
+                         {
+                          "type": "sms",
+                          "name": "Recupero B giorno 30 WhatsApp",
+                          "body": "Ciao {{contact.first_name}}, siamo disponibili per riprendere il confronto. [[DA CONFERMARE: link calendario]]."
+                         },
+                         {
+                          "type": "email",
+                          "name": "Recupero B giorno 30 email",
+                          "subject": "Riprendiamo il contatto",
+                          "body": "Ciao {{contact.first_name}}, siamo disponibili per riprendere il confronto. [[DA CONFERMARE: link calendario]]."
+                         },
+                         {
+                          "type": "wait_condition",
+                          "name": "B altri 30 giorni, scadenza 60",
+                          "tag": "Recupero Lead - interrotto",
+                          "timeout": {
+                           "value": 30,
+                           "unit": "days"
+                          },
+                          "branches": [
+                           {
+                            "when": "timeout",
+                            "steps": [
+                             {
+                              "type": "sms",
+                              "name": "Recupero B giorno 60 WhatsApp",
+                              "body": "Ciao {{contact.first_name}}, vuoi fissare un nuovo appuntamento? [[DA CONFERMARE: link calendario]]."
+                             },
+                             {
+                              "type": "email",
+                              "name": "Recupero B giorno 60 email",
+                              "subject": "Un'occasione per risentirci",
+                              "body": "Ciao {{contact.first_name}}, vuoi fissare un nuovo appuntamento? [[DA CONFERMARE: link calendario]]."
+                             },
+                             {
+                              "type": "wait_condition",
+                              "name": "B altri 60 giorni, scadenza 120",
+                              "tag": "Recupero Lead - interrotto",
+                              "timeout": {
+                               "value": 60,
+                               "unit": "days"
+                              },
+                              "branches": [
+                               {
+                                "when": "timeout",
+                                "steps": [
+                                 {
+                                  "type": "add_contact_tag",
+                                  "name": "B perso definitivamente senza prenotazione",
+                                  "tags": [
+                                   "perso definitivamente"
+                                  ]
+                                 }
+                                ]
+                               }
+                              ]
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Recupero Lead - modulo di contatto",
+    "source_section": "documento-operativo.md:L387-L408",
+    "trigger": {
+     "kind": "form_submitted",
+     "form": "Modulo di contatto"
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Modulo compilato da lead perso",
+      "branches": [
+       {
+        "name": "Opportunità persa",
+        "conditions": [
+         {
+          "opportunityStatus": "lost"
+         }
+        ],
+        "steps": [
+         {
+          "type": "add_contact_tag",
+          "name": "Modulo compilato e recupero interrotto",
+          "tags": [
+           "modulo di contatto compilato",
+           "Recupero Lead - interrotto"
+          ]
+         },
+         {
+          "type": "update_opportunity",
+          "name": "Riapri nella fase da chiamare della fonte",
+          "pipeline": "Pipeline di Vendita",
+          "stage": "Nuovo Lead da chiamare",
+          "status": "open"
+         },
+         {
+          "type": "internal_notification",
+          "name": "Lead recuperato da chiamare",
+          "channel": "app",
+          "title": "Lead recuperato dal modulo",
+          "body": "{{contact.name}} ha compilato il modulo: chiama e aggiorna la pipeline.",
+          "assignTo": "Giacomo Foti"
+         },
+         {
+          "type": "task",
+          "name": "Chiama il lead riattivato",
+          "title": "Chiama il lead recuperato",
+          "body": "Lead riattivato dal modulo di contatto; gestisci il nuovo tentativo.",
+          "assignTo": "Giacomo Foti"
+         }
+        ]
+       },
+       {
+        "name": "Non perso, nessuna riapertura",
+        "conditions": [
+         {
+          "opportunityStatus": "lost",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Black Friday - calendario annuale",
+    "source_section": "documento-operativo.md:L463-L468 (supporto data mobile)",
+    "trigger": {
+     "kind": "scheduler_trigger",
+     "cron": "0 0 1 1 *"
+    },
+    "steps": [
+     {
+      "type": "custom_code",
+      "name": "Calcola venerdì dopo il quarto giovedì di novembre",
+      "code": "const year = new Date().getUTCFullYear(); const first = new Date(Date.UTC(year,10,1)); const day = 1 + ((4-first.getUTCDay()+7)%7) + 22; output = { date: new Date(Date.UTC(year,10,day)).toISOString().slice(0,10) };"
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Data Black Friday annuale",
+      "fields": [
+       {
+        "field": "Black Friday",
+        "value": "{{custom_code.1.output.date}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Referral (segnalatori)",
+    "source_section": "documento-operativo.md:L484-L492; attivazione L334",
+    "trigger": {
+     "kind": "manual"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Invito e sollecito solo in assenza del tag Referral - modulo compilato. Il tag deve riguardare il segnalatore e non il nuovo lead; collegamento automatico in riserva dedicata."
+    },
+    "steps": [
+     {
+      "type": "wait",
+      "name": "Quattro settimane dall'ingresso",
+      "value": 28,
+      "unit": "days"
+     },
+     {
+      "type": "if_else",
+      "name": "Segnalazione già ricevuta?",
+      "branches": [
+       {
+        "name": "Modulo già compilato",
+        "hasTag": "Referral - modulo compilato",
+        "steps": []
+       },
+       {
+        "name": "Nessuna segnalazione",
+        "notHasTag": "Referral - modulo compilato",
+        "steps": [
+         {
+          "type": "sms",
+          "name": "Invito referral WhatsApp",
+          "body": "Ciao {{contact.first_name}}, conosci qualcuno interessato a solare meridiano? Puoi segnalarcelo qui: [[DA CONFERMARE: link modulo Referral (segnalatori)]]."
+         },
+         {
+          "type": "email",
+          "name": "Invito referral email",
+          "subject": "Vuoi segnalarci un contatto?",
+          "body": "Ciao {{contact.first_name}}, conosci qualcuno interessato a solare meridiano? Puoi segnalarcelo qui: [[DA CONFERMARE: link modulo Referral (segnalatori)]]."
+         },
+         {
+          "type": "custom_code",
+          "name": "Un mese di calendario dal primo invito",
+          "code": "const d = new Date(); const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+1); const last = new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate(); d.setUTCDate(Math.min(day,last)); output = { date: d.toISOString().slice(0,10) };"
+         },
+         {
+          "type": "update_contact_field",
+          "name": "Data secondo invito referral",
+          "fields": [
+           {
+            "field": "Referral - secondo invio",
+            "value": "{{custom_code.1.output.date}}"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Referral (segnalatori) - secondo invito",
+    "source_section": "documento-operativo.md:L492",
+    "trigger": {
+     "kind": "custom_date_reminder",
+     "field": "Referral - secondo invio"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Coppia di canali predisposti per lo stesso sollecito; if_else esclude chi ha già compilato il modulo, con il segnale riferito al segnalatore."
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Referral ancora senza modulo",
+      "branches": [
+       {
+        "name": "Segnalazione già ricevuta",
+        "hasTag": "Referral - modulo compilato",
+        "steps": []
+       },
+       {
+        "name": "Modulo non compilato",
+        "notHasTag": "Referral - modulo compilato",
+        "steps": [
+         {
+          "type": "sms",
+          "name": "Sollecito referral WhatsApp",
+          "body": "Ciao {{contact.first_name}}, se vuoi segnalarci un contatto puoi compilare questo modulo: [[DA CONFERMARE: link modulo Referral (segnalatori)]]."
+         },
+         {
+          "type": "email",
+          "name": "Sollecito referral email",
+          "subject": "Il modulo per la tua segnalazione",
+          "body": "Ciao {{contact.first_name}}, se vuoi segnalarci un contatto puoi compilare questo modulo: [[DA CONFERMARE: link modulo Referral (segnalatori)]]."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Referral (segnalatori) - ringraziamento",
+    "source_section": "documento-operativo.md:L493",
+    "trigger": {
+     "kind": "tag_added",
+     "tag": "Referral - modulo compilato"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Ringraziamento singolo sui canali della fonte. Ingresso automatico dipendente dal collegamento verificato del segnalatore al modulo, non dalla creazione del lead segnalato."
+    },
+    "steps": [
+     {
+      "type": "sms",
+      "name": "Grazie della segnalazione WhatsApp",
+      "body": "Ciao {{contact.first_name}}, grazie per averci segnalato un contatto. La tua segnalazione è stata ricevuta da solare meridiano."
+     },
+     {
+      "type": "email",
+      "name": "Grazie della segnalazione email",
+      "subject": "Grazie della segnalazione",
+      "body": "Ciao {{contact.first_name}}, grazie per averci segnalato un contatto. La tua segnalazione è stata ricevuta da solare meridiano."
+     }
+    ]
+   },
+   {
+    "name": "Recupero Lead - uscita",
+    "source_section": "documento-operativo.md:L387-L408 (interruzione al recupero)",
+    "trigger": {
+     "kind": "opportunity_status_changed",
+     "pipeline": "Pipeline di Vendita",
+     "status": "open"
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Riapertura interrompe il ciclo perso",
+      "tags": [
+       "Recupero Lead - interrotto"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Upsell",
+    "source_section": "documento-operativo.md:L538-L545; ingresso da L334",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Upsell",
+     "stage": "Upsell"
+    },
+    "steps": [
+     {
+      "type": "remove_contact_tag",
+      "name": "Nuovo ciclo upsell",
+      "tags": [
+       "interesse upsell"
+      ]
+     },
+     {
+      "type": "custom_code",
+      "name": "Dodici mesi di calendario dall'ingresso Upsell",
+      "code": "const d = new Date(); const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+12); const last = new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate(); d.setUTCDate(Math.min(day,last)); output = { date: d.toISOString().slice(0,10) };"
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Data primo invio upsell",
+      "fields": [
+       {
+        "field": "Upsell - primo invio",
+        "value": "{{custom_code.1.output.date}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Upsell - follow up",
+    "source_section": "documento-operativo.md:L543-L549",
+    "trigger": {
+     "kind": "custom_date_reminder",
+     "field": "Upsell - primo invio"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Ogni wait_condition termina se compare interesse upsell. Il segnale viene alimentato da prenotazione pertinente o da valutazione esplicita positiva con tag aggiunto dal commerciale/integratore, non da qualsiasi risposta. Il trasferimento a Non Interessato verifica che la fase sia ancora Upsell. Testo delle offerte da approvare."
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Ancora nella proposta upsell",
+      "branches": [
+       {
+        "name": "Upsell aperto senza interesse",
+        "conditions": [
+         {
+          "pipeline": "Upsell",
+          "stage": "Upsell"
+         },
+         {
+          "opportunityStatus": "open"
+         },
+         {
+          "notTag": "interesse upsell"
+         }
+        ],
+        "steps": [
+         {
+          "type": "sms",
+          "name": "Proposta upsell WhatsApp",
+          "body": "Ciao {{contact.first_name}}, vorremmo presentarti [[DA CONFERMARE: nuovi prodotti o servizi di solare meridiano]]. Ti interessa parlarne con noi?"
+         },
+         {
+          "type": "email",
+          "name": "Proposta upsell email",
+          "subject": "Una nuova proposta da solare meridiano",
+          "body": "Ciao {{contact.first_name}}, vorremmo presentarti [[DA CONFERMARE: nuovi prodotti o servizi di solare meridiano]]. Ti interessa parlarne con noi?"
+         },
+         {
+          "type": "wait_condition",
+          "name": "Una settimana senza interesse",
+          "tag": "interesse upsell",
+          "timeout": {
+           "value": 7,
+           "unit": "days"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Sollecito upsell una settimana WhatsApp",
+              "body": "Ciao {{contact.first_name}}, ti va di approfondire [[DA CONFERMARE: prodotto upsell approvato]]? Rispondici per parlarne."
+             },
+             {
+              "type": "email",
+              "name": "Sollecito upsell una settimana email",
+              "subject": "Approfondiamo la proposta?",
+              "body": "Ciao {{contact.first_name}}, ti va di approfondire [[DA CONFERMARE: prodotto upsell approvato]]? Rispondici per parlarne."
+             },
+             {
+              "type": "wait_condition",
+              "name": "Due settimane dall'ultima comunicazione",
+              "tag": "interesse upsell",
+              "timeout": {
+               "value": 14,
+               "unit": "days"
+              },
+              "branches": [
+               {
+                "when": "timeout",
+                "steps": [
+                 {
+                  "type": "sms",
+                  "name": "Ultimo follow up upsell WhatsApp",
+                  "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto su [[DA CONFERMARE: prodotto upsell approvato]]? Facci sapere se ti interessa."
+                 },
+                 {
+                  "type": "email",
+                  "name": "Ultimo follow up upsell email",
+                  "subject": "Vuoi riprendere il confronto?",
+                  "body": "Ciao {{contact.first_name}}, vuoi riprendere il confronto su [[DA CONFERMARE: prodotto upsell approvato]]? Facci sapere se ti interessa."
+                 },
+                 {
+                  "type": "wait_condition",
+                  "name": "Altre due settimane senza interesse, ancora L548 da confermare",
+                  "tag": "interesse upsell",
+                  "timeout": {
+                   "value": 14,
+                   "unit": "days"
+                  },
+                  "branches": [
+                   {
+                    "when": "timeout",
+                    "steps": [
+                     {
+                      "type": "if_else",
+                      "name": "Upsell ancora senza interesse",
+                      "branches": [
+                       {
+                        "name": "Ancora Upsell aperto",
+                        "conditions": [
+                         {
+                          "pipeline": "Upsell",
+                          "stage": "Upsell"
+                         },
+                         {
+                          "opportunityStatus": "open"
+                         }
+                        ],
+                        "steps": [
+                         {
+                          "type": "update_opportunity",
+                          "name": "Passa a Non Interessato",
+                          "pipeline": "Upsell",
+                          "stage": "Non Interessato",
+                          "status": "open"
+                         }
+                        ]
+                       },
+                       {
+                        "name": "Acquisto o chiusura già registrati",
+                        "conditions": [
+                         {
+                          "opportunityStatus": "open",
+                          "operator": "!="
+                         }
+                        ],
+                        "steps": []
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Interesse già manifestato",
+        "hasTag": "interesse upsell",
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Non Interessato",
+    "source_section": "documento-operativo.md:L551-L559",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Upsell",
+     "stage": "Non Interessato"
+    },
+    "steps": [
+     {
+      "type": "remove_contact_tag",
+      "name": "Nuovo ciclo Non Interessato",
+      "tags": [
+       "interesse upsell"
+      ]
+     },
+     {
+      "type": "custom_code",
+      "name": "Tre mesi di calendario da Non Interessato",
+      "code": "const d = new Date(); const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth()+3); const last = new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate(); d.setUTCDate(Math.min(day,last)); output = { date: d.toISOString().slice(0,10) };"
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Data ricontatto Non Interessato",
+      "fields": [
+       {
+        "field": "Non Interessato - primo invio",
+        "value": "{{custom_code.1.output.date}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Non Interessato - follow up",
+    "source_section": "documento-operativo.md:L556-L559",
+    "trigger": {
+     "kind": "custom_date_reminder",
+     "field": "Non Interessato - primo invio"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Sollecito solo in assenza del segnale interesse upsell; nessuna perdita o nuovo ciclo ricorsivo aggiunto alla fonte."
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Ricontatto ancora pertinente",
+      "branches": [
+       {
+        "name": "Non Interessato aperto",
+        "conditions": [
+         {
+          "pipeline": "Upsell",
+          "stage": "Non Interessato"
+         },
+         {
+          "opportunityStatus": "open"
+         },
+         {
+          "notTag": "interesse upsell"
+         }
+        ],
+        "steps": [
+         {
+          "type": "sms",
+          "name": "Ricontatto tre mesi WhatsApp",
+          "body": "Ciao {{contact.first_name}}, vorremmo presentarti [[DA CONFERMARE: nuovi prodotti o servizi approvati]]. Ti interessa approfondire?"
+         },
+         {
+          "type": "email",
+          "name": "Ricontatto tre mesi email",
+          "subject": "Una nuova proposta",
+          "body": "Ciao {{contact.first_name}}, vorremmo presentarti [[DA CONFERMARE: nuovi prodotti o servizi approvati]]. Ti interessa approfondire?"
+         },
+         {
+          "type": "wait_condition",
+          "name": "Una settimana senza interesse dopo ricontatto",
+          "tag": "interesse upsell",
+          "timeout": {
+           "value": 7,
+           "unit": "days"
+          },
+          "branches": [
+           {
+            "when": "timeout",
+            "steps": [
+             {
+              "type": "sms",
+              "name": "Sollecito Non Interessato WhatsApp",
+              "body": "Ciao {{contact.first_name}}, vuoi approfondire [[DA CONFERMARE: proposta upsell approvata]]? Facci sapere se ti interessa."
+             },
+             {
+              "type": "email",
+              "name": "Sollecito Non Interessato email",
+              "subject": "Ti interessa approfondire?",
+              "body": "Ciao {{contact.first_name}}, vuoi approfondire [[DA CONFERMARE: proposta upsell approvata]]? Facci sapere se ti interessa."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "Interesse registrato",
+        "hasTag": "interesse upsell",
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Interessato",
+    "source_section": "documento-operativo.md:L561-L567",
+    "trigger": {
+     "kind": "payment_received"
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Acquisto del prodotto nella fase Interessato",
+      "branches": [
+       {
+        "name": "Upsell Interessato aperto",
+        "conditions": [
+         {
+          "pipeline": "Upsell",
+          "stage": "Interessato"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "add_contact_tag",
+          "name": "Acquisto interrompe i solleciti",
+          "tags": [
+           "interesse upsell"
+          ]
+         },
+         {
+          "type": "update_opportunity",
+          "name": "Registra acquisto upsell",
+          "pipeline": "Upsell",
+          "stage": "Acquisto effettuato",
+          "status": "open"
+         }
+        ]
+       },
+       {
+        "name": "Opportunità già conclusa",
+        "conditions": [
+         {
+          "opportunityStatus": "open",
+          "operator": "!="
+         }
+        ],
+        "steps": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Acquisto effettuato",
+    "source_section": "documento-operativo.md:L569-L577",
+    "trigger": {
+     "kind": "pipeline_stage_entered",
+     "pipeline": "Upsell",
+     "stage": "Acquisto effettuato"
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Ferma solleciti dopo acquisto",
+      "tags": [
+       "interesse upsell"
+      ]
+     },
+     {
+      "type": "update_opportunity",
+      "name": "Upsell vinto",
+      "pipeline": "Upsell",
+      "stage": "Acquisto effettuato",
+      "status": "won"
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Compila upsell",
+      "fields": [
+       {
+        "field": "upsell",
+        "value": "Acquisto effettuato"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Upsell - appuntamento",
+    "source_section": "documento-operativo.md:L549",
+    "trigger": {
+     "kind": "appointment",
+     "calendar": "Appuntamento",
+     "status": "new"
+    },
+    "steps": [
+     {
+      "type": "if_else",
+      "name": "Prenotazione durante Upsell",
+      "branches": [
+       {
+        "name": "Proposta upsell aperta",
+        "conditions": [
+         {
+          "pipeline": "Upsell",
+          "stage": "Upsell"
+         },
+         {
+          "opportunityStatus": "open"
+         }
+        ],
+        "steps": [
+         {
+          "type": "add_contact_tag",
+          "name": "Interesse per prenotazione upsell",
+          "tags": [
+           "interesse upsell"
+          ]
+         },
+         {
+          "type": "update_opportunity",
+          "name": "Passa a Interessato",
+          "pipeline": "Upsell",
+          "stage": "Interessato",
+          "status": "open"
+         }
+        ]
+       },
+       {
+        "name": "Upsell già interessato",
+        "conditions": [
+         {
+          "pipeline": "Upsell",
+          "stage": "Interessato"
+         }
+        ],
+        "steps": [
+         {
+          "type": "add_contact_tag",
+          "name": "Conferma interesse upsell",
+          "tags": [
+           "interesse upsell"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Recupero Lead - vinto",
+    "source_section": "documento-operativo.md:L387 (solo lead persi); L330",
+    "trigger": {
+     "kind": "opportunity_status_changed",
+     "pipeline": "Pipeline di Vendita",
+     "status": "won"
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Vendita vinta interrompe il recupero",
+      "tags": [
+       "Recupero Lead - interrotto"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Azioni post Vendita - Recensione",
+    "source_section": "documento-operativo.md:L334; L352-L364",
+    "trigger": {
+     "kind": "tag_added",
+     "tag": "Azioni post Vendita - Recensione"
+    },
+    "steps": [
+     {
+      "type": "add_to_workflow",
+      "name": "Inserisci nella richiesta recensione selezionata",
+      "workflow": "Recensione"
+     }
+    ]
+   },
+   {
+    "name": "Azioni post Vendita - Referral",
+    "source_section": "documento-operativo.md:L334; L484-L494",
+    "trigger": {
+     "kind": "tag_added",
+     "tag": "Azioni post Vendita - Referral"
+    },
+    "steps": [
+     {
+      "type": "add_to_workflow",
+      "name": "Inserisci nel programma referral selezionato",
+      "workflow": "Referral (segnalatori)"
+     }
+    ]
+   },
+   {
+    "name": "Azioni post Vendita - Upsell",
+    "source_section": "documento-operativo.md:L334; L507-L549",
+    "trigger": {
+     "kind": "tag_added",
+     "tag": "Azioni post Vendita - Upsell"
+    },
+    "steps": [
+     {
+      "type": "internal_create_opportunity",
+      "name": "Crea nuova opportunità post vendita Upsell",
+      "pipeline": "Upsell",
+      "stage": "Upsell"
+     }
+    ]
+   },
+   {
+    "name": "Recensione - ricevuta",
+    "source_section": "documento-operativo.md:L363-L364",
+    "trigger": {
+     "kind": "inbound_webhook"
+    },
+    "steps": [
+     {
+      "type": "add_contact_tag",
+      "name": "Recensione effettivamente ricevuta",
+      "tags": [
+       "recensione"
+      ]
+     },
+     {
+      "type": "remove_contact_tag",
+      "name": "Rimuovi precedente esito negativo",
+      "tags": [
+       "no recensione"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Referral (segnalatori) - opportunità vinta",
+    "source_section": "documento-operativo.md:L494",
+    "trigger": {
+     "kind": "tag_added",
+     "tag": "Referral - opportunità vinta"
+    },
+    "message_exit": {
+     "mode": "none",
+     "reason": "Comunicazione singola sui canali alternativi richiesti, destinata al segnalatore verificato. Il tag deve essere aggiunto sul segnalatore dopo vittoria del lead correlato, non sul lead stesso."
+    },
+    "steps": [
+     {
+      "type": "sms",
+      "name": "Esito positivo segnalazione WhatsApp",
+      "body": "Ciao {{contact.first_name}}, grazie ancora per la tua segnalazione: il contatto che ci hai indicato ha scelto solare meridiano. Ti ringraziamo per la fiducia."
+     },
+     {
+      "type": "email",
+      "name": "Esito positivo segnalazione email",
+      "subject": "Un aggiornamento sulla tua segnalazione",
+      "body": "Ciao {{contact.first_name}}, grazie ancora per la tua segnalazione: il contatto che ci hai indicato ha scelto solare meridiano. Ti ringraziamo per la fiducia."
+     }
+    ]
+   },
+   {
+    "name": "Black Friday - inizializzazione",
+    "source_section": "documento-operativo.md:L463-L468 (tutti i contatti, inclusi nuovi)",
+    "trigger": {
+     "kind": "contact_created"
+    },
+    "steps": [
+     {
+      "type": "custom_code",
+      "name": "Calcola Black Friday per il nuovo contatto",
+      "code": "const year = new Date().getUTCFullYear(); const first = new Date(Date.UTC(year,10,1)); const day = 1 + ((4-first.getUTCDay()+7)%7) + 22; output = { date: new Date(Date.UTC(year,10,day)).toISOString().slice(0,10) };"
+     },
+     {
+      "type": "update_contact_field",
+      "name": "Inizializza data Black Friday",
+      "fields": [
+       {
+        "field": "Black Friday",
+        "value": "{{custom_code.1.output.date}}"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "askai_reserve": [
+   {
+    "name": "In gestione Agent AI",
+    "source_section": "documento-operativo.md:L149-L164; limite L162; fasi L50-L70",
+    "reason": "call, ai_agent e add_appointment_booking_ai_bot sono documentati, ma il catalogo non governa la variante di chiamata vocale AI outbound con qualificazione, esito telefonico e retry. ai_agent con prompt non prova una chiamata vocale e call non prova la qualificazione AI. Riserva singola da verificare, non copertura già implementata.",
+    "prompt": "Predisponi solo in draft il workflow In gestione Agent AI per solare meridiano s.r.l., all'ingresso nella fase In gestione Agent AI della Pipeline di Vendita. Mantieni tentativo di chiamata AI, qualificazione e prenotazione nel calendario Appuntamento; registra nelle note esito e orario effettivo della chiamata. In assenza di risposta comunica via mail/WhatsApp il tentativo e prevedi ulteriori tentativi nelle ore/giorni successivi, massimo cinque senza risposta. Usa soltanto capability documentate call, ai_agent, add_appointment_booking_ai_bot, email, sms, update_contact_field, add_notes, update_opportunity, internal_notification e task; non spacciare una call di collegamento o un AI Agent interno per un agente vocale. Non inventare ID agente, numero, timeout o calendario live: segnala la variante vocale non disponibile e raccogli il candidato per review senza dichiararlo verificato. Gli esiti senza risposta devono aggiornare numero no risposta e le fasi No Risposta 1, No Risposta 2, No risposta 3, No Risposta 4, No Risposta 5. Le comunicazioni delle fasi sono già predisposte nel draft, evita doppioni. A cinque tentativi il workflow No Risposta 5 notifica Giacomo Foti e crea una task, imposta perso con motivo no risposta. Giacomo Foti è il referente della fonte, assente dal CRM: mantieni il nome e la review del fallback di servizio, non scegliere il primo utente. Tempi dei retry, agente vocale e relative callback richiedono conferma umana. Nessuna pubblicazione o chiamata reale."
+   },
+   {
+    "name": "Azioni post Vendita - instradamento campo",
+    "source_section": "documento-operativo.md:L334",
+    "reason": "Il trigger contact_changed è documentato ma la sola variante governata filtra assignedTo; non governa modifica del MULTIPLE_OPTIONS Azioni post Vendita. add_to_workflow e internal_create_opportunity sono già governati e presenti, manca l'ingresso automatico dal campo custom e la selezione di più opzioni senza duplicati.",
+    "prompt": "Predisponi un solo workflow draft Azioni post Vendita - instradamento campo: quando viene compilato il campo contatto Azioni post Vendita di solare meridiano s.r.l., instrada ciascuna opzione scelta Recensione, Referral, Upsell. Usa le capacità documentate contact_changed e if_else solo se la variante del campo custom è effettivamente disponibile e verificabile; non sostituire l'evento con assignedTo. Il compilatore dispone già dei workflow Azioni post Vendita - Recensione, Azioni post Vendita - Referral, Azioni post Vendita - Upsell, attivati rispettivamente dai tag tecnici Azioni post Vendita - Recensione, Azioni post Vendita - Referral e Azioni post Vendita - Upsell. Aggiungi i tag pertinenti con add_contact_tag, preservando tutte le opzioni scelte e impedendo arruolamenti duplicati; non creare nuovamente le opportunità già create dal workflow Upsell. Non inventare un trigger non documentato, ID o operatori di campo. Se la variante non viene verificata, conserva l'ingresso manuale esplicito e il gap in review. Il lavoro è un candidato draft, mai una pubblicazione."
+   },
+   {
+    "name": "Referral (segnalatori) - collegamento modulo",
+    "source_section": "documento-operativo.md:L493; L497-L504",
+    "reason": "form_submitted, find_contact, create_update_contact e add_contact_tag sono documentati, ma il catalogo non governa la mappatura del form con due identità né il cambio di contesto al segnalatore per arruolarlo nei messaggi. Non confondere il contatto trovato con il destinatario corrente.",
+    "prompt": "Predisponi solo un workflow draft Referral (segnalatori) - collegamento modulo per solare meridiano s.r.l. all'invio del form Referral (segnalatori). Il modulo deve conservare nome/cognome, email e telefono del segnalatore e nome/cognome, email e telefono del lead segnalato come identità distinte. I sei campi custom sono dichiarati nel setup; il form deve ancora essere completato in editor. Usa soltanto le capacità documentate form_submitted, find_contact, create_update_contact, add_contact_tag, internal_create_opportunity e add_to_workflow se consentono il cambio di contesto realmente verificato. Identifica il segnalatore dai suoi dati, conserva il collegamento al lead segnalato e aggiungi Referral - modulo compilato esclusivamente al segnalatore, che attiva il ringraziamento già predisposto e ferma il suo sollecito. Il nuovo lead entra nella Pipeline di Vendita, Nuovo Lead da chiamare; evitare duplicare l'opportunità creata dal workflow contact_created. Non inviare il ringraziamento al lead segnalato, non usare destinatari o ID inventati e non dichiarare automatico un cambio di contesto non verificato. Mantieni il gap e il fallback manuale in review se la variante non è disponibile."
+   },
+   {
+    "name": "Referral (segnalatori) - vittoria segnalato",
+    "source_section": "documento-operativo.md:L494",
+    "reason": "opportunity_status_changed won, find_contact e add_contact_tag sono documentati, ma manca una variante governata per ritrovare il segnalatore correlato al lead e aggiungere un tag nel suo contesto. I messaggi al segnalatore sono già predisposti, non manca il canale.",
+    "prompt": "Predisponi solo un workflow draft Referral (segnalatori) - vittoria segnalato per solare meridiano s.r.l.: quando l'opportunità del lead segnalato nella Pipeline di Vendita diventa won, ritrova il segnalatore originale mediante collegamento verificato creato dal modulo, non mediante il commerciale o il referente Giacomo Foti. Usa soltanto le capacità documentate opportunity_status_changed, find_contact, add_contact_tag, add_to_workflow ed eventualmente create_update_contact se il cambio di contesto è realmente verificabile. Aggiungi al segnalatore il tag Referral - opportunità vinta, che attiva la comunicazione mail/WhatsApp già predisposta nel workflow Referral (segnalatori) - opportunità vinta. Non inviare al lead, non inventare premi, prezzi, indirizzi o destinatari. Deduplica il singolo esito vincente e conserva il gap di collegamento non governato in review se non puoi provare il contesto di destinazione. Non pubblicare e non inviare messaggi reali."
+   }
+  ],
+  "manual_checklist": [
+   "L24-L30, L135-L147: acquisire lista staff e contatti, regole di assegnazione nuovi lead e regole Upsell. Collegare Meta, Google, sito e referral; per telefonata inserimento manuale del contatto. Non leggere credenziali in authoring. La creazione contatto deve alimentare contact_created una sola volta; evitare che importazioni storiche o il segnalatore siano trattati come nuovo lead commerciale.",
+   "L115-L116, L127-L130, L146, L348, L378, L438, L480, L534: Giacomo Foti è esplicitamente referente del processo, non è solo consulente strategico. Non è nell'inventory. Conservare il suo nome per assign_contact, calendario, task e notifiche; fallback provvisorio deterministico solo dal servizio ratificato dal runner, con membership/allowlist e review. Non usare users[0] né creare utenti. Regole commerciale di competenza pendenti; contact_owner è il commerciale assegnato per recall e recensioni. Se assente, configurare owner e non dichiarare consegna a un commerciale reale.",
+   "L121-L128, L159-L223, L237-L277, L307-L310, L340-L360, L391-L405, L491-L494, L545-L559: mail/whatsapp è scritto come alternativa. Entrambi i canali sono predisposti nel draft dove richiesti, non sono un'autorizzazione a inviare doppioni. Approvare scelta canale ed eventuale esclusione del nodo alternativo prima di attivare. L289 e L447 solo WhatsApp (type sms); L454, L461 e L468 solo email. Collegare provider WhatsApp ed esplicitare instradamento del nodo SMS; il nodo da solo non prova WhatsApp. Approvare consensi, template, contenuti, mittente email e numero mittente. Nessun indirizzo reale è inventato.",
+   "L131 contro L50/L149: la fase In gestione VI non esiste nell'elenco. Draft propone In gestione Agent AI come alias da ratificare; non creare una seconda fase quasi omonima.",
+   "L147, L176-L177, L189-L190, L202-L203, L215-L216, L227-L228: configurare aggiornamento contattato dopo chiamata e timestamp telefonico effettivo nelle note. Il timestamp della nota o dell'ingresso fase non prova l'orario della chiamata. I campi numero no risposta sono compilati nei cinque workflow; callback telefoniche devono spostare la fase corretta senza superare cinque tentativi.",
+   "L149-L164: verificare separatamente la riserva vocale AI, agente, numero, qualificazione, prenotazione e registrazione esiti; intervalli retry non specificati. La riserva non prova una chiamata automatica e le task No Risposta non la sostituiscono.",
+   "L231-L279, L391, L399, L549: creare calendario Appuntamento, nome operativo derivato dalla fonte priva di nome proprio; durata provvisoria 30 minuti non richiesta dalla fonte, da ratificare. Giacomo Foti assente: configurare utenti con mapping ratificato e orari, fuso, durata, modalità e luogo. Nessuna disponibilità è inventata. Collegare variabili appuntamento e link nei messaggi, definire prenotazione nuova/confirmed e cancellazione/no-show; non omettere wait appointment e reminder eseguibili.",
+   "L238-L251 e L388-L410: percentuali A/B non specificate, draft 50/50 provvisorio. Etichette letterali A e B conservate come richiesto; coorte recupero memorizzata anche nei tag tecnici Recupero Lead - A/B, così il test reminder non cambia il ramo di recupero. Verificare rientri e opportunità multiple per contatto prima dell'attivazione. Non applicare namespace di vecchie run ai nomi fonte.",
+   "L334: configurare evento di compilazione Azioni post Vendita per aggiungere le etichette tecniche Azioni post Vendita - Recensione, Azioni post Vendita - Referral, Azioni post Vendita - Upsell, ciascuna per la propria opzione; i tre workflow di ingresso sono eseguibili e i tag sono dichiarati in setup. contact_changed del catalogo filtra solo assignedTo, non questa modifica custom. Integrare tramite evento/webhook ratificato o operazione umana esplicita sul campo e tag, senza dichiarare il tag automaticamente derivato dal campo finché non verificato. Evitare rientri duplicati.",
+   "L357-L364: collegare link e provider recensioni; evento di recensione effettiva deve alimentare il webhook Recensione - ricevuta sul contatto corretto, con deduplica e autenticazione della fonte. Non utilizzare clic/apertura come prova di recensione. Il workflow aggiunge recensione e rimuove no recensione. Fine flusso senza recensione immediatamente dopo sollecito nel draft: termine successivo non specificato, da approvare.",
+   "L408: modulo Modulo di contatto creato in setup. Confermare alias da chiamare = Nuovo Lead da chiamare. Il workflow di riapertura è per recupero perso, non deve spostare qualunque contatto attivo o vinto.",
+   "L442-L468: compilare data di nascita; fuso e ora 09:00 provvisori per festività. Verificare arruolamento scheduler di tutti i contatti (non solo già iscritti), nuovi contatti e consensi. Black Friday data mobile calcolata annualmente e inizializzata alla creazione contatto; inizializzare contatti già presenti prima dell'attivazione. Nessuna promozione o prezzo richiesto.",
+   "L497-L504: completare form Referral (segnalatori) con tutti i sei gruppi di dati. Il contratto setup.forms governa solo campi standard; i sei custom_fields sono dichiarati ma non agganciati automaticamente al form. Agganciare in editor i campi segnalatore e segnalato, con nome/cognome identificati correttamente; il segnalatore e il lead non sono la stessa persona. Conservare il collegamento verificabile fra i due contatti.",
+   "L491-L494: invito e sollecito referral eseguibili; compilazione deve aggiungere Referral - modulo compilato al segnalatore e non al lead. Ringraziamento eseguibile sul tag. Per comunicazione quando il lead segnalato vince, configurare lookup del segnalatore e arruolamento nel workflow Referral (segnalatori) - opportunità vinta. Il catalogo find_contact/create_update_contact non documenta il cambio di destinatario dei messaggi al contatto correlato. Questo collegamento resta non automatizzato e richiede integrazione ratificata, non inviare al lead per errore.",
+   "L539/L543 e L556: date a mesi di calendario calcolate dall'ingresso effettivo in fase, non dal contratto salvo conferma. Verificare runtime custom_code, fuso e custom_date_reminder nello stesso giorno previsto; la data senza ora richiede scelta dell'orario e gestione giorno già trascorso. Non convertire silenziosamente mesi in 30 giorni.",
+   "L546-L549 e L559: interesse upsell non è qualsiasi risposta. Alimentare il tag interesse upsell solo da valutazione esplicita positiva o prenotazione pertinente. Rifiuto o richiesta di chiarimento non sono automaticamente interesse. Predisporre classificazione/verifica umana e relativo evento; non inventare operatori semantici.",
+   "L567: payment_received è assunzione provvisoria per acquisto completato, non qualunque pagamento. Collegare solo pagamento del prodotto Upsell pertinente nella fase Interessato, evitando acconti o altri acquisti; in alternativa ingresso manuale esplicito fino a ratifica evento.",
+   "L298: dopo creazione preventivo lo spostamento alla fase Offerta Inviata/In attesa resta manuale come richiesto. L132: dopo chiamata aggiornare la fase corrispondente all'esito. Nessuna task viene presentata come invio al contatto o recupero automatico.",
+   "Review finale L44-L577: bloccare approvazione se mancano calendario/reminder L241-L247, invii nelle catene L260-L264/L274-L278/L307-L312/L391-L405/L545-L559, instradamenti/referral/AI non verificati, o se nuove opportunità usano create_opportunity anziché internal_create_opportunity. Complete indica conclusione dell'authoring, non risoluzione delle configurazioni né autorizzazione apply/publish. Identità, company, membership e allowlist restano gate live del runner.",
+   "L231-L279, L330, L334, L549: il calendario Appuntamento è condiviso fra vendita e Upsell. Gli aggiornamenti della Pipeline di Vendita su prenotazione, cancellazione e no show, e i recuperi cancellato/no show, girano solo se il contatto non ha i tag Contratto Firmato (aggiunto dal workflow Contratto Firmato) e Azioni post Vendita - Upsell. Prima dell’attivazione applicare il tag Contratto Firmato ai clienti già vinti presenti nel CRM, altrimenti un loro appuntamento verrebbe trattato come vendita."
+  ],
+  "open_questions": [
+   "L25-L30/L146: quali utenti reali e regole di assegnazione per canale, territorio e commerciale? Ratificare Giacomo Foti o mapping nominativo senza cambiarne l'intento.",
+   "L128 e analoghi: quale alternativa mail/WhatsApp per ogni comunicazione? La fonte non impone due invii simultanei. Quali mittenti, template, consenso e provider WhatsApp?",
+   "L131: confermare In gestione VI come alias di In gestione Agent AI.",
+   "L173/L186/L199/L212/L297: 48 è privo di unità; draft propone 48 ore dall'ingresso nella fase, non fatto confermato.",
+   "L231-L247: calendario Appuntamento e durata provvisoria 30 minuti da approvare; status new per prenotazione e conferma, reminder 1 giorno/1 ora prima e controllo interno 30 minuti dopo l'orario di inizio. Confermare se dopo appuntamento significhi dopo fine, e status new oppure confirmed. L247 applicato a entrambe le coorti, non solo B, da ratificare.",
+   "L261-L264: draft cancellato usa 30 minuti, poi 48 ore, poi 3 giorni, poi 2 giorni, poi 2 giorni dall'ultimo invio. Ancore L261-L263 non esplicitate e 3 poi 2 non è ordinabile come scadenza comune; proposta intervalli successivi da ratificare. L264 e recall L265 sono ancorati esplicitamente all'ultimo invio e alla perdita.",
+   "L275-L278: draft no-show usa 30 minuti, poi 72 ore, poi 2 e 2 giorni successivi, poi 2 giorni dall'ultimo follow-up; le due ricorrenze di 2 giorni non specificano la stessa ancora. Ratificare intervalli successivi, non eliminarne un invio. Recall 21 giorni dalla perdita L279.",
+   "L282 contro L286: descrizione 2 giorni dopo appuntamento, azione 48 ore dall'ingresso in fase; draft segue azione L286. Confermare ancora operativa.",
+   "L305-L312: primo invio giorno 2 dall'ingresso; scadenze successive 2,3,5,7 giorni dal primo invio sono una proposta da ratificare (giorni ingresso 2,4,5,7,9; wait 2,2,1,2,2). Fonte non specifica l'ancora dei successivi se dopo; se sono intervalli successivi, modificare esplicitamente senza applicare una regola universale. Una risposta durante l'attesa del preventivo è registrata da customer_reply; verificare pertinenza del riscontro.",
+   "L357-L364: sollecito 7 giorni dal primo invio nel draft (giorno 8 dall'ingresso). Confermare ancora e termine finale senza recensione; fonte non dà una nuova attesa dopo il sollecito.",
+   "L391-L405: mesi dalla perdita e giorni dal primo invio sono assunzioni. A invia giorni 0,7,15,30,60 e tag a 120, con wait 7,8,15,30,60. B conserva entrambi i 7 giorni L400-L401, proponendo invii 0,7,14,15,30,60 e tag 120 (wait 7,7,1,15,30,60). Confermare se il secondo 7 è un intervallo, un duplicato o una scadenza comune; non cancellato in silenzio. Se ancore non ratificate, ingresso manuale al ciclo/data stabilita senza sopprimere la sequenza eseguibile.",
+   "L334: cosa significa compilare Azioni post Vendita, quali opzioni possono essere contemporanee e chi autorizza gli ingressi? L507-L577: quali prodotti e criteri di acquisto/interesse? Nessun prezzo, premio o garanzia è definito.",
+   "L489-L494: secondo invito un mese di calendario dal primo (dopo quattro settimane) nel draft; confermare alternativa un mese dall'ingresso. Come collegare automaticamente il segnalatore al lead e consegnare al segnalatore dopo vittoria? Sono richieste due comunicazioni distinte, entrambe conservate.",
+   "L543/L547/L548/L556: ingresso Upsell contro vendita iniziale da ratificare; 12 e 3 mesi di calendario dal rispettivo ingresso. L547 esplicitamente due settimane dall'ultima comunicazione, mantenuto. L548 proposto altri 14 giorni dall'ultimo follow-up, ancora non esplicitata da confermare.",
+   "L9/L115-L116: Giacomo Foti è consulente e referente commerciale esplicito; nessun tecnico destinatario separato viene indicato. Chi è il tecnico responsabile delle integrazioni/configurazioni? Non usare automaticamente Giacomo come destinatario tecnico.",
+   "L238/L388: quali percentuali A/B e come evitare collisioni fra etichette A/B condivise? L454/L461/L468: confermare fuso, orario e arruolamento di tutti i contatti con scheduler."
+  ],
+  "authoring_progress": {
+   "complete": true,
+   "phase": "authoring completato dopo confronto integrale con la fonte del packet; preflight offline e review indipendente demandati al runner",
+   "preserved_previous_workflows": true,
+   "coverage_review": "L24-L30 materiali e configurazioni; L44-L334 tutte le fasi di vendita, creazione opportunità nuova, assegnazione, tentativi, calendari, conferme, reminder A/B e recuperi cancellato/no-show; L337-L364 recensioni e relativo esito; L367-L410 recupero perso A/B con tutti gli invii e le attese; L442-L468 comunicazioni stagionali; L484-L504 inviti, ringraziamento e vittoria referral sul segnalatore; L507-L577 tutte le fasi Upsell. Capability non governate conservate nelle riserve singole; ancore ambigue, canali, persone, asset ed eventi da configurare citati in checklist e open_questions. Corretto il binding dei tag post vendita senza azzerare il lavoro precedente."
+  }
+ },
+ "manifest": {
+  "manifestId": "5216307e-05fb-4305-bb91-714c9416928c",
+  "client": "sunrise-energy",
+  "locationId": "LOC00000000000000011",
+  "run": "AI1",
+  "sourceSha256": "d7d691791940af8b58732a916b95424c6c5a9f59841d5cdce6d3ac87e5e199f7",
+  "specSha256": "387a81a0feb1368b4e8fe957997872fa0d5190748b60ba91b1bec1f804c44ec4",
+  "expectedWorkflowNames": [
+   "[AI1] Nuovo Lead da chiamare",
+   "[AI1] No Risposta 1",
+   "[AI1] No Risposta 2",
+   "[AI1] No risposta 3",
+   "[AI1] No Risposta 4",
+   "[AI1] No Risposta 5",
+   "[AI1] Appuntamento Prenotato",
+   "[AI1] Appuntamento Prenotato - vendita",
+   "[AI1] Follow up post Appuntamento",
+   "[AI1] Appuntamento Cancellato",
+   "[AI1] Appuntamento No show",
+   "[AI1] Creazione Offerta",
+   "[AI1] Offerta Rifiutata",
+   "[AI1] Offerta Inviata/In attesa",
+   "[AI1] Offerta Inviata/In attesa - riscontro",
+   "[AI1] Contratto Firmato",
+   "[AI1] Recensione",
+   "[AI1] Compleanno",
+   "[AI1] Natale",
+   "[AI1] Capodanno",
+   "[AI1] Black Friday",
+   "[AI1] Recupero Lead",
+   "[AI1] Recupero Lead - follow up",
+   "[AI1] Recupero Lead - modulo di contatto",
+   "[AI1] Black Friday - calendario annuale",
+   "[AI1] Referral (segnalatori)",
+   "[AI1] Referral (segnalatori) - secondo invito",
+   "[AI1] Referral (segnalatori) - ringraziamento",
+   "[AI1] Recupero Lead - uscita",
+   "[AI1] Upsell",
+   "[AI1] Upsell - follow up",
+   "[AI1] Non Interessato",
+   "[AI1] Non Interessato - follow up",
+   "[AI1] Interessato",
+   "[AI1] Acquisto effettuato",
+   "[AI1] Upsell - appuntamento",
+   "[AI1] Recupero Lead - vinto",
+   "[AI1] Azioni post Vendita - Recensione",
+   "[AI1] Azioni post Vendita - Referral",
+   "[AI1] Azioni post Vendita - Upsell",
+   "[AI1] Recensione - ricevuta",
+   "[AI1] Referral (segnalatori) - opportunità vinta",
+   "[AI1] Black Friday - inizializzazione"
+  ]
+ },
+ "applied": [
+  {
+   "name": "[AI1] Nuovo Lead da chiamare",
+   "id": "d2910502-d58c-42b6-8a38-d93d1221e60d",
+   "ok": false,
+   "error": "non presente nella lista finale del server: cancellato dal cleanup dopo un errore, o mai scritto"
+  },
+  {
+   "name": "[AI1] No Risposta 1",
+   "id": "9e8e5386-eaea-4979-8751-9a474c94f149",
+   "ok": true,
+   "nostro": true,
+   "impronta": "8694a584d198265b67fc2d9869c98ce9",
+   "version": 4
+  },
+  {
+   "name": "[AI1] No Risposta 2",
+   "id": "38619dac-b073-4055-bcaf-91f762288fe6",
+   "ok": true,
+   "nostro": true,
+   "impronta": "91c1fd662d9b8e5f6322dc3ac543ecf3",
+   "version": 4
+  },
+  {
+   "name": "[AI1] No risposta 3",
+   "id": "864679d0-cd9e-43ca-a98f-5ae619fa9404",
+   "ok": true,
+   "nostro": true,
+   "impronta": "5d28ca7b0374f7b5a44de0ac054736a9",
+   "version": 4
+  },
+  {
+   "name": "[AI1] No Risposta 4",
+   "id": "fd42fbb4-581e-4411-8dd6-3d24c210c84d",
+   "ok": true,
+   "nostro": true,
+   "impronta": "0faeb96bb3377aa83e792dc8e7940266",
+   "version": 4
+  },
+  {
+   "name": "[AI1] No Risposta 5",
+   "id": "a18b189c-5659-4f67-bf04-3b362e720223",
+   "ok": true,
+   "nostro": true,
+   "impronta": "e590cdf3e4d9d60ba99fac7d0f6110f6",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Appuntamento Prenotato",
+   "id": "a17804a0-a1cc-4603-9a18-bf10fed40401",
+   "ok": true,
+   "nostro": true,
+   "impronta": "f7c0dc4ec8745800ce2ef3ffdb95231c",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Appuntamento Prenotato - vendita",
+   "id": "be49e575-c5b4-4002-aa1e-c65654ab8fd0",
+   "ok": true,
+   "nostro": true,
+   "impronta": "188d09894e995a694f660621f25ede15",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Follow up post Appuntamento",
+   "id": "ee3d74c9-e6c2-4896-a72a-fb5d9811d685",
+   "ok": true,
+   "nostro": true,
+   "impronta": "14d7f3a5077de75648f79b72c107b2cb",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Appuntamento Cancellato",
+   "id": "83dae808-61ea-43be-a9c2-62a9cb3fd6ca",
+   "ok": true,
+   "nostro": true,
+   "impronta": "cd470bca2e38a444a8a37920779f8c68",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Appuntamento No show",
+   "id": "499922cf-e845-448e-a5e3-fd7f41b41251",
+   "ok": true,
+   "nostro": true,
+   "impronta": "ee99de75f0c9714061bee7adc74a2271",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Creazione Offerta",
+   "id": "e6b02edd-6d70-4911-9158-c3808d0461d8",
+   "ok": true,
+   "nostro": true,
+   "impronta": "19c6315e5eda31b6da001d0e81cf049f",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Offerta Rifiutata",
+   "id": "361874cb-1dcb-40fa-952e-426fb3f6d963",
+   "ok": false,
+   "error": "non presente nella lista finale del server: cancellato dal cleanup dopo un errore, o mai scritto"
+  },
+  {
+   "name": "[AI1] Offerta Inviata/In attesa",
+   "id": "a9e7f7e9-b39b-4563-bb7e-77bc07bb4701",
+   "ok": true,
+   "nostro": true,
+   "impronta": "beb3ac33c972ccd2cb746536252b4bef",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Offerta Inviata/In attesa - riscontro",
+   "id": "64dc1c3c-e8dd-42e6-ab35-6697608c8c4e",
+   "ok": true,
+   "nostro": true,
+   "impronta": "47c67d57128d059769f70a0bda957f2b",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Contratto Firmato",
+   "id": "e7e87be5-fa54-424e-b3c5-846371185c2a",
+   "ok": false,
+   "error": "non presente nella lista finale del server: cancellato dal cleanup dopo un errore, o mai scritto"
+  },
+  {
+   "name": "[AI1] Recensione",
+   "id": "5da9e9da-3a99-4373-b76a-8bafa7cfc968",
+   "ok": true,
+   "nostro": true,
+   "impronta": "4310d079208e3418939c589ced6017c8",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Compleanno",
+   "id": "e0d810d8-9e88-4ec2-9907-ff40403e7a3f",
+   "ok": true,
+   "nostro": true,
+   "impronta": "be957cc72012ce5929c8fb3ebd5a8958",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Natale",
+   "id": "fed60048-ff78-4ae3-ae10-ac0211c8dc1c",
+   "ok": true,
+   "nostro": true,
+   "impronta": "4d5b3022e3cf3b11423e11748f6b44bb",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Capodanno",
+   "id": "e9901024-bd3f-41f0-a84b-a56098de2f13",
+   "ok": true,
+   "nostro": true,
+   "impronta": "ad56cf9aeae0b8176ea6f5db2841766a",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Black Friday",
+   "id": "2fd9ce1c-41a4-4376-94ec-37413e16cd49",
+   "ok": true,
+   "nostro": true,
+   "impronta": "7aa6abf937ef234f5045b1b40f28806a",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Recupero Lead",
+   "id": "7d284fdc-6a4a-492c-b817-56dcc71d90d0",
+   "ok": true,
+   "nostro": true,
+   "impronta": "12507bebcaeaedbe8575e6b6ac116bc0",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Recupero Lead - follow up",
+   "id": "e88db9bc-c62f-4264-8263-4b8343bbe13c",
+   "ok": true,
+   "nostro": true,
+   "impronta": "e49781f4cfa19187c03a3fa342e3a57b",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Recupero Lead - modulo di contatto",
+   "id": "da14088f-dd80-40bd-aacc-4ff23977e0be",
+   "ok": true,
+   "nostro": true,
+   "impronta": "5475895a4bff5f3c57c51ce6b6d8f6ab",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Black Friday - calendario annuale",
+   "id": "d9e96cf1-ec30-42d5-a4a0-52c4de62b456",
+   "ok": true,
+   "nostro": true,
+   "impronta": "81bafa2628c09ead7bcf80b5573d73c5",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Referral (segnalatori)",
+   "id": "1546e503-459e-4068-98a2-62df14038e59",
+   "ok": true,
+   "nostro": true,
+   "impronta": "3ee11383ab26c7934ebbdddb8eb0e9f9",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Referral (segnalatori) - secondo invito",
+   "id": "38061a63-22f7-4461-bbd4-10768ce1c605",
+   "ok": true,
+   "nostro": true,
+   "impronta": "efb1ec562af7159060f88a3cfa4235f5",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Referral (segnalatori) - ringraziamento",
+   "id": "ac8d9706-1fe7-4dc2-8199-cb2b8e68396b",
+   "ok": true,
+   "nostro": true,
+   "impronta": "90cf44a84f2423a14c1deafee5f6d43c",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Recupero Lead - uscita",
+   "id": "9f4bb3c2-3141-43d1-b7a4-6ae3aa5c07de",
+   "ok": true,
+   "nostro": true,
+   "impronta": "710bec05cda8fe5ec6acdf4825c240aa",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Upsell",
+   "id": "46d519f4-740d-47b6-bd50-f8e58d3e72dd",
+   "ok": true,
+   "nostro": true,
+   "impronta": "abe57e3b2db820e7bdafc9960d6b09df",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Upsell - follow up",
+   "id": "5b8f61b7-2242-4970-b41f-096dee5574d6",
+   "ok": true,
+   "nostro": true,
+   "impronta": "3d3664b40912939e7d78f32d7fa80cb8",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Non Interessato",
+   "id": "b1318eff-157f-496b-be1f-bc427e2b360c",
+   "ok": true,
+   "nostro": true,
+   "impronta": "b07fbe7e46ee4e95157bc0ec171eee8c",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Non Interessato - follow up",
+   "id": "6eb312b1-8d71-4e30-8cd7-5a5dea2af7bc",
+   "ok": true,
+   "nostro": true,
+   "impronta": "b8ba07ee69f23a9c2f3cb795fecc30e2",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Interessato",
+   "id": "7a64abe9-aad2-49dd-be35-e60df8c26e85",
+   "ok": true,
+   "nostro": true,
+   "impronta": "267f052ce4eb5309e6ef7265b1caab46",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Acquisto effettuato",
+   "id": "c88ea3da-ae27-46f9-9623-4e167bc75ff5",
+   "ok": true,
+   "nostro": true,
+   "impronta": "dcc796abbc347a3bb0c27cbd32ab3b20",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Upsell - appuntamento",
+   "id": "9269f1aa-b9d8-4b15-be43-be10dcd1fbe9",
+   "ok": true,
+   "nostro": true,
+   "impronta": "8563776fb16be7c65b8c71890e7ae17f",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Recupero Lead - vinto",
+   "id": "bf71d090-c669-4239-8f02-082486fe9b34",
+   "ok": true,
+   "nostro": true,
+   "impronta": "d1d5776ec6029587d32e0ad7023528ee",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Azioni post Vendita - Recensione",
+   "id": "61730a5a-6b1d-4b2a-93a9-930c6c62a696",
+   "ok": true,
+   "nostro": true,
+   "impronta": "2b0ed2d8971785d7fee1c4e0b7b07832",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Azioni post Vendita - Referral",
+   "id": "43c3fd9d-89c2-4f97-b4ba-c355a4cfae11",
+   "ok": true,
+   "nostro": true,
+   "impronta": "7e3a23f2c79d61dc2b01c4d11ee9fb03",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Azioni post Vendita - Upsell",
+   "id": "6c9ae9f7-53bd-470c-a921-95760fdb469e",
+   "ok": true,
+   "nostro": true,
+   "impronta": "058219864e86e23a4dfcccfd1d20cc3f",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Recensione - ricevuta",
+   "id": "bd81d47c-b132-479e-bb12-49dcd9b52422",
+   "ok": true,
+   "nostro": true,
+   "impronta": "2a68ebece7be06e63c989eb213561a95",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Referral (segnalatori) - opportunità vinta",
+   "id": "3d591482-d31c-4504-887c-065ed39d5e35",
+   "ok": true,
+   "nostro": true,
+   "impronta": "211c086b6d361b935ff0faef4a48eb00",
+   "version": 4
+  },
+  {
+   "name": "[AI1] Black Friday - inizializzazione",
+   "id": "1026c5cb-d65b-4b2c-9d95-00cece48cec5",
+   "ok": true,
+   "nostro": true,
+   "impronta": "8ddf9cfc7b7f20aa708470d9a5ee86ae",
+   "version": 4
+  }
+ ],
+ "live": [
+  {
+   "id": "c88ea3da-ae27-46f9-9623-4e167bc75ff5",
+   "name": "[AI1] Acquisto effettuato",
+   "status": "draft"
+  },
+  {
+   "id": "83dae808-61ea-43be-a9c2-62a9cb3fd6ca",
+   "name": "[AI1] Appuntamento Cancellato",
+   "status": "draft"
+  },
+  {
+   "id": "499922cf-e845-448e-a5e3-fd7f41b41251",
+   "name": "[AI1] Appuntamento No show",
+   "status": "draft"
+  },
+  {
+   "id": "a17804a0-a1cc-4603-9a18-bf10fed40401",
+   "name": "[AI1] Appuntamento Prenotato",
+   "status": "draft"
+  },
+  {
+   "id": "be49e575-c5b4-4002-aa1e-c65654ab8fd0",
+   "name": "[AI1] Appuntamento Prenotato - vendita",
+   "status": "draft"
+  },
+  {
+   "id": "61730a5a-6b1d-4b2a-93a9-930c6c62a696",
+   "name": "[AI1] Azioni post Vendita - Recensione",
+   "status": "draft"
+  },
+  {
+   "id": "43c3fd9d-89c2-4f97-b4ba-c355a4cfae11",
+   "name": "[AI1] Azioni post Vendita - Referral",
+   "status": "draft"
+  },
+  {
+   "id": "6c9ae9f7-53bd-470c-a921-95760fdb469e",
+   "name": "[AI1] Azioni post Vendita - Upsell",
+   "status": "draft"
+  },
+  {
+   "id": "2fd9ce1c-41a4-4376-94ec-37413e16cd49",
+   "name": "[AI1] Black Friday",
+   "status": "draft"
+  },
+  {
+   "id": "d9e96cf1-ec30-42d5-a4a0-52c4de62b456",
+   "name": "[AI1] Black Friday - calendario annuale",
+   "status": "draft"
+  },
+  {
+   "id": "1026c5cb-d65b-4b2c-9d95-00cece48cec5",
+   "name": "[AI1] Black Friday - inizializzazione",
+   "status": "draft"
+  },
+  {
+   "id": "e9901024-bd3f-41f0-a84b-a56098de2f13",
+   "name": "[AI1] Capodanno",
+   "status": "draft"
+  },
+  {
+   "id": "e0d810d8-9e88-4ec2-9907-ff40403e7a3f",
+   "name": "[AI1] Compleanno",
+   "status": "draft"
+  },
+  {
+   "id": "e6b02edd-6d70-4911-9158-c3808d0461d8",
+   "name": "[AI1] Creazione Offerta",
+   "status": "draft"
+  },
+  {
+   "id": "ee3d74c9-e6c2-4896-a72a-fb5d9811d685",
+   "name": "[AI1] Follow up post Appuntamento",
+   "status": "draft"
+  },
+  {
+   "id": "7a64abe9-aad2-49dd-be35-e60df8c26e85",
+   "name": "[AI1] Interessato",
+   "status": "draft"
+  },
+  {
+   "id": "fed60048-ff78-4ae3-ae10-ac0211c8dc1c",
+   "name": "[AI1] Natale",
+   "status": "draft"
+  },
+  {
+   "id": "9e8e5386-eaea-4979-8751-9a474c94f149",
+   "name": "[AI1] No Risposta 1",
+   "status": "draft"
+  },
+  {
+   "id": "38619dac-b073-4055-bcaf-91f762288fe6",
+   "name": "[AI1] No Risposta 2",
+   "status": "draft"
+  },
+  {
+   "id": "fd42fbb4-581e-4411-8dd6-3d24c210c84d",
+   "name": "[AI1] No Risposta 4",
+   "status": "draft"
+  },
+  {
+   "id": "a18b189c-5659-4f67-bf04-3b362e720223",
+   "name": "[AI1] No Risposta 5",
+   "status": "draft"
+  },
+  {
+   "id": "864679d0-cd9e-43ca-a98f-5ae619fa9404",
+   "name": "[AI1] No risposta 3",
+   "status": "draft"
+  },
+  {
+   "id": "b1318eff-157f-496b-be1f-bc427e2b360c",
+   "name": "[AI1] Non Interessato",
+   "status": "draft"
+  },
+  {
+   "id": "6eb312b1-8d71-4e30-8cd7-5a5dea2af7bc",
+   "name": "[AI1] Non Interessato - follow up",
+   "status": "draft"
+  },
+  {
+   "id": "a9e7f7e9-b39b-4563-bb7e-77bc07bb4701",
+   "name": "[AI1] Offerta Inviata/In attesa",
+   "status": "draft"
+  },
+  {
+   "id": "64dc1c3c-e8dd-42e6-ab35-6697608c8c4e",
+   "name": "[AI1] Offerta Inviata/In attesa - riscontro",
+   "status": "draft"
+  },
+  {
+   "id": "5da9e9da-3a99-4373-b76a-8bafa7cfc968",
+   "name": "[AI1] Recensione",
+   "status": "draft"
+  },
+  {
+   "id": "bd81d47c-b132-479e-bb12-49dcd9b52422",
+   "name": "[AI1] Recensione - ricevuta",
+   "status": "draft"
+  },
+  {
+   "id": "7d284fdc-6a4a-492c-b817-56dcc71d90d0",
+   "name": "[AI1] Recupero Lead",
+   "status": "draft"
+  },
+  {
+   "id": "e88db9bc-c62f-4264-8263-4b8343bbe13c",
+   "name": "[AI1] Recupero Lead - follow up",
+   "status": "draft"
+  },
+  {
+   "id": "da14088f-dd80-40bd-aacc-4ff23977e0be",
+   "name": "[AI1] Recupero Lead - modulo di contatto",
+   "status": "draft"
+  },
+  {
+   "id": "9f4bb3c2-3141-43d1-b7a4-6ae3aa5c07de",
+   "name": "[AI1] Recupero Lead - uscita",
+   "status": "draft"
+  },
+  {
+   "id": "bf71d090-c669-4239-8f02-082486fe9b34",
+   "name": "[AI1] Recupero Lead - vinto",
+   "status": "draft"
+  },
+  {
+   "id": "1546e503-459e-4068-98a2-62df14038e59",
+   "name": "[AI1] Referral (segnalatori)",
+   "status": "draft"
+  },
+  {
+   "id": "3d591482-d31c-4504-887c-065ed39d5e35",
+   "name": "[AI1] Referral (segnalatori) - opportunità vinta",
+   "status": "draft"
+  },
+  {
+   "id": "ac8d9706-1fe7-4dc2-8199-cb2b8e68396b",
+   "name": "[AI1] Referral (segnalatori) - ringraziamento",
+   "status": "draft"
+  },
+  {
+   "id": "38061a63-22f7-4461-bbd4-10768ce1c605",
+   "name": "[AI1] Referral (segnalatori) - secondo invito",
+   "status": "draft"
+  },
+  {
+   "id": "46d519f4-740d-47b6-bd50-f8e58d3e72dd",
+   "name": "[AI1] Upsell",
+   "status": "draft"
+  },
+  {
+   "id": "9269f1aa-b9d8-4b15-be43-be10dcd1fbe9",
+   "name": "[AI1] Upsell - appuntamento",
+   "status": "draft"
+  },
+  {
+   "id": "5b8f61b7-2242-4970-b41f-096dee5574d6",
+   "name": "[AI1] Upsell - follow up",
+   "status": "draft"
+  }
+ ],
+ "liveSnapshots": {
+  "9e8e5386-eaea-4979-8751-9a474c94f149": {
+   "impronta": "8694a584d198265b67fc2d9869c98ce9",
+   "version": 4
+  },
+  "38619dac-b073-4055-bcaf-91f762288fe6": {
+   "impronta": "91c1fd662d9b8e5f6322dc3ac543ecf3",
+   "version": 4
+  },
+  "864679d0-cd9e-43ca-a98f-5ae619fa9404": {
+   "impronta": "5d28ca7b0374f7b5a44de0ac054736a9",
+   "version": 4
+  },
+  "fd42fbb4-581e-4411-8dd6-3d24c210c84d": {
+   "impronta": "0faeb96bb3377aa83e792dc8e7940266",
+   "version": 4
+  },
+  "a18b189c-5659-4f67-bf04-3b362e720223": {
+   "impronta": "e590cdf3e4d9d60ba99fac7d0f6110f6",
+   "version": 4
+  },
+  "a17804a0-a1cc-4603-9a18-bf10fed40401": {
+   "impronta": "f7c0dc4ec8745800ce2ef3ffdb95231c",
+   "version": 4
+  },
+  "be49e575-c5b4-4002-aa1e-c65654ab8fd0": {
+   "impronta": "188d09894e995a694f660621f25ede15",
+   "version": 4
+  },
+  "ee3d74c9-e6c2-4896-a72a-fb5d9811d685": {
+   "impronta": "14d7f3a5077de75648f79b72c107b2cb",
+   "version": 4
+  },
+  "83dae808-61ea-43be-a9c2-62a9cb3fd6ca": {
+   "impronta": "cd470bca2e38a444a8a37920779f8c68",
+   "version": 4
+  },
+  "499922cf-e845-448e-a5e3-fd7f41b41251": {
+   "impronta": "ee99de75f0c9714061bee7adc74a2271",
+   "version": 4
+  },
+  "e6b02edd-6d70-4911-9158-c3808d0461d8": {
+   "impronta": "19c6315e5eda31b6da001d0e81cf049f",
+   "version": 4
+  },
+  "a9e7f7e9-b39b-4563-bb7e-77bc07bb4701": {
+   "impronta": "beb3ac33c972ccd2cb746536252b4bef",
+   "version": 4
+  },
+  "64dc1c3c-e8dd-42e6-ab35-6697608c8c4e": {
+   "impronta": "47c67d57128d059769f70a0bda957f2b",
+   "version": 4
+  },
+  "5da9e9da-3a99-4373-b76a-8bafa7cfc968": {
+   "impronta": "4310d079208e3418939c589ced6017c8",
+   "version": 4
+  },
+  "e0d810d8-9e88-4ec2-9907-ff40403e7a3f": {
+   "impronta": "be957cc72012ce5929c8fb3ebd5a8958",
+   "version": 4
+  },
+  "fed60048-ff78-4ae3-ae10-ac0211c8dc1c": {
+   "impronta": "4d5b3022e3cf3b11423e11748f6b44bb",
+   "version": 4
+  },
+  "e9901024-bd3f-41f0-a84b-a56098de2f13": {
+   "impronta": "ad56cf9aeae0b8176ea6f5db2841766a",
+   "version": 4
+  },
+  "2fd9ce1c-41a4-4376-94ec-37413e16cd49": {
+   "impronta": "7aa6abf937ef234f5045b1b40f28806a",
+   "version": 4
+  },
+  "7d284fdc-6a4a-492c-b817-56dcc71d90d0": {
+   "impronta": "12507bebcaeaedbe8575e6b6ac116bc0",
+   "version": 4
+  },
+  "e88db9bc-c62f-4264-8263-4b8343bbe13c": {
+   "impronta": "e49781f4cfa19187c03a3fa342e3a57b",
+   "version": 4
+  },
+  "da14088f-dd80-40bd-aacc-4ff23977e0be": {
+   "impronta": "5475895a4bff5f3c57c51ce6b6d8f6ab",
+   "version": 4
+  },
+  "d9e96cf1-ec30-42d5-a4a0-52c4de62b456": {
+   "impronta": "81bafa2628c09ead7bcf80b5573d73c5",
+   "version": 4
+  },
+  "1546e503-459e-4068-98a2-62df14038e59": {
+   "impronta": "3ee11383ab26c7934ebbdddb8eb0e9f9",
+   "version": 4
+  },
+  "38061a63-22f7-4461-bbd4-10768ce1c605": {
+   "impronta": "efb1ec562af7159060f88a3cfa4235f5",
+   "version": 4
+  },
+  "ac8d9706-1fe7-4dc2-8199-cb2b8e68396b": {
+   "impronta": "90cf44a84f2423a14c1deafee5f6d43c",
+   "version": 4
+  },
+  "9f4bb3c2-3141-43d1-b7a4-6ae3aa5c07de": {
+   "impronta": "710bec05cda8fe5ec6acdf4825c240aa",
+   "version": 4
+  },
+  "46d519f4-740d-47b6-bd50-f8e58d3e72dd": {
+   "impronta": "abe57e3b2db820e7bdafc9960d6b09df",
+   "version": 4
+  },
+  "5b8f61b7-2242-4970-b41f-096dee5574d6": {
+   "impronta": "3d3664b40912939e7d78f32d7fa80cb8",
+   "version": 4
+  },
+  "b1318eff-157f-496b-be1f-bc427e2b360c": {
+   "impronta": "b07fbe7e46ee4e95157bc0ec171eee8c",
+   "version": 4
+  },
+  "6eb312b1-8d71-4e30-8cd7-5a5dea2af7bc": {
+   "impronta": "b8ba07ee69f23a9c2f3cb795fecc30e2",
+   "version": 4
+  },
+  "7a64abe9-aad2-49dd-be35-e60df8c26e85": {
+   "impronta": "267f052ce4eb5309e6ef7265b1caab46",
+   "version": 4
+  },
+  "c88ea3da-ae27-46f9-9623-4e167bc75ff5": {
+   "impronta": "dcc796abbc347a3bb0c27cbd32ab3b20",
+   "version": 4
+  },
+  "9269f1aa-b9d8-4b15-be43-be10dcd1fbe9": {
+   "impronta": "8563776fb16be7c65b8c71890e7ae17f",
+   "version": 4
+  },
+  "bf71d090-c669-4239-8f02-082486fe9b34": {
+   "impronta": "d1d5776ec6029587d32e0ad7023528ee",
+   "version": 4
+  },
+  "61730a5a-6b1d-4b2a-93a9-930c6c62a696": {
+   "impronta": "2b0ed2d8971785d7fee1c4e0b7b07832",
+   "version": 4
+  },
+  "43c3fd9d-89c2-4f97-b4ba-c355a4cfae11": {
+   "impronta": "7e3a23f2c79d61dc2b01c4d11ee9fb03",
+   "version": 4
+  },
+  "6c9ae9f7-53bd-470c-a921-95760fdb469e": {
+   "impronta": "058219864e86e23a4dfcccfd1d20cc3f",
+   "version": 4
+  },
+  "bd81d47c-b132-479e-bb12-49dcd9b52422": {
+   "impronta": "2a68ebece7be06e63c989eb213561a95",
+   "version": 4
+  },
+  "3d591482-d31c-4504-887c-065ed39d5e35": {
+   "impronta": "211c086b6d361b935ff0faef4a48eb00",
+   "version": 4
+  },
+  "1026c5cb-d65b-4b2c-9d95-00cece48cec5": {
+   "impronta": "8ddf9cfc7b7f20aa708470d9a5ee86ae",
+   "version": 4
+  }
+ },
+ "budget": {
+  "7464d6bd6201492adb4eb1765cf12414d0d11af51b2a18321a7f2755c1a26390": {
+   "attempts": 1,
+   "lastAttemptAt": "2026-10-04T10:44:48.787Z",
+   "nextEligibleAt": "2026-10-04T10:49:48.787Z"
+  },
+  "c03bca0481eaa615d65c48305f6b1bc3773a547c3477a6c3a76ef875c02db140": {
+   "attempts": 1,
+   "lastAttemptAt": "2026-10-04T10:44:48.787Z",
+   "nextEligibleAt": "2026-10-04T10:49:48.787Z"
+  },
+  "712271b3d40897cbb0947d901b870ba810aa1f84cdb5354a4a00bbeb597f3143": {
+   "attempts": 1,
+   "lastAttemptAt": "2026-10-04T10:44:48.787Z",
+   "nextEligibleAt": "2026-10-04T10:49:48.787Z"
+  }
+ },
+ "dependencyIds": {
+  "[AI1] Nuovo Lead da chiamare": {},
+  "[AI1] No Risposta 1": {},
+  "[AI1] No Risposta 2": {},
+  "[AI1] No risposta 3": {},
+  "[AI1] No Risposta 4": {},
+  "[AI1] No Risposta 5": {},
+  "[AI1] Appuntamento Prenotato": {},
+  "[AI1] Appuntamento Prenotato - vendita": {},
+  "[AI1] Follow up post Appuntamento": {},
+  "[AI1] Appuntamento Cancellato": {},
+  "[AI1] Appuntamento No show": {},
+  "[AI1] Creazione Offerta": {},
+  "[AI1] Offerta Rifiutata": {},
+  "[AI1] Offerta Inviata/In attesa": {},
+  "[AI1] Offerta Inviata/In attesa - riscontro": {},
+  "[AI1] Contratto Firmato": {},
+  "[AI1] Recensione": {},
+  "[AI1] Compleanno": {},
+  "[AI1] Natale": {},
+  "[AI1] Capodanno": {},
+  "[AI1] Black Friday": {},
+  "[AI1] Recupero Lead": {},
+  "[AI1] Recupero Lead - follow up": {},
+  "[AI1] Recupero Lead - modulo di contatto": {},
+  "[AI1] Black Friday - calendario annuale": {},
+  "[AI1] Referral (segnalatori)": {},
+  "[AI1] Referral (segnalatori) - secondo invito": {},
+  "[AI1] Referral (segnalatori) - ringraziamento": {},
+  "[AI1] Recupero Lead - uscita": {},
+  "[AI1] Upsell": {},
+  "[AI1] Upsell - follow up": {},
+  "[AI1] Non Interessato": {},
+  "[AI1] Non Interessato - follow up": {},
+  "[AI1] Interessato": {},
+  "[AI1] Acquisto effettuato": {},
+  "[AI1] Upsell - appuntamento": {},
+  "[AI1] Recupero Lead - vinto": {},
+  "[AI1] Azioni post Vendita - Recensione": {
+   "[AI1] Recensione": [
+    {
+     "id": "5da9e9da-3a99-4373-b76a-8bafa7cfc968",
+     "status": "draft"
+    }
+   ]
+  },
+  "[AI1] Azioni post Vendita - Referral": {
+   "[AI1] Referral (segnalatori)": [
+    {
+     "id": "1546e503-459e-4068-98a2-62df14038e59",
+     "status": "draft"
+    }
+   ]
+  },
+  "[AI1] Azioni post Vendita - Upsell": {},
+  "[AI1] Recensione - ricevuta": {},
+  "[AI1] Referral (segnalatori) - opportunità vinta": {},
+  "[AI1] Black Friday - inizializzazione": {}
+ },
+ "desiredHashes": {
+  "[AI1] Nuovo Lead da chiamare": "2673181a438b214ac56a21abaaf12597a32c4a4ea0c3253a058ac2ccf11e91fe",
+  "[AI1] No Risposta 1": "46dce67f4f7fcf7350a9ff7a9adb239d46e019e4219110586674b48d31f56870",
+  "[AI1] No Risposta 2": "56802b2627eccc4985a9658c6c56f2575085c9a7c3852214746dfb6f4c23b906",
+  "[AI1] No risposta 3": "9cc949eab8a593fcbde243ab0efbf09e3b37e4ddd16b741334fda2ab9b62a9ae",
+  "[AI1] No Risposta 4": "fe4cdf69dd7b7087239fb82dcadd47ffc11988668d8b2d3cd42b84c86ae8b3d5",
+  "[AI1] No Risposta 5": "79bf139b02b5ab617b7509dbc8f7f09d478eaa97be7d78736efbbbc6a01f05fb",
+  "[AI1] Appuntamento Prenotato": "b9f79f6a652bae0e5b530c7c0a5f9e06201c4823588d1f83d6915f089ebb52b2",
+  "[AI1] Appuntamento Prenotato - vendita": "f96ddb89de035644e68cd5fce6141527687fe37893f406ae4e1fa8dceee78507",
+  "[AI1] Follow up post Appuntamento": "256abbea4e932230b29daa786f4161b11d3bec3bd700224d74fea1ea85d11e53",
+  "[AI1] Appuntamento Cancellato": "e9440247f1c68eb97385680ec58f31034cc9c0455b8b42df691b79cc647a2b68",
+  "[AI1] Appuntamento No show": "aa32eff512158e5b7a5b507ab53820a3e111418c9554491379e0892f9acbef10",
+  "[AI1] Creazione Offerta": "f6369de87507366735350ed88d265cd8490f9980d19bbe20388ead104c28f6ca",
+  "[AI1] Offerta Rifiutata": "babde282c58828099c4ebab142192b5284c3a0b320d1c0b4b503cb12e7d555dc",
+  "[AI1] Offerta Inviata/In attesa": "eb22b7a441af50b5d66ceba7a3a6d97e518b88cdf6842bd0a125d4408f8f0256",
+  "[AI1] Offerta Inviata/In attesa - riscontro": "7988b207e63daf042f70bcb33ce8f59939c21fd94535278eab3b75f6df21c699",
+  "[AI1] Contratto Firmato": "94f0e25e8cf930855d42fe4b67466e7bdb10e90923be4c9cf6ea68ff5fb97711",
+  "[AI1] Recensione": "04eb8767d7ad1f9793f20ec6e6aa6cc436eb83261177a7d6d3f1c1058db74931",
+  "[AI1] Compleanno": "560290459b8bb58d8ea96869187d446b91f50dc274feb872a325a4afa4ce9e6a",
+  "[AI1] Natale": "9db55237c096b15dcde1c2c114a158df2c4110acdc7f87ce78de1e8fc0edf736",
+  "[AI1] Capodanno": "8d665aa82f4aebef9d946852388b6dc3a8c2c1479135b27e809bde9177a5a283",
+  "[AI1] Black Friday": "335e708eb88f6e29b130fde4ee13af9f7a133f4596602ec2362b42f6f57fac18",
+  "[AI1] Recupero Lead": "1d260fc18a002944d9b693529fa27895a2dc3531119bdbd92f734801413c9b12",
+  "[AI1] Recupero Lead - follow up": "f96d43481d95b80d39b074772ef55971e64ae2a8dac669fa698b10b15e9c78d2",
+  "[AI1] Recupero Lead - modulo di contatto": "e17c3579a76bccdd9e00deed7d86469eda890384a4861fca7d9631f7e4031050",
+  "[AI1] Black Friday - calendario annuale": "98573f331076aeda678e2479c223cfdc89b66b2a953fd15bbfd0c8ec2779f96e",
+  "[AI1] Referral (segnalatori)": "611b0699cd31546cc43e2243d0dec75cd8e6cc8c6c6a035430dac06f3d64fb8f",
+  "[AI1] Referral (segnalatori) - secondo invito": "ac270db00560c39806420e2d7641f685645d66d1a35cf145e4754591b503c825",
+  "[AI1] Referral (segnalatori) - ringraziamento": "e29bdafe9b7b340aa6d16bb4948e2fe70556bbae04609ef95b1bba1b68457379",
+  "[AI1] Recupero Lead - uscita": "33888147dae92669d5f3581e86bdbc7845b37a15f7cccb614f822236144b6328",
+  "[AI1] Upsell": "039c6145736c8fb81f1f9ea8a384d87c45a50fccbba32e550a2de2e5d410f18e",
+  "[AI1] Upsell - follow up": "b7d0ae1989135eecc86c741e0e094bfbefbe6660512f3f6e50dc03d1409b62da",
+  "[AI1] Non Interessato": "bc1dd50cececfa5a9898091d72aa5e6f84275cb0d9b391358547beb57dca366d",
+  "[AI1] Non Interessato - follow up": "ce3e872e55ed94263ccc0c75a7133b029a4110e905e9346ce63e8116c9bc2b6d",
+  "[AI1] Interessato": "e5b1448c1ae0f51f4d31e7383beb5e1a542850a6f1fc555204e391512b2ec3c2",
+  "[AI1] Acquisto effettuato": "a13a272178cfc4fbb11c3d0acb9414f23a580dc828a46fe6c85cc0213c88c88c",
+  "[AI1] Upsell - appuntamento": "0f43a26e1c0a0dedc78bf38c2fad32f39955437497c64eb4754652688d012c6a",
+  "[AI1] Recupero Lead - vinto": "cef3322cf5c9049b94208e2dfb488f5393110640c24edc6b76891de104b61ef6",
+  "[AI1] Azioni post Vendita - Recensione": "816f5a0fda85527f9f5f2443133f79cea5ef8b53818b8eb2069d8410a26191f7",
+  "[AI1] Azioni post Vendita - Referral": "7a3c47ece3c2a86b94477988a7fdfd2d8c089c2d7f16665fbed4cc9cd9ac1110",
+  "[AI1] Azioni post Vendita - Upsell": "b1806facaf983f8f8000f5457bc894289be0551aa2b0e32446a4856761117d8a",
+  "[AI1] Recensione - ricevuta": "1acebfad1eaff69758829591f1377e45a4435bfc859ae25eccc5e30b472667c6",
+  "[AI1] Referral (segnalatori) - opportunità vinta": "c3edadc35cc85385a5c7ea268ea9a238975d396c86d708c1af0ef5e1764735b8",
+  "[AI1] Black Friday - inizializzazione": "f416ffa0dc795f9e8ce6d1f3a5c0250fc90c218ade53f3b92235ea0550113a50"
+ },
+ "recorded": {
+  "policyVersion": "workflow-recovery-v1:workflow-ledger-v2-reservation-draft:router-cnf-v1:ui-node-coverage-v1:workflow-refs-v1",
+  "action": "apply_selected",
+  "decisions": [
+   {
+    "name": "[AI1] Nuovo Lead da chiamare",
+    "action": "apply_selected",
+    "key": "7464d6bd6201492adb4eb1765cf12414d0d11af51b2a18321a7f2755c1a26390",
+    "due": true
+   },
+   {
+    "name": "[AI1] No Risposta 1",
+    "action": "verify_selected",
+    "key": "e8413557702268782e75afd3591e237fe6875b50fb3911c8159fd9f28829ba36",
+    "due": true
+   },
+   {
+    "name": "[AI1] No Risposta 2",
+    "action": "verify_selected",
+    "key": "78c9904a3b9e222007832844666428c5389aed5825d903ce6801bac49e3a22c5",
+    "due": true
+   },
+   {
+    "name": "[AI1] No risposta 3",
+    "action": "verify_selected",
+    "key": "46c12d96cdc21defd17b87215003c6c1bb282a086631679ed632ea5fe9701157",
+    "due": true
+   },
+   {
+    "name": "[AI1] No Risposta 4",
+    "action": "verify_selected",
+    "key": "fd1eb9056ab7fef89ce63bbcee53432d28dc637818f6bb298dd22c0b382b5efe",
+    "due": true
+   },
+   {
+    "name": "[AI1] No Risposta 5",
+    "action": "verify_selected",
+    "key": "685406a4067507477b76a0b91e841086570c964d47458e642b8061ae4dca67ee",
+    "due": true
+   },
+   {
+    "name": "[AI1] Appuntamento Prenotato",
+    "action": "verify_selected",
+    "key": "21a044d925641c36c9087009ea4a51149721bb982cbaf418473ef8c395455f5f",
+    "due": true
+   },
+   {
+    "name": "[AI1] Appuntamento Prenotato - vendita",
+    "action": "verify_selected",
+    "key": "682a7de56a2e557862426ee4cb3560ef712d35fc1c46b2a919173573a1dbc95d",
+    "due": true
+   },
+   {
+    "name": "[AI1] Follow up post Appuntamento",
+    "action": "verify_selected",
+    "key": "60a2a8d63f7933a37007cede36cffb076633b90ed9726228f6ec075c24261455",
+    "due": true
+   },
+   {
+    "name": "[AI1] Appuntamento Cancellato",
+    "action": "verify_selected",
+    "key": "02984aa72fa657b494e885a24f563162b8b9d77810095122c5fc902ec9fb22fd",
+    "due": true
+   },
+   {
+    "name": "[AI1] Appuntamento No show",
+    "action": "verify_selected",
+    "key": "97c3081c73aded1fb561b7dcbcdaae2b7910befd3346ddd19a7a7021478761c6",
+    "due": true
+   },
+   {
+    "name": "[AI1] Creazione Offerta",
+    "action": "verify_selected",
+    "key": "388b270a649fae6cb51a0e63b6fc6ad6b2cb283428dff22e1b8601703d60c679",
+    "due": true
+   },
+   {
+    "name": "[AI1] Offerta Rifiutata",
+    "action": "apply_selected",
+    "key": "c03bca0481eaa615d65c48305f6b1bc3773a547c3477a6c3a76ef875c02db140",
+    "due": true
+   },
+   {
+    "name": "[AI1] Offerta Inviata/In attesa",
+    "action": "verify_selected",
+    "key": "ac5edf0828d8d052a4d520a406746804355e3b9087bbecea78099e042a22d56a",
+    "due": true
+   },
+   {
+    "name": "[AI1] Offerta Inviata/In attesa - riscontro",
+    "action": "verify_selected",
+    "key": "d41371be4525a7d482b364f0bcc433b05b0029ef6433bb8045ea8c5a21212224",
+    "due": true
+   },
+   {
+    "name": "[AI1] Contratto Firmato",
+    "action": "apply_selected",
+    "key": "712271b3d40897cbb0947d901b870ba810aa1f84cdb5354a4a00bbeb597f3143",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recensione",
+    "action": "verify_selected",
+    "key": "2e13faba35610a3439fb104e07835bcd8fad8ce877c2bb5b2a0d5e2f9c1af336",
+    "due": true
+   },
+   {
+    "name": "[AI1] Compleanno",
+    "action": "verify_selected",
+    "key": "6db032dc5e1a494584560981752469d7fe22404c6bf1460ee94df2fcb4b012e2",
+    "due": true
+   },
+   {
+    "name": "[AI1] Natale",
+    "action": "verify_selected",
+    "key": "0457588e0ac5b645044d229ff57dbd7c2c6114035a8892dc77a8ea7d656ef962",
+    "due": true
+   },
+   {
+    "name": "[AI1] Capodanno",
+    "action": "verify_selected",
+    "key": "2f73f3decb704da2f44d3c4b8e4ea46e83146d5f65d06f224ddb773416c32ffe",
+    "due": true
+   },
+   {
+    "name": "[AI1] Black Friday",
+    "action": "verify_selected",
+    "key": "235b602a7fa5789634ff7d7ee7923e1d8550dbcfe72452178dd7d2e1ba57cc60",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recupero Lead",
+    "action": "verify_selected",
+    "key": "2f057a37ba80de52cd6e99f7858170b15c425637ef644e00729c61d3ff7babb3",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recupero Lead - follow up",
+    "action": "verify_selected",
+    "key": "a4db13d4c35dd511760e54ca3b2599d2f11f4c5266e403123ac711bba7655063",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recupero Lead - modulo di contatto",
+    "action": "verify_selected",
+    "key": "a8aa2984e75e0252f4f481e4126fb77a3fc776893238d9bdf97a8065fc830276",
+    "due": true
+   },
+   {
+    "name": "[AI1] Black Friday - calendario annuale",
+    "action": "verify_selected",
+    "key": "e9cf315a25dc915c4c9a367eb826a8a43c2f03b654f886e4b9e5ac35798c1ccf",
+    "due": true
+   },
+   {
+    "name": "[AI1] Referral (segnalatori)",
+    "action": "verify_selected",
+    "key": "ef638903c482a48ff9f3363ef66d803a0c3a810a7646e24741dc8b475f31c5b1",
+    "due": true
+   },
+   {
+    "name": "[AI1] Referral (segnalatori) - secondo invito",
+    "action": "verify_selected",
+    "key": "c02e7f5219f06eb4fd193d97d94d8f6867ff03230e1952beb270526bf41f246d",
+    "due": true
+   },
+   {
+    "name": "[AI1] Referral (segnalatori) - ringraziamento",
+    "action": "verify_selected",
+    "key": "c13f3c5b842ce70c1365dcff1499fc02c4711c1013ca7bc37b53941a032b2929",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recupero Lead - uscita",
+    "action": "verify_selected",
+    "key": "369ba7d6fcc594ab5fcc42b720ea513671997c9bed565e0db5653abecb1808b0",
+    "due": true
+   },
+   {
+    "name": "[AI1] Upsell",
+    "action": "verify_selected",
+    "key": "3a4b19e0f64dd14ad17d9ccfc6c32f353343978a9675a8a76702955f6154bc14",
+    "due": true
+   },
+   {
+    "name": "[AI1] Upsell - follow up",
+    "action": "verify_selected",
+    "key": "36b1318a286b62e3d6578cd7ccd44f1064b139efdc9ad28b18c950123f301c6e",
+    "due": true
+   },
+   {
+    "name": "[AI1] Non Interessato",
+    "action": "verify_selected",
+    "key": "24cb88c8a7aef9e47ecb9eef82679f8a2b2e80e98d609477fa5132da5d99256c",
+    "due": true
+   },
+   {
+    "name": "[AI1] Non Interessato - follow up",
+    "action": "verify_selected",
+    "key": "b0efc4aa43c1d76b00abe758027a0b440a276d110668194d37d4cb3b8bbdf223",
+    "due": true
+   },
+   {
+    "name": "[AI1] Interessato",
+    "action": "verify_selected",
+    "key": "e94a6193229a5d574a24777439d640a354eeef36d4bc25f555079bcc7717c6fd",
+    "due": true
+   },
+   {
+    "name": "[AI1] Acquisto effettuato",
+    "action": "verify_selected",
+    "key": "6430fc1534875c9edf49d409b47e872b982ec7127c45bf3d6f6d80b6d5c0dc79",
+    "due": true
+   },
+   {
+    "name": "[AI1] Upsell - appuntamento",
+    "action": "verify_selected",
+    "key": "cb89fcdc90f39694a352d7611e8b0fff7e49ac4f7e356c3fd0b06f04821cfba3",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recupero Lead - vinto",
+    "action": "verify_selected",
+    "key": "6d8568bccc99765ec5b9d5ff1a779db327c929eb5c0bc0840ac0bb05a789b9cf",
+    "due": true
+   },
+   {
+    "name": "[AI1] Azioni post Vendita - Recensione",
+    "action": "verify_selected",
+    "key": "2aa3087f7f5084ce0e8df994f7319f1f587b7718902108d1fcdfba2ab856a33a",
+    "due": true
+   },
+   {
+    "name": "[AI1] Azioni post Vendita - Referral",
+    "action": "verify_selected",
+    "key": "47133b4aac524397d4ef05d94c29c702b04db96a575b1e844c58bec7a03471e7",
+    "due": true
+   },
+   {
+    "name": "[AI1] Azioni post Vendita - Upsell",
+    "action": "verify_selected",
+    "key": "f4723a4dfa5e24d999d73077a889bb10cbaf29f59dce5b48a55871b9da335184",
+    "due": true
+   },
+   {
+    "name": "[AI1] Recensione - ricevuta",
+    "action": "verify_selected",
+    "key": "660974e7f0c0fd4cf73b46ea78aefe0c36cd66d0a2eaa2e1e09adf1ff9e20474",
+    "due": true
+   },
+   {
+    "name": "[AI1] Referral (segnalatori) - opportunità vinta",
+    "action": "verify_selected",
+    "key": "8ddd4c4e582de3e6a7f0ba86f8169fac67f43fea197d38fc259dfaa0ef050bff",
+    "due": true
+   },
+   {
+    "name": "[AI1] Black Friday - inizializzazione",
+    "action": "verify_selected",
+    "key": "27a2b7db4620effc1adf1f8d93f23ae9acd853e9ba509d26459b60d843122dda",
+    "due": true
+   }
+  ]
+ }
+}

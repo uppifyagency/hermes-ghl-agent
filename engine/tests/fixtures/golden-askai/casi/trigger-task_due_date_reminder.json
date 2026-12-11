@@ -1,0 +1,17 @@
+{
+  "voce": "task_due_date_reminder",
+  "tipo": "trigger",
+  "golden": "par-trigger.task_due_date_reminder.json",
+  "trigger": {
+    "kind": "task_due_date_reminder"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

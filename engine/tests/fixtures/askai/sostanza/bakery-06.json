@@ -1,0 +1,557 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/06-ai-bis-01-3-non-risposto-scadenza-lavorativa-assistenza",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 01.3 Non risposto - Scadenza lavorativa Assistenza\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 104-113\nVoce non governata dal compilatore: Wait temporale governato, ma non è documentato il conteggio di 24 ore lavorative con calendario aziendale e verifica appuntamento esatto della pratica.\nPreparare solo questo workflow interno draft, senza invii al contatto. All'ingresso in Nuova richiesta della pipeline Assistenza, attendere 24 ore lavorative secondo calendario aziendale da confermare. Se nessun appuntamento è stato prenotato per la pratica esatta e la pratica resta nella fase, spostarla in Non risposto. Le comunicazioni sono nel principale Non risposto - Assistenza. Non sostituire ore lavorative con solari, non selezionare un'altra pratica del contatto. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+    "name": "[AI-bis] 01.3 Non risposto - Scadenza lavorativa Assistenza",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "a9cf28f5-141a-43dc-bdf9-6e783cfaa3d0",
+        "order": 0,
+        "attributes": {
+          "recurringWeeklyDays": [],
+          "recurringMonths": [],
+          "reply": [],
+          "emailEventSteps": [],
+          "emailEventTypes": [],
+          "channel": [],
+          "repliedBy": [],
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attesa 24 ore lavorative — [[DA CONFERMARE: calendario aziendale per il conteggio di 24 ore lavorative]]",
+        "type": "wait",
+        "next": "c19f13f7-d5df-482e-8ddc-2e13209ffdac"
+      },
+      {
+        "id": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Verifica appuntamento e fase della pratica",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Non spostare",
+          "branches": [
+            {
+              "name": "Sposta in Non risposto",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineId",
+                      "conditionOperator": "==",
+                      "conditionValue": "Fk9V7qNCxgXfN8GZvih4"
+                    },
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineStageId",
+                      "conditionOperator": "==",
+                      "conditionValue": "7d571ceb-3220-45dc-9101-cbe677148dac"
+                    }
+                  ]
+                }
+              ],
+              "id": "a53af258-8d8e-40c5-b5a5-0a2148f7eeac",
+              "__irBranchId__": "sposta in non risposto"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Verifica pratica esatta — [[DA CONFERMARE: modalità di verifica dell'appuntamento per la pratica esatta]]",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "a9cf28f5-141a-43dc-bdf9-6e783cfaa3d0",
+        "next": [
+          "a53af258-8d8e-40c5-b5a5-0a2148f7eeac",
+          "c6f01305-89da-53bf-89fc-8fff82dafb6f"
+        ]
+      },
+      {
+        "id": "a53af258-8d8e-40c5-b5a5-0a2148f7eeac",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Sposta in Non risposto",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+        "parentKey": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+        "sibling": [
+          "c6f01305-89da-53bf-89fc-8fff82dafb6f"
+        ],
+        "nodeType": "branch-yes"
+      },
+      {
+        "id": "c6f01305-89da-53bf-89fc-8fff82dafb6f",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Non spostare",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+        "parentKey": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+        "sibling": [
+          "a53af258-8d8e-40c5-b5a5-0a2148f7eeac"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FktPxyjwvDxs4AHZ7UQA",
+        "type": "pipeline_stage_updated",
+        "masterType": "highlevel",
+        "name": "Ingresso in Nuova richiesta — Assistenza",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "Fk9V7qNCxgXfN8GZvih4",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "9ca58d84-7065-412c-8aca-12fed91494ad"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "7d571ceb-3220-45dc-9101-cbe677148dac",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "1c235ce8-9034-48e8-a2db-11bd10a0a3c9"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "a9cf28f5-141a-43dc-bdf9-6e783cfaa3d0",
+            "order": 0,
+            "attributes": {
+              "recurringWeeklyDays": [],
+              "recurringMonths": [],
+              "reply": [],
+              "emailEventSteps": [],
+              "emailEventTypes": [],
+              "link": [],
+              "channel": [],
+              "repliedBy": [],
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attesa 24 ore lavorative — [[DA CONFERMARE: calendario aziendale per il conteggio di 24 ore lavorative]]",
+            "type": "wait",
+            "next": "c19f13f7-d5df-482e-8ddc-2e13209ffdac"
+          },
+          {
+            "id": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Verifica appuntamento e fase della pratica",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Non spostare",
+              "branches": [
+                {
+                  "name": "Sposta in Non risposto",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": []
+                    }
+                  ],
+                  "id": "78047d36-847f-4537-a790-0988dbc043c6",
+                  "__irBranchId__": "sposta in non risposto"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica pratica esatta — [[DA CONFERMARE: modalità di verifica dell'appuntamento per la pratica esatta]]",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "a9cf28f5-141a-43dc-bdf9-6e783cfaa3d0",
+            "next": [
+              "78047d36-847f-4537-a790-0988dbc043c6",
+              "c6f01305-89da-53bf-89fc-8fff82dafb6f"
+            ]
+          },
+          {
+            "id": "78047d36-847f-4537-a790-0988dbc043c6",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Sposta in Non risposto",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "parentKey": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "sibling": [
+              "c6f01305-89da-53bf-89fc-8fff82dafb6f"
+            ],
+            "nodeType": "branch-yes",
+            "next": "e55feba2-a93e-467f-8fdd-cd092813dd89"
+          },
+          {
+            "id": "e55feba2-a93e-467f-8fdd-cd092813dd89",
+            "order": 3,
+            "attributes": {
+              "__customInputFields__": [
+                {
+                  "filterField": "pipelineId",
+                  "value": "Fk9V7qNCxgXfN8GZvih4",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                },
+                {
+                  "filterField": "pipelineStageId",
+                  "value": "5f95c295-1333-4b7b-aebb-82b245300866",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                }
+              ],
+              "type": "internal_update_opportunity"
+            },
+            "name": "Sposta pratica in Non risposto",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "parent": "78047d36-847f-4537-a790-0988dbc043c6",
+            "parentKey": "78047d36-847f-4537-a790-0988dbc043c6"
+          },
+          {
+            "id": "c6f01305-89da-53bf-89fc-8fff82dafb6f",
+            "order": 4,
+            "attributes": {
+              "else": true
+            },
+            "name": "Non spostare",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "parentKey": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "sibling": [
+              "78047d36-847f-4537-a790-0988dbc043c6"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso in Nuova richiesta — Assistenza",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.pipelineId",
+                "operator": "==",
+                "value": "Fk9V7qNCxgXfN8GZvih4",
+                "title": "In pipeline",
+                "type": "select"
+              },
+              {
+                "field": "opportunity.pipelineStageId",
+                "operator": "==",
+                "value": "7d571ceb-3220-45dc-9101-cbe677148dac",
+                "title": "Pipeline stage",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso in Nuova richiesta — Assistenza",
+            "workflowId": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+            "workflow_id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 01.3 Non risposto - Scadenza lavorativa Assistenza",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "9dd0229f-4c1b-44b5-821d-354320cc4d4e"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 01.3 Non risposto - Scadenza lavorativa Assistenza\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Preparare solo questo workflow interno draft, senza invii al contatto. Le comunicazioni sono nel principale Non risposto - Assistenza.",
+            "reason": "Questo workflow resta interno e non contiene invii al contatto. Le comunicazioni restano nel workflow principale indicato."
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti; solo draft, non pubblicare.",
+            "reason": "Sono state limitate le modifiche a questo workflow in bozza; nessun altro workflow viene modificato o pubblicato."
+          },
+          {
+            "id": "req_04",
+            "disposition": "satisfied",
+            "sourceText": "All'ingresso in Nuova richiesta della pipeline Assistenza.",
+            "reason": null
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "All'ingresso in Nuova richiesta della pipeline Assistenza, attendere 24 ore lavorative secondo calendario aziendale da confermare. Non sostituire ore lavorative con solari. [[DA CONFERMARE: calendario aziendale per il conteggio di 24 ore lavorative]]",
+            "reason": "Trigger Link: if link is set it must not be empty; omit it entirely for non-link waits. (attributes) Configura il calendario aziendale e il conteggio di 24 ore lavorative nel passo di attesa. Non è stata impostata un'attesa di 24 ore solari."
+          },
+          {
+            "id": "req_06",
+            "disposition": "setup_required",
+            "sourceText": "Dopo l'attesa, verificare che nessun appuntamento sia stato prenotato per la pratica esatta e che la pratica resti nella fase; solo in questo caso spostarla in Non risposto. Non selezionare un'altra pratica del contatto. [[DA CONFERMARE: modalità di verifica dell'appuntamento per la pratica esatta]]",
+            "reason": "Choose the condition on the canvas before using this step. (attributes.branches) La verifica dell'appuntamento collegato alla pratica esatta non è configurata. Completa il controllo nel router prima di attivare lo spostamento in Non risposto."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "a9cf28f5-141a-43dc-bdf9-6e783cfaa3d0",
+            "order": 0,
+            "attributes": {
+              "recurringWeeklyDays": [],
+              "recurringMonths": [],
+              "reply": [],
+              "emailEventSteps": [],
+              "emailEventTypes": [],
+              "channel": [],
+              "repliedBy": [],
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attesa 24 ore lavorative — [[DA CONFERMARE: calendario aziendale per il conteggio di 24 ore lavorative]]",
+            "type": "wait",
+            "next": "c19f13f7-d5df-482e-8ddc-2e13209ffdac"
+          },
+          {
+            "id": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Verifica appuntamento e fase della pratica",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Non spostare",
+              "branches": [
+                {
+                  "name": "Sposta in Non risposto",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "Fk9V7qNCxgXfN8GZvih4"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "7d571ceb-3220-45dc-9101-cbe677148dac"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "a53af258-8d8e-40c5-b5a5-0a2148f7eeac",
+                  "__irBranchId__": "sposta in non risposto"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica pratica esatta — [[DA CONFERMARE: modalità di verifica dell'appuntamento per la pratica esatta]]",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "a9cf28f5-141a-43dc-bdf9-6e783cfaa3d0",
+            "next": [
+              "a53af258-8d8e-40c5-b5a5-0a2148f7eeac",
+              "c6f01305-89da-53bf-89fc-8fff82dafb6f"
+            ]
+          },
+          {
+            "id": "a53af258-8d8e-40c5-b5a5-0a2148f7eeac",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Sposta in Non risposto",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "parentKey": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "sibling": [
+              "c6f01305-89da-53bf-89fc-8fff82dafb6f"
+            ],
+            "nodeType": "branch-yes"
+          },
+          {
+            "id": "c6f01305-89da-53bf-89fc-8fff82dafb6f",
+            "order": 3,
+            "attributes": {
+              "else": true
+            },
+            "name": "Non spostare",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "parentKey": "c19f13f7-d5df-482e-8ddc-2e13209ffdac",
+            "sibling": [
+              "a53af258-8d8e-40c5-b5a5-0a2148f7eeac"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso in Nuova richiesta — Assistenza",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "Fk9V7qNCxgXfN8GZvih4",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "9ca58d84-7065-412c-8aca-12fed91494ad"
+              },
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineStageId",
+                "value": "7d571ceb-3220-45dc-9101-cbe677148dac",
+                "title": "Pipeline stage",
+                "type": "select",
+                "id": "1c235ce8-9034-48e8-a2db-11bd10a0a3c9"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso in Nuova richiesta — Assistenza",
+            "workflowId": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+            "workflow_id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+            "location_id": "LOC00000000000000006",
+            "id": "FktPxyjwvDxs4AHZ7UQA",
+            "actions": [
+              {
+                "workflow_id": "9dd0229f-4c1b-44b5-821d-354320cc4d4e",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 01.3 Non risposto - Scadenza lavorativa Assistenza",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "9dd0229f-4c1b-44b5-821d-354320cc4d4e"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Nell'attesa ometti il campo link vuoto; mantieni [[DA CONFERMARE: calendario aziendale per 24 ore lavorative]], non 24 ore solari.",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "setup_required",
+            "sourceText": "Correggi il nodo if_else «Verifica pratica esatta — [[DA CONFERMARE: modalità di verifica dell'appuntamento per la pratica esatta]]»: il ramo «Sposta in Non risposto» deve avere condizioni sulla sola pratica corrente: Assistenza / Nuova richiesta e nessun appuntamento collegato, e solo quel ramo deve spostare la pratica in Non risposto. Se questa verifica non è configurabile, rendi salvabile il resto senza spostamenti incondizionati, lasciando la verifica pendente per review umana.",
+            "reason": "La verifica dell’appuntamento collegato alla sola pratica corrente non è disponibile. Il ramo ora controlla solo pipeline Assistenza e fase Nuova richiesta e non sposta più alcuna pratica. Completa la verifica dell’appuntamento collegato prima di ricollegare lo spostamento in Non risposto."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "source": "artifacts/aurora-academy/askai/AI1R/01-ai1-02-1-non-risposto-checkbox-e-tentativi/dialogo.json",
+  "card": {
+    "kind": "card",
+    "clarificationId": "5798e259-6626-4249-8ae2-0d77396d1b54",
+    "lettura": {
+      "id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+      "version": 1,
+      "status": "draft",
+      "trigger": [],
+      "azioni": 0,
+      "impronta": "1edaa709716b16cb6585d8b276abead4d9e55c4aa441c5fb3d6ac997e845b120"
+    },
+    "domande": [
+      {
+        "id": "model-5798e259-6626-4249-8ae2-0d77396d1b54-7-0",
+        "testo": "La checkbox opportunità “Non risposto” non è disponibile per impostare il filtro. Come preparo l’avvio in bozza?",
+        "opzioni": [
+          {
+            "testo": "Lascia l’avvio non configurato e prepara i passaggi in bozza",
+            "mapping": "draft_without_trigger"
+          },
+          {
+            "testo": "Crea un avvio su ogni modifica opportunità senza filtro",
+            "mapping": "unfiltered_opportunity_changes"
+          },
+          {
+            "testo": "Non aggiungere l’avvio finché la checkbox non è configurata",
+            "mapping": "omit_trigger"
+          }
+        ]
+      }
+    ]
+  },
+  "risposta": {
+    "kind": "scegli",
+    "clarificationId": "5798e259-6626-4249-8ae2-0d77396d1b54",
+    "risposte": [
+      {
+        "domandaId": "model-5798e259-6626-4249-8ae2-0d77396d1b54-7-0",
+        "opzione": "Lascia l’avvio non configurato e prepara i passaggi in bozza"
+      }
+    ]
+  },
+  "finale": {
+    "kind": "fermo",
+    "causa": "incerta",
+    "lettura": {
+      "id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+      "version": 2,
+      "status": "draft",
+      "trigger": [],
+      "azioni": 0,
+      "impronta": "1edaa709716b16cb6585d8b276abead4d9e55c4aa441c5fb3d6ac997e845b120"
+    }
+  },
+  "344": {
+    "requestBody": "{\"state\": {\"authoringControl\": {\"mode\": \"answer\", \"runId\": \"6f2be70b-d27b-4761-9be9-9f222a181a39\", \"answers\": [{\"questionId\": \"model-6f2be70b-d27b-4761-9be9-9f222a181a39-7-0\", \"selectedOption\": \"Qualsiasi modifica in Acquisizione\"}]}}}",
+    "response": {
+      "body": "data: {\"type\": \"data-workflow-event\", \"data\": \"{\\\"type\\\":\\\"workflow:authoring-control\\\",\\\"payload\\\":{\\\"runId\\\":\\\"6f2be70b-d27b-4761-9be9-9f222a181a39\\\",\\\"status\\\":\\\"continuation_required\\\",\\\"automatic\\\":true,\\\"editorType\\\":\\\"standard\\\",\\\"originalPrompt\\\":\\\"Configura il trigger sulla spunta manuale Non risposto in Acquisizione, ripetibile senza cambio fase. Usa il campo opportunit\\u00e0 esistente Tentativi di contatto: +1 per spunta; se non supportato esplicitalo. Registra ogni tentativo in una nota sul contatto. Sostituisci WhatsApp con SMS. SMS ed email: tentata chiamata, [[DA CONFERMARE: link primo appuntamento]]. Dopo 1 giorno senza risposta n\\u00e9 prenotazione notifica Automation Acme Agency; anche al terzo tentativo per decisione manuale Perso. Testo: [[DA CONFERMARE: commerciale assegnato]]. Nessun passo disabilitato.\\\"},\\\"timestamp\\\":1792428239087}\"}\n\ndata: [DONE]\n\n",
+      "complete": true
+    }
+  },
+  "349": {
+    "requestBody": "{\"state\": {\"authoringControl\": {\"mode\": \"resume\", \"runId\": \"6f2be70b-d27b-4761-9be9-9f222a181a39\", \"automatic\": true}}}",
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-vercel-ai-ui-message-stream": "v1",
+        "content-type": "text/event-stream"
+      },
+      "body": "data: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"trace:init\\\",\\\"payload\\\":{\\\"traceId\\\":\\\"f09baf7757e9584ea038f80ee18c542c\\\",\\\"spanId\\\":\\\"9fcce92b5ba21ed8\\\",\\\"langfuseTraceUrl\\\":\\\"https://hipaa.cloud.langfuse.com/project/cmlzgg6xg0001ad071ceevae5/traces/f09baf7757e9584ea038f80ee18c542c\\\"},\\\"timestamp\\\":1792428239542}\"}\n\ndata: {\"type\":\"tool-input-start\",\"toolCallId\":\"author-workflow-6f2be70b-d27b-4761-9be9-9f222a181a39\",\"toolName\":\"author-workflow\"}\n\ndata: {\"type\":\"tool-input-available\",\"toolCallId\":\"author-workflow-6f2be70b-d27b-4761-9be9-9f222a181a39\",\"toolName\":\"author-workflow\",\"input\":{\"userRequest\":\"Continue authoring\"}}\n\ndata: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"workflow:progress\\\",\\\"payload\\\":{\\\"stage\\\":\\\"authoring-continuation\\\",\\\"message\\\":\\\"Resuming...\\\",\\\"group\\\":\\\"Understanding\\\",\\\"toolName\\\":\\\"author-workflow\\\",\\\"operation\\\":\\\"edit\\\"},\\\"timestamp\\\":1792428239734}\"}\n\ndata: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"workflow:thinking\\\",\\\"payload\\\":{\\\"stage\\\":\\\"authoring-continuation\\\",\\\"title\\\":\\\"Picking up where you left off\\\",\\\"detail\\\":\\\"Picking up where you left off\\\",\\\"group\\\":\\\"Understanding\\\",\\\"displayText\\\":\\\"Picking up where you left off\\\",\\\"toolName\\\":\\\"author-workflow\\\",\\\"status\\\":\\\"active\\\",\\\"rowId\\\":\\\"c70bcc70-8899-4c85-bd28-6ae0861a1140:author-row-1\\\"},\\\"timestamp\\\":1792428239735}\"}\n\ndata: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"workflow:thinking\\\",\\\"payload\\\":{\\\"stage\\\":\\\"authoring-continued\\\",\\\"title\\\":\\\"Picked up where you left off\\\",\\\"detail\\\":\\\"Picked up where you left off\\\",\\\"group\\\":\\\"Understanding\\\",\\\"displayText\\\":\\\"Picked up where you left off\\\",\\\"toolName\\\":\\\"author-workflow\\\",\\\"status\\\":\\\"done\\\",\\\"rowId\\\":\\\"c70bcc70-8899-4c85-bd28-6ae0861a1140:author-row-1\\\"},\\\"timestamp\\\":1792428239735}\"}\n\ndata: {\"type\":\"start-step\"}\n\ndata: {\"type\":\"tool-input-start\",\"toolCallId\":\"call_ti45Stt53vJtDKQ9ZLjQArKe\",\"toolName\":\"validateWorkflow\"}\n\ndata: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"workflow:progress\\\",\\\"payload\\\":{\\\"stage\\\":\\\"authoring-validation\\\",\\\"message\\\":\\\"Checking for errors...\\\",\\\"group\\\":\\\"Checking\\\",\\\"toolName\\\":\\\"author-workflow\\\",\\\"operation\\\":\\\"edit\\\"},\\\"timestamp\\\":1792428243437}\"}\n\ndata: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"workflow:thinking\\\",\\\"payload\\\":{\\\"stage\\\":\\\"authoring-validation\\\",\\\"title\\\":\\\"Checking for errors\\\",\\\"detail\\\":\\\"Checking for errors\\\",\\\"group\\\":\\\"Checking\\\",\\\"displayText\\\":\\\"Checking for errors\\\",\\\"toolName\\\":\\\"author-workflow\\\",\\\"status\\\":\\\"active\\\",\\\"rowId\\\":\\\"c70bcc70-8899-4c85-bd28-6ae0861a1140:author-row-2\\\"},\\\"timestamp\\\":1792428243437}\"}\n\ndata: {\"type\":\"tool-input-available\",\"toolCallId\":\"call_ti45Stt53vJtDKQ9ZLjQArKe\",\"toolName\":\"validateWorkflow\",\"input\":{},\"providerMetadata\":{\"openai\":{\"itemId\":\"fc_006f6d7c1fde0a61016ad648d3450087d1be07e50e5dfe0f51\"}}}\n\ndata: {\"type\":\"tool-output-available\",\"toolCallId\":\"call_ti45Stt53vJtDKQ9ZLjQArKe\",\"output\":{\"valid\":false,\"revision\":1},\"providerMetadata\":{\"openai\":{\"itemId\":\"fc_006f6d7c1fde0a61016ad648d3450087d1be07e50e5dfe0f51\"}}}\n\ndata: {\"type\":\"finish-step\"}\n\ndata: {\"type\":\"data-workflow-event\",\"data\":\"{\\\"type\\\":\\\"workflow:thinking\\\",\\\"payload\\\":{\\\"stage\\\":\\\"authoring-pending\\\",\\\"title\\\":\\\"\\\",\\\"detail\\\":\\\"\\\",\\\"group\\\":\\\"Checking\\\",\\\"toolName\\\":\\\"author-workflow\\\",\\\"status\\\":\\\"removed\\\",\\\"rowId\\\":\\\"c70bcc70-8899-4c85-bd28-6ae0861a1140:author-row-2\\\"},\\\"timestamp\\\":1792428244487}\"}\n\ndata: {\"type\":\"tool-output-available\",\"toolCallId\":\"author-workflow-6f2be70b-d27b-4761-9be9-9f222a181a39\",\"output\":{\"success\":false,\"message\":\"Nothing was added to the workflow.\",\"data\":{\"status\":\"failed\",\"runId\":\"6f2be70b-d27b-4761-9be9-9f222a181a39\",\"requirements\":[{\"sourceText\":\"Configura il trigger sulla spunta manuale Non risposto in Acquisizione, ripetibile senza cambio fase.\",\"disposition\":\"setup_required\",\"reason\":\"Choose the opportunity custom field 'Non risposto' on the canvas.\"},{\"sourceText\":\"Usa il campo opportunità esistente Tentativi di contatto: +1 per spunta; se non supportato esplicitalo.\",\"disposition\":\"setup_required\",\"reason\":\"L’azione per aggiornare l’opportunità è pronta, ma non espone un’operazione di incremento. Seleziona sul canvas una configurazione supportata per Tentativi di contatto.\"},{\"sourceText\":\"Registra ogni tentativo in una nota sul contatto.\",\"disposition\":\"satisfied\"},{\"sourceText\":\"Sostituisci WhatsApp con SMS. SMS: tentata chiamata, [[DA CONFERMARE: link primo appuntamento]].\",\"disposition\":\"satisfied\"},{\"sourceText\":\"Email: tentata chiamata, [[DA CONFERMARE: link primo appuntamento]].\",\"disposition\":\"satisfied\"},{\"sourceText\":\"Esci dal percorso se il contatto risponde prima della notifica dopo 1 giorno.\",\"disposition\":\"already_satisfied\",\"reason\":\"Il percorso contiene già un obiettivo che termina il flusso quando il contatto risponde prima della notifica.\"},{\"sourceText\":\"Esci dal percorso se il contatto prenota prima della notifica dopo 1 giorno.\",\"disposition\":\"already_satisfied\",\"reason\":\"Il percorso contiene già un obiettivo che termina il flusso quando viene prenotato il primo appuntamento prima della notifica.\"},{\"sourceText\":\"Dopo 1 giorno senza risposta né prenotazione notifica Automation Acme Agency. Testo: [[DA CONFERMARE: commerciale assegnato]].\",\"disposition\":\"satisfied\"},{\"sourceText\":\"Al terzo tentativo, instrada alla decisione manuale Perso e invia la relativa notifica. Testo: [[DA CONFERMARE: commerciale assegnato]].\",\"disposition\":\"setup_required\",\"reason\":\"Choose the condition on the canvas before using this step. (attributes.branches) La decisione manuale Perso e la relativa notifica sono pronte, ma manca una condizione pubblicata per riconoscere il terzo tentativo dal campo opportunità.\"},{\"sourceText\":\"Nessun passo disabilitato.\",\"disposition\":\"satisfied\"}]}}}\n\ndata: {\"type\":\"text-start\",\"id\":\"author-workflow-response-6f2be70b-d27b-4761-9be9-9f222a181a39\"}\n\ndata: {\"type\":\"text-delta\",\"id\":\"author-workflow-response-6f2be70b-d27b-4761-9be9-9f222a181a39\",\"delta\":\"Nothing was added to the workflow.\"}\n\ndata: {\"type\":\"text-end\",\"id\":\"author-workflow-response-6f2be70b-d27b-4761-9be9-9f222a181a39\"}\n\ndata: [DONE]\n\n",
+      "complete": true,
+      "failure": null,
+      "byteLength": 6141,
+      "sha256": "9fa495d190cde477b393df0912c567b2349935d6226b6c8c32573518c0546966",
+      "t": 1792428244581
+    }
+  }
+}

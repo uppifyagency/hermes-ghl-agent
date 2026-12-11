@@ -1,0 +1,61 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "fixture",
+  "run": "DEGEN",
+  "generated_by": "fixture: secondo workflow sullo stesso trigger che non scrive al contatto",
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Prima visita",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "fixture"
+      },
+      "steps": [
+        {
+          "type": "sms",
+          "name": "Conferma",
+          "body": "Visita confermata"
+        },
+        {
+          "type": "email",
+          "name": "Conferma email",
+          "subject": "Conferma email",
+          "body": "Conferma email"
+        }
+      ]
+    },
+    {
+      "name": "Prima visita - operazioni interne",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "steps": [
+        {
+          "type": "internal_notification",
+          "name": "Avvisa la segreteria",
+          "channel": "app",
+          "subject": "Nuova visita",
+          "body": "Prepara la cartella",
+          "assignTo": "Mario Rossi"
+        },
+        {
+          "type": "add_contact_tag",
+          "name": "Tag visita",
+          "tags": [
+            "visita"
+          ]
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

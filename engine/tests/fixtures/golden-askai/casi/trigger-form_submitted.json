@@ -1,0 +1,42 @@
+{
+  "voce": "form_submitted",
+  "tipo": "trigger",
+  "golden": "era-trigger-form_submission.json",
+  "trigger": {
+    "kind": "form_submitted",
+    "form": "{{inv.form}}"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "trigger.conditions[form.id].operator:",
+      "motivo": "T.formSubmitted usa la forma di una cattura UI piu' vecchia (== con valore singolo); Ask AI scrive is-any-of con un array. Nessuna delle due provata con un id su test-location (la location oggi non ha moduli). Famiglia 4."
+    },
+    {
+      "differenza": "trigger.conditions[form.id].type:",
+      "motivo": "vedi operator."
+    },
+    {
+      "differenza": "trigger.conditions[form.id].title:",
+      "motivo": "vedi operator."
+    },
+    {
+      "differenza": "trigger.conditions[form.id].value: compilato string, golden array",
+      "motivo": "vedi operator."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "form"
+      ],
+      "errore": "trigger form_submission senza modulo"
+    }
+  ]
+}

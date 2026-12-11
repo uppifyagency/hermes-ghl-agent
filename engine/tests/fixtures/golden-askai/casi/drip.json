@@ -1,0 +1,45 @@
+{
+  "voce": "drip",
+  "tipo": "azione",
+  "golden": "par-drip.json",
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "drip",
+      "name": "Prova drip",
+      "batchSize": 10,
+      "interval": {
+        "value": 1,
+        "unit": "hours"
+      }
+    },
+    {
+      "type": "sms",
+      "name": "Dopo drip",
+      "body": "PROVA dopo drip, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.configuredAt:",
+      "motivo": "lo aggiunge il server al salvataggio (ora del salvataggio): non e' nella forma inviata da Ask AI (formaAskAi) ne' va mandato."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "interval"
+      ],
+      "errore": "drip senza \"interval\""
+    },
+    {
+      "togli": [
+        "batchSize"
+      ],
+      "errore": "batchSize"
+    }
+  ]
+}

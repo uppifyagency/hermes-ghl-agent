@@ -1,0 +1,81 @@
+{
+  "voce": "email",
+  "tipo": "azione",
+  "golden": "era-email.json",
+  "passi": [
+    {
+      "type": "email",
+      "name": "Prova email",
+      "subject": "Prova",
+      "body": "PROVA {{contact.first_name}}, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.from_name:",
+      "motivo": "il compilatore scrive il mittente dichiarato in clients/<slug>.env (GHL_FROM_NAME obbligatorio); Ask AI lo lascia vuoto, cioe' il default della location."
+    },
+    {
+      "differenza": "attributes.from_email:",
+      "motivo": "come from_name: mittente esplicito per scelta (sender.mjs), Ask AI lo lascia vuoto."
+    },
+    {
+      "differenza": "attributes.cc:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.bcc:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.preHeader:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.assignedOwners:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.alsoNotifyContactFollowers:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.alsoNotifyOpportunityFollowers:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.isCloned:",
+      "motivo": "campo della forma catturata dalla UI dell'editor (A.email in wf.mjs), che Ask AI non scrive."
+    },
+    {
+      "differenza": "attributes.fieldDefaults:",
+      "motivo": "come isCloned: forma dell'editor, non di Ask AI."
+    },
+    {
+      "differenza": "attributes.trackingOptions.",
+      "motivo": "come isCloned: forma dell'editor, non di Ask AI."
+    },
+    {
+      "differenza": "attributes.conditions:",
+      "motivo": "come isCloned: forma dell'editor, non di Ask AI."
+    },
+    {
+      "differenza": "attributes.attachments:",
+      "motivo": "come isCloned: forma dell'editor, non di Ask AI."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "subject"
+      ],
+      "errore": "email senza \"subject\""
+    },
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "email senza \"body\""
+    }
+  ]
+}

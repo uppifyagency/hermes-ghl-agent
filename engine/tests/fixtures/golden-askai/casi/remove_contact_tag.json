@@ -1,0 +1,26 @@
+{
+  "voce": "remove_contact_tag",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "remove_contact_tag",
+      "name": "Prova togli tag",
+      "tags": [
+        "{{inv.tag}}"
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "tags"
+      ],
+      "errore": "remove_contact_tag senza \"tags\""
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "client": "acme-test",
+  "locationId": "FAKELOC1234567890AB",
+  "run": "B1",
+  "promptsFile": "artifacts/acme-test/prompts/acme-test.askai.prompts.md",
+  "promptTotali": 5,
+  "eseguiti": 5,
+  "riusciti": 3,
+  "falliti": 2,
+  "nomiRispettati": 2,
+  "stepGenerati": 9,
+  "workflows": [
+    {
+      "n": 1,
+      "nomeRichiesto": "Nuovo lead sito",
+      "id": "wf1",
+      "nomeDalBuilder": "Nuovo Lead Sito",
+      "nomeRispettato": true,
+      "steps": 3,
+      "stepTypes": ["create_opportunity"],
+      "triggers": [],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 2,
+      "nomeRichiesto": "Promemoria appuntamento",
+      "id": "wf2",
+      "nomeDalBuilder": "Reminder Appointment Workflow",
+      "nomeRispettato": false,
+      "steps": 4,
+      "stepTypes": ["sms", "wait"],
+      "triggers": [],
+      "ok": true,
+      "attempted": true
+    },
+    {
+      "n": 3,
+      "nomeRichiesto": "Notifica pagamento ricevuto",
+      "id": "wf3",
+      "nomeDalBuilder": "New Workflow : 1699999999999",
+      "nomeRispettato": false,
+      "steps": 0,
+      "stepTypes": [],
+      "triggers": [],
+      "ok": false,
+      "attempted": true,
+      "errore": "readback: contenitore presente ma 0 step e 0 trigger materializzati"
+    },
+    {
+      "n": 4,
+      "nomeRichiesto": "Recensione post-vendita",
+      "attempted": false,
+      "ok": false,
+      "errore": "nessun readback del workflow: generazione non provata fino alla rilettura"
+    },
+    {
+      "n": 5,
+      "nomeRichiesto": "Chiusura contratto",
+      "id": "wf5",
+      "nomeDalBuilder": "Chiusura Contratto",
+      "nomeRispettato": true,
+      "steps": 2,
+      "stepTypes": ["email"],
+      "triggers": [],
+      "ok": true,
+      "attempted": true
+    }
+  ],
+  "scarti": [],
+  "scelteAI": ["Form: risolti e scritti 2 valori form.id dall'inventory live."]
+}

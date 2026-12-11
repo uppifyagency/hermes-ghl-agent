@@ -1,0 +1,38 @@
+{
+  "type": "ivr_say",
+  "kind": "action",
+  "tipoGhl": "ivr_say",
+  "esito": "proposta",
+  "validate": {
+    "esito": "assente",
+    "nota": "validate verde solo sul guscio vuoto"
+  },
+  "autoSave": null,
+  "formaServer": null,
+  "formaInviata": null,
+  "formaAskAi": {
+    "type": "ivr_say",
+    "id": "<UUID_1>",
+    "name": "IVR Say/Play: Benvenuto in Parita",
+    "next": "<UUID_2>",
+    "attributes": {
+      "widgetType": "say",
+      "language": "en-US",
+      "voice": "woman",
+      "message": "Hello, this is an automated message",
+      "loop": 1
+    },
+    "parentKey": null,
+    "order": 0
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/07-parita2-07-ivr",
+    "prompt": "\"[PARITA2] 07 ivr\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

@@ -1,0 +1,35 @@
+{
+  "voce": "custom_date_reminder",
+  "tipo": "trigger",
+  "golden": "par-trigger.custom_date_reminder.json",
+  "trigger": {
+    "kind": "custom_date_reminder",
+    "field": "Data Evento",
+    "daysBefore": 1
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "trigger.conditions[contact.customFields]: in piu",
+      "motivo": "Ask AI scrive questo trigger sempre senza condizioni, anche quando il prompt da' la configurazione (par-trigger, fase 2). La condizione viene dalla cattura del PUT /trigger dell'editor su test-location, 23/09/2026 (artifacts/test-location/ui/f4-salva-*)."
+    },
+    {
+      "differenza": "trigger.conditions[customDateField.dateValue]: in piu",
+      "motivo": "Ask AI scrive questo trigger sempre senza condizioni, anche quando il prompt da' la configurazione (par-trigger, fase 2). La condizione viene dalla cattura del PUT /trigger dell'editor su test-location, 23/09/2026 (artifacts/test-location/ui/f4-salva-*)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "field"
+      ],
+      "errore": "senza \"field\""
+    }
+  ]
+}

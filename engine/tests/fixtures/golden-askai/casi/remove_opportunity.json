@@ -1,0 +1,42 @@
+{
+  "voce": "remove_opportunity",
+  "tipo": "azione",
+  "golden": "par-remove_opportunity.json",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "remove_opportunity",
+      "name": "Prova rimuovi opportunita",
+      "scope": "all",
+      "pipeline": "{{inv.pipeline}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.opportunity_to_be_found:",
+      "motivo": "la forma di Ask AI (solo `type`) il validatore la respinge: \"Opportunity To Be Found is required.\" (par-remove_opportunity). Il campo e i suoi due valori vengono dal bundle e dalla campagna 11/09, validata."
+    },
+    {
+      "differenza": "nodo[0].attributes.pipeline_id:",
+      "motivo": "con scope \"all\" il server la pretende (\"Pipeline Id is required when searching from all lead opportunities\", campagna 11/09)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "scope"
+      ],
+      "errore": "distruttiva"
+    },
+    {
+      "togli": [
+        "pipeline"
+      ],
+      "errore": "senza \"pipeline\""
+    }
+  ]
+}

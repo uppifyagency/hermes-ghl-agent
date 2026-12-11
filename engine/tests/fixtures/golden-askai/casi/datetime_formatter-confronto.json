@@ -1,0 +1,28 @@
+{
+  "voce": "datetime_formatter",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "datetime_formatter",
+      "name": "Giorni fra oggi e la nascita",
+      "action": "compare_dates",
+      "start": "current_date",
+      "startFormat": "YYYY-MM-DD",
+      "end": "{{contact.date_of_birth}}",
+      "endFormat": "YYYY-MM-DD"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "end"
+      ],
+      "errore": "compare_dates senza \"start\" e \"end\""
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un wait a tempo senza `unit`: il compilatore metteva days in silenzio,",
+    "e un'attesa pensata in minuti o ore diventava di giorni. L'unita' e' obbligatoria."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Attesa senza unita'",
+      "source_section": "fixture",
+      "trigger": {
+        "kind": "tag_added",
+        "tag": "lead-nuovo"
+      },
+      "steps": [
+        {
+          "type": "wait",
+          "name": "Aspetta tre giorni",
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

@@ -1,0 +1,48 @@
+{
+  "voce": "google_analytics",
+  "tipo": "azione",
+  "golden": "par-google_analytics.json",
+  "passi": [
+    {
+      "type": "google_analytics",
+      "name": "Prova google_analytics",
+      "measurementId": "G-PROVA0000",
+      "event": "lead_parita",
+      "apiSecretEnv": "GA4_API_SECRET"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.measurement_id:",
+      "motivo": "Ask AI scrive il solo action_type; la UI pretende measurement_id, api_secret ed event (validatore dAe): il compilatore li chiede allo spec."
+    },
+    {
+      "differenza": "attributes.api_secret:",
+      "motivo": "vedi measurement_id."
+    },
+    {
+      "differenza": "attributes.event:",
+      "motivo": "vedi measurement_id."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "measurementId"
+      ],
+      "errore": "senza \"measurementId\""
+    },
+    {
+      "togli": [
+        "apiSecretEnv"
+      ],
+      "errore": "senza \"apiSecretEnv\""
+    },
+    {
+      "togli": [
+        "event"
+      ],
+      "errore": "senza \"event\""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "voce": "update_contact_field",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "update_contact_field",
+      "name": "Prova scelta singola",
+      "fields": [
+        {
+          "field": "{{inv.campoScelta}}",
+          "value": "{{inv.opzioneScelta}}"
+        }
+      ]
+    }
+  ],
+  "deviazioni": []
+}

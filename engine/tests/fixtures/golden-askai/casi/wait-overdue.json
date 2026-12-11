@@ -1,0 +1,33 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": "par-wait.overdue.json",
+  "trigger": {
+    "kind": "invoice",
+    "status": "paid"
+  },
+  "passi": [
+    {
+      "type": "wait",
+      "name": "Wait for Task Overdue by 1 Hour",
+      "overdue": {
+        "when": "after",
+        "value": 1,
+        "unit": "hours"
+      },
+      "ifPassed": "skip"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l'attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.appointmentStartAfter.distributed.hours:",
+      "motivo": "come wait-appointment-ore: distributed coerente con value (1 ora), Ask AI lo lascia a zero."
+    }
+  ],
+  "degeneri": []
+}

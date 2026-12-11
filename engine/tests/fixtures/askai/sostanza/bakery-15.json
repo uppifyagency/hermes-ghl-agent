@@ -1,0 +1,825 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/15-ai-bis-09-1-mantenimento-vendita",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 09.1 Mantenimento - Vendita\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 342-349\nVoce non governata dal compilatore: Dipende dal tetto promozionale globale fra workflow, non dalla disponibilità del canale; manca forma governata della coda condivisa.\nSolo workflow draft collegato a Perso in Vendita, tag preventivo vendita non convertito. Dal suo ingresso attendere sessanta giorni, poi mantenimento WhatsApp come SMS ed email ogni sessanta giorni con consenso marketing Sì verificato prima di ogni invio. Passare ogni messaggio per la coda globale: massimo un messaggio promozionale fra SMS WhatsApp ed email ogni quattordici giorni, rinvio e non perdita. Revoca consenso interrompe. Copy generico di disponibilità Stea Service senza offerte inventate; coordinamento due canali da ratificare. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+    "name": "[AI-bis] 09.1 Mantenimento - Vendita",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "e5502743-b11f-46f5-a1a8-a83faeabe2bc",
+        "order": 0,
+        "attributes": {
+          "type": "time",
+          "startAfter": {
+            "when": "now",
+            "type": "days",
+            "value": 60
+          },
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi 60 giorni dall'ingresso",
+        "type": "wait",
+        "next": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb"
+      },
+      {
+        "id": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Consenso marketing è Sì",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Termina sequenza",
+          "branches": [
+            {
+              "name": "Sì",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "contact_detail",
+                      "conditionSubType": "FkLBXg4vkBYysyD32v4x",
+                      "conditionOperator": "index-of-true",
+                      "conditionValue": [
+                        "Sì"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "be6479a8-1631-4402-a0c8-6922deebd313",
+              "__irBranchId__": "Sì"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Consenso marketing prima dell'SMS",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "e5502743-b11f-46f5-a1a8-a83faeabe2bc",
+        "next": [
+          "be6479a8-1631-4402-a0c8-6922deebd313",
+          "6d91a1ff-9424-5971-9cad-7af11d127271"
+        ]
+      },
+      {
+        "id": "be6479a8-1631-4402-a0c8-6922deebd313",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Sì",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+        "parentKey": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+        "sibling": [
+          "6d91a1ff-9424-5971-9cad-7af11d127271"
+        ],
+        "nodeType": "branch-yes",
+        "next": "460456af-f171-4f1e-89de-6eeb3f91f42a"
+      },
+      {
+        "id": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+        "order": 0,
+        "attributes": {
+          "body": "Stea Service è a tua disposizione.\n\n[[DA CONFERMARE: testo SMS di disponibilità Stea Service]]"
+        },
+        "name": "Mantenimento WhatsApp come SMS",
+        "type": "sms",
+        "next": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+        "parent": "be6479a8-1631-4402-a0c8-6922deebd313",
+        "parentKey": "be6479a8-1631-4402-a0c8-6922deebd313"
+      },
+      {
+        "id": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Consenso marketing è Sì",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Termina sequenza",
+          "branches": [
+            {
+              "name": "Sì",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "contact_detail",
+                      "conditionSubType": "FkLBXg4vkBYysyD32v4x",
+                      "conditionOperator": "index-of-true",
+                      "conditionValue": [
+                        "Sì"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "87203b79-8100-46f7-b698-0bfd5472b553",
+              "__irBranchId__": "Sì"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Consenso marketing prima dell'email",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+        "next": [
+          "87203b79-8100-46f7-b698-0bfd5472b553",
+          "1ecdd9c2-a380-5637-91f8-0def79f17414"
+        ],
+        "parent": "be6479a8-1631-4402-a0c8-6922deebd313"
+      },
+      {
+        "id": "87203b79-8100-46f7-b698-0bfd5472b553",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Sì",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+        "parentKey": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+        "sibling": [
+          "1ecdd9c2-a380-5637-91f8-0def79f17414"
+        ],
+        "nodeType": "branch-yes",
+        "next": "47ba487f-b402-4949-849e-74c75b679c99"
+      },
+      {
+        "id": "47ba487f-b402-4949-849e-74c75b679c99",
+        "order": 0,
+        "attributes": {
+          "subject": "Disponibilità Stea Service — [[DA CONFERMARE: oggetto email di disponibilità Stea Service]]",
+          "html": "Stea Service è a tua disposizione.<br /><br />[[DA CONFERMARE: testo email di disponibilità Stea Service]]"
+        },
+        "name": "Email di mantenimento",
+        "type": "email",
+        "next": "3b675706-b037-44ea-857d-f620b1ad2eaa",
+        "parent": "87203b79-8100-46f7-b698-0bfd5472b553",
+        "parentKey": "87203b79-8100-46f7-b698-0bfd5472b553"
+      },
+      {
+        "id": "3b675706-b037-44ea-857d-f620b1ad2eaa",
+        "order": 1,
+        "attributes": {
+          "type": "time",
+          "startAfter": {
+            "when": "now",
+            "type": "days",
+            "value": 60
+          },
+          "loopIdentified": false,
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi 60 giorni prima del prossimo ciclo",
+        "type": "wait",
+        "parentKey": "47ba487f-b402-4949-849e-74c75b679c99",
+        "next": "b297c389-70d0-4a41-9ede-b261540a439d",
+        "parent": "87203b79-8100-46f7-b698-0bfd5472b553"
+      },
+      {
+        "id": "b297c389-70d0-4a41-9ede-b261540a439d",
+        "order": 2,
+        "attributes": {
+          "targetNodeId": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+          "type": "goto"
+        },
+        "name": "Goto",
+        "type": "goto",
+        "parentKey": "3b675706-b037-44ea-857d-f620b1ad2eaa",
+        "parent": "87203b79-8100-46f7-b698-0bfd5472b553"
+      },
+      {
+        "id": "1ecdd9c2-a380-5637-91f8-0def79f17414",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Termina sequenza",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+        "parentKey": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+        "sibling": [
+          "87203b79-8100-46f7-b698-0bfd5472b553"
+        ],
+        "nodeType": "branch-no"
+      },
+      {
+        "id": "6d91a1ff-9424-5971-9cad-7af11d127271",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Termina sequenza",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+        "parentKey": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+        "sibling": [
+          "be6479a8-1631-4402-a0c8-6922deebd313"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkbUiybXEMACv5fskDhr",
+        "type": "pipeline_stage_updated",
+        "masterType": "highlevel",
+        "name": "Perso in Vendita — preventivo vendita non convertito",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkqBSPqT9w7DwY26HxTx",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "1976544c-4764-4b44-88bb-f594953fecae"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "4c81a18f-4586-4f43-b0c1-148101b655ee",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "4fdde817-082a-451b-bf40-60edafca9387"
+          },
+          {
+            "operator": "==",
+            "field": "contact.tags",
+            "value": [
+              "preventivo vendita non convertito"
+            ],
+            "title": "Tag",
+            "type": "select",
+            "id": "ab7f279b-4c06-44cf-9378-64b6d38afd89"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "e5502743-b11f-46f5-a1a8-a83faeabe2bc",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "now",
+                "type": "days",
+                "value": 60
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 60 giorni dall'ingresso",
+            "type": "wait",
+            "next": "460456af-f171-4f1e-89de-6eeb3f91f42a"
+          },
+          {
+            "id": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+            "order": 1,
+            "attributes": {
+              "body": "Stea Service è a tua disposizione.\n\n[[DA CONFERMARE: testo SMS di disponibilità Stea Service]]"
+            },
+            "name": "Mantenimento WhatsApp come SMS",
+            "type": "sms",
+            "parentKey": "e5502743-b11f-46f5-a1a8-a83faeabe2bc",
+            "next": "47ba487f-b402-4949-849e-74c75b679c99"
+          },
+          {
+            "id": "47ba487f-b402-4949-849e-74c75b679c99",
+            "order": 2,
+            "attributes": {
+              "subject": "Disponibilità Stea Service — [[DA CONFERMARE: oggetto email di disponibilità Stea Service]]",
+              "html": "Stea Service è a tua disposizione.<br /><br />[[DA CONFERMARE: testo email di disponibilità Stea Service]]"
+            },
+            "name": "Email di mantenimento",
+            "type": "email",
+            "parentKey": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+            "next": "3b675706-b037-44ea-857d-f620b1ad2eaa"
+          },
+          {
+            "id": "3b675706-b037-44ea-857d-f620b1ad2eaa",
+            "order": 3,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "now",
+                "type": "days",
+                "value": 60
+              },
+              "loopIdentified": true,
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 60 giorni prima del prossimo ciclo",
+            "type": "wait",
+            "parentKey": "47ba487f-b402-4949-849e-74c75b679c99",
+            "next": "b297c389-70d0-4a41-9ede-b261540a439d"
+          },
+          {
+            "id": "b297c389-70d0-4a41-9ede-b261540a439d",
+            "order": 4,
+            "attributes": {
+              "targetNodeId": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+              "type": "goto"
+            },
+            "name": "Goto",
+            "type": "goto",
+            "parentKey": "3b675706-b037-44ea-857d-f620b1ad2eaa"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Perso in Vendita — preventivo vendita non convertito",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.pipelineId",
+                "operator": "==",
+                "value": "FkqBSPqT9w7DwY26HxTx",
+                "title": "In pipeline",
+                "type": "select"
+              },
+              {
+                "field": "opportunity.pipelineStageId",
+                "operator": "==",
+                "value": "4c81a18f-4586-4f43-b0c1-148101b655ee",
+                "title": "Pipeline stage",
+                "type": "select"
+              },
+              {
+                "field": "contact.tags",
+                "operator": "==",
+                "value": [
+                  "preventivo vendita non convertito"
+                ],
+                "title": "Tag",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Perso in Vendita — preventivo vendita non convertito",
+            "workflowId": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+            "workflow_id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 09.1 Mantenimento - Vendita",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 09.1 Mantenimento - Vendita\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna pubblicazione o modifica ai workflow esistenti; solo workflow draft.",
+            "reason": "Il workflow resta in bozza e non sono stati modificati altri workflow."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Solo workflow collegato a Perso in Vendita, tag preventivo vendita non convertito.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "satisfied",
+            "sourceText": "Dal suo ingresso attendere sessanta giorni e ripetere il ciclo di mantenimento ogni sessanta giorni.",
+            "reason": null
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Verificare consenso marketing Sì prima di ogni invio; la revoca consenso interrompe il workflow.",
+            "reason": "Choose the contact custom field 'consenso marketing' on the canvas."
+          },
+          {
+            "id": "req_06",
+            "disposition": "satisfied",
+            "sourceText": "Nel ciclo di mantenimento, inviare il messaggio WhatsApp come SMS ogni sessanta giorni: copy generico di disponibilità Stea Service senza offerte inventate; [[DA CONFERMARE: testo SMS di disponibilità Stea Service]].",
+            "reason": null
+          },
+          {
+            "id": "req_07",
+            "disposition": "satisfied",
+            "sourceText": "Nel ciclo di mantenimento, inviare un'email ogni sessanta giorni: copy generico di disponibilità Stea Service senza offerte inventate; [[DA CONFERMARE: oggetto e testo email di disponibilità Stea Service]].",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "unsupported",
+            "sourceText": "Passare ogni messaggio promozionale SMS, WhatsApp ed email per la coda globale condivisa fra workflow: massimo un messaggio promozionale ogni quattordici giorni, con rinvio e non perdita; [[DA CONFERMARE: coordinamento dei due canali]].",
+            "reason": "Non è disponibile una coda condivisa tra workflow che imponga un solo messaggio promozionale SMS, WhatsApp o email ogni 14 giorni con rinvio. Il coordinamento dei due canali resta da confermare."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "e5502743-b11f-46f5-a1a8-a83faeabe2bc",
+            "order": 0,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "now",
+                "type": "days",
+                "value": 60
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 60 giorni dall'ingresso",
+            "type": "wait",
+            "next": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb"
+          },
+          {
+            "id": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Consenso marketing è Sì",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Termina sequenza",
+              "branches": [
+                {
+                  "name": "Sì",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "contact_detail",
+                          "conditionSubType": "FkLBXg4vkBYysyD32v4x",
+                          "conditionOperator": "index-of-true",
+                          "conditionValue": [
+                            "Sì"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "be6479a8-1631-4402-a0c8-6922deebd313",
+                  "__irBranchId__": "Sì"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Consenso marketing prima dell'SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "e5502743-b11f-46f5-a1a8-a83faeabe2bc",
+            "next": [
+              "be6479a8-1631-4402-a0c8-6922deebd313",
+              "6d91a1ff-9424-5971-9cad-7af11d127271"
+            ]
+          },
+          {
+            "id": "be6479a8-1631-4402-a0c8-6922deebd313",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Sì",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+            "parentKey": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+            "sibling": [
+              "6d91a1ff-9424-5971-9cad-7af11d127271"
+            ],
+            "nodeType": "branch-yes",
+            "next": "460456af-f171-4f1e-89de-6eeb3f91f42a"
+          },
+          {
+            "id": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+            "order": 3,
+            "attributes": {
+              "body": "Stea Service è a tua disposizione.\n\n[[DA CONFERMARE: testo SMS di disponibilità Stea Service]]"
+            },
+            "name": "Mantenimento WhatsApp come SMS",
+            "type": "sms",
+            "next": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+            "parent": "be6479a8-1631-4402-a0c8-6922deebd313",
+            "parentKey": "be6479a8-1631-4402-a0c8-6922deebd313"
+          },
+          {
+            "id": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+            "order": 4,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Consenso marketing è Sì",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Termina sequenza",
+              "branches": [
+                {
+                  "name": "Sì",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "contact_detail",
+                          "conditionSubType": "FkLBXg4vkBYysyD32v4x",
+                          "conditionOperator": "index-of-true",
+                          "conditionValue": [
+                            "Sì"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "87203b79-8100-46f7-b698-0bfd5472b553",
+                  "__irBranchId__": "Sì"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Consenso marketing prima dell'email",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "460456af-f171-4f1e-89de-6eeb3f91f42a",
+            "next": [
+              "87203b79-8100-46f7-b698-0bfd5472b553",
+              "1ecdd9c2-a380-5637-91f8-0def79f17414"
+            ]
+          },
+          {
+            "id": "87203b79-8100-46f7-b698-0bfd5472b553",
+            "order": 5,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Sì",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+            "parentKey": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+            "sibling": [
+              "1ecdd9c2-a380-5637-91f8-0def79f17414"
+            ],
+            "nodeType": "branch-yes",
+            "next": "47ba487f-b402-4949-849e-74c75b679c99"
+          },
+          {
+            "id": "47ba487f-b402-4949-849e-74c75b679c99",
+            "order": 6,
+            "attributes": {
+              "subject": "Disponibilità Stea Service — [[DA CONFERMARE: oggetto email di disponibilità Stea Service]]",
+              "html": "Stea Service è a tua disposizione.<br /><br />[[DA CONFERMARE: testo email di disponibilità Stea Service]]"
+            },
+            "name": "Email di mantenimento",
+            "type": "email",
+            "next": "3b675706-b037-44ea-857d-f620b1ad2eaa",
+            "parent": "87203b79-8100-46f7-b698-0bfd5472b553",
+            "parentKey": "87203b79-8100-46f7-b698-0bfd5472b553"
+          },
+          {
+            "id": "3b675706-b037-44ea-857d-f620b1ad2eaa",
+            "order": 7,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "now",
+                "type": "days",
+                "value": 60
+              },
+              "loopIdentified": true,
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 60 giorni prima del prossimo ciclo",
+            "type": "wait",
+            "parentKey": "47ba487f-b402-4949-849e-74c75b679c99",
+            "next": "b297c389-70d0-4a41-9ede-b261540a439d"
+          },
+          {
+            "id": "b297c389-70d0-4a41-9ede-b261540a439d",
+            "order": 8,
+            "attributes": {
+              "targetNodeId": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+              "type": "goto"
+            },
+            "name": "Goto",
+            "type": "goto",
+            "parentKey": "3b675706-b037-44ea-857d-f620b1ad2eaa"
+          },
+          {
+            "id": "1ecdd9c2-a380-5637-91f8-0def79f17414",
+            "order": 9,
+            "attributes": {
+              "else": true
+            },
+            "name": "Termina sequenza",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+            "parentKey": "8ffaadfc-e588-40b8-ab6b-e57adfcc4862",
+            "sibling": [
+              "87203b79-8100-46f7-b698-0bfd5472b553"
+            ],
+            "nodeType": "branch-no"
+          },
+          {
+            "id": "6d91a1ff-9424-5971-9cad-7af11d127271",
+            "order": 10,
+            "attributes": {
+              "else": true
+            },
+            "name": "Termina sequenza",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+            "parentKey": "19a70541-d2ed-471a-aa7f-fe8b62ed4edb",
+            "sibling": [
+              "be6479a8-1631-4402-a0c8-6922deebd313"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Perso in Vendita — preventivo vendita non convertito",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "FkqBSPqT9w7DwY26HxTx",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "1976544c-4764-4b44-88bb-f594953fecae"
+              },
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineStageId",
+                "value": "4c81a18f-4586-4f43-b0c1-148101b655ee",
+                "title": "Pipeline stage",
+                "type": "select",
+                "id": "4fdde817-082a-451b-bf40-60edafca9387"
+              },
+              {
+                "operator": "==",
+                "field": "contact.tags",
+                "value": [
+                  "preventivo vendita non convertito"
+                ],
+                "title": "Tag",
+                "type": "select",
+                "id": "ab7f279b-4c06-44cf-9378-64b6d38afd89"
+              }
+            ],
+            "active": true,
+            "title": "Perso in Vendita — preventivo vendita non convertito",
+            "workflowId": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+            "workflow_id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+            "location_id": "LOC00000000000000006",
+            "id": "FkbUiybXEMACv5fskDhr",
+            "actions": [
+              {
+                "workflow_id": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 09.1 Mantenimento - Vendita",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "3f19ab94-4c1a-4044-8d33-a8f8220e4e68"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_05",
+            "disposition": "satisfied",
+            "sourceText": "Usa il campo contatto esistente 'Consenso marketing': prima di ciascun invio SMS ed email verifica che sia Sì; se non è Sì termina la sequenza, anche dopo ogni attesa e in caso di revoca.",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "unsupported",
+            "sourceText": "Coda globale con tetto di un messaggio ogni 14 giorni e rinvio senza perdita non supportata; [[DA CONFERMARE: coordinamento dei due canali]].",
+            "reason": "La coda globale con un solo messaggio ogni 14 giorni e rinvio senza perdita non è disponibile. [[DA CONFERMARE: coordinamento dei due canali]]."
+          }
+        ]
+      }
+    }
+  ]
+}

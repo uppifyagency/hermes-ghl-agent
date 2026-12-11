@@ -1,0 +1,1424 @@
+{
+ "fonte": {
+  "bundle": "index-BcdoQx5d.js",
+  "catturato": "2026-09-10",
+  "classiEsaminate": 104
+ },
+ "conteggi": {
+  "azioni": 37,
+  "conAttributiIniziali": 37,
+  "conEnum": 9,
+  "conHasErrors": 22
+ },
+ "azioni": {
+  "dnd_contact": {
+   "type": "dnd_contact",
+   "nomeClasse": "enable_disable_dnd",
+   "attributiIniziali": {},
+   "enum": {
+    "DNDOptions": [
+     "enable",
+     "disable",
+     "enable_specific",
+     "disable_specific"
+    ],
+    "DNDDirectionOptions": [
+     "inbound",
+     "outbound"
+    ]
+   },
+   "campiDiHasErrors": [
+    "dnd_contact",
+    "specific_channels"
+   ],
+   "campiToccati": [
+    "dnd_contact",
+    "dnd_direction",
+    "specific_channels",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "DNDOptions",
+    "DNDDirectionOptions",
+    "channelOptions",
+    "specificChannels",
+    "selectContactDND",
+    "selectDNDDirection",
+    "selectDNDChannel",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "array_functions": {
+   "type": "array_functions",
+   "nomeClasse": "array_functions",
+   "attributiIniziali": {
+    "type": "array_functions"
+   },
+   "campiToccati": [
+    "_testResponseVersion",
+    "action",
+    "referenceMappings",
+    "referenceObject",
+    "referencePath"
+   ],
+   "metodi": [
+    "_getTestResponseVersion",
+    "constructor",
+    "init",
+    "trimInputs",
+    "updateReferenceKeys",
+    "extractReferencePath",
+    "getOptionsForExternalActions",
+    "getMappingsForExternalActions",
+    "getMappingsForMarketplaceActions",
+    "checkOptionsForTriggers",
+    "getMappingsForTriggers",
+    "getMenuListFromObject",
+    "isActionType",
+    "listOfObjectKeys",
+    "selectAction",
+    "updateAttributesFields",
+    "selectFilterKey",
+    "selectLineItemValue",
+    "updateField",
+    "selectFromField",
+    "clearFields",
+    "removeItem",
+    "addItem",
+    "updateOperationsList",
+    "refreshIfNeeded",
+    "fetchFieldOptions",
+    "filterOnlyFieldsWithArray",
+    "parseFieldOptions",
+    "save",
+    "hasErrors",
+    "isValidAction",
+    "areFieldsValid",
+    "checkOptionsForMarketplaceActions",
+    "checkOptionsForInternalActions",
+    "getMappingsForInternalActions",
+    "isValidFind",
+    "isValidFilter",
+    "isValidMathFunctions",
+    "isValidFindByIndex",
+    "isValidLineItems"
+   ]
+  },
+  "workflow_goal": {
+   "type": "workflow_goal",
+   "nomeClasse": "workflow.goals.goal.default_name",
+   "attributiIniziali": {},
+   "campiToccati": [
+    "action",
+    "segments"
+   ],
+   "metodi": [
+    "constructor",
+    "setAttributes",
+    "addSegment",
+    "addCondition",
+    "getExtras",
+    "updateGoalAction",
+    "updateGoalCondition",
+    "trimInputs",
+    "save",
+    "unmetOptions",
+    "goalConditionOptions",
+    "hasErrorsInCondition",
+    "hasErrors"
+   ]
+  },
+  "add_appointment_booking_ai_bot": {
+   "type": "add_appointment_booking_ai_bot",
+   "nomeClasse": "AI appointment booking bot",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "calendar_id",
+    "timeout_time"
+   ],
+   "campiToccati": [
+    "calendar_id",
+    "first_message",
+    "no_confirmation_message",
+    "send_first_message",
+    "send_success_message",
+    "success_message",
+    "success_message_template_id",
+    "template_id",
+    "timeout_time",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "updateCalendarId",
+    "trimInputs",
+    "save",
+    "validateHandleBar",
+    "validateSucessMessageHandleBar",
+    "validateBody",
+    "validateSuccessMessageBody",
+    "hasErrors",
+    "state",
+    "selectTemplate",
+    "selectSuccessMessageTemplate",
+    "templateHtml",
+    "templateSuccessMesageHtml",
+    "smsTemplates"
+   ]
+  },
+  "add_to_workflow": {
+   "type": "add_to_workflow",
+   "nomeClasse": "Add to workflow",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "workflow_id"
+   ],
+   "campiToccati": [
+    "__tool_schema__",
+    "input_trigger_params",
+    "type",
+    "workflow_id"
+   ],
+   "metodi": [
+    "constructor",
+    "setInitialAttributes",
+    "isAttributeChanged",
+    "updateName",
+    "updateWorkflow",
+    "updateInputTriggerParams",
+    "isCurrent",
+    "trimInputs",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "isToolSchemaField",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "update_appointment_status": {
+   "type": "update_appointment_status",
+   "nomeClasse": "update_appointment_status",
+   "attributiIniziali": {},
+   "enum": {
+    "categoryOptions": [
+     "appointment",
+     "service_booking",
+     "rental_booking"
+    ],
+    "statusOptions": [
+     "unconfirmed",
+     "booked",
+     "active",
+     "completed",
+     "cancelled",
+     "new",
+     "confirmed",
+     "showed",
+     "noshow",
+     "invalid"
+    ]
+   },
+   "campiDiHasErrors": [
+    "status_type",
+    "category"
+   ],
+   "campiToccati": [
+    "category",
+    "status_type",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "categoryOptions",
+    "statusOptions",
+    "trimInputs",
+    "selectCategory",
+    "resetStatus",
+    "selectStatus",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "assign_user": {
+   "type": "assign_user",
+   "nomeClasse": "Assign to user",
+   "attributiIniziali": {
+    "only_unassigned_contact": false,
+    "total_index": 0,
+    "traffic_split": "equally",
+    "traffic_weightage": {},
+    "traffic_index": [],
+    "user_list": [],
+    "custom_user_list": null,
+    "type": "assign_user"
+   },
+   "campiDiHasErrors": [
+    "user_list",
+    "customUserList"
+   ],
+   "campiToccati": [
+    "__tool_schema__",
+    "customUserList",
+    "only_unassigned_contact",
+    "total_index",
+    "traffic_index",
+    "traffic_split",
+    "traffic_weightage",
+    "type",
+    "user_list"
+   ],
+   "metodi": [
+    "constructor",
+    "setTrafficIndex",
+    "trimInputs",
+    "save",
+    "trafficWeightageWithoutValue",
+    "hasErrors",
+    "onlyUnassignedContact",
+    "totalIndex",
+    "trafficSplit",
+    "trafficIndex",
+    "trafficWeightage",
+    "userList",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "enableAIForAllFields",
+    "disableAIForAllFields",
+    "isAllFieldsAI",
+    "isFieldAI",
+    "toggleFieldAI"
+   ]
+  },
+  "update_contact_field": {
+   "type": "update_contact_field",
+   "nomeClasse": "Update contact field",
+   "attributiIniziali": {
+    "type": "update_contact_field",
+    "actionType": "update_field_data",
+    "fields": []
+   },
+   "campiDiHasErrors": [
+    "fields"
+   ],
+   "campiToccati": [
+    "actionType",
+    "fields",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "init",
+    "enforceBackwardCompatibilty",
+    "updateActionType",
+    "addNewField",
+    "selectFieldOption",
+    "selectValueOption",
+    "selectDateOption",
+    "removeField",
+    "filterFieldOptions",
+    "isToolSchemaField",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "enableAIForAllFields",
+    "disableAIForAllFields",
+    "isAllFieldsAI",
+    "save",
+    "checkForEmptyFields",
+    "hasErrors",
+    "isClearField",
+    "isAddField",
+    "setInitialFieldOptions",
+    "fieldOptions",
+    "isCustomVariable",
+    "doesTypeSupportCustomVariable"
+   ]
+  },
+  "create_opportunity": {
+   "type": "create_opportunity",
+   "nomeClasse": "create_or_update_opportunity",
+   "attributiIniziali": {
+    "fields": []
+   },
+   "campiDiHasErrors": [
+    "pipeline_id",
+    "monetary_value"
+   ],
+   "campiToccati": [
+    "fields",
+    "monetary_value",
+    "opportunity_name",
+    "opportunity_source",
+    "pipeline_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "getValueOptionForField",
+    "getCustomFieldIndex",
+    "getCustomFieldValueOptions",
+    "filterFieldOptions",
+    "initialFieldOptions",
+    "checkForEmptyFields",
+    "addNewField",
+    "selectFieldOption",
+    "selectValueOption",
+    "selectDateOption",
+    "removeField",
+    "trimInputs",
+    "save",
+    "statusOptions",
+    "fieldOptions",
+    "hasErrors"
+   ]
+  },
+  "drip": {
+   "type": "drip",
+   "nomeClasse": "Drip mode",
+   "attributiIniziali": {
+    "batchSize": 100,
+    "interval": {
+     "<codice>": "{timeUnit:`minutes`,value:1}"
+    }
+   },
+   "enum": {
+    "intervalUnitOptions": [
+     "minutes",
+     "hours",
+     "days"
+    ]
+   },
+   "campiToccati": [
+    "batchSize",
+    "interval",
+    "type"
+   ],
+   "metodi": [
+    "intervalUnitOptions",
+    "constructor",
+    "trimInputs",
+    "save",
+    "batchSizeError",
+    "isIntervalValid",
+    "isBatchSizeValid",
+    "updateIntervalUnit",
+    "hasErrors",
+    "state"
+   ]
+  },
+  "event_start_date": {
+   "type": "event_start_date",
+   "nomeClasse": "set_event_start_time",
+   "attributiIniziali": {},
+   "enum": {
+    "eventStartTypeOptions": [
+     "datetime",
+     "custom_field",
+     "recurring"
+    ]
+   },
+   "campiDiHasErrors": [
+    "event_start_type",
+    "value"
+   ],
+   "campiToccati": [
+    "event_start_type",
+    "recurring_time",
+    "recurring_type",
+    "type",
+    "value"
+   ],
+   "metodi": [
+    "constructor",
+    "eventStartTypeOptions",
+    "selectEventStartType",
+    "selectRecurringType",
+    "selectRecurringValue",
+    "selectRecurringTime",
+    "recurringTypes",
+    "recurringValueOptions",
+    "timeOptions",
+    "trimInputs",
+    "save",
+    "validateHandleBar",
+    "selectedDate",
+    "hasErrors"
+   ]
+  },
+  "facebook_add_to_custom_audience": {
+   "type": "facebook_add_to_custom_audience",
+   "nomeClasse": "Add to customer Audience - Facebook",
+   "attributiIniziali": {
+    "type": "facebook_add_to_custom_audience",
+    "facebook_account_id": "",
+    "facebook_custom_audience_id": ""
+   },
+   "campiToccati": [
+    "facebook_account_id",
+    "facebook_custom_audience_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "trimInputs",
+    "save",
+    "selectAdAccount",
+    "selectCustomAudience",
+    "hasErrors",
+    "adAccountOptions",
+    "customAudienceOptions"
+   ]
+  },
+  "facebook_conversion_api": {
+   "type": "facebook_conversion_api",
+   "nomeClasse": "Meta Conversion API",
+   "attributiIniziali": {
+    "type": "facebook_conversion_api",
+    "event_type": "funnel_event",
+    "access_token": "",
+    "event_name": "Lead",
+    "pixel_id": "",
+    "currency": "USD",
+    "connection_type": "INTEGRATION"
+   },
+   "campiToccati": [
+    "access_token",
+    "connection_type",
+    "currency",
+    "customMapping",
+    "event_name",
+    "event_type",
+    "facebook_page",
+    "igUserId",
+    "isCustomMappingEnabled",
+    "pixel_id",
+    "stage_name",
+    "test_event_code",
+    "type",
+    "value"
+   ],
+   "metodi": [
+    "constructor",
+    "trimInputs",
+    "save",
+    "selectEventName",
+    "selectCurrency",
+    "selectPixelId",
+    "changeConnectionType",
+    "updateEvent",
+    "updateFacebookPage",
+    "updateIgUserId",
+    "updateCustomMappingToggle",
+    "validatePurchase",
+    "validatePixelId",
+    "validateAccessToken",
+    "validateCustomMapping",
+    "validateAll",
+    "hasErrors",
+    "standardEventNames",
+    "currencyOptions"
+   ]
+  },
+  "facebook_remove_from_custom_audience": {
+   "type": "facebook_remove_from_custom_audience",
+   "nomeClasse": "Remove from customer audience - Facebook",
+   "attributiIniziali": {
+    "type": "facebook_remove_from_custom_audience",
+    "facebook_custom_audience_id": "",
+    "facebook_account_id": ""
+   },
+   "campiToccati": [
+    "facebook_account_id",
+    "facebook_custom_audience_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "trimInputs",
+    "save",
+    "selectAdAccount",
+    "selectCustomAudience",
+    "hasErrors",
+    "adAccountOptions",
+    "customAudienceOptions"
+   ]
+  },
+  "google_adword": {
+   "type": "google_adword",
+   "nomeClasse": "Add to Google Ads",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "conversion_name",
+    "isCustomMappingEnabled",
+    "customMapping"
+   ],
+   "campiToccati": [
+    "conversion_action_id",
+    "conversion_name",
+    "conversion_type",
+    "conversion_value",
+    "currency",
+    "customMapping",
+    "isCustomMappingEnabled",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "updateConversionType",
+    "updateCustomMappingToggle",
+    "updateConversionName",
+    "updateConversionId",
+    "selectCurrency",
+    "trimInputs",
+    "preSave",
+    "clearFields",
+    "save",
+    "hasErrors",
+    "currencyOptions"
+   ]
+  },
+  "google_analytics": {
+   "type": "google_analytics",
+   "nomeClasse": "Add to Google Analytics",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "action_type",
+    "measurement_id",
+    "event"
+   ],
+   "campiToccati": [
+    "action_type",
+    "api_secret",
+    "event",
+    "event_action",
+    "event_category",
+    "event_label",
+    "event_value",
+    "ga4_event_value",
+    "measurement_id",
+    "tracking_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "updateActionType",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "goto": {
+   "type": "goto",
+   "nomeClasse": "Go to",
+   "attributiIniziali": {},
+   "campiToccati": [
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "trimInputs",
+    "save",
+    "isBetweenNodes",
+    "isGettingAddedAfterTrigger",
+    "hasErrors"
+   ]
+  },
+  "send_notification": {
+   "type": "send_notification",
+   "nomeClasse": "send_notification",
+   "attributiIniziali": {},
+   "enum": {
+    "PageOptions": [
+     "contact",
+     "conversation",
+     "opportunity"
+    ],
+    "userTypeOptions": [
+     "all",
+     "assign",
+     "user"
+    ]
+   },
+   "campiDiHasErrors": [
+    "title",
+    "redirectPage",
+    "userType",
+    "selectedUser",
+    "assignedOwners"
+   ],
+   "campiToccati": [
+    "__tool_schema__",
+    "assignedOwners",
+    "body",
+    "redirectPage",
+    "selectedUser",
+    "title",
+    "type",
+    "userType"
+   ],
+   "metodi": [
+    "constructor",
+    "isAttributeChanged",
+    "selectPage",
+    "selectUserType",
+    "updateAssignedOwners",
+    "selectUser",
+    "updateName",
+    "updateTitle",
+    "updateBody",
+    "clearRedirectPage",
+    "clearUserType",
+    "clearSelectedUser",
+    "trimInputs",
+    "toggleToolSchemaField",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "isToolSchemaField",
+    "save",
+    "validateHandleBar",
+    "validateBody",
+    "hasErrors",
+    "PageOptions",
+    "userTypeOptions",
+    "assignedOwnerOptions",
+    "state"
+   ]
+  },
+  "membership_grant_offer": {
+   "type": "membership_grant_offer",
+   "nomeClasse": "Course grant offer",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "offer_id"
+   ],
+   "campiToccati": [
+    "offer_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "selectOffer",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "membership_revoke_offer": {
+   "type": "membership_revoke_offer",
+   "nomeClasse": "Course revoke offer",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "offer_id"
+   ],
+   "campiToccati": [
+    "offer_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "selectOffer",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "loop": {
+   "type": "loop",
+   "nomeClasse": "Loop",
+   "attributiIniziali": {
+    "type": "loop",
+    "items": "",
+    "limit": {
+     "<codice>": "null"
+    },
+    "mode": "sequential"
+   },
+   "campiToccati": [
+    "items",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "trimInputs",
+    "itemsError",
+    "hasErrors",
+    "save"
+   ]
+  },
+  "remove_from_workflow": {
+   "type": "remove_from_workflow",
+   "nomeClasse": "Remove from workflow",
+   "attributiIniziali": {},
+   "enum": {
+    "workflowOptions": [
+     "current",
+     "another",
+     "all_except_current",
+     "all"
+    ]
+   },
+   "campiDiHasErrors": [
+    "allWorkflows",
+    "workflow_id"
+   ],
+   "campiToccati": [
+    "__tool_schema__",
+    "allWorkflows",
+    "includeCurrent",
+    "type",
+    "workflow_id"
+   ],
+   "metodi": [
+    "constructor",
+    "setInitialAttributes",
+    "isAttributeChanged",
+    "updateName",
+    "getAllWorkflows",
+    "updateTypeSelection",
+    "workflowOptions",
+    "updateWorkflow",
+    "isCurrent",
+    "trimInputs",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "isToolSchemaField",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "remove_opportunity": {
+   "type": "remove_opportunity",
+   "nomeClasse": "Remove opportunity",
+   "attributiIniziali": {},
+   "enum": {
+    "opportunityToBeFoundOptions": [
+     "all",
+     "previous"
+    ]
+   },
+   "campiDiHasErrors": [
+    "opportunity_to_be_found",
+    "pipeline_id"
+   ],
+   "campiToccati": [
+    "opportunity_to_be_found",
+    "pipeline_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "opportunityToBeFoundOptions",
+    "updateName",
+    "selectOpportunityToBeFound",
+    "selectPipeline",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "review_request": {
+   "type": "review_request",
+   "nomeClasse": "Send review request",
+   "attributiIniziali": {},
+   "enum": {
+    "reviewRequestOptions": [
+     "sms",
+     "email",
+     "whatsapp"
+    ]
+   },
+   "campiDiHasErrors": [
+    "review_type"
+   ],
+   "campiToccati": [
+    "overrideReviewLink",
+    "review_type",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "reviewRequestOptions",
+    "selectReviewType",
+    "selectOverrideReviewLink",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "stripe_one_time_charge": {
+   "type": "stripe_one_time_charge",
+   "nomeClasse": "Stripe one-time charge",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "amount",
+    "currency",
+    "stripe_customer_id"
+   ],
+   "campiToccati": [
+    "amount",
+    "currency",
+    "description",
+    "stripe_customer_id",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "currencyOptions",
+    "selectCurrency",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "create_update_contact": {
+   "type": "create_update_contact",
+   "nomeClasse": "Create contact",
+   "attributiIniziali": {
+    "type": "create_update_contact",
+    "fields": []
+   },
+   "campiToccati": [
+    "fields",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "init",
+    "enforceBackwardCompatibilty",
+    "getCustomFieldIndex",
+    "addNewField",
+    "selectFieldOption",
+    "selectValueOption",
+    "removeField",
+    "filterFieldOptions",
+    "isToolSchemaField",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "save",
+    "checkFieldsArrayError",
+    "hasErrors",
+    "setInitialFieldOptions",
+    "fieldOptions",
+    "checkForEmptyFields"
+   ]
+  },
+  "find_contact": {
+   "type": "find_contact",
+   "nomeClasse": "Find contact",
+   "attributiIniziali": {
+    "type": "find_contact",
+    "fields": []
+   },
+   "campiToccati": [
+    "cat",
+    "convertToMultipath",
+    "fields",
+    "hybridActionType",
+    "isHybridAction",
+    "name",
+    "transitions"
+   ],
+   "metodi": [
+    "constructor",
+    "init",
+    "enforceBackwardCompatibilty",
+    "getCustomFieldIndex",
+    "addNewField",
+    "selectFieldOption",
+    "selectValueOption",
+    "removeField",
+    "filterFieldOptions",
+    "isToolSchemaField",
+    "enableAllToolSchemaFields",
+    "disableAllToolSchemaFields",
+    "enableAIForAllFields",
+    "disableAIForAllFields",
+    "isAllFieldsAI",
+    "shouldMoveToBranchingUI",
+    "prepareMultiPathAttr",
+    "updateMultipathTransitions",
+    "updateMultipathAttr",
+    "save",
+    "checkFieldsArrayError",
+    "hasErrors",
+    "setInitialFieldOptions",
+    "filterExcludedInitialFieldOptions",
+    "fieldOptions",
+    "checkForEmptyFields"
+   ]
+  },
+  "chatgpt": {
+   "type": "chatgpt",
+   "nomeClasse": "gpt_powered_by_openai",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "promptText",
+    "temperature",
+    "event"
+   ],
+   "campiToccati": [
+    "actionParams",
+    "actionType",
+    "apiKey",
+    "event",
+    "excludeFromHistory",
+    "excludeInstructionsFromHistory",
+    "instructions",
+    "memoryKey",
+    "model",
+    "promptText",
+    "temperature",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "setEmptyValues",
+    "isEventType",
+    "selectAttribute",
+    "selectExamplePreset",
+    "addCustomVariableToAttribute",
+    "save",
+    "hasErrors",
+    "isValidActionParams",
+    "validName",
+    "attributeValidationMessage",
+    "isTemperatureWithinRange",
+    "resetActionParams",
+    "updateModel",
+    "updateMemoryKeyToggle",
+    "updateExcludeFromHistory",
+    "updateExcludeInstructionsFromHistory"
+   ]
+  },
+  "copy_contact_to_subaccount": {
+   "type": "copy_contact_to_subaccount",
+   "attributiIniziali": {
+    "type": "copy_contact_to_subaccount",
+    "newLocations": [],
+    "withTags": false,
+    "withCustomFields": false,
+    "tags": [],
+    "updateIfExists": false,
+    "customTags": null
+   },
+   "campiDiHasErrors": [
+    "newLocations"
+   ],
+   "campiToccati": [
+    "newLocations",
+    "tags",
+    "type",
+    "updateIfExists"
+   ],
+   "metodi": [
+    "constructor",
+    "selectTag",
+    "selectLocation",
+    "selectedLocation",
+    "toggleBooleanField",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "datetime_formatter": {
+   "type": "datetime_formatter",
+   "attributiIniziali": {
+    "type": "datetime_formatter"
+   },
+   "campiToccati": [
+    "action",
+    "compare",
+    "format"
+   ],
+   "metodi": [
+    "constructor",
+    "isDateTime",
+    "isActionTypeCompare",
+    "isActionTypeFormat",
+    "isFormatAttributesValid",
+    "isCompareAttributesValid",
+    "hasErrors",
+    "formatOptions",
+    "datePickerFormat",
+    "datePickerDisplayFormat",
+    "selectAction",
+    "selectFormatAttribute",
+    "selectCompareAttribute",
+    "getDefaultFormatForField",
+    "setDefaultFormatForField",
+    "stopLoading",
+    "init",
+    "setExistingValues",
+    "fetchFieldOptions",
+    "setFilteredFieldOptions",
+    "completeFieldOptions",
+    "filterContactCustomVariables",
+    "filterCategories",
+    "filterFieldsFromCategory",
+    "parseFieldOptions",
+    "clearNotRequiredFields",
+    "save"
+   ]
+  },
+  "google_sheets": {
+   "type": "google_sheets",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "action",
+    "account",
+    "drive",
+    "spreadsheet",
+    "sheet"
+   ],
+   "campiToccati": [
+    "account",
+    "action",
+    "columnRange",
+    "drive",
+    "formatting",
+    "lookupColumns",
+    "lookupStep",
+    "options",
+    "rowCount",
+    "sheet",
+    "sheetHeaders",
+    "spreadsheet",
+    "targetRow",
+    "type",
+    "values"
+   ],
+   "metodi": [
+    "constructor",
+    "showTargetRow",
+    "showFormatting",
+    "usesRowSpec",
+    "showRowCount",
+    "showColumnRange",
+    "hasColumnRange",
+    "showValuesInput",
+    "hasValuesInput",
+    "showLookupPairs",
+    "_columnsIsInvalid",
+    "_valuesIsEmpty",
+    "_targetRowIsInvalid",
+    "_rowCountIsInvalid",
+    "_formattingHasNoOption",
+    "_backgroundColorInvalid",
+    "_textColorInvalid",
+    "fontSizeInvalid",
+    "_formattingIsInvalid",
+    "formattingErrorMessage",
+    "_lookupColumnsMainColumnErrorMessage",
+    "_lookupColumnsMainValueErrorMessage",
+    "_lookupColumnsExtraColumnErrorMessage",
+    "_lookupColumnsExtraValueErrorMessage",
+    "_lookupColumnsIsInvalid",
+    "hasErrors",
+    "actionIsFromLookup",
+    "lookupActionOptions",
+    "lookupStepSelectorValue",
+    "optionsAttributes",
+    "formattingAttributes",
+    "setFormattingColor",
+    "setFormattingToggle",
+    "fontSizeInput",
+    "setFormattingFontSize",
+    "hidden",
+    "columnOptionsForValues",
+    "fillInEmptyValues",
+    "setExistingValues",
+    "init"
+   ]
+  },
+  "number_formatter": {
+   "type": "number_formatter",
+   "attributiIniziali": {
+    "type": "number_formatter"
+   },
+   "campiToccati": [
+    "action",
+    "format",
+    "random"
+   ],
+   "metodi": [
+    "constructor",
+    "init",
+    "hasErrors",
+    "isValidAction",
+    "isValidStringToNumber",
+    "isValidStringToFormattedNumber",
+    "isValidNumberToPhone",
+    "isValidNumberToCurrency",
+    "isValidRandomNumber",
+    "randomNumberAttributesErrorMessages",
+    "stopLoading",
+    "isActionType",
+    "isFromFieldTypeNumber",
+    "randomAttributes",
+    "formatAttributes",
+    "formatOptions",
+    "actionTypeExample",
+    "selectAction",
+    "selectFromField",
+    "selectFormatOptionsAttribute",
+    "setFieldTypes",
+    "setBodyForAction",
+    "fieldOptions",
+    "fetchFieldOptions",
+    "parseFieldOptions",
+    "filterDefaultCustomVariables",
+    "setFilteredFieldOptions",
+    "filterFieldsFromCategory",
+    "filterDateFields",
+    "filterPhoneFields",
+    "filterInvoiceNumberFields",
+    "setCountryOptions",
+    "save",
+    "clearNotRequiredFields"
+   ]
+  },
+  "slack_message": {
+   "type": "slack_message",
+   "nomeClasse": "send_notification_to_slack",
+   "attributiIniziali": {},
+   "campiDiHasErrors": [
+    "integration",
+    "action",
+    "channel",
+    "text"
+   ],
+   "campiToccati": [
+    "action",
+    "channel",
+    "integration",
+    "text",
+    "type",
+    "userSource"
+   ],
+   "metodi": [
+    "constructor",
+    "fillInEmptyValues",
+    "addExistingValuesToLists",
+    "addExistingValuesPerUserSource",
+    "clearNotRequiredFields",
+    "save",
+    "addCustomValueToText",
+    "addCustomValueToEmail",
+    "updateCustomEmail",
+    "selectValue",
+    "parseOptionsList",
+    "fetchPublicChannels",
+    "fetchPrivateChannels",
+    "fetchSlackUsers",
+    "fetchInternalUsers",
+    "init",
+    "validateTextHandleBar",
+    "validateCustomEmailHandleBar",
+    "customEmailErrorMessage",
+    "validateCustomEmail",
+    "hasErrors"
+   ]
+  },
+  "text_formatter": {
+   "type": "text_formatter",
+   "nomeClasse": "textFormatter.${kt(e)}.title",
+   "attributiIniziali": {
+    "type": "text_formatter",
+    "extras": {}
+   },
+   "campiToccati": [
+    "extras",
+    "field",
+    "formatterType"
+   ],
+   "metodi": [
+    "constructor",
+    "init",
+    "updateFormatterType",
+    "onFormatterTypeChange",
+    "setActionNameIfRequired",
+    "isDefaultActionName",
+    "populateFormatterTypeOptions",
+    "setFormatterBody",
+    "setDefaultValues",
+    "setExtras",
+    "getExtras",
+    "actionTypeExample",
+    "actionTypeFieldDescription",
+    "filterDateFields",
+    "filterFieldsFromCategory",
+    "fetchFieldOptions",
+    "parseFieldOptions",
+    "filterDefaultCustomVariables",
+    "setFilteredFieldOptions",
+    "isValidActionName",
+    "isValidFormatterType",
+    "isValidField",
+    "hasErrors",
+    "sanitize",
+    "save"
+   ]
+  },
+  "remove_assigned_user": {
+   "type": "remove_assigned_user",
+   "nomeClasse": "Remove assigned user",
+   "attributiIniziali": {
+    "type": "remove_assigned_user"
+   },
+   "metodi": [
+    "constructor",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "remove_from_all_workflows": {
+   "type": "remove_from_all_workflows",
+   "nomeClasse": "Remove from all workflows",
+   "attributiIniziali": {
+    "includeCurrent": true,
+    "type": "remove_from_all_workflows"
+   },
+   "campiToccati": [
+    "includeCurrent",
+    "type"
+   ],
+   "metodi": [
+    "constructor",
+    "updateIncludeCurrent",
+    "trimInputs",
+    "save",
+    "hasErrors"
+   ]
+  },
+  "time": {
+   "type": "time",
+   "nomeClasse": "Wait",
+   "attributiIniziali": {
+    "type": "time"
+   },
+   "enum": {
+    "startAfterTypeOptions": [
+     "seconds",
+     "minutes",
+     "hour",
+     "days"
+    ],
+    "windowConditionOptions": [
+     "when",
+     "exact"
+    ],
+    "fieldOptions": [
+     "day_month",
+     "month",
+     "year"
+    ]
+   },
+   "campiDiHasErrors": [
+    "type"
+   ],
+   "campiToccati": [
+    "appointmentCondition",
+    "appointmentSpecificStep",
+    "appointmentStartAfter",
+    "cat",
+    "channel",
+    "condition",
+    "convertToMultipath",
+    "dynamicSpecificDate",
+    "dynamicTimePeriod",
+    "dynamicUnit",
+    "emailEventSteps",
+    "emailEventStepsLabel",
+    "emailEventTypes",
+    "hybridActionType",
+    "isHybridAction",
+    "link",
+    "linksLabel",
+    "name",
+    "recurringFrequency",
+    "recurringMonthlyDay",
+    "recurringMonthlyMode",
+    "recurringMonthlyWeek",
+    "recurringMonthlyWeekday",
+    "recurringMonths",
+    "recurringOffsetDays",
+    "recurringOffsetHours",
+    "recurringOffsetMinutes",
+    "recurringProceed",
+    "recurringTimeHour",
+    "recurringTimeMinute",
+    "recurringTimePeriod",
+    "recurringWeeklyDays",
+    "recurringYearlyDay",
+    "recurringYearlyMonth",
+    "repliedBy",
+    "reply",
+    "replyLabel",
+    "specificDate",
+    "specificDateInputMode",
+    "specificDateOffsetDays",
+    "specificDateOffsetHours",
+    "specificDateOffsetMinutes",
+    "specificDatePassed",
+    "specificDateProceed",
+    "specificDateStep",
+    "specificTimeHour",
+    "specificTimeMinute",
+    "specificTimePeriod",
+    "specificTimeSecond",
+    "startAfter",
+    "timePeriodInputMode",
+    "transitions",
+    "type",
+    "unitInputMode",
+    "window",
+    "windowCondition"
+   ],
+   "metodi": [
+    "constructor",
+    "isAttributeChanged",
+    "shouldMoveToBranchingUI",
+    "prepareMultiPathAttr",
+    "getTypeDescription",
+    "updateMultipathTransitions",
+    "setParentId",
+    "selectWaitType",
+    "changeType",
+    "setInitialTimeWindow",
+    "setInitialSpecificDate",
+    "setInitialRecurringSchedule",
+    "checkForRecurringScheduleError",
+    "setAdvanceWindow",
+    "resetAdvanceWindow",
+    "setInitialSegments",
+    "updateStartAfterType",
+    "updateStartTime",
+    "updateEndTime",
+    "updateWindowCondition",
+    "updateDays",
+    "updateContactReply",
+    "updateEmailEvent",
+    "updateEmailSteps",
+    "updateAppointmentSpecificStep",
+    "setAppointmentStartAfter",
+    "updateAppointmentStartAfterType",
+    "updateAppointmentStartAfterWhen",
+    "updateLink",
+    "clearTimeWindow",
+    "clearAdvanceWindow",
+    "clearAppointment",
+    "clearAppointmentSpecificStep",
+    "clearEmailEvent",
+    "clearReply",
+    "clearUserReply",
+    "updateUserRepliedFilters",
+    "clearCondition",
+    "clearLink",
+    "clearSpecificDateOnly"
+   ]
+  }
+ }
+}

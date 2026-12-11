@@ -1,0 +1,21 @@
+{
+  "voce": "instagram-dm",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "instagram-dm",
+      "name": "Prova instagram-dm",
+      "body": "PROVA dm, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "instagram-dm senza \"body\""
+    }
+  ]
+}

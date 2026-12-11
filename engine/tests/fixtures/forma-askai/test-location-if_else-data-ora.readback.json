@@ -1,0 +1,242 @@
+{
+  "id": "6c585ffb-02d6-4ec8-b2aa-b41d7124a1b9",
+  "locationId": "TESTLOC0000000000001",
+  "name": "[SCARTO] askai-v3 gap-orario",
+  "status": "draft",
+  "version": 3,
+  "settings": {
+    "allowMultiple": false,
+    "allowMultipleOpportunity": false,
+    "stopOnResponse": false,
+    "autoMarkAsRead": false,
+    "timezone": "account",
+    "window": null
+  },
+  "templates": [
+    {
+      "id": "f22f04a1-7871-432e-9b6f-e88cc2c509fb",
+      "order": 0,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "Fuori orario",
+        "operator": "or",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "Altrimenti",
+        "branches": [
+          {
+            "name": "Fuori orario",
+            "operator": "or",
+            "segments": [
+              {
+                "operator": "or",
+                "conditions": [
+                  {
+                    "conditionType": "date_time",
+                    "conditionSubType": "day_week",
+                    "conditionOperator": "==",
+                    "conditionValue": "weekend"
+                  },
+                  {
+                    "conditionType": "date_time",
+                    "conditionSubType": "time",
+                    "conditionOperator": "<",
+                    "conditionValue": "9"
+                  },
+                  {
+                    "conditionType": "date_time",
+                    "conditionSubType": "time",
+                    "conditionOperator": ">=",
+                    "conditionValue": "18"
+                  }
+                ]
+              }
+            ],
+            "id": "a1fdea18-2a1c-4743-b281-bc420939951e",
+            "__irBranchId__": "Fuori orario"
+          }
+        ],
+        "showErrors": false,
+        "branchNameError": "Branch name cannot be empty!"
+      },
+      "name": "Fuori orario",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "next": [
+        "a1fdea18-2a1c-4743-b281-bc420939951e",
+        "0048fc4f-3cea-5794-984b-7fc0550aca5e"
+      ]
+    },
+    {
+      "id": "a1fdea18-2a1c-4743-b281-bc420939951e",
+      "order": 1,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "Fuori orario",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "f22f04a1-7871-432e-9b6f-e88cc2c509fb",
+      "parentKey": "f22f04a1-7871-432e-9b6f-e88cc2c509fb",
+      "sibling": [
+        "0048fc4f-3cea-5794-984b-7fc0550aca5e"
+      ],
+      "nodeType": "branch-yes",
+      "next": "93dcdc6f-063a-4db8-a962-45d7c701aba7"
+    },
+    {
+      "id": "93dcdc6f-063a-4db8-a962-45d7c701aba7",
+      "order": 0,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "Verifica tag",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "Altrimenti",
+        "branches": [
+          {
+            "name": "Senza tag",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "contact_detail",
+                    "conditionSubType": "tags",
+                    "conditionOperator": "index-of-false",
+                    "conditionValue": [
+                      "fuori-orario-avvisato"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "74712018-1274-4971-8ef7-725314ced5ea",
+            "__irBranchId__": "Senza tag"
+          }
+        ],
+        "showErrors": false,
+        "branchNameError": "Branch name cannot be empty!"
+      },
+      "name": "Verifica tag",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "next": [
+        "74712018-1274-4971-8ef7-725314ced5ea",
+        "08fbdd1e-4c9e-5af5-b910-219f24cddb54"
+      ],
+      "parent": "a1fdea18-2a1c-4743-b281-bc420939951e",
+      "parentKey": "a1fdea18-2a1c-4743-b281-bc420939951e"
+    },
+    {
+      "id": "74712018-1274-4971-8ef7-725314ced5ea",
+      "order": 1,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "Senza tag",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "93dcdc6f-063a-4db8-a962-45d7c701aba7",
+      "parentKey": "93dcdc6f-063a-4db8-a962-45d7c701aba7",
+      "sibling": [
+        "08fbdd1e-4c9e-5af5-b910-219f24cddb54"
+      ],
+      "nodeType": "branch-yes",
+      "next": "00ba71eb-70d1-462e-a15c-7f2f1a40f458"
+    },
+    {
+      "id": "00ba71eb-70d1-462e-a15c-7f2f1a40f458",
+      "order": 0,
+      "attributes": {
+        "body": "Grazie, ti rispondiamo appena riapriamo."
+      },
+      "name": "SMS fuori orario",
+      "type": "sms",
+      "next": "eac66899-cfca-4bd6-b6f3-9bdbae0835c7",
+      "parent": "74712018-1274-4971-8ef7-725314ced5ea",
+      "parentKey": "74712018-1274-4971-8ef7-725314ced5ea"
+    },
+    {
+      "id": "eac66899-cfca-4bd6-b6f3-9bdbae0835c7",
+      "order": 1,
+      "attributes": {
+        "tags": [
+          "fuori-orario-avvisato"
+        ]
+      },
+      "name": "Aggiungi tag fuori orario",
+      "type": "add_contact_tag",
+      "parentKey": "00ba71eb-70d1-462e-a15c-7f2f1a40f458",
+      "parent": "74712018-1274-4971-8ef7-725314ced5ea"
+    },
+    {
+      "id": "08fbdd1e-4c9e-5af5-b910-219f24cddb54",
+      "order": 1,
+      "attributes": {
+        "else": true
+      },
+      "name": "Altrimenti",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "93dcdc6f-063a-4db8-a962-45d7c701aba7",
+      "parentKey": "93dcdc6f-063a-4db8-a962-45d7c701aba7",
+      "sibling": [
+        "74712018-1274-4971-8ef7-725314ced5ea"
+      ],
+      "nodeType": "branch-no"
+    },
+    {
+      "id": "0048fc4f-3cea-5794-984b-7fc0550aca5e",
+      "order": 1,
+      "attributes": {
+        "else": true
+      },
+      "name": "Altrimenti",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "f22f04a1-7871-432e-9b6f-e88cc2c509fb",
+      "parentKey": "f22f04a1-7871-432e-9b6f-e88cc2c509fb",
+      "sibling": [
+        "a1fdea18-2a1c-4743-b281-bc420939951e"
+      ],
+      "nodeType": "branch-no"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "FkiYMzCaWQiMEJatFG72",
+      "date_updated": "2026-11-05T07:24:32.126Z",
+      "date_added": "2026-11-05T07:24:32.126Z",
+      "deleted": false,
+      "title": "Customer Replied",
+      "active": false,
+      "actions": [
+        {
+          "workflow_id": "6c585ffb-02d6-4ec8-b2aa-b41d7124a1b9",
+          "type": "add_to_workflow"
+        }
+      ],
+      "conditions": [],
+      "type": "customer_reply",
+      "masterType": "highlevel",
+      "workflow_id": "6c585ffb-02d6-4ec8-b2aa-b41d7124a1b9",
+      "location_id": "TESTLOC0000000000001",
+      "name": "Customer Replied",
+      "belongs_to": "workflow",
+      "targetActionId": "00ba71eb-70d1-462e-a15c-7f2f1a40f458",
+      "schedule_config": {},
+      "last_conditions_change_at": "2026-11-05T07:24:32.126Z"
+    }
+  ]
+}

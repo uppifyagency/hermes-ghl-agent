@@ -1,0 +1,26 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "`assign_user` senza `user`. Il compilatore chiamava `r.user(undefined)`, e `resolveUser`",
+    "senza nome restituisce `users[0]`: il proprietario dell'opportunita' finiva al primo",
+    "utente che l'API elenca, in un ordine che nessuno controlla. Su un account cliente e'",
+    "una scelta fra persone reali presa a caso — e per un utente *sbagliato* era gia' un",
+    "errore bloccante, per un utente *assente* no."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Assegnazione senza destinatario",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "assign_user", "name": "Assegna l'opportunita'" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

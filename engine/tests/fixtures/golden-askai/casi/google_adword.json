@@ -1,0 +1,36 @@
+{
+  "voce": "google_adword",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "google_adword",
+      "name": "Prova google_adword",
+      "conversionName": "PROVA conversione",
+      "conversionValue": 1,
+      "currency": "EUR",
+      "conversionType": "Other"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "conversionName"
+      ],
+      "errore": "senza \"conversionName\""
+    },
+    {
+      "togli": [
+        "currency"
+      ],
+      "errore": "senza \"currency\""
+    },
+    {
+      "togli": [
+        "conversionType"
+      ],
+      "errore": "senza \"conversionType\""
+    }
+  ]
+}

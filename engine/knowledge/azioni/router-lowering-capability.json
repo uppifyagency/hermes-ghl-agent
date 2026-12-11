@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "type": "router",
+  "maxBranches": 10,
+  "disjunctiveSegments": true,
+  "apiPassed": true,
+  "uiPassed": true,
+  "firingTested": false,
+  "provedAt": "2026-10-02T19:20:22Z",
+  "locationId": "TESTLOC0000000000001",
+  "workflowId": "b90619c4-9ed0-47ce-b36f-3e3ebc98ad0b",
+  "evidence": {
+    "reportSha256": "0bb00eda54c93a17e284008524f85f9c08649e3bcc8a3caa465189e084a77e8e",
+    "screenshotSha256": "7462bfcb1aeba30eeb1b629f08749211f84e54558b74dd06f66b1823306f83aa",
+    "domSha256": "90f4577d29450e61feba10d0b8a948664d3d8ff2cdd4a2c40dded074755598eb",
+    "ruleGroups": 9,
+    "conditionsPerGroup": 2,
+    "segmentOperator": "or",
+    "groupOperator": "and"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "voce": "goto",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "find_opportunity",
+      "name": "Prova cerca opportunita",
+      "branches": [
+        {
+          "when": "found",
+          "steps": [
+            { "type": "sms", "name": "Invia SMS", "body": "PROVA, cancellabile" }
+          ]
+        },
+        {
+          "when": "not_found",
+          "steps": [
+            { "type": "create_opportunity", "name": "Crea opportunita", "pipeline": "{{inv.pipeline}}", "stage": "{{inv.fase}}" },
+            { "type": "goto", "name": "Vai a Invia SMS", "to": "Invia SMS" }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

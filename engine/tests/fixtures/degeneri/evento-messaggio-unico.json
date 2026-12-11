@@ -1,0 +1,69 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "fixture",
+  "run": "DEGEN",
+  "generated_by": "fixture: un solo workflow sull evento, messaggio unico e giro di promemoria (forma E)",
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Prima visita",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "Il giro finisce quando la privacy e esitata."
+      },
+      "steps": [
+        {
+          "type": "sms",
+          "name": "Conferma e documenti",
+          "body": "Visita confermata. Privacy: <link>"
+        },
+        {
+          "type": "wait",
+          "name": "Attendi un giorno",
+          "value": 1,
+          "unit": "days"
+        },
+        {
+          "type": "wait_condition",
+          "name": "Privacy firmata?",
+          "opportunityField": "Privacy firmata",
+          "operator": "selected",
+          "value": "esitata",
+          "timeout": {
+            "value": 1,
+            "unit": "minutes"
+          },
+          "branches": [
+            {
+              "when": "met",
+              "steps": []
+            },
+            {
+              "when": "timeout",
+              "steps": [
+                {
+                  "type": "sms",
+                  "name": "Manca privacy",
+                  "body": "Ricorda la privacy"
+                },
+                {
+                  "type": "goto",
+                  "name": "Ripeti",
+                  "to": "Attendi un giorno"
+                }
+              ]
+            }
+          ],
+          "allowEmptyExit": true
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

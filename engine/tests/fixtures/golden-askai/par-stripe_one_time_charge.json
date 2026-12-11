@@ -1,0 +1,49 @@
+{
+  "type": "stripe_one_time_charge",
+  "kind": "action",
+  "tipoGhl": "stripe_one_time_charge",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Amount is required.; Currency is required.; Description is required.; Stripe Customer is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: membership_grant_offer (<UUID_1>): Offer is required.; stripe_one_time_charge (<UUID_2>): Amount is required., Currency is required., Description is required., Stripe Customer is required.; membership_revoke_offer (<UUID_3>): Offer is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "stripe_one_time_charge",
+    "id": "<UUID_2>",
+    "name": "Stripe One Time Charge 10 EUR",
+    "next": "<UUID_3>",
+    "attributes": {
+      "type": "stripe_one_time_charge"
+    },
+    "parentKey": "<UUID_1>",
+    "order": 1
+  },
+  "formaAskAi": {
+    "type": "stripe_one_time_charge",
+    "id": "<UUID_2>",
+    "name": "Stripe One Time Charge 10 EUR",
+    "next": "<UUID_3>",
+    "attributes": {
+      "type": "stripe_one_time_charge"
+    },
+    "parentKey": "<UUID_1>",
+    "parent": "<UUID_1>",
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/03-parita2-03-membership",
+    "prompt": "\"[PARITA2] 03 membership\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

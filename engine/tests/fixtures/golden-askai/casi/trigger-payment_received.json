@@ -1,0 +1,17 @@
+{
+  "voce": "payment_received",
+  "tipo": "trigger",
+  "golden": null,
+  "trigger": {
+    "kind": "payment_received"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

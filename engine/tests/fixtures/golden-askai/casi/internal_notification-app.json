@@ -1,0 +1,41 @@
+{
+  "voce": "internal_notification",
+  "tipo": "azione",
+  "golden": "par-internal_notification.notification.json",
+  "passi": [
+    {
+      "type": "internal_notification",
+      "name": "Prova internal_notification",
+      "channel": "app",
+      "title": "Task scaduto",
+      "body": "Task scaduto per {{contact.name}}",
+      "assignTo": "{{inv.utente}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.notification.selectedUser:",
+      "motivo": "Ask AI non nomina nessun utente (userType \"user\" senza selectedUser qui, \"all\" su ERA); il compilatore manda a un utente risolto sull'inventario, in selectedUser come la classe UI send_notification. Un destinatario non risolto e' un errore."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "notifica interna senza \"body\""
+    },
+    {
+      "togli": [
+        "title"
+      ],
+      "errore": "senza \"title\""
+    },
+    {
+      "togli": [
+        "assignTo"
+      ],
+      "errore": "internal_notification senza \"assignTo\""
+    }
+  ]
+}

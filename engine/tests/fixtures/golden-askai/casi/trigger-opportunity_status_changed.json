@@ -1,0 +1,32 @@
+{
+  "voce": "opportunity_status_changed",
+  "tipo": "trigger",
+  "golden": "par-trigger.opportunity_status_changed.json",
+  "trigger": {
+    "kind": "opportunity_status_changed",
+    "pipeline": "{{inv.pipeline}}",
+    "status": "won"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "pipeline"
+      ],
+      "errore": "senza \"pipeline\""
+    },
+    {
+      "togli": [
+        "status"
+      ],
+      "errore": "senza \"status\""
+    }
+  ]
+}

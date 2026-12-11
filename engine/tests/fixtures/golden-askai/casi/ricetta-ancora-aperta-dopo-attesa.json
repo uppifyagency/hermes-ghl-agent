@@ -1,0 +1,50 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Controllo ancora aperta dopo ogni attesa. Usala quando la fonte chiede che promemoria o solleciti di un opportunita si fermino appena e vinta, persa o spostata. Il workflow non si interrompe da solo: dopo ogni wait un if_else controlla stato (opportunityStatus) o fase ({pipeline, stage}), e il passo successivo sta solo nel ramo Aperta; il ramo Chiusa resta vuoto e il workflow finisce li. Ask AI rifiuta fermati appena si chiude, ma costruisce questa forma. Per Ask AI il prompt descrive il controllo prima di ogni passo, non l effetto.",
+  "trigger": {
+    "kind": "opportunity_created",
+    "pipeline": "{{inv.pipeline}}"
+  },
+  "passi": [
+    { "type": "wait", "name": "Attendi 2 giorni", "value": 2, "unit": "days" },
+    {
+      "type": "if_else",
+      "name": "Ancora aperta dopo 2 giorni?",
+      "branches": [
+        {
+          "name": "Aperta",
+          "conditions": [{ "opportunityStatus": "open" }],
+          "steps": [
+            { "type": "task", "name": "Primo promemoria", "title": "PROVA primo promemoria, cancellabile", "body": "PROVA segui la pratica, cancellabile", "assignTo": "{{inv.utente}}" },
+            { "type": "wait", "name": "Attendi altri 2 giorni", "value": 2, "unit": "days" },
+            {
+              "type": "if_else",
+              "name": "Ancora aperta e nella fase dopo 4 giorni?",
+              "branches": [
+                {
+                  "name": "Aperta nella fase",
+                  "conditions": [{ "pipeline": "{{inv.pipeline}}", "stage": "{{inv.fase}}" }, { "opportunityStatus": "open" }],
+                  "steps": [
+                    { "type": "task", "name": "Secondo promemoria", "title": "PROVA secondo promemoria, cancellabile", "body": "PROVA segui la pratica, cancellabile", "assignTo": "{{inv.utente}}" }
+                  ]
+                },
+                {
+                  "name": "Chiusa o spostata",
+                  "conditions": [{ "opportunityStatus": "open", "operator": "!=" }],
+                  "steps": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chiusa",
+          "conditions": [{ "opportunityStatus": "open", "operator": "!=" }],
+          "steps": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "voce": "birthday_reminder",
+  "tipo": "trigger",
+  "golden": "par-trigger.birthday_reminder.json",
+  "trigger": {
+    "kind": "birthday_reminder"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

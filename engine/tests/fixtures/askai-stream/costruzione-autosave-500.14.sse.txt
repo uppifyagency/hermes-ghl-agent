@@ -1,0 +1,452 @@
+data: {"type":"data-trace-init","data":"{\"traceId\":\"b63682ef8a199da945e9a4f3ec1c8447\",\"langfuseTraceUrl\":\"[langfuse]\"}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"parsing\",\"title\":\"Understanding your request\",\"detail\":\"Crea un workflow chiamato \\\"Auguri di compleanno\\\".\\n\\nTrigger: il giorno del compleanno del contatto, usando il campo contatto \\\"Data di nascita\\\".\\n\\nAzione:\\n1. Lo stesso giorno invia al contatto un SMS + email di auguri a nome di Northwind Realty.\\n\\nNel draft WhatsApp Ã¨ sostituito da SMS + email; approvare questa scelta prima dell'attivazione.\",\"group\":\"Analyzing\",\"displayText\":\"On it: Crea un workflow chiamato \\\"Auguri di compleanno\\\".\\n\\nTrigger: il giorno del compleanno del contatto, usando il campo contatto \\\"Data di nascita\\\".\\n\\nAzione:\\n1. Lo stesso giorno invia al contatto un SMS + email di auguri a nome di Northwind Realty.\\n\\nNel draft WhatsApp Ã¨ sostituito da SMS + email; approvare questa scelta prima dell'attivazione.\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113787780}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"starting\",\"message\":\"Analyzing your request...\",\"group\":\"Analyzing\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113787780}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"normalize\",\"title\":\"Understood your request\",\"detail\":\"Crea un workflow chiamato \\\"Auguri di compleanno\\\" che viene attivato il giorno del compleanno del contatto, utilizzando il campo contatto \\\"Data di nascita\\\" come trigger. Nello stesso giorno, invia al contatto sia un SMS sia un'email di auguri a nome di Northwind Realty. WhatsApp non viene utilizzato; l'invio avverrÃ  tramite SMS ed email come sostituzione, ed Ã¨ necessario approvare questa scelta prima dell'attivazione.\",\"group\":\"Analyzing\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113792815}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"definition\",\"message\":\"Designing workflow structure...\",\"group\":\"Designing\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113794590}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"categories\",\"title\":\"Analyzing request scope\",\"detail\":\"Selected action domains: communication. Trigger domains: contact.\",\"group\":\"Analyzing\",\"displayText\":\"Looks like you'll need communication\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113796849}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"filtering\",\"title\":\"Narrowing available actions\",\"detail\":\"Filtered to 73 linear actions and 7 multi-path actions. 12 trigger types available.\",\"group\":\"Designing\",\"displayText\":\"Narrowed it down to 73 sequential and 7 branching options\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113796849}"}
+
+: ping
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"definition\",\"title\":\"Planned workflow structure\",\"detail\":\"1 trigger(s): birthday_reminder. 3 linear action(s): Invio SMS di auguri (sms), Invio email di auguri (email), Approvazione scelta canali (add_notes). 0 multi-path action(s): . 0 condition(s).\",\"group\":\"Designing\",\"displayText\":\"Sketched a 4-step flow\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113800341}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"refinement\",\"title\":\"Gave the plan a second look\",\"detail\":\"Il workflow definito copre perfettamente tutte le richieste dell'utente: viene attivato il giorno del compleanno tramite il campo 'Data di nascita', invia sia un SMS che una email di auguri a nome Northwind Realty e documenta tramite una nota interna che WhatsApp non viene utilizzato, indicando che serve approvazione prima dell'attivazione. Non vi erano azioni mancanti o da aggiungere.\",\"group\":\"Designing\",\"displayText\":\"Gave the plan a second look\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113803595}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"skeleton\",\"message\":\"Laying it all out...\",\"group\":\"Building\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113803595}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"skeleton\",\"title\":\"Built 4-node workflow skeleton\",\"detail\":\"3 action(s): Invio SMS di auguri (sms), Invio email di auguri (email), Approvazione scelta canali (add_notes). 0 condition(s). 1 trigger(s). Flow: start â†’ Invio SMS di auguri â†’ Invio email di auguri â†’ Approvazione scelta canali\",\"group\":\"Building\",\"displayText\":\"4 steps in place\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113806456}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:skeleton\",\"payload\":[{\"type\":\"start\",\"id\":\"start_1\",\"next\":\"action_1\"},{\"type\":\"action\",\"id\":\"action_1\",\"name\":\"Invio SMS di auguri\",\"prompt\":\"Invia un SMS il giorno del compleanno del contatto con il testo: 'Auguri di buon compleanno da Northwind Realty! Ti auguriamo una giornata speciale ricca di gioia.'\",\"action_type\":\"sms\",\"next\":\"action_2\"},{\"type\":\"action\",\"id\":\"action_2\",\"name\":\"Invio email di auguri\",\"prompt\":\"Invia un'email con oggetto 'Tanti auguri da Northwind Realty!' e testo: 'Ciao,\\nti auguriamo un felice compleanno e una splendida giornata! Un caro saluto dal team Northwind Realty.'\",\"action_type\":\"email\",\"next\":\"action_3\"},{\"type\":\"action\",\"id\":\"action_3\",\"name\":\"Approvazione scelta canali\",\"prompt\":\"Aggiungi una nota: 'NOTA: WhatsApp non viene utilizzato per questa automazione. La comunicazione di auguri di compleanno sarÃ  effettuata solo tramite SMS ed email. Ãˆ necessaria l'approvazione di questa scelta prima dell'attivazione del workflow.'\",\"action_type\":\"add_notes\",\"next\":\"end_1\"},{\"type\":\"end\",\"id\":\"end_1\"}],\"timestamp\":1790113806456}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"attributes\",\"message\":\"Configuring actions...\",\"group\":\"Configuring\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113806458}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"handlers\",\"title\":\"Preparing attribute generators\",\"detail\":\"3 action(s) to configure. 25 handler(s) available. 0 IATF handler(s).\",\"group\":\"Configuring\",\"displayText\":\"4 steps ready to fill in\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113806458}"}
+
+: ping
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"triggers\",\"title\":\"Set up 1 trigger(s)\",\"detail\":\"Promemoria compleanno (Data di nascita)\",\"group\":\"Configuring\",\"displayText\":\"1 trigger(s) wired up\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113807864}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"attributes\",\"title\":\"Configured 3 node(s)\",\"detail\":\"Invio SMS di auguri, Invio email di auguri, Approvazione scelta canali\",\"group\":\"Configuring\",\"displayText\":\"4 steps filled in\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113807864}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"finalizing\",\"message\":\"Preparing workflow for canvas...\",\"group\":\"Configuring\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113807864}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:complete\",\"payload\":{\"result\":{\"name\":\"\",\"skipApplyName\":true,\"summary\":\"\",\"workflow\":{\"actions\":[{\"type\":\"sms\",\"id\":\"4859aef9-6258-49b6-8a6c-5decc48b6329\",\"name\":\"Invio SMS di auguri\",\"next\":\"e17800a2-9d7c-4652-a4ec-8afac6494206\",\"attributes\":{\"body\":\"Auguri di buon compleanno da Northwind Realty! Ti auguriamo una giornata speciale ricca di gioia.\",\"assignedOwners\":[\"contact_owner\"],\"alsoNotifyContactFollowers\":false,\"alsoNotifyOpportunityFollowers\":false},\"parentKey\":null,\"order\":0},{\"type\":\"email\",\"id\":\"e17800a2-9d7c-4652-a4ec-8afac6494206\",\"name\":\"Invio email di auguri\",\"next\":\"6f07efa2-19d7-47dd-891d-50996c66f38a\",\"attributes\":{\"subject\":\"Tanti auguri da Northwind Realty!\",\"html\":\"Ciao,<br><br>ti auguriamo un felice compleanno e una splendida giornata!<br><br>Un caro saluto dal team Northwind Realty.\",\"from_name\":\"\",\"from_email\":\"\",\"cc\":\"\",\"bcc\":\"\",\"preHeader\":\"Ti auguriamo un felice compleanno e una splendida giornata!\",\"assignedOwners\":[\"contact_owner\"],\"alsoNotifyContactFollowers\":false,\"alsoNotifyOpportunityFollowers\":false},\"parentKey\":\"4859aef9-6258-49b6-8a6c-5decc48b6329\",\"parent\":\"4859aef9-6258-49b6-8a6c-5decc48b6329\",\"order\":1},{\"type\":\"add_notes\",\"id\":\"6f07efa2-19d7-47dd-891d-50996c66f38a\",\"name\":\"Approvazione scelta canali\",\"attributes\":{\"html\":\"NOTA: WhatsApp non viene utilizzato per questa automazione. La comunicazione di auguri di compleanno sarÃ  effettuata solo tramite SMS ed email. Ãˆ necessaria l'approvazione di questa scelta prima dell'attivazione del workflow.\",\"title\":\"\",\"color\":null},\"parentKey\":\"e17800a2-9d7c-4652-a4ec-8afac6494206\",\"parent\":\"e17800a2-9d7c-4652-a4ec-8afac6494206\",\"order\":2}],\"triggers\":[{\"type\":\"birthday_reminder\",\"name\":\"Promemoria compleanno (Data di nascita)\",\"filters\":[],\"conditions\":[]}]}},\"usage\":{\"totalTokens\":0,\"promptTokens\":0,\"completionTokens\":0,\"totalCost\":0,\"modelBreakdown\":{}}},\"timestamp\":1790113807865}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"naming\",\"title\":\"\\\"Auguri di compleanno\\\"\",\"detail\":\"Generated workflow name \\\"Auguri di compleanno\\\"\",\"group\":\"Configuring\",\"displayText\":\"Calling it \\\"Auguri di compleanno\\\"\",\"toolName\":\"build-workflow\"},\"timestamp\":1790113808896}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:renamed\",\"payload\":{\"newName\":\"Auguri di compleanno\"},\"timestamp\":1790113808896}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:card-summary\",\"payload\":{\"summary\":\"Invia SMS e email di auguri il giorno del compleanno del contatto con approvazione per non usare WhatsApp.\"},\"timestamp\":1790113808896}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\"},\"timestamp\":1790113809773}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Triggers\"},\"timestamp\":1790113809778}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":\"},\"timestamp\":1790113809780}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\\n\"},\"timestamp\":1790113809795}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"1\"},\"timestamp\":1790113809796}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790113809806}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" **\"},\"timestamp\":1790113809808}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Prom\"},\"timestamp\":1790113809838}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"em\"},\"timestamp\":1790113809839}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"oria\"},\"timestamp\":1790113809874}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" comple\"},\"timestamp\":1790113809885}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"anno\"},\"timestamp\":1790113809887}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" (\"},\"timestamp\":1790113809888}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Data\"},\"timestamp\":1790113809917}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113809919}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" nasc\"},\"timestamp\":1790113809920}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ita\"},\"timestamp\":1790113809923}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"):\"},\"timestamp\":1790113809928}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\"},\"timestamp\":1790113809930}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Si\"},\"timestamp\":1790113809941}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" att\"},\"timestamp\":1790113809942}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"iva\"},\"timestamp\":1790113809943}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" il\"},\"timestamp\":1790113809945}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" giorno\"},\"timestamp\":1790113809946}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" del\"},\"timestamp\":1790113809949}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" comple\"},\"timestamp\":1790113809958}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"anno\"},\"timestamp\":1790113809959}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" del\"},\"timestamp\":1790113809969}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" cont\"},\"timestamp\":1790113809973}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"atto\"},\"timestamp\":1790113809984}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790113809985}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" utilizz\"},\"timestamp\":1790113809995}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ando\"},\"timestamp\":1790113809996}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" il\"},\"timestamp\":1790113810013}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" campo\"},\"timestamp\":1790113810014}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" \\\"\"},\"timestamp\":1790113810025}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Data\"},\"timestamp\":1790113810026}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810035}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" nasc\"},\"timestamp\":1790113810038}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ita\"},\"timestamp\":1790113810053}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"\\\"\"},\"timestamp\":1790113810054}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" del\"},\"timestamp\":1790113810065}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" cont\"},\"timestamp\":1790113810066}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"atto\"},\"timestamp\":1790113810099}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\\n\\n\"},\"timestamp\":1790113810100}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\"},\"timestamp\":1790113810102}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Actions\"},\"timestamp\":1790113810104}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":\"},\"timestamp\":1790113810114}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\\n\"},\"timestamp\":1790113810115}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"1\"},\"timestamp\":1790113810140}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790113810142}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" **\"},\"timestamp\":1790113810155}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Inv\"},\"timestamp\":1790113810156}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"io\"},\"timestamp\":1790113810162}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" SMS\"},\"timestamp\":1790113810163}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810186}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" aug\"},\"timestamp\":1790113810188}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"uri\"},\"timestamp\":1790113810210}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":**\"},\"timestamp\":1790113810211}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" In\"},\"timestamp\":1790113810225}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"via\"},\"timestamp\":1790113810227}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" un\"},\"timestamp\":1790113810241}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" SMS\"},\"timestamp\":1790113810243}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810254}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" aug\"},\"timestamp\":1790113810254}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"uri\"},\"timestamp\":1790113810267}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" al\"},\"timestamp\":1790113810268}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" cont\"},\"timestamp\":1790113810275}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"atto\"},\"timestamp\":1790113810276}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" lo\"},\"timestamp\":1790113810287}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" stesso\"},\"timestamp\":1790113810288}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" giorno\"},\"timestamp\":1790113810300}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790113810300}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" con\"},\"timestamp\":1790113810315}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" un\"},\"timestamp\":1790113810318}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" mess\"},\"timestamp\":1790113810330}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"aggio\"},\"timestamp\":1790113810330}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" da\"},\"timestamp\":1790113810338}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" parte\"},\"timestamp\":1790113810339}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810365}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Era\"},\"timestamp\":1790113810366}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Italy\"},\"timestamp\":1790113810377}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\\n\"},\"timestamp\":1790113810378}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"2\"},\"timestamp\":1790113810389}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790113810390}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" **\"},\"timestamp\":1790113810400}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Inv\"},\"timestamp\":1790113810401}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"io\"},\"timestamp\":1790113810411}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790113810411}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810441}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" aug\"},\"timestamp\":1790113810442}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"uri\"},\"timestamp\":1790113810453}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":**\"},\"timestamp\":1790113810454}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" In\"},\"timestamp\":1790113810469}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"via\"},\"timestamp\":1790113810470}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" un\"},\"timestamp\":1790113810481}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"â€™\"},\"timestamp\":1790113810482}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"email\"},\"timestamp\":1790113810500}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810501}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" aug\"},\"timestamp\":1790113810516}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"uri\"},\"timestamp\":1790113810517}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" al\"},\"timestamp\":1790113810526}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" cont\"},\"timestamp\":1790113810528}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"atto\"},\"timestamp\":1790113810536}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" lo\"},\"timestamp\":1790113810537}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" stesso\"},\"timestamp\":1790113810548}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" giorno\"},\"timestamp\":1790113810550}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790113810566}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" con\"},\"timestamp\":1790113810569}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" un\"},\"timestamp\":1790113810578}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" mess\"},\"timestamp\":1790113810579}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"aggio\"},\"timestamp\":1790113810592}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" da\"},\"timestamp\":1790113810592}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" parte\"},\"timestamp\":1790113810608}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113810610}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Era\"},\"timestamp\":1790113810618}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Italy\"},\"timestamp\":1790113810630}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\\n\"},\"timestamp\":1790113810631}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"3\"},\"timestamp\":1790113810633}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790113810641}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" **\"},\"timestamp\":1790113810643}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"App\"},\"timestamp\":1790113810730}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"rov\"},\"timestamp\":1790113810731}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"azione\"},\"timestamp\":1790113810733}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" scelta\"},\"timestamp\":1790113810734}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" can\"},\"timestamp\":1790113810736}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ali\"},\"timestamp\":1790113810736}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":**\"},\"timestamp\":1790113810738}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" A\"},\"timestamp\":1790113810739}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ggi\"},\"timestamp\":1790113810740}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"unge\"},\"timestamp\":1790113810741}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" una\"},\"timestamp\":1790113810742}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" nota\"},\"timestamp\":1790113810743}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" che\"},\"timestamp\":1790113810744}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" specific\"},\"timestamp\":1790113810746}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"a\"},\"timestamp\":1790113810747}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" che\"},\"timestamp\":1790113810829}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Whats\"},\"timestamp\":1790113810831}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"App\"},\"timestamp\":1790113810832}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" non\"},\"timestamp\":1790113810834}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" viene\"},\"timestamp\":1790113810836}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" utilizz\"},\"timestamp\":1790113810837}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ato\"},\"timestamp\":1790113810839}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" per\"},\"timestamp\":1790113810841}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" questa\"},\"timestamp\":1790113810842}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" autom\"},\"timestamp\":1790113810843}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"azione\"},\"timestamp\":1790113810845}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" e\"},\"timestamp\":1790113810947}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" che\"},\"timestamp\":1790113810949}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" la\"},\"timestamp\":1790113810950}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" comunic\"},\"timestamp\":1790113810952}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"azione\"},\"timestamp\":1790113810954}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113811041}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" aug\"},\"timestamp\":1790113811148}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"uri\"},\"timestamp\":1790113811150}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" sarÃ \"},\"timestamp\":1790113811151}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" effettu\"},\"timestamp\":1790113811152}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ata\"},\"timestamp\":1790113811153}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" solo\"},\"timestamp\":1790113811155}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" tramite\"},\"timestamp\":1790113811156}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" SMS\"},\"timestamp\":1790113811157}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" ed\"},\"timestamp\":1790113811158}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790113811159}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790113811160}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Ãˆ\"},\"timestamp\":1790113811161}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" richiesta\"},\"timestamp\":1790113811163}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" l\"},\"timestamp\":1790113811163}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"â€™appro\"},\"timestamp\":1790113811164}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"v\"},\"timestamp\":1790113811165}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"azione\"},\"timestamp\":1790113811166}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" di\"},\"timestamp\":1790113811167}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" questa\"},\"timestamp\":1790113811167}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" scelta\"},\"timestamp\":1790113811168}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" prima\"},\"timestamp\":1790113811169}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" dell\"},\"timestamp\":1790113811169}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"â€™att\"},\"timestamp\":1790113811170}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"iv\"},\"timestamp\":1790113811171}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"azione\"},\"timestamp\":1790113811172}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" del\"},\"timestamp\":1790113811173}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" workflow\"},\"timestamp\":1790113811174}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\\n\\n\"},\"timestamp\":1790113811175}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"If\"},\"timestamp\":1790113811176}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" there\"},\"timestamp\":1790113811176}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" are\"},\"timestamp\":1790113811177}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" steps\"},\"timestamp\":1790113811178}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" listed\"},\"timestamp\":1790113811179}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" below\"},\"timestamp\":1790113811180}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790113811181}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" complete\"},\"timestamp\":1790113811181}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" before\"},\"timestamp\":1790113811229}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" executing\"},\"timestamp\":1790113811230}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" your\"},\"timestamp\":1790113811231}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" workflow\"},\"timestamp\":1790113811232}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790113811236}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" make\"},\"timestamp\":1790113811246}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" sure\"},\"timestamp\":1790113811247}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790113811248}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" resolve\"},\"timestamp\":1790113811249}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" them\"},\"timestamp\":1790113811250}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" before\"},\"timestamp\":1790113811255}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" publishing\"},\"timestamp\":1790113811256}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790113811256}"}
+
+data: [DONE]
+

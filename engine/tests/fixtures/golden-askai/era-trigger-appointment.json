@@ -1,0 +1,52 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/northwind-realty/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/traffico.json",
+    "richiesta": "POST /workflow/{loc}/trigger (corpo)",
+    "data": "2026-09-23",
+    "validateDelWorkflow": {
+      "status": 400,
+      "valid": false,
+      "errori": [
+        {
+          "ruleId": "ASSET_CALENDAR_NOT_FOUND",
+          "assetType": "calendar",
+          "source": "trigger",
+          "triggerType": "appointment",
+          "severity": "error"
+        }
+      ]
+    },
+    "rilettoDalServer": true
+  },
+  "trigger": {
+    "type": "appointment",
+    "masterType": "highlevel",
+    "status": "draft",
+    "name": "<nome>",
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "calendar.id",
+        "value": "<NOME calendario, non id>",
+        "title": "In calendar",
+        "type": "select",
+        "id": "<cond:1>"
+      },
+      {
+        "operator": "==",
+        "field": "appointment.status",
+        "value": "confirmed",
+        "title": "Appointment status is",
+        "type": "select",
+        "id": "<cond:2>"
+      }
+    ],
+    "actions": [
+      {
+        "workflow_id": "<workflow>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "workflowId": "<workflow>"
+  }
+}

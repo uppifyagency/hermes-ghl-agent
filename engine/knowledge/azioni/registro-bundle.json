@@ -1,0 +1,2553 @@
+{
+  "fonte": {
+    "url": "https://client-app-automation-workflows.leadconnectorhq.com/assets/index-BcdoQx5d.js",
+    "catturato": "2026-09-10",
+    "sha256": "d2210a5511a24e86",
+    "registro": "A0",
+    "nota": "Estratto dal codice che la UI esegue. Nomina i campi e i requisiti; NON prova che il server materializzi (quello e' scripts/probe-azioni.mjs)."
+  },
+  "conteggi": {
+    "azioni": 75,
+    "tipiDistinti": 75,
+    "categorie": 19,
+    "conValidatore": 62,
+    "validatoriConRequisiti": 56,
+    "typeNonRisolti": 0
+  },
+  "categorie": [
+    {
+      "categoria": "workflow_ai",
+      "azioni": 1
+    },
+    {
+      "categoria": "customObjects",
+      "azioni": 3
+    },
+    {
+      "categoria": "contact",
+      "azioni": 10
+    },
+    {
+      "categoria": "communication",
+      "azioni": 16
+    },
+    {
+      "categoria": "send_data",
+      "azioni": 3
+    },
+    {
+      "categoria": "internal",
+      "azioni": 18
+    },
+    {
+      "categoria": "external_ai_models",
+      "azioni": 2
+    },
+    {
+      "categoria": "eliza",
+      "azioni": 2
+    },
+    {
+      "categoria": "appointments",
+      "azioni": 1
+    },
+    {
+      "categoria": "opportunity",
+      "azioni": 2
+    },
+    {
+      "categoria": "payment",
+      "azioni": 1
+    },
+    {
+      "categoria": "marketing",
+      "azioni": 5
+    },
+    {
+      "categoria": "affiliate",
+      "azioni": 4
+    },
+    {
+      "categoria": "membership",
+      "azioni": 2
+    },
+    {
+      "categoria": "ivr",
+      "azioni": 5
+    },
+    {
+      "categoria": "communities",
+      "azioni": 0
+    },
+    {
+      "categoria": "marketplace",
+      "azioni": 0
+    },
+    {
+      "categoria": "certificates",
+      "azioni": 0
+    },
+    {
+      "categoria": "extended",
+      "azioni": 0
+    }
+  ],
+  "azioni": [
+    {
+      "type": "ai_agent",
+      "chiaveNome": "ai_agent",
+      "categoriaUI": "workflow_ai",
+      "categoria": "workflow_ai",
+      "cat": "actions",
+      "beta": true,
+      "premium": true,
+      "validatore": null
+    },
+    {
+      "type": "create_custom_object",
+      "chiaveNome": "create_object",
+      "categoriaUI": "customObjects",
+      "categoria": "custom_objects",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "update_custom_object",
+      "chiaveNome": "update_object",
+      "categoriaUI": "customObjects",
+      "categoria": "custom_objects",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "clear_custom_object_fields",
+      "chiaveNome": "clear_object_fields",
+      "categoriaUI": "customObjects",
+      "categoria": "custom_objects",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "create_update_contact",
+      "chiaveNome": "workflow.asideSection.createUpdateContact",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "qke"
+    },
+    {
+      "type": "find_contact",
+      "chiaveNome": "workflow.asideSection.findContact",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "multi-path",
+      "validatore": "Jke"
+    },
+    {
+      "type": "update_contact_field",
+      "chiaveNome": "update_contact_field",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "Kke"
+    },
+    {
+      "type": "add_contact_tag",
+      "chiaveNome": "add_contact_tag",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "Yke"
+    },
+    {
+      "type": "remove_contact_tag",
+      "chiaveNome": "remove_contact_tag",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "Yke"
+    },
+    {
+      "type": "assign_user",
+      "chiaveNome": "assign_to_user",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "yNe"
+    },
+    {
+      "type": "remove_assigned_user",
+      "chiaveNome": "remove_assigned_user",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "kke"
+    },
+    {
+      "type": "dnd_contact",
+      "chiaveNome": "set_contact_dnd",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "Xke"
+    },
+    {
+      "type": "add_notes",
+      "chiaveNome": "add_to_notes",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "validatore": "Zke"
+    },
+    {
+      "type": "copy_contact_to_subaccount",
+      "chiaveNome": "workflow.asideSection.copyContactToSubaccount",
+      "categoriaUI": "contact",
+      "categoria": "contact",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "Qke"
+    },
+    {
+      "type": "email",
+      "chiaveNome": "send_email",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "$ke"
+    },
+    {
+      "type": "sms",
+      "chiaveNome": "send_sms",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "Kxe"
+    },
+    {
+      "type": "slack_message",
+      "chiaveNome": "slack",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "Vke"
+    },
+    {
+      "type": "call",
+      "chiaveNome": "call",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "zke"
+    },
+    {
+      "type": "voicemail",
+      "chiaveNome": "voicemail",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "Bke"
+    },
+    {
+      "type": "messenger",
+      "chiaveNome": "messenger",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "eSe"
+    },
+    {
+      "type": "instagram-dm",
+      "chiaveNome": "instagram_dm",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "$xe"
+    },
+    {
+      "type": "manual-sms",
+      "chiaveNome": "manual_sms",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "manual-call",
+      "chiaveNome": "manual_call",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "gmb",
+      "chiaveNome": "gmb_messaging",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "internal_notification",
+      "chiaveNome": "send_internal_notification",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "Hke"
+    },
+    {
+      "type": "review_request",
+      "chiaveNome": "send_review_request",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "Uke"
+    },
+    {
+      "type": "conversation_ai",
+      "chiaveNome": "conversation_ai",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "multi-path",
+      "validatore": null
+    },
+    {
+      "type": "fb_interactive_messenger",
+      "chiaveNome": "fb_interactive_messenger",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "multi-path",
+      "validatore": null
+    },
+    {
+      "type": "ig_interactive_messenger",
+      "chiaveNome": "ig_interactive_messenger",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "multi-path",
+      "validatore": null
+    },
+    {
+      "type": "respond_on_comment",
+      "chiaveNome": "reply_in_comments",
+      "categoriaUI": "communication",
+      "categoria": "communication",
+      "cat": "actions",
+      "validatore": "Fke"
+    },
+    {
+      "type": "webhook",
+      "chiaveNome": "webhook",
+      "categoriaUI": "send_data",
+      "categoria": "send_data",
+      "cat": "actions",
+      "validatore": "MNe"
+    },
+    {
+      "type": "custom_webhook",
+      "chiaveNome": "custom_webhook",
+      "categoriaUI": "send_data",
+      "categoria": "send_data",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "NNe"
+    },
+    {
+      "type": "google_sheets",
+      "chiaveNome": "google_sheets",
+      "categoriaUI": "send_data",
+      "categoria": "send_data",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "Uxe"
+    },
+    {
+      "type": "if_else",
+      "chiaveNome": "if_else",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "conditions",
+      "validatore": null
+    },
+    {
+      "type": "router",
+      "chiaveNome": "router",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "conditions",
+      "validatore": null
+    },
+    {
+      "type": "loop",
+      "chiaveNome": "loop",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": null
+    },
+    {
+      "type": "wait",
+      "chiaveNome": "wait",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "multi-path",
+      "validatore": "xNe"
+    },
+    {
+      "type": "workflow_goal",
+      "chiaveNome": "workflow.asideSection.headerMeta.workflowGoal",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "conditions",
+      "validatore": "tAe"
+    },
+    {
+      "type": "workflow_split",
+      "chiaveNome": "workflow.asideSection.headerMeta.workflowSplit",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "multi-path",
+      "validatore": "Ske"
+    },
+    {
+      "type": "update_custom_value",
+      "chiaveNome": "update_custom_value",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "aAe"
+    },
+    {
+      "type": "goto",
+      "chiaveNome": "workflow.asideSection.headerMeta.goto",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "iAe"
+    },
+    {
+      "type": "datetime_formatter",
+      "chiaveNome": "workflow.asideSection.headerMeta.datetime_formatter",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "dke"
+    },
+    {
+      "type": "number_formatter",
+      "chiaveNome": "number_formatter",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "fke"
+    },
+    {
+      "type": "math_operation",
+      "chiaveNome": "math_operation",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "mke"
+    },
+    {
+      "type": "event_start_date",
+      "chiaveNome": "set_event_start_date",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "hke"
+    },
+    {
+      "type": "add_to_workflow",
+      "chiaveNome": "add_to_workflow",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "nAe"
+    },
+    {
+      "type": "remove_from_workflow",
+      "chiaveNome": "remove_from_workflow",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "rAe"
+    },
+    {
+      "type": "array_functions",
+      "chiaveNome": "array_functions",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "gke"
+    },
+    {
+      "type": "drip",
+      "chiaveNome": "drip",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "_ke"
+    },
+    {
+      "type": "text_formatter",
+      "chiaveNome": "text_formatter",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "validatore": "vke"
+    },
+    {
+      "type": "custom_code",
+      "chiaveNome": "custom_code",
+      "categoriaUI": "internal",
+      "categoria": "internal",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "yke"
+    },
+    {
+      "type": "chatgpt",
+      "chiaveNome": "gpt_by_open_ai",
+      "categoriaUI": "external_ai_models",
+      "categoria": "external_ai_models",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "bke"
+    },
+    {
+      "type": "workflow_ai_generate_image",
+      "chiaveNome": "workflow.actions.generateImageAI.defaultActionName",
+      "categoriaUI": "external_ai_models",
+      "categoria": "external_ai_models",
+      "cat": "actions",
+      "premium": true,
+      "validatore": "xke"
+    },
+    {
+      "type": "add_appointment_booking_ai_bot",
+      "chiaveNome": "ai_appointment_booking_bot",
+      "categoriaUI": "eliza",
+      "categoria": "eliza",
+      "cat": "actions",
+      "validatore": "Dke"
+    },
+    {
+      "type": "send_to_eliza",
+      "chiaveNome": "send_to_eliza_agent_platform",
+      "categoriaUI": "eliza",
+      "categoria": "eliza",
+      "cat": "actions",
+      "validatore": "Oke"
+    },
+    {
+      "type": "update_appointment_status",
+      "chiaveNome": "update_appointment_status",
+      "categoriaUI": "appointments",
+      "categoria": "appointments",
+      "cat": "actions",
+      "validatore": "cAe"
+    },
+    {
+      "type": "create_opportunity",
+      "chiaveNome": "create_update_opportunity",
+      "categoriaUI": "opportunity",
+      "categoria": "opportunity",
+      "cat": "actions",
+      "validatore": "oAe"
+    },
+    {
+      "type": "remove_opportunity",
+      "chiaveNome": "remove_opportunity",
+      "categoriaUI": "opportunity",
+      "categoria": "opportunity",
+      "cat": "actions",
+      "validatore": "sAe"
+    },
+    {
+      "type": "stripe_one_time_charge",
+      "chiaveNome": "stripe_one_time_charge",
+      "categoriaUI": "payment",
+      "categoria": "payments",
+      "cat": "actions",
+      "validatore": "lAe"
+    },
+    {
+      "type": "google_analytics",
+      "chiaveNome": "add_to_google_analytics",
+      "categoriaUI": "marketing",
+      "categoria": "marketing",
+      "cat": "actions",
+      "validatore": "dAe"
+    },
+    {
+      "type": "google_adword",
+      "chiaveNome": "add_to_google_ads",
+      "categoriaUI": "marketing",
+      "categoria": "marketing",
+      "cat": "actions",
+      "validatore": "uAe"
+    },
+    {
+      "type": "facebook_add_to_custom_audience",
+      "chiaveNome": "facebook_add_to_custom_audience",
+      "categoriaUI": "marketing",
+      "categoria": "marketing",
+      "cat": "actions",
+      "validatore": "Xxe"
+    },
+    {
+      "type": "facebook_remove_from_custom_audience",
+      "chiaveNome": "facebook_remove_from_custom_audience",
+      "categoriaUI": "marketing",
+      "categoria": "marketing",
+      "cat": "actions",
+      "validatore": "Xxe"
+    },
+    {
+      "type": "facebook_conversion_api",
+      "chiaveNome": "facebook_conversion_api",
+      "categoriaUI": "marketing",
+      "categoria": "marketing",
+      "cat": "actions",
+      "validatore": "Zxe"
+    },
+    {
+      "type": "add_to_affiliate_manager",
+      "chiaveNome": "add_to_affiliate_manager",
+      "categoriaUI": "affiliate",
+      "categoria": "affiliate",
+      "cat": "actions",
+      "validatore": "Ike"
+    },
+    {
+      "type": "update_affiliate",
+      "chiaveNome": "update_affiliate",
+      "categoriaUI": "affiliate",
+      "categoria": "affiliate",
+      "cat": "actions",
+      "validatore": "Tke"
+    },
+    {
+      "type": "add_to_affiliate_campaign",
+      "chiaveNome": "add_to_affiliate_campaign",
+      "categoriaUI": "affiliate",
+      "categoria": "affiliate",
+      "cat": "actions",
+      "validatore": "Eke"
+    },
+    {
+      "type": "remove_from_affiliate_campaign",
+      "chiaveNome": "remove_from_affiliate_campaign",
+      "categoriaUI": "affiliate",
+      "categoria": "affiliate",
+      "cat": "actions",
+      "validatore": "Eke"
+    },
+    {
+      "type": "membership_grant_offer",
+      "chiaveNome": "course_grant_offer",
+      "categoriaUI": "membership",
+      "categoria": "membership",
+      "cat": "actions",
+      "validatore": "Cke"
+    },
+    {
+      "type": "membership_revoke_offer",
+      "chiaveNome": "course_revoke_offer",
+      "categoriaUI": "membership",
+      "categoria": "membership",
+      "cat": "actions",
+      "validatore": "wke"
+    },
+    {
+      "type": "ivr_gather",
+      "chiaveNome": "gather_input_on_call",
+      "categoriaUI": "ivr",
+      "categoria": "ivr",
+      "cat": "multi-path",
+      "validatore": "Mke"
+    },
+    {
+      "type": "ivr_say",
+      "chiaveNome": "say_or_play_message",
+      "categoriaUI": "ivr",
+      "categoria": "ivr",
+      "cat": "actions",
+      "validatore": "Ake"
+    },
+    {
+      "type": "ivr_connect_call",
+      "chiaveNome": "connect_to_call",
+      "categoriaUI": "ivr",
+      "categoria": "ivr",
+      "cat": "actions",
+      "validatore": "jke"
+    },
+    {
+      "type": "ivr_hangup",
+      "chiaveNome": "end_call",
+      "categoriaUI": "ivr",
+      "categoria": "ivr",
+      "cat": "actions",
+      "validatore": "Nke"
+    },
+    {
+      "type": "ivr_collect_voicemail",
+      "chiaveNome": "record_voicemail",
+      "categoriaUI": "ivr",
+      "categoria": "ivr",
+      "cat": "actions",
+      "validatore": "Pke"
+    }
+  ],
+  "validatori": {
+    "qke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "fields",
+          "messaggio": "at_least_one_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "field",
+          "messaggio": "field_selection_required",
+          "severita": "warning"
+        },
+        {
+          "campo": null,
+          "campoDinamico": true,
+          "messaggio": "missing_value_for_field",
+          "severita": "warning"
+        },
+        {
+          "campo": "fields",
+          "messaggio": "email_or_phone_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "date",
+        "field",
+        "fields",
+        "push",
+        "value"
+      ],
+      "lunghezza": 662
+    },
+    "Jke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "field",
+          "messaggio": "field_selection_required",
+          "severita": "warning"
+        },
+        {
+          "campo": null,
+          "campoDinamico": true,
+          "messaggio": "missing_value_for_field",
+          "severita": "warning"
+        },
+        {
+          "campo": "fields",
+          "messaggio": "at_least_one_field_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "date",
+        "field",
+        "fields",
+        "push",
+        "value"
+      ],
+      "lunghezza": 517
+    },
+    "Kke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "fields",
+          "messaggio": "at_least_one_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": null,
+          "campoDinamico": true,
+          "messaggio": "missing_value_for_field",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "actionType",
+        "date",
+        "field",
+        "fields",
+        "push",
+        "value"
+      ],
+      "lunghezza": 450
+    },
+    "Yke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "tags",
+          "messaggio": "at_least_one_tag_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "customTags",
+        "push",
+        "removeAll",
+        "tags"
+      ],
+      "lunghezza": 187
+    },
+    "yNe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "user_list",
+          "messaggio": "user_list_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "user_list",
+          "messaggio": "user_not_found",
+          "severita": "warning",
+          "risorsa": "user"
+        }
+      ],
+      "campiLetti": [
+        "attributes",
+        "customUserList",
+        "push",
+        "user_list"
+      ],
+      "lunghezza": 320
+    },
+    "kke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "loop",
+          "messaggio": "ivr_loop_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "language",
+          "messaggio": "ivr_language_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "message",
+          "messaggio": "ivr_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "voice",
+          "messaggio": "ivr_voice_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "audioUrl",
+          "messaggio": "ivr_audio_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "audioUrl",
+        "language",
+        "loop",
+        "message",
+        "push",
+        "voice",
+        "widgetType"
+      ],
+      "lunghezza": 537
+    },
+    "Xke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "dnd_contact",
+          "messaggio": "dnd_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "specific_channels",
+          "messaggio": "at_least_one_channel_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "dnd_contact",
+        "push",
+        "specific_channels"
+      ],
+      "lunghezza": 368
+    },
+    "Zke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "html",
+          "messaggio": "note_content_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "html",
+        "push"
+      ],
+      "lunghezza": 152
+    },
+    "Qke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "newLocations",
+          "messaggio": "at_least_one_location_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "newLocations",
+        "push"
+      ],
+      "lunghezza": 188
+    },
+    "$ke": {
+      "trovato": false
+    },
+    "Kxe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "${t}.pageId",
+          "messaggio": "page_integration_not_valid",
+          "severita": "warning"
+        },
+        {
+          "campo": "${t}.pageId",
+          "messaggio": "page_not_found",
+          "severita": "warning"
+        },
+        {
+          "campo": "${t}.pageId",
+          "messaggio": "page_not_found",
+          "severita": "warning"
+        },
+        {
+          "campo": "${t}.postUrlOrId",
+          "messaggio": null,
+          "severita": "warning"
+        },
+        {
+          "campo": "${t}.postId",
+          "messaggio": null,
+          "severita": "warning"
+        },
+        {
+          "campo": "${t}.postId",
+          "messaggio": null,
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "conditions",
+        "connectionType",
+        "extras",
+        "facebookPageId",
+        "field",
+        "forEach",
+        "instagramPageId",
+        "isInstagramAvailable",
+        "pages",
+        "push",
+        "toString",
+        "value"
+      ],
+      "lunghezza": 1637
+    },
+    "Vke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "integration",
+          "messaggio": "slack_integration_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "action",
+          "messaggio": "slack_action_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "channel",
+          "messaggio": "slack_channel_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "text",
+          "messaggio": "slack_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "userSource",
+          "messaggio": "slack_user_source_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "action",
+        "channel",
+        "integration",
+        "push",
+        "text",
+        "userSource"
+      ],
+      "lunghezza": 648
+    },
+    "zke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "timeout",
+          "messaggio": "timeout_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "timeout",
+          "messaggio": "timeout_must_be_between_1_and_600",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "push",
+        "timeout"
+      ],
+      "lunghezza": 283
+    },
+    "Bke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "attachment",
+          "messaggio": "voicemail_attachment_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "attachment",
+        "push"
+      ],
+      "lunghezza": 175
+    },
+    "eSe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "form.id",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "form"
+        },
+        {
+          "campo": "form.id",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "form"
+        }
+      ],
+      "campiLetti": [
+        "conditions",
+        "field",
+        "forEach",
+        "push",
+        "value"
+      ],
+      "lunghezza": 325
+    },
+    "$xe": {
+      "trovato": false
+    },
+    "Hke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "type",
+          "messaggio": "notification_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "email.subject",
+          "messaggio": "email_subject_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "email.html",
+          "messaggio": "email_body_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "email",
+          "messaggio": "email_configuration_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "sms.body",
+          "messaggio": "sms_body_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "sms",
+          "messaggio": "sms_configuration_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "whatsapp.body",
+          "messaggio": "whatsapp_body_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "whatsapp",
+          "messaggio": "whatsapp_configuration_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "notification.message",
+          "messaggio": "notification_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "notification",
+          "messaggio": "notification_configuration_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "email",
+        "notification",
+        "push",
+        "sms",
+        "type",
+        "whatsapp"
+      ],
+      "lunghezza": 1251
+    },
+    "Uke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "review_type",
+          "messaggio": "review_type_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "push",
+        "review_type"
+      ],
+      "lunghezza": 146
+    },
+    "Fke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_empty",
+          "severita": "warning"
+        },
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "commentResponse",
+        "filter",
+        "length",
+        "push"
+      ],
+      "lunghezza": 301
+    },
+    "MNe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "url",
+          "messaggio": "webhook_url_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "method",
+          "messaggio": "http_method_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "customData",
+          "messaggio": "custom_data_has_empty_fields",
+          "severita": "warning"
+        },
+        {
+          "campo": "headers",
+          "messaggio": "headers_has_empty_fields",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "customData",
+        "headers",
+        "key",
+        "method",
+        "push",
+        "url",
+        "value"
+      ],
+      "lunghezza": 569
+    },
+    "NNe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "url",
+          "messaggio": "webhook_url_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "method",
+          "messaggio": "http_method_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "event",
+          "messaggio": "event_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "body.rawData",
+          "messaggio": "request_body_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "body.rawData",
+          "messaggio": "invalid_json_format",
+          "severita": "warning"
+        },
+        {
+          "campo": "body.keyValueData",
+          "messaggio": "body_data_has_empty_fields",
+          "severita": "warning"
+        },
+        {
+          "campo": "headers",
+          "messaggio": "headers_has_empty_fields",
+          "severita": "warning"
+        },
+        {
+          "campo": "parameters",
+          "messaggio": "parameters_has_empty_fields",
+          "severita": "warning"
+        },
+        {
+          "campo": "authorization.data.token",
+          "messaggio": "bearer_token_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "authorization.data",
+          "messaggio": "api_key_configuration_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "authorization.data",
+          "messaggio": "api_key_and_value_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "authorization.data.tokenId",
+          "messaggio": "oauth2_token_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "webhookResponse",
+          "messaggio": "valid_sample_response_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "authorization",
+        "body",
+        "event",
+        "headers",
+        "isSampleRequested",
+        "key",
+        "method",
+        "parameters",
+        "push",
+        "saveResponse",
+        "status",
+        "url",
+        "value",
+        "webhookResponse"
+      ],
+      "lunghezza": 2081
+    },
+    "Uxe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "oAuthId",
+          "messaggio": null,
+          "severita": "warning"
+        },
+        {
+          "campo": "oAuthId",
+          "messaggio": "select_google_account",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "altId",
+        "attributes",
+        "data",
+        "extras",
+        "id",
+        "name",
+        "push"
+      ],
+      "lunghezza": 434
+    },
+    "xNe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "name",
+          "messaggio": "wait_name_too_long",
+          "severita": "error"
+        },
+        {
+          "campo": "type",
+          "messaggio": "wait_step_not_configured",
+          "severita": "error"
+        },
+        {
+          "campo": "type",
+          "messaggio": "wait_type_required",
+          "severita": "error"
+        }
+      ],
+      "campiLetti": [
+        "convertToMultipath",
+        "name",
+        "push",
+        "startAfter",
+        "type"
+      ],
+      "lunghezza": 944
+    },
+    "tAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "stepIds",
+          "messaggio": "email_steps_not_found",
+          "severita": "warning"
+        },
+        {
+          "campo": "extras.linkIds",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "trigger_link"
+        },
+        {
+          "campo": "extras.calendarId",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "calendar"
+        },
+        {
+          "campo": "extras.globalProductIds",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "global_product"
+        },
+        {
+          "campo": "extras.formIds",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "form"
+        },
+        {
+          "campo": "extras.templateId",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "template_compilation"
+        },
+        {
+          "campo": "invoiceStepId",
+          "messaggio": "invoice_step_not_found",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "calendarId",
+        "conditions",
+        "extras",
+        "formIds",
+        "globalProductIds",
+        "goal_condition",
+        "id",
+        "invoiceStepId",
+        "linkIds",
+        "push",
+        "segments",
+        "stepIds",
+        "templateId",
+        "templates"
+      ],
+      "lunghezza": 1506
+    },
+    "Ske": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "paths",
+          "messaggio": "split_paths_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "paths",
+          "messaggio": "split_weightage_must_equal_100",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "condition",
+        "extras",
+        "id",
+        "paths",
+        "push"
+      ],
+      "lunghezza": 376
+    },
+    "aAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "custom_value_id",
+          "messaggio": "custom_value_selection_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "new_value",
+          "messaggio": "new_value_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "custom_value_id",
+        "new_value",
+        "push"
+      ],
+      "lunghezza": 403
+    },
+    "iAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "placement",
+          "messaggio": "goto_must_be_at_end_of_branch",
+          "severita": "warning"
+        },
+        {
+          "campo": "targetNodeId",
+          "messaggio": "target_node_not_found",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "id",
+        "next",
+        "push",
+        "some",
+        "targetNodeId"
+      ],
+      "lunghezza": 308
+    },
+    "dke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "action",
+          "messaggio": "datetime_action_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.type",
+          "messaggio": "datetime_format_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.fromField",
+          "messaggio": "datetime_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.fromFormat",
+          "messaggio": "datetime_from_format_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.toFormat",
+          "messaggio": "datetime_to_format_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.fromFieldDatePicker",
+          "messaggio": "datetime_date_picker_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.type",
+          "messaggio": "datetime_compare_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.startDate",
+          "messaggio": "datetime_start_date_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.startDateFormat",
+          "messaggio": "datetime_start_date_format_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.endDate",
+          "messaggio": "datetime_end_date_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.endDateFormat",
+          "messaggio": "datetime_end_date_format_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.startDatePicker",
+          "messaggio": "datetime_start_date_picker_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "compare.endDatePicker",
+          "messaggio": "datetime_end_date_picker_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "action",
+        "compare",
+        "format",
+        "push"
+      ],
+      "lunghezza": 1778
+    },
+    "fke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "format.fromField",
+          "messaggio": "number_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.inputDecimalMark",
+          "messaggio": "number_decimal_mark_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.fromField",
+          "messaggio": "number_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.inputDecimalMark",
+          "messaggio": "number_decimal_mark_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.outputNumberFormat",
+          "messaggio": "number_output_format_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.fromField",
+          "messaggio": "number_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.phone.format",
+          "messaggio": "phone_format_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.phone.countryCode",
+          "messaggio": "phone_country_code_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.fromField",
+          "messaggio": "number_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.currency.currencyLocale",
+          "messaggio": "currency_locale_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format.options.currency.currencyCode",
+          "messaggio": "currency_code_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "random.min",
+          "messaggio": "random_min_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "random.max",
+          "messaggio": "random_max_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "random.max",
+          "messaggio": "random_max_greater_than_min",
+          "severita": "warning"
+        },
+        {
+          "campo": "random.decimalPlaces",
+          "messaggio": "random_decimal_places_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "random.decimalPlaces",
+          "messaggio": "random_decimal_places_range",
+          "severita": "warning"
+        },
+        {
+          "campo": "action",
+          "messaggio": "number_action_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "action",
+        "format",
+        "push",
+        "random"
+      ],
+      "lunghezza": 2494
+    },
+    "mke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "selectField",
+          "messaggio": "math_select_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "selectField",
+          "messaggio": "math_source_action_deleted",
+          "severita": "warning"
+        },
+        {
+          "campo": "selectField",
+          "messaggio": "math_input_field_type_changed",
+          "severita": "warning"
+        },
+        {
+          "campo": "updateField",
+          "messaggio": "math_field_type_mismatch",
+          "severita": "warning"
+        },
+        {
+          "campo": "operators",
+          "messaggio": "math_division_by_zero",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "operator",
+        "operators",
+        "push",
+        "selectField",
+        "selectFieldtype",
+        "updateField",
+        "updateFieldType",
+        "value"
+      ],
+      "lunghezza": 854
+    },
+    "hke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "event_start_type",
+          "messaggio": "event_start_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "value",
+          "messaggio": "event_start_value_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "value",
+          "messaggio": "event_start_invalid_custom_variable",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "event_start_type",
+        "push",
+        "value"
+      ],
+      "lunghezza": 427
+    },
+    "nAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "workflow_id",
+          "messaggio": "workflow_selection_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "push",
+        "workflow_id"
+      ],
+      "lunghezza": 179
+    },
+    "rAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "workflow_id",
+          "messaggio": "workflow_selection_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "allWorkflows",
+        "push",
+        "workflow_id"
+      ],
+      "lunghezza": 273
+    },
+    "gke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "action",
+          "messaggio": "array_action_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "find.fromField",
+          "messaggio": "array_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "find.filters",
+          "messaggio": "array_filters_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "filter.fromField",
+          "messaggio": "array_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "filter.filters",
+          "messaggio": "array_filters_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "math_functions.fromField",
+          "messaggio": "array_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "math_functions.key",
+          "messaggio": "array_key_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "math_functions.operations",
+          "messaggio": "array_operations_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "find_by_index.fromField",
+          "messaggio": "array_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "find_by_index.index",
+          "messaggio": "array_index_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "line_items.fromField",
+          "messaggio": "array_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "line_items.fields",
+          "messaggio": "array_fields_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format_as_text.fromField",
+          "messaggio": "array_from_field_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format_as_text.detailField",
+          "messaggio": "field_is_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format_as_text.displayFormat",
+          "messaggio": "field_is_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "format_as_text.customSeparator",
+          "messaggio": "field_is_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "action",
+        "customSeparator",
+        "detailField",
+        "displayFormat",
+        "fields",
+        "filter",
+        "filters",
+        "find",
+        "find_by_index",
+        "format_as_text",
+        "fromField",
+        "index",
+        "key",
+        "line_items",
+        "math_functions",
+        "operations",
+        "push"
+      ],
+      "lunghezza": 2197
+    },
+    "_ke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "batchSize",
+          "messaggio": "drip_batch_size_invalid",
+          "severita": "warning"
+        },
+        {
+          "campo": "interval.value",
+          "messaggio": "drip_interval_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "interval.value",
+          "messaggio": "drip_interval_minutes_max",
+          "severita": "warning"
+        },
+        {
+          "campo": "interval.value",
+          "messaggio": "drip_interval_hours_max",
+          "severita": "warning"
+        },
+        {
+          "campo": "interval.value",
+          "messaggio": "drip_interval_days_max",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "batchSize",
+        "interval",
+        "push"
+      ],
+      "lunghezza": 659
+    },
+    "vke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "formatterType",
+          "messaggio": "text_formatter_type_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "field",
+          "messaggio": "text_formatter_field_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "field",
+        "formatterType",
+        "push"
+      ],
+      "lunghezza": 323
+    },
+    "yke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "code",
+          "messaggio": "custom_code_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "output",
+          "messaggio": "custom_code_must_be_tested",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "code",
+        "output",
+        "push"
+      ],
+      "lunghezza": 239
+    },
+    "bke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "promptText",
+          "messaggio": "chatgpt_prompt_invalid_vars",
+          "severita": "warning"
+        },
+        {
+          "campo": "promptText",
+          "messaggio": "chatgpt_prompt_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "temperature",
+          "messaggio": "chatgpt_temperature_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "temperature",
+          "messaggio": "chatgpt_temperature_range",
+          "severita": "warning"
+        },
+        {
+          "campo": "event",
+          "messaggio": "chatgpt_event_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "actionParams.message",
+          "messaggio": "chatgpt_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "actionParams.from",
+          "messaggio": "chatgpt_from_language_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "actionParams.to",
+          "messaggio": "chatgpt_to_language_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "actionParams.message",
+          "messaggio": "chatgpt_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "actionParams.length",
+          "messaggio": "chatgpt_length_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "actionParams.message",
+          "messaggio": "chatgpt_message_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "actionParams",
+        "actionType",
+        "event",
+        "promptText",
+        "push",
+        "temperature"
+      ],
+      "lunghezza": 1335
+    },
+    "xke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "prompt",
+          "messaggio": null,
+          "severita": "warning"
+        },
+        {
+          "campo": "prompt",
+          "messaggio": "workflow.actions.common.issueInCustomVariables",
+          "severita": "warning"
+        },
+        {
+          "campo": "prompt",
+          "messaggio": "workflow.actions.generateImageAI.validation.promptRequired",
+          "severita": "warning"
+        },
+        {
+          "campo": "model",
+          "messaggio": "model_is_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "brandBoardId",
+          "messaggio": null,
+          "severita": "error",
+          "risorsa": "brand_board"
+        },
+        {
+          "campo": "brandVoiceId",
+          "messaggio": null,
+          "severita": "error",
+          "risorsa": "brand_voice"
+        }
+      ],
+      "campiLetti": [
+        "additionalSettings",
+        "model",
+        "prompt",
+        "push"
+      ],
+      "lunghezza": 833
+    },
+    "Dke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "calendar_id",
+          "messaggio": "ai_appointment_calendar_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "timeout_time",
+          "messaggio": "ai_appointment_timeout_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "first_message",
+          "messaggio": "ai_appointment_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "first_message",
+          "messaggio": "ai_appointment_message_invalid_vars",
+          "severita": "warning"
+        },
+        {
+          "campo": "success_message",
+          "messaggio": "ai_appointment_success_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "success_message",
+          "messaggio": "ai_appointment_success_message_invalid_vars",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "calendar_id",
+        "first_message",
+        "no_confirmation_message",
+        "push",
+        "send_first_message",
+        "send_success_message",
+        "success_message",
+        "success_message_template_id",
+        "template_id",
+        "timeout_time"
+      ],
+      "lunghezza": 932
+    },
+    "Oke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "loop",
+          "messaggio": "ivr_loop_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "language",
+          "messaggio": "ivr_language_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "message",
+          "messaggio": "ivr_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "voice",
+          "messaggio": "ivr_voice_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "audioUrl",
+          "messaggio": "ivr_audio_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "audioUrl",
+        "language",
+        "loop",
+        "message",
+        "push",
+        "voice",
+        "widgetType"
+      ],
+      "lunghezza": 547
+    },
+    "cAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "status_type",
+          "messaggio": "appointment_status_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "push",
+        "status_type"
+      ],
+      "lunghezza": 153
+    },
+    "oAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "pipeline_id",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "pipeline"
+        },
+        {
+          "campo": "pipeline_stage_id",
+          "messaggio": null,
+          "severita": "warning",
+          "risorsa": "pipeline_stage"
+        },
+        {
+          "campo": "pipeline_id",
+          "messaggio": "pipeline_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "field",
+        "fields",
+        "pipeline_id",
+        "pipeline_stage_id",
+        "push",
+        "value"
+      ],
+      "lunghezza": 552
+    },
+    "sAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "opportunity_to_be_found",
+          "messaggio": "opportunity_to_be_found_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "pipeline_id",
+          "messaggio": "pipeline_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "opportunity_to_be_found",
+        "pipeline_id",
+        "push"
+      ],
+      "lunghezza": 323
+    },
+    "lAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "amount",
+          "messaggio": "amount_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "amount",
+          "messaggio": "amount_must_be_positive",
+          "severita": "warning"
+        },
+        {
+          "campo": "currency",
+          "messaggio": "currency_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "stripe_customer_id",
+          "messaggio": "stripe_customer_id_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "amount",
+        "currency",
+        "push",
+        "stripe_customer_id"
+      ],
+      "lunghezza": 579
+    },
+    "dAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "measurement_id",
+          "messaggio": "measurement_id_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "event",
+          "messaggio": "event_name_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "api_secret",
+          "messaggio": "api_secret_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "action_type",
+        "api_secret",
+        "event",
+        "measurement_id",
+        "push"
+      ],
+      "lunghezza": 445
+    },
+    "uAe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "conversion_name",
+          "messaggio": "conversion_name_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "conversion_value",
+          "messaggio": "conversion_value_must_be_positive",
+          "severita": "warning"
+        },
+        {
+          "campo": "customMapping",
+          "messaggio": "at_least_one_click_id_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "customMapping",
+          "messaggio": "custom_mapping_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "conversion_name",
+        "conversion_value",
+        "customMapping",
+        "isCustomMappingEnabled",
+        "push"
+      ],
+      "lunghezza": 705
+    },
+    "Xxe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "facebook_account_id",
+          "messaggio": "facebook_account_not_found",
+          "severita": "warning"
+        },
+        {
+          "campo": "facebook_account_id",
+          "messaggio": "facebook_account_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "facebook_custom_audience_id",
+          "messaggio": "facebook_custom_audience_not_found",
+          "severita": "warning"
+        },
+        {
+          "campo": "facebook_custom_audience_id",
+          "messaggio": "facebook_custom_audience_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "extras",
+        "facebook_account_id",
+        "facebook_custom_audience_id",
+        "id",
+        "push",
+        "some"
+      ],
+      "lunghezza": 1009
+    },
+    "Zxe": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "pixel_id",
+          "messaggio": "meta_dataset_id_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "connection_type",
+        "extras",
+        "pixel_id",
+        "push"
+      ],
+      "lunghezza": 217
+    },
+    "Ike": {
+      "trovato": true,
+      "requisiti": [],
+      "campiLetti": [],
+      "lunghezza": 924
+    },
+    "Tke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "affiliate_state",
+          "messaggio": "affiliate_state_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "affiliate_state",
+        "push"
+      ],
+      "lunghezza": 158
+    },
+    "Eke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "campaign_id",
+          "messaggio": "affiliate_campaign_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "campaign_id",
+        "push"
+      ],
+      "lunghezza": 153
+    },
+    "Cke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "offer_id",
+          "messaggio": "membership_offer_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "offer_id",
+        "push"
+      ],
+      "lunghezza": 145
+    },
+    "wke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "offer_id",
+          "messaggio": "membership_offer_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "offer_id",
+        "push"
+      ],
+      "lunghezza": 145
+    },
+    "Mke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_empty",
+          "severita": "warning"
+        },
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "commentResponse",
+        "filter",
+        "length",
+        "push"
+      ],
+      "lunghezza": 331
+    },
+    "Ake": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "loop",
+          "messaggio": "ivr_loop_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "language",
+          "messaggio": "ivr_language_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "message",
+          "messaggio": "ivr_message_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "voice",
+          "messaggio": "ivr_voice_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "audioUrl",
+          "messaggio": "ivr_audio_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "audioUrl",
+        "language",
+        "loop",
+        "message",
+        "push",
+        "voice",
+        "widgetType"
+      ],
+      "lunghezza": 527
+    },
+    "jke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "users",
+          "messaggio": "ivr_connect_number_required",
+          "severita": "warning"
+        },
+        {
+          "campo": "users",
+          "messaggio": "ivr_connect_max_numbers",
+          "severita": "warning"
+        },
+        {
+          "campo": "customNumbers",
+          "messaggio": "ivr_connect_invalid_number",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "customNumbers",
+        "isValid",
+        "push",
+        "users"
+      ],
+      "lunghezza": 414
+    },
+    "Nke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_empty",
+          "severita": "warning"
+        },
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "commentResponse",
+        "filter",
+        "length",
+        "push"
+      ],
+      "lunghezza": 321
+    },
+    "Pke": {
+      "trovato": true,
+      "requisiti": [
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_empty",
+          "severita": "warning"
+        },
+        {
+          "campo": "commentResponse",
+          "messaggio": "respond_comment_required",
+          "severita": "warning"
+        }
+      ],
+      "campiLetti": [
+        "commentResponse",
+        "filter",
+        "length",
+        "push"
+      ],
+      "lunghezza": 311
+    }
+  }
+}

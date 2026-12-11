@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "voce": {
+    "n": 12,
+    "nome": "[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica",
+    "richiedeTrigger": false
+  },
+  "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+  "giri": [
+    {
+      "n": 1,
+      "osservazione": null,
+      "mossa": {
+        "kind": "prompt"
+      },
+      "stato": "inviata",
+      "chiaveRispondente": null,
+      "a": "2026-10-28T16:13:55.259Z"
+    },
+    {
+      "n": 2,
+      "osservazione": {
+        "kind": "parziale",
+        "finalizzazione": {
+          "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+          "outcome": "partially_applied",
+          "pendenze": [
+            {
+              "id": "req_02",
+              "testo": "Nel nuovo workflow, configura l'iscrizione ricorrente ogni anno in base alla data effettiva del rogito della specifica opportunità \"Immobile / Rogitato\", non a una sola data del contatto, così da conservare più immobili e più date per lo stesso contatto. [[DA CONFERMARE: campo della data effettiva del rogito della pratica]]. La data effettiva è da verificare.",
+              "disposizione": "setup_required",
+              "motivo": "Choose the opportunity custom field 'data effettiva rogito' on the canvas. Seleziona il campo data effettiva del rogito dell’opportunità. La ricorrenza annuale resta incompleta finché il campo non è scelto."
+            },
+            {
+              "id": "req_03",
+              "testo": "Per ogni ricorrenza annuale, iscrivi al workflow esistente \"Anniversario del rogito\" il proprietario e l'acquirente corretti collegati alla specifica pratica; la relazione tra le persone è da verificare. [[DA CONFERMARE: modalità di individuazione di proprietario e acquirente collegati alla pratica]]. Il workflow di destinazione contiene già SMS ed email: non creare altre comunicazioni.",
+              "disposizione": "setup_required",
+              "motivo": "Select An Object must be completed on the canvas. (attributes.associatedObject) Completa nell’azione la selezione dei record collegati dell’opportunità, la mappatura di proprietario e acquirente e il workflow di destinazione. Il workflow da usare è \"[AI1] 07.3 Anniversario del rogito\"."
+            }
+          ],
+          "triggerAttesi": [
+            "custom_date_reminder"
+          ]
+        },
+        "conforme": true,
+        "lettura": {
+          "id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+          "version": 3,
+          "status": "draft",
+          "trigger": [
+            "custom_date_reminder"
+          ],
+          "azioni": 1,
+          "nome": "[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica",
+          "parentId": "cacc0fd6-641a-45fe-8367-989fa9a92001",
+          "impronta": "96859dca1a576fb7119c498f87cc59c0ac7f96f3d048732d0a881c8e1a68bb14"
+        }
+      },
+      "mossa": {
+        "kind": "scrivi",
+        "testo": "Nell’azione esistente seleziona il workflow di destinazione \"[AI1] 07.3 Anniversario del rogito\". Mantieni il trigger e configura i filtri Immobile / Rogitato. custom_date_reminder usa un campo contatto: non soddisfa la ricorrenza per opportunità e non deve sovrascrivere date del contatto. Segna esplicitamente pendenti [[DA CONFERMARE: data effettiva del rogito per pratica e ricorrenza annuale per opportunità]] e [[DA CONFERMARE: relazione proprietario/acquirente e associatedObject sul canvas]]. Non creare comunicazioni. non pubblicare. non modificare altri workflow"
+      },
+      "stato": "inviata",
+      "chiaveRispondente": "396620a827f78661a35bd8b4",
+      "a": "2026-10-28T16:15:46.522Z"
+    },
+    {
+      "n": 3,
+      "osservazione": {
+        "kind": "parziale",
+        "finalizzazione": {
+          "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+          "outcome": "partially_applied",
+          "pendenze": [
+            {
+              "id": "req_01",
+              "testo": "Mantieni il trigger e configura i filtri Immobile / Rogitato. custom_date_reminder usa un campo contatto: non soddisfa la ricorrenza per opportunità e non deve sovrascrivere date del contatto. Segna esplicitamente pendente [[DA CONFERMARE: data effettiva del rogito per pratica e ricorrenza annuale per opportunità]].",
+              "disposizione": "setup_required",
+              "motivo": "Il trigger resta sul canvas, ma non può configurare una ricorrenza annuale per opportunità senza sovrascrivere una data del contatto. Completa sul canvas la data effettiva del rogito per pratica e la ricorrenza annuale per opportunità."
+            },
+            {
+              "id": "req_02",
+              "testo": "Nell’azione esistente seleziona il workflow di destinazione \"[AI1] 07.3 Anniversario del rogito\". Segna esplicitamente pendente [[DA CONFERMARE: relazione proprietario/acquirente e associatedObject sul canvas]].",
+              "disposizione": "setup_required",
+              "motivo": "Select An Object must be completed on the canvas. (attributes.associatedObject) L’azione resta sul canvas, ma il campo di destinazione del workflow e la selezione di proprietario/acquirente sono disponibili solo sul canvas. Seleziona lì \"[AI1] 07.3 Anniversario del rogito\" e configura associatedObject e la relazione tra proprietario e acquirente."
+            }
+          ],
+          "triggerAttesi": [
+            "custom_date_reminder"
+          ]
+        },
+        "conforme": false,
+        "lettura": {
+          "id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+          "version": 4,
+          "status": "draft",
+          "trigger": [
+            "custom_date_reminder"
+          ],
+          "azioni": 1,
+          "nome": "[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica",
+          "parentId": "cacc0fd6-641a-45fe-8367-989fa9a92001",
+          "impronta": "96859dca1a576fb7119c498f87cc59c0ac7f96f3d048732d0a881c8e1a68bb14"
+        }
+      },
+      "mossa": {
+        "kind": "chiudi",
+        "perche": "Restano configurazioni manuali sul canvas: filtri Immobile / Rogitato, data effettiva e ricorrenza annuale per singola opportunità senza sovrascrivere date del contatto, destinazione [AI1] 07.3 Anniversario del rogito e associatedObject con proprietario/acquirente corretti. Il trigger custom_date_reminder non soddisfa la ricorrenza per pratica: il workflow non è conforme alla fonte. Le pendenze sono setup_required e il builder ha già confermato che richiedono il canvas; ripetere il messaggio non le risolve."
+      },
+      "stato": "inviata",
+      "chiaveRispondente": null,
+      "a": "2026-10-28T16:17:35.862Z"
+    }
+  ],
+  "limiti": {
+    "giriMax": 5,
+    "generazioniMax": 6,
+    "scadenzaMs": 1793205536470,
+    "costoGiroMs": 210000
+  },
+  "fine": {
+    "motivo": "chiudi",
+    "at": "2026-10-28T16:17:35.862Z"
+  },
+  "inizioPassaggio": 0,
+  "riprese": 0
+}

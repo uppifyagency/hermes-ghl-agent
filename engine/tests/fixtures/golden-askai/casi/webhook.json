@@ -1,0 +1,25 @@
+{
+  "voce": "webhook",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "webhook",
+      "name": "Prova webhook",
+      "url": "https://example.invalid/prova",
+      "method": "POST"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "url"
+      ],
+      "errore": "webhook senza \"url\""
+    }
+  ]
+}

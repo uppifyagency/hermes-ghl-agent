@@ -1,0 +1,473 @@
+{
+  "source": {
+    "protocol": "/home/ubuntu/work/ghl-automation/artifacts/aurora-academy/askai/AI1R/02-ai1-06-1-vinto-acquisizione-benvenuto-dopo-completamento/protocol.json",
+    "readback": "/home/ubuntu/work/ghl-automation/artifacts/aurora-academy/askai/AI1R/02-ai1-06-1-vinto-acquisizione-benvenuto-dopo-completamento/readback.json",
+    "description": "Copia dei campi consumati dal confronto, senza derivare expected dalla rilettura."
+  },
+  "expected": {
+    "actions": [
+      {
+        "id": "2bbf51d6-2928-486d-8078-96bb784d5a2a",
+        "order": 0,
+        "attributes": {
+          "type": "condition",
+          "condition": {
+            "conditionName": "Completamento dati opportunità",
+            "operator": "and",
+            "if": true,
+            "version": 2,
+            "noneBranchName": "Dati non completi",
+            "branches": [
+              {
+                "name": "Dati completi",
+                "operator": "and",
+                "segments": [
+                  {
+                    "operator": "and",
+                    "conditions": []
+                  }
+                ],
+                "id": "255778cd-7552-4fa1-9886-96c1ef139876"
+              }
+            ]
+          },
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi completamento dati opportunità",
+        "type": "wait",
+        "next": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f"
+      },
+      {
+        "id": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Valore opportunità e tag accademia acquistata — [[DA CONFERMARE: dettagli mancanti]]",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Dati mancanti — non inviare",
+          "branches": [
+            {
+              "name": "Dati completi",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "monetaryParsedValue",
+                      "conditionOperator": "has_value"
+                    }
+                  ]
+                }
+              ],
+              "id": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+              "__irBranchId__": "dati completi"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Gate valore opportunità e tag accademia acquistata — REVIEW",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "next": [
+          "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+          "858874d3-5cca-59ba-b07f-35b60a17331d"
+        ],
+        "parentKey": "2bbf51d6-2928-486d-8078-96bb784d5a2a"
+      },
+      {
+        "id": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Dati completi",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "parentKey": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "sibling": [
+          "858874d3-5cca-59ba-b07f-35b60a17331d"
+        ],
+        "nodeType": "branch-yes",
+        "next": "16d56b7c-b402-4853-9aa1-d4662398c4af"
+      },
+      {
+        "id": "16d56b7c-b402-4853-9aa1-d4662398c4af",
+        "order": 3,
+        "attributes": {
+          "type": "add_contact_tag",
+          "tags": [
+            "allievo",
+            "accademia/corso acquistati"
+          ]
+        },
+        "name": "Applica tag Allievo e accademia/corso acquistati",
+        "type": "add_contact_tag",
+        "parent": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "parentKey": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "next": "8031d949-1c04-4a13-b979-9b8d93b9dfea"
+      },
+      {
+        "id": "8031d949-1c04-4a13-b979-9b8d93b9dfea",
+        "order": 4,
+        "attributes": {
+          "body": "Benvenuto! Il tuo percorso scelto e i prossimi passi: [[DA CONFERMARE: dettagli mancanti]]"
+        },
+        "name": "SMS di benvenuto",
+        "type": "sms",
+        "parentKey": "16d56b7c-b402-4853-9aa1-d4662398c4af",
+        "parent": "16d56b7c-b402-4853-9aa1-d4662398c4af",
+        "next": "7fa22e91-beec-4d32-a983-a9f298f7bdba"
+      },
+      {
+        "id": "7fa22e91-beec-4d32-a983-a9f298f7bdba",
+        "order": 5,
+        "attributes": {
+          "subject": "Benvenuto",
+          "html": "<p>Benvenuto!</p><p>Il tuo percorso scelto e i prossimi passi: [[DA CONFERMARE: dettagli mancanti]]</p>"
+        },
+        "name": "Email di benvenuto",
+        "type": "email",
+        "parentKey": "8031d949-1c04-4a13-b979-9b8d93b9dfea",
+        "parent": "8031d949-1c04-4a13-b979-9b8d93b9dfea",
+        "next": "6628bc86-17b1-4e83-be0f-8aae11f5b4b6"
+      },
+      {
+        "id": "6628bc86-17b1-4e83-be0f-8aae11f5b4b6",
+        "order": 6,
+        "attributes": {
+          "type": "notification",
+          "notification": {
+            "type": "send_notification",
+            "title": "Nuovo allievo da inserire nel gruppo classe",
+            "body": "[[DA CONFERMARE: Segreteria didattica]] inserire l'allievo nel gruppo classe e nelle comunicazioni di servizio.",
+            "redirectPage": "contact",
+            "userType": "user",
+            "selectedUser": "LOC00000000000000003"
+          }
+        },
+        "name": "Notifica app — Segreteria didattica",
+        "type": "internal_notification",
+        "parentKey": "7fa22e91-beec-4d32-a983-a9f298f7bdba",
+        "parent": "7fa22e91-beec-4d32-a983-a9f298f7bdba"
+      },
+      {
+        "id": "858874d3-5cca-59ba-b07f-35b60a17331d",
+        "order": 7,
+        "attributes": {
+          "else": true
+        },
+        "name": "Dati mancanti — non inviare",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "parentKey": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "sibling": [
+          "7ebea971-f9ce-4367-8fe8-759ddc77dd79"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "type": "opportunity_status_changed",
+        "masterType": "highlevel",
+        "name": "Vinto — Acquisizione",
+        "status": "draft",
+        "schedule_config": {},
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.status",
+            "value": "won",
+            "title": "Moved to status",
+            "type": "select",
+            "id": "moved-to-status"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkirhEjb4VgpQUU2VpS3",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "10e255b6-e148-4464-93c0-cd5c5f04884a"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "c04fded9-d692-4762-be10-0fb2c35dc15c",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "898638b1-ec2d-4f52-bd95-979d7d2f5fa3"
+          }
+        ],
+        "active": true,
+        "title": "Vinto — Acquisizione",
+        "targetActionId": "2bbf51d6-2928-486d-8078-96bb784d5a2a",
+        "workflowId": "36a31f36-d19f-4aa2-ac30-993b5a037292",
+        "workflow_id": "36a31f36-d19f-4aa2-ac30-993b5a037292",
+        "location_id": "LOC00000000000000005",
+        "id": "FkVyxAsC4zWNhfcVc4BF",
+        "actions": [
+          {
+            "workflow_id": "36a31f36-d19f-4aa2-ac30-993b5a037292",
+            "type": "add_to_workflow"
+          }
+        ]
+      }
+    ],
+    "name": "[AI1] 06.1 Vinto - Acquisizione - benvenuto dopo completamento",
+    "settings": {
+      "allowMultiple": false,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account"
+    }
+  },
+  "readback": {
+    "id": "36a31f36-d19f-4aa2-ac30-993b5a037292",
+    "locationId": "LOC00000000000000005",
+    "name": "[AI1] 06.1 Vinto - Acquisizione - benvenuto dopo completamento",
+    "status": "draft",
+    "settings": {
+      "allowMultiple": false,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    },
+    "templates": [
+      {
+        "id": "2bbf51d6-2928-486d-8078-96bb784d5a2a",
+        "order": 0,
+        "attributes": {
+          "type": "condition",
+          "condition": {
+            "conditionName": "Completamento dati opportunità",
+            "operator": "and",
+            "if": true,
+            "version": 2,
+            "noneBranchName": "Dati non completi",
+            "branches": [
+              {
+                "name": "Dati completi",
+                "operator": "and",
+                "segments": [
+                  {
+                    "operator": "and",
+                    "conditions": []
+                  }
+                ],
+                "id": "255778cd-7552-4fa1-9886-96c1ef139876"
+              }
+            ]
+          },
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi completamento dati opportunità",
+        "type": "wait",
+        "next": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f"
+      },
+      {
+        "id": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Valore opportunità e tag accademia acquistata — [[DA CONFERMARE: dettagli mancanti]]",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Dati mancanti — non inviare",
+          "branches": [
+            {
+              "name": "Dati completi",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "monetaryParsedValue",
+                      "conditionOperator": "has_value"
+                    }
+                  ]
+                }
+              ],
+              "id": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+              "__irBranchId__": "dati completi"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Gate valore opportunità e tag accademia acquistata — REVIEW",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "next": [
+          "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+          "858874d3-5cca-59ba-b07f-35b60a17331d"
+        ],
+        "parentKey": "2bbf51d6-2928-486d-8078-96bb784d5a2a"
+      },
+      {
+        "id": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Dati completi",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "parentKey": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "sibling": [
+          "858874d3-5cca-59ba-b07f-35b60a17331d"
+        ],
+        "nodeType": "branch-yes",
+        "next": "16d56b7c-b402-4853-9aa1-d4662398c4af"
+      },
+      {
+        "id": "16d56b7c-b402-4853-9aa1-d4662398c4af",
+        "order": 0,
+        "attributes": {
+          "type": "add_contact_tag",
+          "tags": [
+            "allievo",
+            "accademia/corso acquistati"
+          ]
+        },
+        "name": "Applica tag Allievo e accademia/corso acquistati",
+        "type": "add_contact_tag",
+        "parent": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "parentKey": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "next": "8031d949-1c04-4a13-b979-9b8d93b9dfea"
+      },
+      {
+        "id": "8031d949-1c04-4a13-b979-9b8d93b9dfea",
+        "order": 1,
+        "attributes": {
+          "body": "Benvenuto! Il tuo percorso scelto e i prossimi passi: [[DA CONFERMARE: dettagli mancanti]]"
+        },
+        "name": "SMS di benvenuto",
+        "type": "sms",
+        "parentKey": "16d56b7c-b402-4853-9aa1-d4662398c4af",
+        "parent": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "next": "7fa22e91-beec-4d32-a983-a9f298f7bdba"
+      },
+      {
+        "id": "7fa22e91-beec-4d32-a983-a9f298f7bdba",
+        "order": 2,
+        "attributes": {
+          "subject": "Benvenuto",
+          "html": "<p>Benvenuto!</p><p>Il tuo percorso scelto e i prossimi passi: [[DA CONFERMARE: dettagli mancanti]]</p>"
+        },
+        "name": "Email di benvenuto",
+        "type": "email",
+        "parentKey": "8031d949-1c04-4a13-b979-9b8d93b9dfea",
+        "parent": "7ebea971-f9ce-4367-8fe8-759ddc77dd79",
+        "next": "6628bc86-17b1-4e83-be0f-8aae11f5b4b6"
+      },
+      {
+        "id": "6628bc86-17b1-4e83-be0f-8aae11f5b4b6",
+        "order": 3,
+        "attributes": {
+          "type": "notification",
+          "notification": {
+            "type": "send_notification",
+            "title": "Nuovo allievo da inserire nel gruppo classe",
+            "body": "[[DA CONFERMARE: Segreteria didattica]] inserire l'allievo nel gruppo classe e nelle comunicazioni di servizio.",
+            "redirectPage": "contact",
+            "userType": "user",
+            "selectedUser": "LOC00000000000000003"
+          }
+        },
+        "name": "Notifica app — Segreteria didattica",
+        "type": "internal_notification",
+        "parentKey": "7fa22e91-beec-4d32-a983-a9f298f7bdba",
+        "parent": "7ebea971-f9ce-4367-8fe8-759ddc77dd79"
+      },
+      {
+        "id": "858874d3-5cca-59ba-b07f-35b60a17331d",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Dati mancanti — non inviare",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "parentKey": "3e68cb9d-8c07-41d7-a7e1-1ffe5e87511f",
+        "sibling": [
+          "7ebea971-f9ce-4367-8fe8-759ddc77dd79"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkVyxAsC4zWNhfcVc4BF",
+        "type": "opportunity_status_changed",
+        "masterType": "highlevel",
+        "name": "Vinto — Acquisizione",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.status",
+            "value": "won",
+            "title": "Moved to status",
+            "type": "select",
+            "id": "moved-to-status"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkirhEjb4VgpQUU2VpS3",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "10e255b6-e148-4464-93c0-cd5c5f04884a"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "c04fded9-d692-4762-be10-0fb2c35dc15c",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "898638b1-ec2d-4f52-bd95-979d7d2f5fa3"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "36a31f36-d19f-4aa2-ac30-993b5a037292",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "36a31f36-d19f-4aa2-ac30-993b5a037292",
+        "active": false,
+        "deleted": false
+      }
+    ]
+  }
+}

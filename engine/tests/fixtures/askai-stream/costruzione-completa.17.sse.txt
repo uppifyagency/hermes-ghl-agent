@@ -1,0 +1,256 @@
+data: {"type":"data-trace-init","data":"{\"traceId\":\"96efeb84771d10b29a748cf7e1936419\",\"langfuseTraceUrl\":\"[langfuse]\"}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"parsing\",\"title\":\"Understanding your request\",\"detail\":\"Crea un workflow chiamato \\\"Notifica apertura email\\\".\\n\\nTrigger: apertura di una email da parte del contatto.\\n\\nAzione:\\n1. Invia una notifica interna al proprietario del contatto, indicando quale contatto ha aperto una email.\",\"group\":\"Analyzing\",\"displayText\":\"On it: Crea un workflow chiamato \\\"Notifica apertura email\\\".\\n\\nTrigger: apertura di una email da parte del contatto.\\n\\nAzione:\\n1. Invia una notifica interna al proprietario del contatto, indicando quale contatto ha aperto una email.\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114266079}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"starting\",\"message\":\"Analyzing your request...\",\"group\":\"Analyzing\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114266079}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"normalize\",\"title\":\"Understood your request\",\"detail\":\"Crea un workflow chiamato \\\"Notifica apertura email\\\" che si attivi quando un contatto apre una email; come azione, invia una notifica interna al proprietario del contatto specificando quale contatto ha aperto la email.\",\"group\":\"Analyzing\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114269661}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"definition\",\"message\":\"Designing workflow structure...\",\"group\":\"Designing\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114271641}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"categories\",\"title\":\"Analyzing request scope\",\"detail\":\"Selected action domains: communication. Trigger domains: events.\",\"group\":\"Analyzing\",\"displayText\":\"Looks like you'll need communication\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114273173}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"filtering\",\"title\":\"Narrowing available actions\",\"detail\":\"Filtered to 73 linear actions and 7 multi-path actions. 23 trigger types available.\",\"group\":\"Designing\",\"displayText\":\"Narrowed it down to 73 sequential and 7 branching options\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114273173}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"definition\",\"title\":\"Planned workflow structure\",\"detail\":\"1 trigger(s): mailgun_email_event. 1 linear action(s): Invio notifica interna a proprietario (internal_notification). 0 multi-path action(s): . 0 condition(s).\",\"group\":\"Designing\",\"displayText\":\"Sketched a 2-step flow\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114275235}"}
+
+: ping
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"refinement\",\"title\":\"Gave the plan a second look\",\"detail\":\"La definizione del workflow giÃ  soddisfa pienamente la richiesta dell'utente: viene attivato all'apertura dell'email e invia una notifica interna al proprietario del contatto specificando quale contatto ha aperto la mail. Non sono necessarie modifiche.\",\"group\":\"Designing\",\"displayText\":\"Gave the plan a second look\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114277348}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"skeleton\",\"message\":\"Laying it all out...\",\"group\":\"Building\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114277348}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"skeleton\",\"title\":\"Built 2-node workflow skeleton\",\"detail\":\"1 action(s): Invio notifica interna a proprietario (internal_notification). 0 condition(s). 1 trigger(s). Flow: start â†’ Invio notifica interna a proprietario\",\"group\":\"Building\",\"displayText\":\"2 steps in place\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114278958}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:skeleton\",\"payload\":[{\"type\":\"start\",\"id\":\"start_1\",\"next\":\"action_1\"},{\"type\":\"action\",\"id\":\"action_1\",\"name\":\"Invio notifica interna a proprietario\",\"prompt\":\"Configura una notifica interna da inviare al proprietario del contatto. Messaggio: \\\"Il contatto {{contact.name}} (email: {{contact.email}}) ha aperto una email.\\\"\",\"action_type\":\"internal_notification\",\"next\":\"end_1\"},{\"type\":\"end\",\"id\":\"end_1\"}],\"timestamp\":1790114278958}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"attributes\",\"message\":\"Configuring actions...\",\"group\":\"Configuring\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114278960}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"handlers\",\"title\":\"Preparing attribute generators\",\"detail\":\"1 action(s) to configure. 25 handler(s) available. 0 IATF handler(s).\",\"group\":\"Configuring\",\"displayText\":\"2 steps ready to fill in\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114278960}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"triggers\",\"title\":\"Set up 1 trigger(s)\",\"detail\":\"Evento apertura email with 1 condition(s)\",\"group\":\"Configuring\",\"displayText\":\"1 trigger(s) wired up\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114281282}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"attributes\",\"title\":\"Configured 1 node(s)\",\"detail\":\"Invio notifica interna a proprietario\",\"group\":\"Configuring\",\"displayText\":\"2 steps filled in\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114281282}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:progress\",\"payload\":{\"stage\":\"finalizing\",\"message\":\"Preparing workflow for canvas...\",\"group\":\"Configuring\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114281282}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:complete\",\"payload\":{\"result\":{\"name\":\"\",\"skipApplyName\":true,\"summary\":\"\",\"workflow\":{\"actions\":[{\"type\":\"internal_notification\",\"id\":\"6ef63944-ad81-4521-a3b3-57d564d41f32\",\"name\":\"Invio notifica interna a proprietario\",\"attributes\":{\"type\":\"notification\",\"email\":null,\"sms\":null,\"userType\":\"assign\",\"whatsapp\":null,\"notification\":{\"title\":\"Apertura email contatto\",\"body\":\"Il contatto {{contact.name}} (email: {{contact.email}}) ha aperto una email.\",\"redirectPage\":\"contact\",\"userType\":\"assign\",\"assignedOwners\":[\"contact_owner\"],\"alsoNotifyContactFollowers\":false,\"alsoNotifyOpportunityFollowers\":false}},\"parentKey\":null,\"order\":0}],\"triggers\":[{\"type\":\"mailgun_email_event\",\"name\":\"Evento apertura email\",\"filters\":[\"opened\"],\"conditions\":[{\"title\":\"Event\",\"type\":\"select\",\"value\":\"opened\",\"operator\":\"==\",\"field\":\"mailgun.event\"}]}]}},\"usage\":{\"totalTokens\":0,\"promptTokens\":0,\"completionTokens\":0,\"totalCost\":0,\"modelBreakdown\":{}}},\"timestamp\":1790114281282}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:thinking\",\"payload\":{\"stage\":\"naming\",\"title\":\"\\\"Notifica apertura email\\\"\",\"detail\":\"Generated workflow name \\\"Notifica apertura email\\\"\",\"group\":\"Configuring\",\"displayText\":\"Calling it \\\"Notifica apertura email\\\"\",\"toolName\":\"build-workflow\"},\"timestamp\":1790114282174}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:renamed\",\"payload\":{\"newName\":\"Notifica apertura email\"},\"timestamp\":1790114282174}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:card-summary\",\"payload\":{\"summary\":\"Invia una notifica interna al proprietario quando un contatto apre una email.\"},\"timestamp\":1790114282174}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\"},\"timestamp\":1790114282612}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Triggers\"},\"timestamp\":1790114282613}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":\"},\"timestamp\":1790114282613}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\\n\"},\"timestamp\":1790114282625}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"1\"},\"timestamp\":1790114282626}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790114282651}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" **\"},\"timestamp\":1790114282652}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Evento\"},\"timestamp\":1790114282677}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" apertura\"},\"timestamp\":1790114282679}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790114282720}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":**\"},\"timestamp\":1790114282722}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Fires\"},\"timestamp\":1790114282724}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" when\"},\"timestamp\":1790114282725}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" a\"},\"timestamp\":1790114282766}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" contact\"},\"timestamp\":1790114282767}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" opens\"},\"timestamp\":1790114282768}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" an\"},\"timestamp\":1790114282769}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790114282772}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790114282773}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" detected\"},\"timestamp\":1790114282788}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" by\"},\"timestamp\":1790114282790}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" the\"},\"timestamp\":1790114282800}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790114282801}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" event\"},\"timestamp\":1790114282809}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" filter\"},\"timestamp\":1790114282810}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" set\"},\"timestamp\":1790114282840}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790114282841}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" \\\"\"},\"timestamp\":1790114282842}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"opened\"},\"timestamp\":1790114282843}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\\\"\\n\\n\"},\"timestamp\":1790114282855}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\"},\"timestamp\":1790114282856}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Actions\"},\"timestamp\":1790114282894}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":\"},\"timestamp\":1790114282896}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"**\\n\"},\"timestamp\":1790114282906}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"1\"},\"timestamp\":1790114282906}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790114282923}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" **\"},\"timestamp\":1790114282924}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"Inv\"},\"timestamp\":1790114282940}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"io\"},\"timestamp\":1790114282941}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" not\"},\"timestamp\":1790114282959}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ifica\"},\"timestamp\":1790114282960}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" interna\"},\"timestamp\":1790114282970}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" a\"},\"timestamp\":1790114282971}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" propriet\"},\"timestamp\":1790114282992}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"ario\"},\"timestamp\":1790114282994}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\":**\"},\"timestamp\":1790114283032}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" Sends\"},\"timestamp\":1790114283033}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" an\"},\"timestamp\":1790114283051}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" internal\"},\"timestamp\":1790114283051}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" notification\"},\"timestamp\":1790114283062}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790114283063}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" the\"},\"timestamp\":1790114283076}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" contact\"},\"timestamp\":1790114283077}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" owner\"},\"timestamp\":1790114283090}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790114283090}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" informing\"},\"timestamp\":1790114283103}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" them\"},\"timestamp\":1790114283104}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" which\"},\"timestamp\":1790114283116}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" contact\"},\"timestamp\":1790114283117}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" has\"},\"timestamp\":1790114283127}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" opened\"},\"timestamp\":1790114283129}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" an\"},\"timestamp\":1790114283142}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790114283143}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790114283160}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" The\"},\"timestamp\":1790114283161}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" notification\"},\"timestamp\":1790114283171}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" includes\"},\"timestamp\":1790114283171}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" the\"},\"timestamp\":1790114283188}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" contact\"},\"timestamp\":1790114283190}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"'s\"},\"timestamp\":1790114283200}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" name\"},\"timestamp\":1790114283201}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" and\"},\"timestamp\":1790114283211}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" email\"},\"timestamp\":1790114283214}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" and\"},\"timestamp\":1790114283226}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" provides\"},\"timestamp\":1790114283228}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" a\"},\"timestamp\":1790114283241}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" direct\"},\"timestamp\":1790114283242}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" link\"},\"timestamp\":1790114283251}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790114283255}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" the\"},\"timestamp\":1790114283261}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" contact\"},\"timestamp\":1790114283262}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"'s\"},\"timestamp\":1790114283279}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" page\"},\"timestamp\":1790114283282}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\\n\\n\"},\"timestamp\":1790114283308}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\"If\"},\"timestamp\":1790114283317}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" there\"},\"timestamp\":1790114283320}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" are\"},\"timestamp\":1790114283321}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" steps\"},\"timestamp\":1790114283397}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" listed\"},\"timestamp\":1790114283406}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" below\"},\"timestamp\":1790114283408}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790114283410}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" complete\"},\"timestamp\":1790114283413}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" before\"},\"timestamp\":1790114283415}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" executing\"},\"timestamp\":1790114283432}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" your\"},\"timestamp\":1790114283437}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" workflow\"},\"timestamp\":1790114283439}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\",\"},\"timestamp\":1790114283444}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" make\"},\"timestamp\":1790114283447}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" sure\"},\"timestamp\":1790114283452}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" to\"},\"timestamp\":1790114283462}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" resolve\"},\"timestamp\":1790114283463}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" them\"},\"timestamp\":1790114283476}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" before\"},\"timestamp\":1790114283498}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\" publishing\"},\"timestamp\":1790114283526}"}
+
+data: {"type":"data-workflow-event","data":"{\"type\":\"workflow:assistant-text\",\"payload\":{\"delta\":\".\"},\"timestamp\":1790114283527}"}
+
+data: [DONE]
+

@@ -1,0 +1,1355 @@
+{
+ "fonte": {
+  "bundle": "index-BcdoQx5d.js",
+  "catturato": "2026-09-10"
+ },
+ "nota": "Estratti dal codice che la UI esegue: sono gli insiemi CHIUSI degli operatori ammessi. Il server non li valida — un operatore fuori da questi insiemi si salva, si rilegge e non scatta mai.",
+ "operatoriPerTipoValore": {
+  "string": [
+   "==",
+   "!=",
+   "contain",
+   "notContain",
+   "is-any-of",
+   "is-none-of",
+   "has_value",
+   "has_no_value"
+  ],
+  "contact_reply": [
+   "message.body",
+   "message.body",
+   "message.body",
+   "schedule-yes",
+   "schedule-no"
+  ],
+  "options": [
+   "schedule-yes",
+   "schedule-no"
+  ],
+  "multiselect": [
+   "index-of-true",
+   "index-of-false",
+   "has_value",
+   "has_no_value"
+  ],
+  "radio": [
+   "==",
+   "!=",
+   "has_value",
+   "has_no_value"
+  ],
+  "select": [
+   "==",
+   "!=",
+   "has_value",
+   "has_no_value"
+  ],
+  "tags": [
+   "index-of-true",
+   "index-of-false"
+  ],
+  "yes_no": [
+   "==",
+   "!="
+  ],
+  "email_array": [
+   "==",
+   "contains-any",
+   "contains-none",
+   "array-matches-any-fragment",
+   "array-not-matches-any-fragment"
+  ],
+  "numerical": [
+   "==",
+   "!=",
+   ">",
+   ">=",
+   "<",
+   "<=",
+   "between",
+   "has_value",
+   "has_no_value"
+  ],
+  "opportunity_numerical": [
+   "==",
+   "!=",
+   ">",
+   ">=",
+   "<",
+   "<=",
+   "between"
+  ],
+  "date": [
+   "==",
+   "!=",
+   ">",
+   ">=",
+   "<",
+   "<=",
+   "has_value",
+   "has_no_value"
+  ],
+  "datefield": [
+   "==",
+   "!=",
+   "has_value",
+   "has_no_value"
+  ],
+  "file": [
+   "has_value",
+   "has_no_value"
+  ],
+  "event": [
+   "==",
+   "!=",
+   "timeout"
+  ],
+  "event_ticket": [
+   "contains-any",
+   "contains-none",
+   "has_value",
+   "has_no_value"
+  ],
+  "multiselect_without_empty": [
+   "is-any-of",
+   "is-none-of"
+  ],
+  "string_without_empty": [
+   "==",
+   "!="
+  ],
+  "array_to_string": [
+   "is-in-array",
+   "is-not-in-array"
+  ],
+  "value_change_options": [
+   "has-changed",
+   "=="
+  ],
+  "multiselect_extended": [
+   "is-any-of",
+   "is-none-of",
+   "has_value",
+   "has_no_value"
+  ]
+ },
+ "tipiDiCondizione": [
+  {
+   "etichetta": "contact_details",
+   "value": "contact_detail"
+  },
+  {
+   "etichetta": "last_appointment_at",
+   "value": "last_appointment"
+  },
+  {
+   "etichetta": "full_name",
+   "value": "full_name_lower_case"
+  },
+  {
+   "etichetta": "first_name",
+   "value": "first_name_lower_case"
+  },
+  {
+   "etichetta": "last_name",
+   "value": "last_name_lower_case"
+  },
+  {
+   "etichetta": "email",
+   "value": "email"
+  },
+  {
+   "etichetta": "phone",
+   "value": "phone"
+  },
+  {
+   "etichetta": "company_name",
+   "value": "company_name"
+  },
+  {
+   "etichetta": "full_address",
+   "value": "full_address"
+  },
+  {
+   "etichetta": "address_1",
+   "value": "address1"
+  },
+  {
+   "etichetta": "assigned_user_label",
+   "value": "assigned_to"
+  },
+  {
+   "etichetta": "city",
+   "value": "city"
+  },
+  {
+   "etichetta": "state",
+   "value": "state"
+  },
+  {
+   "etichetta": "country",
+   "value": "country"
+  },
+  {
+   "etichetta": "time_zone",
+   "value": "timezone"
+  },
+  {
+   "etichetta": "postal_code",
+   "value": "postal_code"
+  },
+  {
+   "etichetta": "date_of_birth",
+   "value": "date_of_birth"
+  },
+  {
+   "etichetta": "source",
+   "value": "source"
+  },
+  {
+   "etichetta": "website",
+   "value": "website"
+  },
+  {
+   "etichetta": "tags",
+   "value": "tags"
+  },
+  {
+   "etichetta": "contact_type",
+   "value": "type"
+  },
+  {
+   "etichetta": "dnd_enabled_channels",
+   "value": "dnd_channels"
+  },
+  {
+   "etichetta": "valid_whatsapp",
+   "value": "is_valid_whatsapp"
+  },
+  {
+   "etichetta": "valid_email",
+   "value": "valid_email"
+  },
+  {
+   "etichetta": "date_time",
+   "value": "date_time"
+  },
+  {
+   "etichetta": "current_day_of_week",
+   "value": "day_week"
+  },
+  {
+   "etichetta": "current_day_of_month",
+   "value": "day_month"
+  },
+  {
+   "etichetta": "current_month",
+   "value": "month"
+  },
+  {
+   "etichetta": "current_year",
+   "value": "year"
+  },
+  {
+   "etichetta": "current_hour",
+   "value": "time"
+  },
+  {
+   "etichetta": "time_of_the_day",
+   "value": "quarter_hour"
+  },
+  {
+   "etichetta": "contact_reply",
+   "value": "contact_reply"
+  },
+  {
+   "etichetta": "contact_replied",
+   "value": "contact_replied"
+  },
+  {
+   "etichetta": "inbound_trigger",
+   "value": "inbound_email"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterMailbox",
+   "value": "email.to"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterFrom",
+   "value": "email.fromEmail"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterCc",
+   "value": "email.ccAddresses"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterSubject",
+   "value": "email.subject"
+  },
+  {
+   "etichetta": "inbound_email.body_plain",
+   "value": "email.bodyPlain"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterFromName",
+   "value": "email.fromName"
+  },
+  {
+   "etichetta": "inbound_email.body_full_plain",
+   "value": "email.bodyHtml"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterMessageId",
+   "value": "email.messageId"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterDateAdded",
+   "value": "email.dateAdded"
+  },
+  {
+   "etichetta": "workflow.triggerOptions.inboundEmailFilterHasAttachments",
+   "value": "email.hasAttachments"
+  },
+  {
+   "etichetta": "workflow_trigger",
+   "value": "trigger"
+  },
+  {
+   "etichetta": "appointment",
+   "value": "appointment"
+  },
+  {
+   "etichetta": "rescheduled",
+   "value": "appointmentRescheduled"
+  },
+  {
+   "etichetta": "is_running_as_guest",
+   "value": "isRunningAsGuest"
+  },
+  {
+   "etichetta": "start_date",
+   "value": "startTime"
+  },
+  {
+   "etichetta": "end_date",
+   "value": "endTime"
+  },
+  {
+   "etichetta": "service_booking",
+   "value": "service_booking"
+  },
+  {
+   "etichetta": "rescheduled",
+   "value": "serviceBookingRescheduled"
+  },
+  {
+   "etichetta": "start_date",
+   "value": "startTime"
+  },
+  {
+   "etichetta": "end_date",
+   "value": "endTime"
+  },
+  {
+   "etichetta": "rental_booking",
+   "value": "rental_booking"
+  },
+  {
+   "etichetta": "rescheduled",
+   "value": "rentalBookingRescheduled"
+  },
+  {
+   "etichetta": "start_date",
+   "value": "startTime"
+  },
+  {
+   "etichetta": "end_date",
+   "value": "endTime"
+  },
+  {
+   "etichetta": "workflow_contact",
+   "value": "workflow_contact"
+  },
+  {
+   "etichetta": "note",
+   "value": "notes"
+  },
+  {
+   "etichetta": "note_description",
+   "value": "note_body"
+  },
+  {
+   "etichetta": "notes.created_by_name",
+   "value": "created_by_name"
+  },
+  {
+   "etichetta": "ai_bot",
+   "value": "ai_bot_booked_appointment"
+  },
+  {
+   "etichetta": "events",
+   "value": "events"
+  },
+  {
+   "etichetta": "email_event",
+   "value": "email_event"
+  },
+  {
+   "etichetta": "trigger_link_clicked",
+   "value": "link_clicked"
+  },
+  {
+   "etichetta": "opportunities",
+   "value": "opportunities"
+  },
+  {
+   "etichetta": "opportunity_name",
+   "value": "name"
+  },
+  {
+   "etichetta": "opportunity_status",
+   "value": "status"
+  },
+  {
+   "etichetta": "pipeline",
+   "value": "pipelineId"
+  },
+  {
+   "etichetta": "pipeline_stage",
+   "value": "pipelineStageId"
+  },
+  {
+   "etichetta": "lead_value",
+   "value": "monetaryParsedValue"
+  },
+  {
+   "etichetta": "expected_close_date",
+   "value": "forecastExpectedCloseDate"
+  },
+  {
+   "etichetta": "forecast_probability",
+   "value": "forecastProbability"
+  },
+  {
+   "etichetta": "lost_reason",
+   "value": "lostReasonId"
+  },
+  {
+   "etichetta": "source",
+   "value": "source"
+  },
+  {
+   "etichetta": "opportunity_owner_label",
+   "value": "assignedTo"
+  },
+  {
+   "etichetta": "opportunity_follower_label",
+   "value": "followers"
+  },
+  {
+   "etichetta": "shopify",
+   "value": "shopify"
+  },
+  {
+   "etichetta": "product_id",
+   "value": "item.id"
+  },
+  {
+   "etichetta": "product_name",
+   "value": "item.title"
+  },
+  {
+   "etichetta": "total_cart_price",
+   "value": "order.total_cart_price"
+  },
+  {
+   "etichetta": "total_discount",
+   "value": "order.total_discounts"
+  },
+  {
+   "etichetta": "total_shipping_price",
+   "value": "order.total_shipping_price"
+  },
+  {
+   "etichetta": "total_price",
+   "value": "order.total_price"
+  },
+  {
+   "etichetta": "billing_province",
+   "value": "order.billing_address.province"
+  },
+  {
+   "etichetta": "billing_zip",
+   "value": "order.billing_address.zip"
+  },
+  {
+   "etichetta": "billing_country",
+   "value": "order.billing_address.country"
+  },
+  {
+   "etichetta": "requires_shipping",
+   "value": "order.requires_shipping"
+  },
+  {
+   "etichetta": "invoice",
+   "value": "invoice"
+  },
+  {
+   "etichetta": "status",
+   "value": "invoice.status"
+  },
+  {
+   "etichetta": "discount_value",
+   "value": "invoice.total_discount"
+  },
+  {
+   "etichetta": "due_date",
+   "value": "invoice.due_date"
+  },
+  {
+   "etichetta": "live_mode",
+   "value": "invoice.liveMode"
+  },
+  {
+   "etichetta": "subtotal",
+   "value": "invoice.subtotal"
+  },
+  {
+   "etichetta": "total_discount_price",
+   "value": "invoice.total_discount_price"
+  },
+  {
+   "etichetta": "total_price",
+   "value": "invoice.total_price"
+  },
+  {
+   "etichetta": "invoice_number",
+   "value": "invoice.number"
+  },
+  {
+   "etichetta": "event",
+   "value": "event"
+  },
+  {
+   "etichetta": "location",
+   "value": "event.location"
+  },
+  {
+   "etichetta": "in_person",
+   "value": "event.location.inperson"
+  },
+  {
+   "etichetta": "online_meeting",
+   "value": "event.location.online"
+  },
+  {
+   "etichetta": "ticket",
+   "value": "event.ticket"
+  },
+  {
+   "etichetta": "check_in",
+   "value": "event.checkin"
+  },
+  {
+   "etichetta": "registration",
+   "value": "event.registration"
+  },
+  {
+   "etichetta": "order",
+   "value": "event.order"
+  },
+  {
+   "etichetta": "order",
+   "value": "order"
+  },
+  {
+   "etichetta": "order_source",
+   "value": "source"
+  },
+  {
+   "etichetta": "product",
+   "value": "line_item_global_product_ids"
+  },
+  {
+   "etichetta": "payment_gateway",
+   "value": "payment_gateway"
+  },
+  {
+   "etichetta": "order_total",
+   "value": "total_price"
+  },
+  {
+   "etichetta": "submission_type",
+   "value": "line_item_product_submission_types"
+  },
+  {
+   "etichetta": "funnel",
+   "value": "funnel_id"
+  },
+  {
+   "etichetta": "payment",
+   "value": "payment"
+  },
+  {
+   "etichetta": "source",
+   "value": "source"
+  },
+  {
+   "etichetta": "product",
+   "value": "global_product_ids"
+  },
+  {
+   "etichetta": "funnel",
+   "value": "funnel.id"
+  },
+  {
+   "etichetta": "website",
+   "value": "website.id"
+  },
+  {
+   "etichetta": "calendar",
+   "value": "calendar.id"
+  },
+  {
+   "etichetta": "form",
+   "value": "form.id"
+  },
+  {
+   "etichetta": "amount",
+   "value": "total_amount"
+  },
+  {
+   "etichetta": "payment_status",
+   "value": "payment_status"
+  },
+  {
+   "etichetta": "video_tracking",
+   "value": "video_event"
+  },
+  {
+   "etichetta": "funnel",
+   "value": "funnelId"
+  },
+  {
+   "etichetta": "video",
+   "value": "videoId"
+  },
+  {
+   "etichetta": "video_duration_percent",
+   "value": "duration"
+  },
+  {
+   "etichetta": "courses",
+   "value": "membership"
+  },
+  {
+   "etichetta": "product",
+   "value": "product.id"
+  },
+  {
+   "etichetta": "category",
+   "value": "category.id"
+  },
+  {
+   "etichetta": "lesson",
+   "value": "lesson.id"
+  },
+  {
+   "etichetta": "custom_values",
+   "value": "custom_values"
+  },
+  {
+   "etichetta": "inbound_webhook_trigger",
+   "value": "inboundWebhookRequest"
+  },
+  {
+   "etichetta": "google_sheets_lookup",
+   "value": "sheet"
+  },
+  {
+   "etichetta": "date_time_formatter",
+   "value": "datetime_formatter"
+  },
+  {
+   "etichetta": "number_formatter",
+   "value": "number_formatter"
+  },
+  {
+   "etichetta": "add_task",
+   "value": "task-notification"
+  },
+  {
+   "etichetta": "text_formatter",
+   "value": "text_formatter"
+  },
+  {
+   "etichetta": "math_operation",
+   "value": "math_operation"
+  },
+  {
+   "etichetta": "custom_webhook",
+   "value": "custom_webhook"
+  },
+  {
+   "etichetta": "gpt",
+   "value": "chatgpt"
+  },
+  {
+   "etichetta": "array_functions",
+   "value": "array_functions"
+  },
+  {
+   "etichetta": "custom_code",
+   "value": "custom_code"
+  },
+  {
+   "etichetta": "ai_agent",
+   "value": "ai_agent"
+  }
+ ],
+ "sottotipi": [
+  {
+   "conditionType": "contact_detail",
+   "sottotipi": [
+    {
+     "value": "last_appointment",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    },
+    {
+     "value": "full_name_lower_case",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "first_name_lower_case",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "last_name_lower_case",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "phone",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "company_name",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "full_address",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "address1",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "assigned_to",
+     "operatore": "multiselect",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "city",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "state",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "country",
+     "operatore": "select",
+     "tipoValore": "select"
+    },
+    {
+     "value": "timezone",
+     "operatore": "select",
+     "tipoValore": "select"
+    },
+    {
+     "value": "postal_code",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "date_of_birth",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    },
+    {
+     "value": "source",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "website",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "tags",
+     "operatore": "multiselect",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "type",
+     "operatore": "select",
+     "tipoValore": "select"
+    },
+    {
+     "value": "dnd_channels",
+     "operatore": "multiselect",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "is_valid_whatsapp",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "valid_email",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    }
+   ]
+  },
+  {
+   "conditionType": "date_time",
+   "sottotipi": [
+    {
+     "value": "day_week",
+     "operatore": "date",
+     "tipoValore": "week"
+    },
+    {
+     "value": "day_month",
+     "operatore": "date",
+     "tipoValore": "month_date"
+    },
+    {
+     "value": "month",
+     "operatore": "date",
+     "tipoValore": "month"
+    },
+    {
+     "value": "year",
+     "operatore": "date",
+     "tipoValore": "year"
+    },
+    {
+     "value": "time",
+     "operatore": "date",
+     "tipoValore": "time"
+    },
+    {
+     "value": "quarter_hour",
+     "operatore": "date",
+     "tipoValore": "quarter_hour"
+    }
+   ]
+  },
+  {
+   "conditionType": "contact_reply",
+   "sottotipi": [
+    {
+     "value": "contact_replied",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "message.body",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "matches_intent",
+     "operatore": "select",
+     "tipoValore": "contact_intent"
+    }
+   ]
+  },
+  {
+   "conditionType": "inbound_email",
+   "sottotipi": [
+    {
+     "value": "email.to",
+     "operatore": "email_array",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.fromEmail",
+     "operatore": "email_array",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.ccAddresses",
+     "operatore": "email_array",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.subject",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.bodyPlain",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.fromName",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.bodyHtml",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.messageId",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "email.dateAdded",
+     "operatore": "date",
+     "tipoValore": "date"
+    },
+    {
+     "value": "email.hasAttachments",
+     "operatore": "yes_no",
+     "tipoValore": "yes_no"
+    }
+   ]
+  },
+  {
+   "conditionType": "trigger",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "appointment",
+   "sottotipi": [
+    {
+     "value": "appointmentRescheduled",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "isRunningAsGuest",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "startTime",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    },
+    {
+     "value": "endTime",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    }
+   ]
+  },
+  {
+   "conditionType": "service_booking",
+   "sottotipi": [
+    {
+     "value": "serviceBookingRescheduled",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "startTime",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    },
+    {
+     "value": "endTime",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    }
+   ]
+  },
+  {
+   "conditionType": "rental_booking",
+   "sottotipi": [
+    {
+     "value": "rentalBookingRescheduled",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "startTime",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    },
+    {
+     "value": "endTime",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    }
+   ]
+  },
+  {
+   "conditionType": "workflow_contact",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "notes",
+   "sottotipi": [
+    {
+     "value": "note_body",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "created_by_name",
+     "operatore": "string",
+     "tipoValore": "string"
+    }
+   ]
+  },
+  {
+   "conditionType": "ai_bot_booked_appointment",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "events",
+   "sottotipi": [
+    {
+     "value": "email_event",
+     "operatore": "event",
+     "tipoValore": "select"
+    },
+    {
+     "value": "link_clicked",
+     "operatore": "event",
+     "tipoValore": "select"
+    }
+   ]
+  },
+  {
+   "conditionType": "opportunities",
+   "sottotipi": [
+    {
+     "value": "name",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "status"
+    },
+    {
+     "value": "pipelineId"
+    },
+    {
+     "value": "pipelineStageId"
+    },
+    {
+     "value": "monetaryParsedValue",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "forecastExpectedCloseDate",
+     "operatore": "date",
+     "tipoValore": "date"
+    },
+    {
+     "value": "forecastProbability",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "lostReasonId",
+     "operatore": "select",
+     "tipoValore": "select"
+    },
+    {
+     "value": "source",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "assignedTo",
+     "operatore": "multiselect",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "followers",
+     "operatore": "multiselect",
+     "tipoValore": "multiselect"
+    }
+   ]
+  },
+  {
+   "conditionType": "shopify",
+   "sottotipi": [
+    {
+     "value": "item.id",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "item.title",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "order.total_cart_price",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "order.total_discounts",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "order.total_shipping_price",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "order.total_price",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "order.billing_address.province",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "order.billing_address.zip",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "order.billing_address.country",
+     "operatore": "string",
+     "tipoValore": "string"
+    },
+    {
+     "value": "order.requires_shipping",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    }
+   ]
+  },
+  {
+   "conditionType": "invoice",
+   "sottotipi": [
+    {
+     "value": "invoice.status",
+     "operatore": "select",
+     "tipoValore": "select"
+    },
+    {
+     "value": "invoice.total_discount",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "invoice.due_date",
+     "operatore": "date",
+     "tipoValore": "datetimepicker"
+    },
+    {
+     "value": "invoice.liveMode",
+     "operatore": "select",
+     "tipoValore": "boolean"
+    },
+    {
+     "value": "invoice.subtotal",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "invoice.total_discount_price",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "invoice.total_price",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "invoice.number",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    }
+   ]
+  },
+  {
+   "conditionType": "event",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "order",
+   "sottotipi": [
+    {
+     "value": "source"
+    },
+    {
+     "value": "line_item_global_product_ids"
+    },
+    {
+     "value": "payment_gateway"
+    },
+    {
+     "value": "total_price",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "line_item_product_submission_types"
+    },
+    {
+     "value": "funnel_id"
+    }
+   ]
+  },
+  {
+   "conditionType": "payment",
+   "sottotipi": [
+    {
+     "value": "source"
+    },
+    {
+     "value": "global_product_ids"
+    },
+    {
+     "value": "funnel.id"
+    },
+    {
+     "value": "website.id"
+    },
+    {
+     "value": "calendar.id"
+    },
+    {
+     "value": "form.id"
+    },
+    {
+     "value": "total_amount",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    },
+    {
+     "value": "payment_status"
+    }
+   ]
+  },
+  {
+   "conditionType": "video_event",
+   "sottotipi": [
+    {
+     "value": "funnelId",
+     "operatore": "multiselect_without_empty",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "videoId",
+     "operatore": "multiselect_without_empty",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "duration",
+     "operatore": "numerical",
+     "tipoValore": "numerical"
+    }
+   ]
+  },
+  {
+   "conditionType": "membership",
+   "sottotipi": [
+    {
+     "value": "product.id",
+     "operatore": "multiselect_without_empty",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "category.id",
+     "operatore": "multiselect_without_empty",
+     "tipoValore": "multiselect"
+    },
+    {
+     "value": "lesson.id",
+     "operatore": "multiselect_without_empty",
+     "tipoValore": "multiselect"
+    }
+   ]
+  },
+  {
+   "conditionType": "custom_values",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "inboundWebhookRequest",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "sheet",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "datetime_formatter",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "number_formatter",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "task-notification",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "text_formatter",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "math_operation",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "custom_webhook",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "chatgpt",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "array_functions",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "custom_code",
+   "sottotipi": []
+  },
+  {
+   "conditionType": "ai_agent",
+   "sottotipi": []
+  }
+ ]
+}

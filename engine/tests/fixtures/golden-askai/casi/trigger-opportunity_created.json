@@ -1,0 +1,25 @@
+{
+  "voce": "opportunity_created",
+  "tipo": "trigger",
+  "golden": "par-trigger.opportunity_created.json",
+  "trigger": {
+    "kind": "opportunity_created",
+    "pipeline": "{{inv.pipeline}}"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "pipeline"
+      ],
+      "errore": "senza \"pipeline\""
+    }
+  ]
+}

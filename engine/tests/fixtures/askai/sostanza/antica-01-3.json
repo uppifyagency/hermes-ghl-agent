@@ -1,0 +1,376 @@
+{
+  "source": "harbor-bistro/askai/AI1R/01-ai1-01-3-lead-acquisizione-benvenuto-sito",
+  "prompt": "Crea un workflow chiamato \"[AI1] 01.3 Lead acquisizione - Benvenuto sito\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 85\nVoce non governata dal compilatore: Condizione nativa presenza telefono con fallback email non rappresentata nel vocabolario governato del router; non è una mancanza del canale.\nCrea un solo workflow draft sul form Valutazione immobile per il benvenuto: se il contatto ha telefono invia un SMS predisposto per WhatsApp, altrimenti invia email. Non creare una seconda opportunità: la crea già il workflow deterministico del form. Ringrazia per la richiesta di valutazione senza inventare tempi. Collegato a Acquisizione incarico, Lead acquisizione. Nessun prefisso run.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205",
+    "name": "[AI1] 01.3 Lead acquisizione - Benvenuto sito",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "13ad4337-3901-4a45-ae19-1b0f41f488af",
+        "order": 0,
+        "attributes": {
+          "type": "add_contact_tag",
+          "tags": [
+            "acquisizione incarico",
+            "lead acquisizione"
+          ]
+        },
+        "name": "Collega tag acquisizione",
+        "type": "add_contact_tag",
+        "next": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60"
+      },
+      {
+        "id": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Telefono presente",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Senza telefono",
+          "branches": [
+            {
+              "name": "Con telefono",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "contact_detail",
+                      "conditionSubType": "phone",
+                      "conditionOperator": "has_value"
+                    }
+                  ]
+                }
+              ],
+              "id": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+              "__irBranchId__": "con telefono"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Telefono presente?",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "13ad4337-3901-4a45-ae19-1b0f41f488af",
+        "next": [
+          "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+          "550d001c-0bd0-5627-b849-0edea681210a"
+        ]
+      },
+      {
+        "id": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Con telefono",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+        "parentKey": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+        "sibling": [
+          "550d001c-0bd0-5627-b849-0edea681210a"
+        ],
+        "nodeType": "branch-yes",
+        "next": "4e330a82-54c6-47c5-9a08-2221dd862b87"
+      },
+      {
+        "id": "4e330a82-54c6-47c5-9a08-2221dd862b87",
+        "order": 0,
+        "attributes": {
+          "body": "[[DA CONFERMARE: testo del messaggio di ringraziamento per la richiesta di valutazione]]"
+        },
+        "name": "SMS predisposto per WhatsApp",
+        "type": "sms",
+        "parent": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+        "parentKey": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f"
+      },
+      {
+        "id": "550d001c-0bd0-5627-b849-0edea681210a",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Senza telefono",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+        "parentKey": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+        "sibling": [
+          "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f"
+        ],
+        "nodeType": "branch-no",
+        "next": "14717860-1632-4299-8d02-7ef3e576728d"
+      },
+      {
+        "id": "14717860-1632-4299-8d02-7ef3e576728d",
+        "order": 0,
+        "attributes": {
+          "subject": "[[DA CONFERMARE: oggetto dell'email di ringraziamento per la richiesta di valutazione]]",
+          "html": "<p>[[DA CONFERMARE: testo del messaggio di ringraziamento per la richiesta di valutazione]]</p>"
+        },
+        "name": "Email di benvenuto",
+        "type": "email",
+        "parent": "550d001c-0bd0-5627-b849-0edea681210a",
+        "parentKey": "550d001c-0bd0-5627-b849-0edea681210a"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkgFQQTnpFkEVfWmeV8p",
+        "type": "form_submission",
+        "masterType": "highlevel",
+        "name": "Valutazione immobile inviata",
+        "conditions": [
+          {
+            "operator": "is-any-of",
+            "field": "form.id",
+            "value": [
+              "FkPaSDRFZJgPVbspKTXz"
+            ],
+            "title": "Form is",
+            "type": "select-with-pagination",
+            "id": "8b90ae99-5d73-4b32-820b-667964bde6c3"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "13ad4337-3901-4a45-ae19-1b0f41f488af",
+            "order": 0,
+            "attributes": {
+              "type": "add_contact_tag",
+              "tags": [
+                "acquisizione incarico",
+                "lead acquisizione"
+              ]
+            },
+            "name": "Collega tag acquisizione",
+            "type": "add_contact_tag",
+            "next": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60"
+          },
+          {
+            "id": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Telefono presente",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Senza telefono",
+              "branches": [
+                {
+                  "name": "Con telefono",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "contact_detail",
+                          "conditionSubType": "phone",
+                          "conditionOperator": "has_value"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+                  "__irBranchId__": "con telefono"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Telefono presente?",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "13ad4337-3901-4a45-ae19-1b0f41f488af",
+            "next": [
+              "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+              "550d001c-0bd0-5627-b849-0edea681210a"
+            ]
+          },
+          {
+            "id": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Con telefono",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+            "parentKey": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+            "sibling": [
+              "550d001c-0bd0-5627-b849-0edea681210a"
+            ],
+            "nodeType": "branch-yes",
+            "next": "4e330a82-54c6-47c5-9a08-2221dd862b87"
+          },
+          {
+            "id": "4e330a82-54c6-47c5-9a08-2221dd862b87",
+            "order": 3,
+            "attributes": {
+              "body": "[[DA CONFERMARE: testo del messaggio di ringraziamento per la richiesta di valutazione]]"
+            },
+            "name": "SMS predisposto per WhatsApp",
+            "type": "sms",
+            "parent": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f",
+            "parentKey": "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f"
+          },
+          {
+            "id": "550d001c-0bd0-5627-b849-0edea681210a",
+            "order": 4,
+            "attributes": {
+              "else": true
+            },
+            "name": "Senza telefono",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+            "parentKey": "f92cb0d9-b959-4a2f-933f-7f6a396e6d60",
+            "sibling": [
+              "046ff4aa-51a8-4c8e-8ee3-9ee978f3199f"
+            ],
+            "nodeType": "branch-no",
+            "next": "14717860-1632-4299-8d02-7ef3e576728d"
+          },
+          {
+            "id": "14717860-1632-4299-8d02-7ef3e576728d",
+            "order": 5,
+            "attributes": {
+              "subject": "[[DA CONFERMARE: oggetto dell'email di ringraziamento per la richiesta di valutazione]]",
+              "html": "<p>[[DA CONFERMARE: testo del messaggio di ringraziamento per la richiesta di valutazione]]</p>"
+            },
+            "name": "Email di benvenuto",
+            "type": "email",
+            "parent": "550d001c-0bd0-5627-b849-0edea681210a",
+            "parentKey": "550d001c-0bd0-5627-b849-0edea681210a"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "form_submission",
+            "masterType": "highlevel",
+            "name": "Valutazione immobile inviata",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "form.id",
+                "operator": "is-any-of",
+                "value": [
+                  "FkPaSDRFZJgPVbspKTXz"
+                ],
+                "title": "Form is",
+                "type": "select-with-pagination"
+              }
+            ],
+            "active": true,
+            "title": "Valutazione immobile inviata",
+            "workflowId": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205",
+            "workflow_id": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205",
+            "location_id": "LOC00000000000000007",
+            "actions": [
+              {
+                "workflow_id": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 01.3 Lead acquisizione - Benvenuto sito",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "c6beb3ee-7d86-4043-bb4b-4ce0fe18e205"
+        },
+        "outcome": "complete",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un solo workflow chiamato \"[AI1] 01.3 Lead acquisizione - Benvenuto sito\", senza prefisso run.",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "satisfied",
+            "sourceText": "Fonte: riga 85. Il solo workflow deve avviarsi sul form \"Valutazione immobile\" per il benvenuto.",
+            "reason": null
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Collegato a \"Acquisizione incarico\" e \"Lead acquisizione\": aggiungi questi tag al contatto. Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nel passo che lo aggiunge.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "satisfied",
+            "sourceText": "Dopo l'avvio, instrada con una condizione nativa sulla presenza del telefono: nel ramo con telefono invia un SMS predisposto per WhatsApp; nel fallback senza telefono invia un'email. Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria. Entrambi i messaggi devono ringraziare per la richiesta di valutazione senza inventare tempi; poiché testo e dati non sono forniti dalla fonte, includi nel rispettivo passo [[DA CONFERMARE: testo del messaggio di ringraziamento per la richiesta di valutazione]].",
+            "reason": null
+          },
+          {
+            "id": "req_05",
+            "disposition": "already_satisfied",
+            "sourceText": "Non creare una seconda opportunità: la crea già il workflow deterministico del form.",
+            "reason": "Non è stata aggiunta alcuna opportunità nel workflow."
+          },
+          {
+            "id": "req_06",
+            "disposition": "already_satisfied",
+            "sourceText": "Non modificare workflow esistenti. Qualsiasi persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.",
+            "reason": "È stato creato solo questo workflow e non è stata assegnata alcuna persona esterna agli utenti della location."
+          }
+        ]
+      }
+    }
+  ]
+}

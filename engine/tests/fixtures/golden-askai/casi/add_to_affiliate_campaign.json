@@ -1,0 +1,26 @@
+{
+  "voce": "add_to_affiliate_campaign",
+  "tipo": "azione",
+  "golden": "par-add_to_affiliate_campaign.json",
+  "passi": [
+    {
+      "type": "add_to_affiliate_campaign",
+      "name": "Prova add_to_affiliate_campaign",
+      "campaignId": "PROVAcampagna0001"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.campaign_id:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Campaign is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive. Nome del campo dal validatore della UI (Eke, campaign_id)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "campaignId"
+      ],
+      "errore": "senza \"campaignId\""
+    }
+  ]
+}

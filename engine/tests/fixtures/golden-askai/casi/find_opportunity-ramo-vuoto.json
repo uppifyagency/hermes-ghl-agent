@@ -1,0 +1,101 @@
+{
+  "voce": "find_opportunity",
+  "tipo": "azione",
+  "golden": "era-find_opportunity.json",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "find_opportunity",
+      "name": "Prova cerca opportunita",
+      "branches": [
+        {
+          "when": "found",
+          "steps": [
+            {
+              "type": "email",
+              "name": "Prova trovata",
+              "subject": "Prova",
+              "body": "PROVA trovata, cancellabile"
+            }
+          ]
+        },
+        {
+          "when": "not_found",
+          "steps": []
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.from_name:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.from_email:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.cc:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.bcc:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.preHeader:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.assignedOwners:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.alsoNotifyContactFollowers:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.alsoNotifyOpportunityFollowers:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.isCloned:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.fieldDefaults:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.trackingOptions.hasTrackingLinks:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.trackingOptions.hasUtmTracking:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.trackingOptions.hasTags:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.conditions:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    },
+    {
+      "differenza": "nodo[0].ramo0[1].attributes.attachments:",
+      "motivo": "il primo passo del ramo e' un'email (famiglia 3): le differenze sono quelle dell'email del compilatore da quella di Ask AI, gia' dichiarate in casi/email.json. La parte della famiglia 1 (find_opportunity e i due transition) combacia col golden senza deviazioni."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": ["branches"],
+      "errore": "branches deve essere un array"
+    }
+  ]
+}

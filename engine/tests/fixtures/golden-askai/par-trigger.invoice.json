@@ -1,0 +1,69 @@
+{
+  "type": "invoice",
+  "kind": "trigger",
+  "tipoGhl": "invoice",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "invoice.status",
+        "value": "paid",
+        "title": "Invoice Status",
+        "type": "select",
+        "id": "invoice-status"
+      }
+    ],
+    "type": "invoice",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Fattura Pagata",
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "invoice",
+    "name": "Fattura Pagata",
+    "filters": [
+      "status = Paid"
+    ],
+    "conditions": [
+      {
+        "title": "Invoice Status",
+        "type": "select",
+        "value": "paid",
+        "operator": "==",
+        "field": "invoice.status",
+        "id": "invoice-status"
+      }
+    ]
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/11-parita-11-fattura",
+    "prompt": "\"[PARITA] 11 fattura\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

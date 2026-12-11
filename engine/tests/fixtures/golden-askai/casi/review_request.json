@@ -1,0 +1,21 @@
+{
+  "voce": "review_request",
+  "tipo": "azione",
+  "golden": "par-review_request.json",
+  "passi": [
+    {
+      "type": "review_request",
+      "name": "Prova review_request",
+      "reviewType": "sms"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "reviewType"
+      ],
+      "errore": "review_request senza \"reviewType\""
+    }
+  ]
+}

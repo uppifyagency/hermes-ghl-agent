@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "artifactType": "ghl-recovery-access",
+  "client": "oak-street-bakery",
+  "locationId": "LOC00000000000000006",
+  "at": "2026-10-22T20:13:04.268Z",
+  "blockedAt": "2026-10-22T20:13:04.268Z",
+  "state": "blocked",
+  "evidence": "ACCOUNT_SUSPENDED",
+  "source": "GET /locations/LOC00000000000000006",
+  "observed": {
+    "activeStatusDetails": {
+      "isActive": false,
+      "reason": "Location suspendedStatus updated to paused",
+      "updatedAt": "2025-09-15T09:24:45.016Z"
+    },
+    "suspendedInfo": {
+      "restricted": true,
+      "approvalState": "VERIFICATION_PENDING",
+      "reason": "stripe subscription webhook",
+      "paused": true
+    }
+  },
+  "accessRestoration": null
+}

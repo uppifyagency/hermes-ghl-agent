@@ -1,0 +1,449 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/10-ai-bis-scheda-elettrodomestici",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] Scheda elettrodomestici\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 408-424\nVoce non governata dal compilatore: Setup e azioni della mappa non espongono creazione/associazione di un oggetto personalizzato uno-a-molti, upload e calcolo età sul record associato.\nPreparare solo il workflow draft per censimento Elettrodomestici collegato al contatto uno-a-molti. Ingresso esplicito manuale dopo compilazione Form chiusura uscita della pratica corretta. Tecnico: Numero etichetta Stea testo, Tipologia con le nove opzioni della fonte, Installazione libero/incasso, Foto etichetta dati upload, Consumabile associato nessuno/filtro cappa/sgrassante/crema vetroceramica. Ufficio completa Marca menu, Modello/codice prodotto testo, Anno installazione o età stimata numero; calcolare età per filtri. Segnalare scheda incompleta al riepilogo giornaliero, senza allungare il form tecnico né inventare marca/modello. Oggetto e associazione non sono presenti nell'inventory fornito: setup umano necessario. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+    "name": "[AI-bis] Scheda elettrodomestici",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "2d7e2ee1-2abe-4082-889d-4b2cd53ed62a",
+        "order": 0,
+        "attributes": {
+          "type": "create_custom_object",
+          "fields": [],
+          "key": ""
+        },
+        "name": "Censimento Elettrodomestici",
+        "type": "create_custom_object",
+        "next": "39d4a2f7-9a32-4b92-816c-f03ce38a006e"
+      },
+      {
+        "id": "39d4a2f7-9a32-4b92-816c-f03ce38a006e",
+        "order": 1,
+        "attributes": {
+          "type": "update_custom_object",
+          "fields": [],
+          "key": ""
+        },
+        "name": "Completamento Ufficio Elettrodomestici",
+        "type": "update_custom_object",
+        "parentKey": "2d7e2ee1-2abe-4082-889d-4b2cd53ed62a",
+        "next": "23a276db-4e3b-46df-ab83-e1b566742371"
+      },
+      {
+        "id": "23a276db-4e3b-46df-ab83-e1b566742371",
+        "order": 2,
+        "attributes": {
+          "action": "string_to_number"
+        },
+        "name": "Prepara Anno installazione o età stimata",
+        "type": "number_formatter",
+        "parentKey": "39d4a2f7-9a32-4b92-816c-f03ce38a006e",
+        "next": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+        "stepIndex": 1
+      },
+      {
+        "id": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+        "order": 3,
+        "attributes": {
+          "action": "string_to_number"
+        },
+        "name": "Calcolo età per filtri",
+        "type": "number_formatter",
+        "parentKey": "23a276db-4e3b-46df-ab83-e1b566742371",
+        "next": "0c9a2927-851d-40fe-8320-d1a78c35d55e",
+        "stepIndex": 2
+      },
+      {
+        "id": "0c9a2927-851d-40fe-8320-d1a78c35d55e",
+        "order": 4,
+        "attributes": {
+          "type": "update_custom_object",
+          "fields": [],
+          "key": ""
+        },
+        "name": "Salva età calcolata per filtri",
+        "type": "update_custom_object",
+        "parentKey": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+        "next": "b9ae1c49-fd9b-4c79-956d-abfbea157b9d"
+      },
+      {
+        "id": "b9ae1c49-fd9b-4c79-956d-abfbea157b9d",
+        "order": 5,
+        "attributes": {
+          "type": "notification",
+          "notification": {
+            "type": "send_notification",
+            "title": "Riepilogo schede incomplete",
+            "body": "[[DA CONFERMARE: destinatario ufficio, criteri e orario riepilogo]]",
+            "userType": "user",
+            "selectedUser": "LOC00000000000000003"
+          }
+        },
+        "name": "Riepilogo schede incomplete — Automation Acme Agency",
+        "type": "internal_notification",
+        "parentKey": "0c9a2927-851d-40fe-8320-d1a78c35d55e"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkvsjXtFQLx9bbVuMVbt",
+        "type": "form_submission",
+        "masterType": "highlevel",
+        "name": "Dopo Form chiusura uscita della pratica corretta",
+        "conditions": [
+          {
+            "operator": "is-any-of",
+            "field": "form.id",
+            "value": [
+              "select"
+            ],
+            "title": "Form is",
+            "type": "select-with-pagination",
+            "id": "385760d6-6ca0-44ab-a863-28b073924f0b"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "2d7e2ee1-2abe-4082-889d-4b2cd53ed62a",
+            "order": 0,
+            "attributes": {
+              "type": "create_custom_object",
+              "fields": [],
+              "key": ""
+            },
+            "name": "Censimento Elettrodomestici",
+            "type": "create_custom_object",
+            "next": "39d4a2f7-9a32-4b92-816c-f03ce38a006e"
+          },
+          {
+            "id": "39d4a2f7-9a32-4b92-816c-f03ce38a006e",
+            "order": 1,
+            "attributes": {
+              "type": "update_custom_object",
+              "fields": [],
+              "key": ""
+            },
+            "name": "Completamento Ufficio Elettrodomestici",
+            "type": "update_custom_object",
+            "parentKey": "2d7e2ee1-2abe-4082-889d-4b2cd53ed62a",
+            "next": "23a276db-4e3b-46df-ab83-e1b566742371"
+          },
+          {
+            "id": "23a276db-4e3b-46df-ab83-e1b566742371",
+            "order": 2,
+            "attributes": {
+              "action": "string_to_number"
+            },
+            "name": "Prepara Anno installazione o età stimata",
+            "type": "number_formatter",
+            "parentKey": "39d4a2f7-9a32-4b92-816c-f03ce38a006e",
+            "next": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+            "stepIndex": 1
+          },
+          {
+            "id": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+            "order": 3,
+            "attributes": {
+              "action": "string_to_number"
+            },
+            "name": "Calcolo età per filtri",
+            "type": "number_formatter",
+            "parentKey": "23a276db-4e3b-46df-ab83-e1b566742371",
+            "next": "0c9a2927-851d-40fe-8320-d1a78c35d55e",
+            "stepIndex": 2
+          },
+          {
+            "id": "0c9a2927-851d-40fe-8320-d1a78c35d55e",
+            "order": 4,
+            "attributes": {
+              "type": "update_custom_object",
+              "fields": [],
+              "key": ""
+            },
+            "name": "Salva età calcolata per filtri",
+            "type": "update_custom_object",
+            "parentKey": "25a5889b-075a-49d3-8df0-e8cbfe330da5"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "form_submission",
+            "masterType": "highlevel",
+            "name": "Dopo Form chiusura uscita della pratica corretta",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "form.id",
+                "operator": "is-any-of",
+                "value": [],
+                "title": "Form is",
+                "type": "select-with-pagination"
+              }
+            ],
+            "active": true,
+            "title": "Dopo Form chiusura uscita della pratica corretta",
+            "workflowId": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+            "workflow_id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] Scheda elettrodomestici",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "ae2146d0-c9c2-480f-b07c-cca41934add9"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] Scheda elettrodomestici\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "unsupported",
+            "sourceText": "Setup umano necessario per creare e associare al contatto uno-a-molti l'oggetto personalizzato Elettrodomestici, inclusi supporto upload Foto etichetta dati e calcolo età sul record associato.",
+            "reason": "La creazione e l'associazione uno-a-molti dell'oggetto Elettrodomestici, l'upload e il calcolo sul record associato richiedono configurazione umana dell'account."
+          },
+          {
+            "id": "req_03",
+            "disposition": "setup_required",
+            "sourceText": "Ingresso esplicito manuale dopo compilazione Form chiusura uscita della pratica corretta.",
+            "reason": "Choose the form 'chiusura uscita della pratica corretta' on the canvas. Il trigger del form è stato aggiunto come bozza, ma il form Chiusura uscita della pratica corretta deve essere selezionato sul canvas."
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Censire un record Elettrodomestici collegato al contatto uno-a-molti con i dati del Tecnico: Numero etichetta Stea testo, Tipologia con le nove opzioni della fonte [[DA CONFERMARE: le nove opzioni della Tipologia]], Installazione libero/incasso, Foto etichetta dati upload e Consumabile associato nessuno/filtro cappa/sgrassante/crema vetroceramica.",
+            "reason": "Choose the custom object 'Elettrodomestici' on the canvas. fields must be completed on the canvas. (attributes.fields) key must be completed on the canvas. (attributes.key) Il passo Censimento Elettrodomestici è stato aggiunto come bozza, ma manca l'oggetto personalizzato Elettrodomestici con la relativa associazione al contatto e i suoi campi."
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Consentire a Ufficio di completare sul record Elettrodomestici Marca menu, Modello/codice prodotto testo e Anno installazione o età stimata numero, senza inventare marca/modello.",
+            "reason": "Choose the custom object 'Elettrodomestici' on the canvas. fields must be completed on the canvas. (attributes.fields) key must be completed on the canvas. (attributes.key) Il passo di completamento Ufficio è stato aggiunto come bozza, ma richiede l'oggetto Elettrodomestici e i relativi campi Marca, Modello/codice prodotto e Anno installazione o età stimata."
+          },
+          {
+            "id": "req_06",
+            "disposition": "setup_required",
+            "sourceText": "Configurare gli input del calcolo età per filtri dal record associato: Anno installazione o età stimata.",
+            "reason": "Choose the custom object 'Elettrodomestici' on the canvas. Il passo di preparazione dei dati è stato aggiunto come bozza, ma richiede il campo sorgente Anno installazione o età stimata sul record Elettrodomestici."
+          },
+          {
+            "id": "req_07",
+            "disposition": "setup_required",
+            "sourceText": "Calcolare età per filtri sul record associato usando Anno installazione o età stimata [[DA CONFERMARE: regola di calcolo e priorità quando sono disponibili entrambi i dati]].",
+            "reason": "Choose the custom object 'Elettrodomestici' on the canvas. Il passo di calcolo età è stato aggiunto come bozza, ma manca una regola di calcolo e la priorità tra Anno installazione ed età stimata."
+          },
+          {
+            "id": "req_08",
+            "disposition": "setup_required",
+            "sourceText": "Salvare l'età calcolata in una destinazione utilizzabile per filtri sul record associato [[DA CONFERMARE: campo destinazione dell'età calcolata]].",
+            "reason": "Choose the custom object 'Elettrodomestici' on the canvas. fields must be completed on the canvas. (attributes.fields) key must be completed on the canvas. (attributes.key) Il passo per salvare l'età calcolata è stato aggiunto come bozza, ma manca il campo destinazione sul record Elettrodomestici."
+          },
+          {
+            "id": "req_09",
+            "disposition": "not_applied",
+            "sourceText": "Segnalare la scheda incompleta al riepilogo giornaliero, senza allungare il form tecnico né inventare marca/modello [[DA CONFERMARE: destinatario del riepilogo giornaliero]].",
+            "reason": "Il riepilogo giornaliero richiede un destinatario e una configurazione dell'oggetto che permetta di individuare le schede incomplete."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "2d7e2ee1-2abe-4082-889d-4b2cd53ed62a",
+            "order": 0,
+            "attributes": {
+              "type": "create_custom_object",
+              "fields": [],
+              "key": ""
+            },
+            "name": "Censimento Elettrodomestici",
+            "type": "create_custom_object",
+            "next": "39d4a2f7-9a32-4b92-816c-f03ce38a006e"
+          },
+          {
+            "id": "39d4a2f7-9a32-4b92-816c-f03ce38a006e",
+            "order": 1,
+            "attributes": {
+              "type": "update_custom_object",
+              "fields": [],
+              "key": ""
+            },
+            "name": "Completamento Ufficio Elettrodomestici",
+            "type": "update_custom_object",
+            "parentKey": "2d7e2ee1-2abe-4082-889d-4b2cd53ed62a",
+            "next": "23a276db-4e3b-46df-ab83-e1b566742371"
+          },
+          {
+            "id": "23a276db-4e3b-46df-ab83-e1b566742371",
+            "order": 2,
+            "attributes": {
+              "action": "string_to_number"
+            },
+            "name": "Prepara Anno installazione o età stimata",
+            "type": "number_formatter",
+            "parentKey": "39d4a2f7-9a32-4b92-816c-f03ce38a006e",
+            "next": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+            "stepIndex": 1
+          },
+          {
+            "id": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+            "order": 3,
+            "attributes": {
+              "action": "string_to_number"
+            },
+            "name": "Calcolo età per filtri",
+            "type": "number_formatter",
+            "parentKey": "23a276db-4e3b-46df-ab83-e1b566742371",
+            "next": "0c9a2927-851d-40fe-8320-d1a78c35d55e",
+            "stepIndex": 2
+          },
+          {
+            "id": "0c9a2927-851d-40fe-8320-d1a78c35d55e",
+            "order": 4,
+            "attributes": {
+              "type": "update_custom_object",
+              "fields": [],
+              "key": ""
+            },
+            "name": "Salva età calcolata per filtri",
+            "type": "update_custom_object",
+            "parentKey": "25a5889b-075a-49d3-8df0-e8cbfe330da5",
+            "next": "b9ae1c49-fd9b-4c79-956d-abfbea157b9d"
+          },
+          {
+            "id": "b9ae1c49-fd9b-4c79-956d-abfbea157b9d",
+            "order": 5,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "Riepilogo schede incomplete",
+                "body": "[[DA CONFERMARE: destinatario ufficio, criteri e orario riepilogo]]",
+                "userType": "user",
+                "selectedUser": "LOC00000000000000003"
+              }
+            },
+            "name": "Riepilogo schede incomplete — Automation Acme Agency",
+            "type": "internal_notification",
+            "parentKey": "0c9a2927-851d-40fe-8320-d1a78c35d55e"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "form_submission",
+            "masterType": "highlevel",
+            "name": "Dopo Form chiusura uscita della pratica corretta",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "is-any-of",
+                "field": "form.id",
+                "value": [],
+                "title": "Form is",
+                "type": "select-with-pagination",
+                "id": "385760d6-6ca0-44ab-a863-28b073924f0b"
+              }
+            ],
+            "active": true,
+            "title": "Dopo Form chiusura uscita della pratica corretta",
+            "workflowId": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+            "workflow_id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+            "location_id": "LOC00000000000000006",
+            "id": "FkvsjXtFQLx9bbVuMVbt",
+            "actions": [
+              {
+                "workflow_id": "ae2146d0-c9c2-480f-b07c-cca41934add9",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] Scheda elettrodomestici",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "ae2146d0-c9c2-480f-b07c-cca41934add9"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "setup_required",
+            "sourceText": "Correggi il trigger form_submission con ingresso manuale dopo il form; non inventare form. Se impossibile, conserva un avvio salvabile dichiarando lo scostamento e [[DA CONFERMARE: ingresso manuale dopo form della pratica corretta]].",
+            "reason": "Il filtro del form è stato lasciato vuoto per mantenere un avvio salvabile senza selezionare o inventare un form. Completa [[DA CONFERMARE: ingresso manuale dopo form della pratica corretta]] sul canvas."
+          },
+          {
+            "id": "req_02",
+            "disposition": "setup_required",
+            "sourceText": "Aggiungi un passo segnaposto per il riepilogo schede incomplete ad Automation Acme Agency: [[DA CONFERMARE: destinatario ufficio, criteri e orario riepilogo]].",
+            "reason": "Il passo segnaposto per Automation Acme Agency è stato aggiunto. Completa [[DA CONFERMARE: destinatario ufficio, criteri e orario riepilogo]] sul canvas."
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Oggetto e associazione restano setup umano.",
+            "reason": "L’oggetto personalizzato e la sua associazione restano da configurare manualmente, senza modifiche."
+          }
+        ]
+      }
+    }
+  ]
+}

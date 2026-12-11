@@ -1,0 +1,32 @@
+{
+  "voce": "mailgun_email_event",
+  "tipo": "trigger",
+  "golden": null,
+  "trigger": {
+    "kind": "mailgun_email_event",
+    "event": "opened",
+    "any": true
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "event"
+      ],
+      "errore": "senza \"event\""
+    },
+    {
+      "togli": [
+        "any"
+      ],
+      "errore": "senza \"any\": true"
+    }
+  ]
+}

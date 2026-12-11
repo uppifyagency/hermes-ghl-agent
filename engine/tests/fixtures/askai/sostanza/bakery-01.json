@@ -1,0 +1,193 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/01-ai-bis-02-2-gia-ritirato-pulsante",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 02.2 Già ritirato - Pulsante\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 392-400\nVoce non governata dal compilatore: Il nodo SMS non documenta pulsante quick-reply WhatsApp e callback con identità della pratica ordine.\nSolo workflow interno draft per il pulsante Già ritirato del reminder al settimo giorno in Arrivato della pipeline Ricambi banco. Collegare il vero pulsante al ricambio e opportunità esatti, scrivere Ritiro confermato dal cliente Sì; Già ritirato nello spec porta già in Ritirato e il principale Ritirato interrompe i reminder. Non duplicare questi passi e non interpretare ogni risposta come ritiro. Configurare pulsante sui nodi SMS predisposti per il provider WhatsApp; il testo segnaposto non è un pulsante funzionante. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "3e6f0c6b-da5c-4721-88ac-476667649f65",
+    "name": "[AI-bis] 02.2 Già ritirato - Pulsante",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "fd032b6b-5a42-413a-9da6-9ce0765b220e",
+        "order": 0,
+        "attributes": {
+          "actionType": "update_field_data",
+          "fields": []
+        },
+        "name": "Ritiro confermato dal cliente = Sì",
+        "type": "update_contact_field",
+        "next": "cc5e5c20-d1c1-4694-bd7f-302cd67330ed"
+      },
+      {
+        "id": "cc5e5c20-d1c1-4694-bd7f-302cd67330ed",
+        "order": 1,
+        "attributes": {
+          "__customInputFields__": [
+            {
+              "filterField": "pipelineId",
+              "value": "FkQKPdHT5yBiymVm6nFt",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            },
+            {
+              "filterField": "pipelineStageId",
+              "value": "74cdf64f-2ede-4e8c-b7d2-c5a8db0e9e3f",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            }
+          ],
+          "type": "internal_update_opportunity"
+        },
+        "name": "Sposta opportunità in Ritirato",
+        "type": "internal_update_opportunity",
+        "workflowsActionType": "INTERNAL",
+        "parentKey": "fd032b6b-5a42-413a-9da6-9ce0765b220e"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "Fk6ReGRdbTauPkhGuNU2",
+        "type": "inbound_webhook",
+        "masterType": "highlevel",
+        "name": "Callback pulsante Già ritirato",
+        "conditions": [],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "3e6f0c6b-da5c-4721-88ac-476667649f65",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "3e6f0c6b-da5c-4721-88ac-476667649f65",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "fd032b6b-5a42-413a-9da6-9ce0765b220e",
+            "order": 0,
+            "attributes": {
+              "actionType": "update_field_data",
+              "fields": []
+            },
+            "name": "Ritiro confermato dal cliente = Sì",
+            "type": "update_contact_field",
+            "next": "cc5e5c20-d1c1-4694-bd7f-302cd67330ed"
+          },
+          {
+            "id": "cc5e5c20-d1c1-4694-bd7f-302cd67330ed",
+            "order": 1,
+            "attributes": {
+              "__customInputFields__": [
+                {
+                  "filterField": "pipelineId",
+                  "value": "FkQKPdHT5yBiymVm6nFt",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                },
+                {
+                  "filterField": "pipelineStageId",
+                  "value": "74cdf64f-2ede-4e8c-b7d2-c5a8db0e9e3f",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                }
+              ],
+              "type": "internal_update_opportunity"
+            },
+            "name": "Sposta opportunità in Ritirato",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "parentKey": "fd032b6b-5a42-413a-9da6-9ce0765b220e"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "inbound_webhook",
+            "masterType": "highlevel",
+            "name": "Callback pulsante Già ritirato",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [],
+            "active": true,
+            "title": "Callback pulsante Già ritirato",
+            "workflowId": "3e6f0c6b-da5c-4721-88ac-476667649f65",
+            "workflow_id": "3e6f0c6b-da5c-4721-88ac-476667649f65",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "3e6f0c6b-da5c-4721-88ac-476667649f65",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 02.2 Già ritirato - Pulsante",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "3e6f0c6b-da5c-4721-88ac-476667649f65"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 02.2 Già ritirato - Pulsante\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Non modificare workflow esistenti, incluso il workflow principale: lo stato Ritirato deve continuare a interrompere i reminder senza duplicare quei passi.",
+            "reason": "Gli altri workflow restano invariati; non sono stati aggiunti passaggi duplicati per fermare i reminder."
+          },
+          {
+            "id": "req_03",
+            "disposition": "unsupported",
+            "sourceText": "Per il reminder al settimo giorno quando l’opportunità è in Arrivato della pipeline Ricambi banco, configura sui nodi SMS predisposti per il provider WhatsApp un vero pulsante quick-reply \"Già ritirato\", non un testo segnaposto, con callback che trasmetta l’identità del ricambio e dell’opportunità esatti. Nel passo SMS includi [[DA CONFERMARE: testo del reminder]]; dove la fonte dice WhatsApp usa un passo SMS.",
+            "reason": "Il passo SMS non espone un controllo per un pulsante quick-reply WhatsApp né per il callback con le identità richieste. Non è stato aggiunto testo segnaposto al posto del pulsante funzionante."
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Avvia questo workflow interno solo dal callback del vero pulsante \"Già ritirato\", associandolo al ricambio e all’opportunità esatti; non interpretare ogni risposta del cliente come ritiro. Includi [[DA CONFERMARE: dati/formato del callback con identità della pratica ordine, ricambio e opportunità]].",
+            "reason": "Il trigger callback è presente, ma devi collegare il pulsante reale e definire il formato dei dati che identifica pratica ordine, ricambio e opportunità."
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Dopo il callback \"Già ritirato\", scrivi il campo \"Ritiro confermato dal cliente\" a \"Sì\".",
+            "reason": "Choose the contact custom field 'Ritiro confermato dal cliente' on the canvas. Il passo per impostare “Ritiro confermato dal cliente” a “Sì” è presente, ma il campo contatto non è disponibile nella location e deve essere selezionato o creato sul canvas."
+          },
+          {
+            "id": "req_06",
+            "disposition": "setup_required",
+            "sourceText": "Dopo il callback \"Già ritirato\", porta l’opportunità esatta in \"Ritirato\"; il workflow principale Ritirato interrompe già i reminder, quindi non duplicare passi di interruzione reminder.",
+            "reason": "Il passo sposta l’opportunità nella pipeline Ricambi banco, fase Ritirato. Devi configurare l’identificazione dell’opportunità esatta dal callback prima dell’esecuzione."
+          }
+        ]
+      }
+    }
+  ]
+}

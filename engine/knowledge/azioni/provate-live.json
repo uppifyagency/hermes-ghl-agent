@@ -1,0 +1,5170 @@
+{
+  "provatoIl": "2026-09-11T16:43:41.841Z",
+  "locationScope": "probe-test",
+  "conteggi": {
+    "rifiutata": 286,
+    "piena": 85
+  },
+  "cause": {
+    "sconosciuta": 24,
+    "asset-della-location-assente": 241,
+    "campo-obbligatorio-ignoto": 9,
+    "forma-del-valore": 10,
+    "struttura-ad-albero": 2
+  },
+  "azioni": [
+    {
+      "type": "create_update_contact",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "find_contact",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "update_contact_field",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "add_contact_tag",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "remove_contact_tag",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "assign_user",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "user_list"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "remove_assigned_user",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "dnd_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "add_notes",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "copy_contact_to_subaccount",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "email",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "sms",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "slack_message",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "action",
+        "integration",
+        "text",
+        "channel",
+        "name",
+        "id",
+        "action",
+        "integration",
+        "id",
+        "name",
+        "id",
+        "name",
+        "name",
+        "id",
+        "id",
+        "name",
+        "id",
+        "name",
+        "name",
+        "id",
+        "id",
+        "name",
+        "id",
+        "name",
+        "name",
+        "id",
+        "id",
+        "name",
+        "id",
+        "name",
+        "name",
+        "id",
+        "id",
+        "name",
+        "id",
+        "name",
+        "name",
+        "id",
+        "id",
+        "name",
+        "id",
+        "name",
+        "name",
+        "id"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "call",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "voicemail",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "attachment",
+        "name",
+        "url",
+        "name",
+        "url",
+        "name",
+        "url",
+        "name",
+        "url",
+        "name",
+        "url",
+        "name",
+        "url",
+        "name",
+        "url"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "messenger",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "instagram-dm",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "manual-sms",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "manual-call",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "gmb",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "internal_notification",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "review_request",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "review_type",
+        "review_type",
+        "review_type",
+        "review_type",
+        "review_type",
+        "review_type",
+        "review_type",
+        "review_type"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "conversation_ai",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "showAdvBotConfig",
+        "timeout",
+        "question",
+        "intent",
+        "personality",
+        "additionalInstructions",
+        "channel",
+        "showAdvBotConfig",
+        "timeout",
+        "channel",
+        "value",
+        "id",
+        "name",
+        "value",
+        "id",
+        "name",
+        "value",
+        "id",
+        "name",
+        "value",
+        "id",
+        "name",
+        "value",
+        "id",
+        "name",
+        "value",
+        "id",
+        "name"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "fb_interactive_messenger",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "timeout",
+        "replyType",
+        "timeout"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "ig_interactive_messenger",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "timeout",
+        "replyType",
+        "timeout"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "respond_on_comment",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "webhook",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "custom_webhook",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "event",
+        "parameters",
+        "authorization",
+        "saveResponse",
+        "body",
+        "contentType",
+        "event",
+        "parameters",
+        "authorization",
+        "saveResponse",
+        "contentType",
+        "event",
+        "contentType",
+        "event",
+        "contentType",
+        "event",
+        "contentType",
+        "event",
+        "contentType",
+        "event",
+        "contentType",
+        "event"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "google_sheets",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "name",
+        "id",
+        "name",
+        "id",
+        "name",
+        "id",
+        "name",
+        "id",
+        "name",
+        "id",
+        "name",
+        "id",
+        "name",
+        "id",
+        "name",
+        "id"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "if_else",
+      "esito": null,
+      "causa": "struttura-ad-albero",
+      "campiCorretti": [
+        "workflowStructure",
+        "workflowStructure",
+        "workflowStructure",
+        "workflowStructure",
+        "workflowStructure",
+        "workflowStructure",
+        "workflowStructure",
+        "workflowStructure"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "wait",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_goal",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_split",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "paths",
+        "paths"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "update_custom_value",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "goto",
+      "esito": null,
+      "causa": "struttura-ad-albero",
+      "campiCorretti": [
+        "targetNode",
+        "targetNode",
+        "targetNode",
+        "targetNode",
+        "targetNode",
+        "targetNode",
+        "targetNode",
+        "targetNode"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "datetime_formatter",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "number_formatter",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "math_operation",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "event_start_date",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "event_start_type"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "add_to_workflow",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "input_trigger_params",
+        "workflow",
+        "workflow",
+        "input_trigger_params",
+        "workflow",
+        "workflow",
+        "workflow",
+        "workflow",
+        "workflow",
+        "workflow"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "remove_from_workflow",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "array_functions",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action",
+        "action"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "drip",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "interval",
+        "timeUnit",
+        "value",
+        "timeUnit",
+        "value",
+        "timeUnit",
+        "value",
+        "timeUnit",
+        "value",
+        "timeUnit",
+        "value",
+        "timeUnit",
+        "value",
+        "timeUnit",
+        "value"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "text_formatter",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "formatterType",
+        "formatterType",
+        "formatterType",
+        "formatterType",
+        "formatterType",
+        "formatterType",
+        "formatterType",
+        "formatterType"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "custom_code",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "chatgpt",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "apiKey"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "ai_agent",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "add_appointment_booking_ai_bot",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "calendar",
+        "timeout_time",
+        "send_first_message",
+        "calendar",
+        "timeout_time",
+        "send_first_message",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "send_to_eliza",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "update_appointment_status",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "create_opportunity",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "remove_opportunity",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "opportunity_to_be_found",
+        "pipeline_id"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "stripe_one_time_charge",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "stripeCustomer",
+        "stripeCustomer",
+        "stripeCustomer",
+        "stripeCustomer",
+        "stripeCustomer",
+        "stripeCustomer",
+        "stripeCustomer",
+        "stripeCustomer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "google_analytics",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "action_type",
+        "action_type",
+        "action_type",
+        "action_type",
+        "action_type",
+        "action_type",
+        "action_type",
+        "action_type"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "google_adword",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "conversion_type",
+        "conversion_name"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "facebook_add_to_custom_audience",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "facebook_remove_from_custom_audience",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "facebook_conversion_api",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "add_to_affiliate_manager",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "update_affiliate",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "affiliateState",
+        "affiliateState",
+        "affiliateState",
+        "affiliateState",
+        "affiliateState",
+        "affiliateState",
+        "affiliateState",
+        "affiliateState"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "add_to_affiliate_campaign",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "remove_from_affiliate_campaign",
+      "esito": null,
+      "causa": "campo-obbligatorio-ignoto",
+      "campiCorretti": [
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "membership_grant_offer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "membership_revoke_offer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "ivr_gather",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "ivr_say",
+      "esito": null,
+      "causa": "forma-del-valore",
+      "campiCorretti": [
+        "widgetType",
+        "widgetType",
+        "widgetType",
+        "widgetType",
+        "widgetType",
+        "widgetType",
+        "widgetType",
+        "widgetType"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "ivr_connect_call",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "timeout",
+        "timeLimit",
+        "timeout",
+        "timeLimit"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "ivr_hangup",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "isSayPlayOn",
+        "isSayPlayOn"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "ivr_collect_voicemail",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "whatsapp_24h_window",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "send_whatsapp_flow",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "flow",
+        "flow",
+        "flow",
+        "flow",
+        "flow",
+        "flow",
+        "flow",
+        "flow"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "payments_create_invoice",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "payments_create_estimate",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "proposals_estimates_send_document",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "edit_conversation",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "read",
+        "archive"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "task-notification",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "dueDate",
+        "dueDate",
+        "dueDate",
+        "dueDate",
+        "dueDate"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "live_chat_response",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "appointment_booking_conversation_ai",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "calendar",
+        "shouldBotNotSendConfirmationMessage",
+        "calendar",
+        "shouldBotNotSendConfirmationMessage",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "update_conversation_ai_status",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "appointment_booking",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar",
+        "calendar"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "log-external-call",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "calendars_create_appointment_note",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "am-add-lead",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "am-add-manual-commission",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign",
+        "campaign"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "calendars_generate_one_time_booking_link",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "issue_certificates_workflow",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "custom-push-notification",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "grant-group-access",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "revoke-group-access",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "grant-private-channel-access",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "revoke-private-channel-access",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "grant_user_group_gamification_points",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "internal-add-opportunity-owner",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "internal-remove-opportunity-owner",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "internal-add-opportunities-followers",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "internal-remove-opportunities-followers",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "find_opportunity",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "internal-delete-contact",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "contact_engagement_score",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "internal-add-contact-followers",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "internal-remove-contact-followers",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "whatsapp_v2",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "internal_create_opportunity",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "internal_update_opportunity",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "send_whatsapp_message",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "from_phone_number",
+        "template",
+        "wait_for_whatsapp_status",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "whatsapp_media",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "fromNumber",
+        "media_url",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber",
+        "fromNumber"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "workflow_ai_translate_content",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_ai_summarize_text",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_ai_intent_detection",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_ai_decision_maker",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "create_recurring_invoice",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_create_database_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "googlecontacts_create_contact_group",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "googlecontacts_find",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "googlecontacts_update_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "add_contact_to_groups",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "contact",
+        "group_ids",
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact",
+        "contact"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "googlecontact_create_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "find_or_create_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "notion_retrieve_page",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "notion_add_content_to_page",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_create_page",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "parentPage",
+        "parentPage",
+        "parentPage",
+        "parentPage",
+        "parentPage",
+        "parentPage",
+        "parentPage",
+        "parentPage"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_restore_database_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "notion_find_database_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_add_comment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "find_notion_comment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_get_page_comments",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_get_page_and_children",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page",
+        "page"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "notion_update_database_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "database",
+        "Item",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database",
+        "database"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "find-notion-page-by-title",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "create_new_document",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "create_new_document_page",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "doc",
+        "team",
+        "doc",
+        "team",
+        "doc",
+        "team",
+        "doc",
+        "team",
+        "doc",
+        "team",
+        "doc",
+        "team",
+        "doc",
+        "team",
+        "doc"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "edit_document_page",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page",
+        "team",
+        "document",
+        "page"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_archive_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_add_comment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "find_task_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "find_documents",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "find_custom_fields",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_create_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "due_date",
+        "team",
+        "space",
+        "due_date",
+        "team",
+        "space",
+        "due_date",
+        "team",
+        "space",
+        "due_date",
+        "team",
+        "space",
+        "due_date",
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "find_all_tasks",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_ia_create_space",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team",
+        "team"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_ia_create_folder",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space",
+        "team",
+        "space"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_ia_create_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_new_checklist",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "airtable_create_record",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "airtable_update_record",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "airtable_delete_record",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "airtable_retrieve_record",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table",
+        "base",
+        "table"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_ia_delete_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task",
+        "team",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "voice_ai_outbound_call",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "whatsapp_interactive_messages",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "create_company_or_associated_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "update_company_or_associated_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "clear_fields_of_company_or_associated_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "create_and_associate_company",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "update_associated_company",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "clear_associated_company_fields",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_ia_update_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "list",
+        "task",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "task",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "task",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "task",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "task",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task",
+        "team",
+        "space",
+        "list",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "clickup_ia_create_sub_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "list",
+        "parent",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "due_date",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list",
+        "team",
+        "space",
+        "list"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "remove_associated_records_from_workflow",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "add_associated_records_to_workflow",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "find_object_record",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "co_find_company_record",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "basecamp_create_todo_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "to_do_set",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_create_todo",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "to_do_set",
+        "to_do_list",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_create_message",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_create_campfire_message",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire",
+        "account",
+        "project",
+        "campfire"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_update_todo",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "to_do_set",
+        "to_do_list",
+        "todo",
+        "account",
+        "project",
+        "todo",
+        "account",
+        "project",
+        "todo",
+        "account",
+        "project",
+        "todo",
+        "account",
+        "project",
+        "todo",
+        "account",
+        "project",
+        "todo",
+        "account",
+        "project",
+        "todo",
+        "account",
+        "project",
+        "todo"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "add_person_to_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person",
+        "account",
+        "project",
+        "person"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_create_document",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_find_to_do",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "to_do_set",
+        "to_do_list",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_find_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "account"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_find_to_do_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "to_do_set",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "create_basecamp_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "account",
+        "account"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_find_person",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project",
+        "account",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "basecamp_find_document",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder",
+        "account",
+        "project",
+        "folder"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "conversationai_objective",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "conversationai_book_appointment",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "conversationai_end",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "sleepEnabled",
+        "sleepEnabled"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "conversationai_ai_splitter",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "conversationai_ai_message",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "waitForReply",
+        "waitForReply"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "conversationai_custom_message",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "waitForReply",
+        "waitForReply"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "conversationai_transfer_bot",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee",
+        "assignedEmployee"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "conversationai_continue",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "tiktok-dm",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "typeform_create_form",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "typeform_duplicate_existing_form",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "typeform_search_responses",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "test_compilation",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_create_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "due_date",
+        "workspace",
+        "due_date",
+        "workspace",
+        "due_date",
+        "workspace",
+        "due_date",
+        "workspace",
+        "due_date",
+        "workspace",
+        "workspace",
+        "workspace"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_update_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "task",
+        "due_date",
+        "workspace",
+        "task",
+        "due_date",
+        "workspace",
+        "task",
+        "due_date",
+        "workspace",
+        "task",
+        "due_date",
+        "workspace",
+        "task",
+        "due_date",
+        "workspace",
+        "task",
+        "workspace",
+        "task",
+        "workspace",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_get_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_create_section",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_find_comment_from_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_add_task_to_section",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project",
+        "task",
+        "section_gid",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_find_all_tasks_from_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_find_task_in_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_create_comment",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [
+        "workspace",
+        "project",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_create_subtask",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project",
+        "parent_task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_create_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "team",
+        "workspace",
+        "team",
+        "workspace",
+        "team",
+        "workspace",
+        "team",
+        "workspace",
+        "team",
+        "workspace",
+        "team",
+        "workspace",
+        "team",
+        "workspace",
+        "team"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_find_comment_from_task_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "asana_ia_asana_find_task_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "survey_monkey_ia_create_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "survey_monkey_ia_send_survey",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "survey",
+        "collector_name",
+        "survey",
+        "survey",
+        "survey",
+        "survey",
+        "survey",
+        "survey",
+        "survey"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "survey_monkey_ia_search_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "value"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "survey_monkey_ia_delete_survey",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "survey_monkey_ia_inputs",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "survey",
+        "collector",
+        "survey",
+        "collector",
+        "survey",
+        "collector",
+        "survey",
+        "collector",
+        "survey",
+        "collector",
+        "survey",
+        "collector",
+        "survey",
+        "collector",
+        "survey",
+        "collector"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_tf_create_form",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gform_find_responses",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gforms_find_forms_by_name",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gforms_find_response_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gforms_find_form_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gs_refresh_charts",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "presentation",
+        "presentation",
+        "presentation",
+        "presentation",
+        "presentation",
+        "presentation",
+        "presentation",
+        "presentation"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gs_find_presentation",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_gs_create_presentation_from_template",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "templatePresentation",
+        "templatePresentation",
+        "templatePresentation",
+        "templatePresentation",
+        "templatePresentation",
+        "templatePresentation",
+        "templatePresentation",
+        "templatePresentation"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "generate_marketing_audit_report",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_create_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_delete_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_update_item",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_create_board",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_create_column",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_create_group",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_delete_group",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_archieve_board",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_archive_group",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_create_subitem",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group",
+        "board",
+        "group"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_update_subitem",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem",
+        "board",
+        "group",
+        "item",
+        "subitem"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_openrouter_generate_response",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "model"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "assign_to_user_tool",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "add_contact_tag_tool",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "remove_contact_tag_tool",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_manus_get_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_manus_create_task",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_manus_update_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_manus_delete_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_manus_fetch_task",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_manus_continue_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "agent_studio_execution",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_get_items",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_find_items_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_monday_find_by_column",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "board",
+        "search_column",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board",
+        "board"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "airtable_find_record_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record",
+        "base",
+        "table",
+        "record"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_merge_contact",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_custom_asana_find_section",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_asana_get_project_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project",
+        "workspace",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_fathom_list_recordings",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_fathom_fetch_transcript",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_fathom_fetch_summary",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "create_task_attachment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "files",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "files",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "files",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task",
+        "team",
+        "space",
+        "folder",
+        "list",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "associate_records",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_fetch_dataset_items",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "dataset",
+        "dataset",
+        "dataset",
+        "dataset",
+        "dataset",
+        "dataset",
+        "dataset",
+        "dataset"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_find_last_task_run",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_scrape_single_url",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_run_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_set_key_value_store_record",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "record_value"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_find_last_actor_run",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_apify_fetch_key_value_store_record",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "store",
+        "store",
+        "store",
+        "store",
+        "store",
+        "store",
+        "store",
+        "store"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_apify_run_a_actor",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor",
+        "actor"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "contact_email_verification",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_mistral_ai_create_chat_completion",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "model"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_mistral_ai_create_embeddings",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "model"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_mistral_ai_analyze_image_vision",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "image_url"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_google_tasks_create_task_list",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_google_tasks_update_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "taskList",
+        "task",
+        "due_date",
+        "taskList",
+        "task",
+        "due_date",
+        "taskList",
+        "task",
+        "due_date",
+        "taskList",
+        "task",
+        "due_date",
+        "taskList",
+        "task",
+        "due_date",
+        "taskList",
+        "task",
+        "taskList",
+        "task",
+        "taskList",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_google_tasks_create_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "taskList",
+        "due_date",
+        "taskList",
+        "due_date",
+        "taskList",
+        "due_date",
+        "taskList",
+        "due_date",
+        "taskList",
+        "due_date",
+        "taskList",
+        "taskList",
+        "taskList"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_google_tasks_find_task",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_google_tasks_get_tasks_by_list",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_linear_create_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "team",
+        "dueDate",
+        "team",
+        "dueDate",
+        "team",
+        "dueDate",
+        "team",
+        "dueDate",
+        "team",
+        "dueDate",
+        "team",
+        "team",
+        "team"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_create_comment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_update_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "issue",
+        "dueDate",
+        "issue",
+        "dueDate",
+        "issue",
+        "dueDate",
+        "issue",
+        "dueDate",
+        "issue",
+        "dueDate",
+        "issue",
+        "issue",
+        "issue"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_find_issues",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_create_attachment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "issue",
+        "url",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_remove_label",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_create_customer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_find_customer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_add_label_to_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label",
+        "issue",
+        "label"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_create_customer_need",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_create_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "teamIds"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_find_issue_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue",
+        "issue"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_linear_find_project_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "conversationai_services_booking",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "conversationai_services"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_create_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "due_date",
+        "due_date",
+        "due_date",
+        "due_date",
+        "due_date"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_update_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "task",
+        "due_date",
+        "project",
+        "task",
+        "due_date",
+        "project",
+        "task",
+        "due_date",
+        "project",
+        "task",
+        "due_date",
+        "project",
+        "task",
+        "due_date",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_complete_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_add_comment_to_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task",
+        "project",
+        "task"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_add_comment_to_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_create_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_move_task_to_section",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "task",
+        "section",
+        "task",
+        "section",
+        "task",
+        "section",
+        "task",
+        "section",
+        "task",
+        "section",
+        "task",
+        "section",
+        "task",
+        "section",
+        "task",
+        "section"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_find_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_find_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_find_user",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_get_project_collaborators",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_todoist_invite_user_to_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project",
+        "project"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_cal_com_cancel_booking",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "bookingUid"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_cal_com_reschedule_booking",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "bookingUid"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_cal_com_find_booking",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_cal_com_create_booking",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "eventType",
+        "eventType",
+        "eventType",
+        "eventType",
+        "eventType",
+        "eventType",
+        "eventType",
+        "eventType"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_hubspot_find_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_hubspot_create_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "kb_search",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "knowledge_base_ids"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "lc_klaviyo_add_profile_to_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_add_tag_to_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_add_tag_to_segment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_remove_tag_from_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list",
+        "tag",
+        "list"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_remove_tag_from_segment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment",
+        "tag",
+        "segment"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_find_tags",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_find_segment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_find_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_find_campaigns",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_find_profile",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "search_value"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_remove_profile_from_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile",
+        "list",
+        "profile"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_create_list",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_send_campaign",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_create_profile",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_update_profile",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "profile",
+        "profile",
+        "profile",
+        "profile",
+        "profile",
+        "profile",
+        "profile",
+        "profile"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_subscribe_profile",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_klaviyo_unsubscribe_profile",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_browse_ai_run_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_browse_ai_bulk_run_tasks",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_browse_ai_get_task",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot",
+        "robot"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_browse_ai_get_bulk_run",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun",
+        "robot",
+        "bulkRun"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "send_messenger_optin",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_ai_extract_data",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_custom_asana_find_project",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace",
+        "workspace"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_create_customer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_cancel_event",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_find_event",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_mark_invitee_no_show",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_find_user",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_create_one_off_meeting",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "bulk_email_verification",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_housecall_pro_get_job",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_get_customer_address",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_get_estimate",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_get_lead",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_get_customer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_create_customer_address",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_update_customer",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_create_estimate",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_create_lead",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer",
+        "customer"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_create_job",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "customer",
+        "address",
+        "customer",
+        "address",
+        "customer",
+        "address",
+        "customer",
+        "address",
+        "customer",
+        "address",
+        "customer",
+        "address",
+        "customer",
+        "address",
+        "customer",
+        "address"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_create_job_appointment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "job",
+        "dispatched_employees_ids",
+        "job",
+        "job",
+        "job",
+        "job",
+        "job",
+        "job",
+        "job"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_update_job_appointment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "job",
+        "appointment",
+        "dispatched_employees_ids",
+        "job",
+        "appointment",
+        "job",
+        "appointment",
+        "job",
+        "appointment",
+        "job",
+        "appointment",
+        "job",
+        "appointment",
+        "job",
+        "appointment",
+        "job",
+        "appointment"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_find_customers",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_find_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_update_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "contact_uuid"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_book_meeting_for_invitee",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_calendly_create_contact",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_find_users",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_find_projects",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_find_issues",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_create_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_add_watcher_to_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_add_attachment_to_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site",
+        "files",
+        "files",
+        "files"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_add_work_log_to_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_link_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site",
+        "first_issue_key",
+        "link_type",
+        "second_issue_key"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_move_issue_to_sprint",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site",
+        "issue_key",
+        "board",
+        "sprint",
+        "board",
+        "sprint",
+        "board",
+        "sprint",
+        "board",
+        "sprint",
+        "board",
+        "sprint",
+        "board",
+        "sprint",
+        "board",
+        "sprint",
+        "board",
+        "sprint"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_add_comment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_jira_update_issue",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site",
+        "issue_id_or_key"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_custom_jira_create_issue_with_comment",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "cloud_site",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType",
+        "project",
+        "issueType"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_hubspot_get_crm_object_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "lc_hubspot_get_custom_object_by_id",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "objectType",
+        "objectType",
+        "objectType",
+        "objectType",
+        "objectType",
+        "objectType",
+        "objectType",
+        "objectType"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "rcs_interactive_message",
+      "esito": null,
+      "causa": "sconosciuta",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "send_rcs",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet",
+        "rcsSender",
+        "rcsSnippet"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "lc_housecall_pro_get_jobs",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [],
+      "validateOk": null
+    },
+    {
+      "type": "update_inventory",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "product"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "internal_comment_action",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "issue_badge_workflow",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template",
+        "template"
+      ],
+      "validateOk": null
+    },
+    {
+      "type": "membership_course_grant_access",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "membership_default_courses"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "membership_default_course_revoke",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [
+        "membership_default_course"
+      ],
+      "validateOk": true
+    },
+    {
+      "type": "workflow_ai_analyze_image",
+      "esito": null,
+      "causa": null,
+      "campiCorretti": [],
+      "validateOk": true
+    },
+    {
+      "type": "lc_jotform_create_submission",
+      "esito": null,
+      "causa": "asset-della-location-assente",
+      "campiCorretti": [
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form",
+        "form"
+      ],
+      "validateOk": null
+    }
+  ]
+}

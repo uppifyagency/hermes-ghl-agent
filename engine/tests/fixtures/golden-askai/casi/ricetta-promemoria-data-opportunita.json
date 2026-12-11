@@ -1,0 +1,75 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Promemoria a N giorni da una data dell opportunita. Usala quando la fonte chiede avvisi prima di una scadenza della pratica (7, 3, 1 giorni prima e il giorno stesso). Ogni wait opportunityDate e seguito dal controllo della ricetta ricetta-ancora-aperta-dopo-attesa, e il resto della catena sta nel ramo Aperta. Solo field forecast_expected_close_date (la chiusura prevista): un campo data custom dell opportunita e un errore del compilatore e nemmeno Ask AI lo sceglie (si seleziona solo dalla UI), quindi va in manual_checklist, non in askai_reserve. ifPassed e omesso: vale skip, e se la data e gia passata salta email e SMS fino alla prossima attesa. Scrivi next o exit solo se la fonte lo chiede.",
+  "trigger": {
+    "kind": "opportunity_created",
+    "pipeline": "{{inv.pipeline}}"
+  },
+  "passi": [
+    { "type": "wait", "name": "Fino a 7 giorni prima", "opportunityDate": { "field": "forecast_expected_close_date", "when": "before", "days": 7 } },
+    {
+      "type": "if_else",
+      "name": "Aperta a 7 giorni?",
+      "branches": [
+        {
+          "name": "Aperta",
+          "conditions": [{ "opportunityStatus": "open" }],
+          "steps": [
+            { "type": "task", "name": "Scadenza tra 7 giorni", "title": "PROVA scadenza tra 7 giorni, cancellabile", "body": "PROVA verifica la scadenza, cancellabile", "assignTo": "{{inv.utente}}" },
+            { "type": "wait", "name": "Fino a 3 giorni prima", "opportunityDate": { "field": "forecast_expected_close_date", "when": "before", "days": 3 } },
+            {
+              "type": "if_else",
+              "name": "Aperta a 3 giorni?",
+              "branches": [
+                {
+                  "name": "Aperta",
+                  "conditions": [{ "opportunityStatus": "open" }],
+                  "steps": [
+                    { "type": "task", "name": "Scadenza tra 3 giorni", "title": "PROVA scadenza tra 3 giorni, cancellabile", "body": "PROVA verifica la scadenza, cancellabile", "assignTo": "{{inv.utente}}" },
+                    { "type": "wait", "name": "Fino a 1 giorno prima", "opportunityDate": { "field": "forecast_expected_close_date", "when": "before", "days": 1 } },
+                    {
+                      "type": "if_else",
+                      "name": "Aperta a 1 giorno?",
+                      "branches": [
+                        {
+                          "name": "Aperta",
+                          "conditions": [{ "opportunityStatus": "open" }],
+                          "steps": [
+                            { "type": "task", "name": "Scadenza domani", "title": "PROVA scadenza domani, cancellabile", "body": "PROVA verifica la scadenza, cancellabile", "assignTo": "{{inv.utente}}" },
+                            { "type": "wait", "name": "Fino al giorno stesso", "opportunityDate": { "field": "forecast_expected_close_date", "when": "on" } },
+                            {
+                              "type": "if_else",
+                              "name": "Aperta il giorno stesso?",
+                              "branches": [
+                                {
+                                  "name": "Aperta",
+                                  "conditions": [{ "opportunityStatus": "open" }],
+                                  "steps": [
+                                    { "type": "task", "name": "Scadenza oggi", "title": "PROVA scadenza oggi, cancellabile", "body": "PROVA verifica la scadenza, cancellabile", "assignTo": "{{inv.utente}}" }
+                                  ]
+                                },
+                                { "name": "Chiusa", "conditions": [{ "opportunityStatus": "open", "operator": "!=" }], "steps": [] }
+                              ]
+                            }
+                          ]
+                        },
+                        { "name": "Chiusa", "conditions": [{ "opportunityStatus": "open", "operator": "!=" }], "steps": [] }
+                      ]
+                    }
+                  ]
+                },
+                { "name": "Chiusa", "conditions": [{ "opportunityStatus": "open", "operator": "!=" }], "steps": [] }
+              ]
+            }
+          ]
+        },
+        { "name": "Chiusa", "conditions": [{ "opportunityStatus": "open", "operator": "!=" }], "steps": [] }
+      ]
+    }
+  ],
+  "degeneri": [
+    { "togli": ["opportunityDate"], "errore": "attesa senza durata utile" }
+  ]
+}

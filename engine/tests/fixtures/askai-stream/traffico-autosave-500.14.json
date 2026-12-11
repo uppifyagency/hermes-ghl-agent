@@ -1,0 +1,38 @@
+[
+  {
+    "f": "res",
+    "s": 200,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC/auto-save/settings",
+    "b": "{\"_id\":\"6a72f00521febbf761be237f\",\"locationId\":\"LOC00000000000000008\",\"__v\":0,\"createdAt\":\"2026-08-05T08:10:45.394Z\",\"isActive\":true,\"updatedAt\":\"2026-08-05T08:10:45.394Z\",\"updatedBy\":\"FkFQegpiYaquVUbFB3Hs\"}"
+  },
+  {
+    "f": "res",
+    "s": 200,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC/d5fd7636-9eb2-4e74-904c-9f5a241eea06/validate-workflows",
+    "b": "{\"valid\":true,\"message\":\"Validation successful\",\"assetWarnings\":[]}"
+  },
+  {
+    "f": "res",
+    "s": 200,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC/v3/ai/build-workflow",
+    "b": "<vedi costruzione-autosave-500.14.sse.txt>"
+  },
+  {
+    "f": "res",
+    "s": 400,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC/d5fd7636-9eb2-4e74-904c-9f5a241eea06/validate-workflows",
+    "b": "{\"valid\":false,\"message\":\"Validation unsuccessful\",\"errorMessage\":\"Action validation failed for add_notes (6f07efa2-19d7-47dd-891d-50996c66f38a): Color: Expected string, received null\",\"errorMetadata\":{\"validationFailure\":true,\"validationType\":\"action\",\"errors\":[{\"message\":\"Color: Expected string, received null\",\"stepId\":\"6f07efa2-19d7-47dd-891d-50996c66f38a\",\"stepName\":\"Approvazione scelta canali\",\"stepType\":\"add_notes\",\"source\":\"node\",\"ruleId\":\"unspecified\",\"severity\":\"error\"}]}}"
+  },
+  {
+    "f": "res",
+    "s": 500,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC/d5fd7636-9eb2-4e74-904c-9f5a241eea06/auto-save",
+    "b": "Internal Server Error"
+  },
+  {
+    "f": "res",
+    "s": 400,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC/d5fd7636-9eb2-4e74-904c-9f5a241eea06/validate-workflows",
+    "b": "{\"valid\":false,\"message\":\"Validation unsuccessful\",\"errorMessage\":\"Action validation failed for add_notes (6f07efa2-19d7-47dd-891d-50996c66f38a): Color: Expected string, received null\",\"errorMetadata\":{\"validationFailure\":true,\"validationType\":\"action\",\"errors\":[{\"message\":\"Color: Expected string, received null\",\"stepId\":\"6f07efa2-19d7-47dd-891d-50996c66f38a\",\"stepName\":\"Approvazione scelta canali\",\"stepType\":\"add_notes\",\"source\":\"node\",\"ruleId\":\"unspecified\",\"severity\":\"error\"}]}}"
+  }
+]

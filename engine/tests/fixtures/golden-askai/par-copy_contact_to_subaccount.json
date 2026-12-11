@@ -1,0 +1,57 @@
+{
+  "type": "copy_contact_to_subaccount",
+  "kind": "action",
+  "tipoGhl": "copy_contact_to_subaccount",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "copy-contact-missing-locations: Select at least one sub-account."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for update_custom_value (<UUID_1>): Custom Value is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "copy_contact_to_subaccount",
+    "id": "<UUID_2>",
+    "name": "Copia contatto nel sub-account di default",
+    "attributes": {
+      "type": "copy_contact_to_subaccount",
+      "newLocations": [],
+      "withTags": false,
+      "withCustomFields": false,
+      "tags": [],
+      "updateIfExists": false
+    },
+    "parentKey": "<UUID_1>",
+    "order": 1
+  },
+  "formaAskAi": {
+    "type": "copy_contact_to_subaccount",
+    "id": "<UUID_2>",
+    "name": "Copia contatto nel sub-account di default",
+    "attributes": {
+      "type": "copy_contact_to_subaccount",
+      "newLocations": [],
+      "withTags": false,
+      "withCustomFields": false,
+      "tags": [],
+      "updateIfExists": false
+    },
+    "parentKey": "<UUID_1>",
+    "parent": "<UUID_1>",
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/08-parita2-08-valori",
+    "prompt": "\"[PARITA2] 08 valori\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

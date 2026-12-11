@@ -1,0 +1,64 @@
+{
+  "voce": "array_functions",
+  "tipo": "azione",
+  "golden": "par-array_functions.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "custom_code",
+      "name": "Array di prova",
+      "code": "output = { items: [{ nome: 'a', prezzo: 10 }, { nome: 'b', prezzo: 20 }] };"
+    },
+    {
+      "type": "array_functions",
+      "name": "Somma i prezzi",
+      "action": "math_functions",
+      "from": "{{custom_code.1.output.items}}",
+      "key": "prezzo",
+      "operations": [
+        "sum",
+        "count"
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.action:",
+      "motivo": "il golden Ask AI e' respinto proprio per questo (\"Action is required\"): action viene da actionOptions di i4 nel bundle."
+    },
+    {
+      "differenza": "nodo[0].attributes.math_functions.fromField:",
+      "motivo": "l'array sorgente, richiesto dal validatore (Ike: array_from_field_required); assente nel golden respinto."
+    },
+    {
+      "differenza": "nodo[0].attributes.math_functions.key:",
+      "motivo": "il campo degli elementi (array_key_required); assente nel golden respinto."
+    },
+    {
+      "differenza": "nodo[0].attributes.math_functions.operations:",
+      "motivo": "le operazioni (array_operations_required); la UI mette di default tutte e cinque, lo spec puo' restringerle."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "action"
+      ],
+      "errore": "array_functions con \"action\""
+    },
+    {
+      "togli": [
+        "key"
+      ],
+      "errore": "senza \"key\""
+    },
+    {
+      "togli": [
+        "from"
+      ],
+      "errore": "array_functions senza \"from\""
+    }
+  ]
+}

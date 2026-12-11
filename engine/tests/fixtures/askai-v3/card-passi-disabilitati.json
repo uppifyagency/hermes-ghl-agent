@@ -1,0 +1,33 @@
+{
+  "_fonte": "artifacts/test-location/askai/DLGL1/01-*/dialogo.json giro 2, card live del 19/10/2026 su test-location",
+  "kind": "card",
+  "clarificationId": "25d4e239-21f6-4086-889e-9a7e0362cfaa",
+  "lettura": {
+    "id": "1d630c8f-3d9f-46ce-8d0d-717f5c71d5a8",
+    "version": 1,
+    "status": "draft",
+    "trigger": [],
+    "azioni": 0,
+    "impronta": "1edaa709716b16cb6585d8b276abead4d9e55c4aa441c5fb3d6ac997e845b120"
+  },
+  "domande": [
+    {
+      "id": "model-25d4e239-21f6-4086-889e-9a7e0362cfaa-8-0",
+      "testo": "Mancano pipeline Cross Sell e tassonomia/tag. Per evitare invii prima del completamento, quale bozza preparo?",
+      "opzioni": [
+        {
+          "testo": "Tutti i passi di conferma disabilitati finché completi dati e tag",
+          "mapping": "disabled_confirmation_steps"
+        },
+        {
+          "testo": "Solo nome e trigger in bozza, senza messaggi",
+          "mapping": "name_and_trigger_only"
+        },
+        {
+          "testo": "Solo nome del workflow in bozza",
+          "mapping": "name_only"
+        }
+      ]
+    }
+  ]
+}

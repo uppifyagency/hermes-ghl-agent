@@ -1,0 +1,632 @@
+{
+  "formato": "forma-askai/2",
+  "status": "draft",
+  "settings": {
+    "allowMultiple": true,
+    "allowMultipleOpportunity": true,
+    "stopOnResponse": false,
+    "autoMarkAsRead": false,
+    "timezone": "account",
+    "window": null
+  },
+  "triggers": [
+    {
+      "id": "<id:trigger:1>",
+      "type": "opportunity_changed",
+      "masterType": "highlevel",
+      "name": "<nome>",
+      "conditions": [
+        {
+          "operator": "==",
+          "field": "opportunity.pipelineId",
+          "value": "<id:pipeline:1>",
+          "title": "<testo>",
+          "type": "select",
+          "id": "<id>"
+        }
+      ],
+      "schedule_config": {},
+      "actions": [
+        {
+          "type": "add_to_workflow"
+        }
+      ],
+      "active": false,
+      "deleted": false
+    }
+  ],
+  "templates": [
+    {
+      "id": "<step:1>",
+      "order": 0,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 7,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "<nome>",
+      "type": "wait",
+      "next": "<step:2>"
+    },
+    {
+      "id": "<step:2>",
+      "order": 1,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "or",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "or",
+            "segments": [
+              {
+                "operator": "or",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:1>"
+                  },
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:2>"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:3>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "<step:1>",
+      "next": [
+        "<step:3>",
+        "<step:24>"
+      ]
+    },
+    {
+      "id": "<step:3>",
+      "order": 2,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:2>",
+      "parentKey": "<step:2>",
+      "sibling": [
+        "<step:24>"
+      ],
+      "nodeType": "branch-yes",
+      "next": "<step:4>"
+    },
+    {
+      "id": "<step:4>",
+      "order": 0,
+      "attributes": {
+        "type": "notification",
+        "notification": {
+          "type": "send_notification",
+          "userType": "assign",
+          "assignedOwners": [
+            "opportunity_owner"
+          ],
+          "title": "<testo>",
+          "body": "<testo>"
+        }
+      },
+      "name": "<nome>",
+      "type": "internal_notification",
+      "parent": "<step:3>",
+      "parentKey": "<step:3>",
+      "next": "<step:5>"
+    },
+    {
+      "id": "<step:5>",
+      "order": 1,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 3,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "<nome>",
+      "type": "wait",
+      "parentKey": "<step:4>",
+      "parent": "<step:3>",
+      "next": "<step:6>"
+    },
+    {
+      "id": "<step:6>",
+      "order": 2,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "or",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "or",
+            "segments": [
+              {
+                "operator": "or",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:1>"
+                  },
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:2>"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:7>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "<step:5>",
+      "parent": "<step:3>",
+      "next": [
+        "<step:7>",
+        "<step:23>"
+      ]
+    },
+    {
+      "id": "<step:7>",
+      "order": 3,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:6>",
+      "parentKey": "<step:6>",
+      "sibling": [
+        "<step:23>"
+      ],
+      "nodeType": "branch-yes",
+      "next": "<step:8>"
+    },
+    {
+      "id": "<step:8>",
+      "order": 0,
+      "attributes": {
+        "type": "notification",
+        "notification": {
+          "type": "send_notification",
+          "userType": "assign",
+          "assignedOwners": [
+            "opportunity_owner"
+          ],
+          "title": "<testo>",
+          "body": "<testo>"
+        }
+      },
+      "name": "<nome>",
+      "type": "internal_notification",
+      "parent": "<step:7>",
+      "parentKey": "<step:7>",
+      "next": "<step:9>"
+    },
+    {
+      "id": "<step:9>",
+      "order": 1,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 1,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "<nome>",
+      "type": "wait",
+      "parentKey": "<step:8>",
+      "parent": "<step:7>",
+      "next": "<step:10>"
+    },
+    {
+      "id": "<step:10>",
+      "order": 2,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "or",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "or",
+            "segments": [
+              {
+                "operator": "or",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:1>"
+                  },
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:2>"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:11>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "<step:9>",
+      "parent": "<step:7>",
+      "next": [
+        "<step:11>",
+        "<step:22>"
+      ]
+    },
+    {
+      "id": "<step:11>",
+      "order": 3,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:10>",
+      "parentKey": "<step:10>",
+      "sibling": [
+        "<step:22>"
+      ],
+      "nodeType": "branch-yes",
+      "next": "<step:12>"
+    },
+    {
+      "id": "<step:12>",
+      "order": 0,
+      "attributes": {
+        "type": "notification",
+        "notification": {
+          "type": "send_notification",
+          "userType": "assign",
+          "assignedOwners": [
+            "opportunity_owner"
+          ],
+          "title": "<testo>",
+          "body": "<testo>"
+        }
+      },
+      "name": "<nome>",
+      "type": "internal_notification",
+      "parent": "<step:11>",
+      "parentKey": "<step:11>",
+      "next": "<step:13>"
+    },
+    {
+      "id": "<step:13>",
+      "order": 1,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "specificDateProceed": "on",
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "<nome>",
+      "type": "wait",
+      "parentKey": "<step:12>",
+      "parent": "<step:11>",
+      "next": "<step:14>"
+    },
+    {
+      "id": "<step:14>",
+      "order": 2,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "or",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "or",
+            "segments": [
+              {
+                "operator": "or",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:1>"
+                  },
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "==",
+                    "conditionValue": "<id:fase:2>"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:15>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "<step:13>",
+      "parent": "<step:11>",
+      "next": [
+        "<step:15>",
+        "<step:21>"
+      ]
+    },
+    {
+      "id": "<step:15>",
+      "order": 3,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:14>",
+      "parentKey": "<step:14>",
+      "sibling": [
+        "<step:21>"
+      ],
+      "nodeType": "branch-yes",
+      "next": "<step:16>"
+    },
+    {
+      "id": "<step:16>",
+      "order": 0,
+      "attributes": {
+        "title": "<testo>",
+        "body": "<testo>",
+        "assignedTo": ""
+      },
+      "name": "<nome>",
+      "type": "task-notification",
+      "parent": "<step:15>",
+      "parentKey": "<step:15>",
+      "next": "<step:17>",
+      "stepIndex": 1
+    },
+    {
+      "id": "<step:17>",
+      "order": 1,
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "conditionName": "<nome>",
+        "operator": "and",
+        "if": true,
+        "version": 2,
+        "noneBranchName": "<nome>",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "pipelineStageId",
+                    "conditionOperator": "!=",
+                    "conditionValue": "<id:fase:3>"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:18>",
+            "__irBranchId__": "<nome>"
+          }
+        ]
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "nodeType": "condition-node",
+      "parentKey": "<step:16>",
+      "parent": "<step:15>",
+      "next": [
+        "<step:18>",
+        "<step:20>"
+      ]
+    },
+    {
+      "id": "<step:18>",
+      "order": 2,
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:17>",
+      "parentKey": "<step:17>",
+      "sibling": [
+        "<step:20>"
+      ],
+      "nodeType": "branch-yes",
+      "next": "<step:19>"
+    },
+    {
+      "id": "<step:19>",
+      "order": 0,
+      "attributes": {
+        "type": "notification",
+        "notification": {
+          "type": "send_notification",
+          "userType": "user",
+          "selectedUser": "<id:utente:1>",
+          "title": "<testo>",
+          "body": "<testo>"
+        }
+      },
+      "name": "<nome>",
+      "type": "internal_notification",
+      "parent": "<step:18>",
+      "parentKey": "<step:18>"
+    },
+    {
+      "id": "<step:20>",
+      "order": 2,
+      "attributes": {
+        "else": true
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:17>",
+      "parentKey": "<step:17>",
+      "sibling": [
+        "<step:18>"
+      ],
+      "nodeType": "branch-no"
+    },
+    {
+      "id": "<step:21>",
+      "order": 3,
+      "attributes": {
+        "else": true
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:14>",
+      "parentKey": "<step:14>",
+      "sibling": [
+        "<step:15>"
+      ],
+      "nodeType": "branch-no"
+    },
+    {
+      "id": "<step:22>",
+      "order": 3,
+      "attributes": {
+        "else": true
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:10>",
+      "parentKey": "<step:10>",
+      "sibling": [
+        "<step:11>"
+      ],
+      "nodeType": "branch-no"
+    },
+    {
+      "id": "<step:23>",
+      "order": 3,
+      "attributes": {
+        "else": true
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:6>",
+      "parentKey": "<step:6>",
+      "sibling": [
+        "<step:7>"
+      ],
+      "nodeType": "branch-no"
+    },
+    {
+      "id": "<step:24>",
+      "order": 2,
+      "attributes": {
+        "else": true
+      },
+      "name": "<nome>",
+      "type": "if_else",
+      "cat": "conditions",
+      "parent": "<step:2>",
+      "parentKey": "<step:2>",
+      "sibling": [
+        "<step:3>"
+      ],
+      "nodeType": "branch-no"
+    }
+  ],
+  "scartate": []
+}

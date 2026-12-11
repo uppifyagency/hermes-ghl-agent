@@ -1,0 +1,44 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un ramo \"fuori orario\" con una condizione sull ora corrente senza \"value\". Il server non",
+    "valida i valori delle condizioni: salverebbe conditionValue assente, lo rileggerebbe intatto,",
+    "e il ramo non scatterebbe mai. Nessun livello di prova guarda dentro le condizioni."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Fuori orario senza ora",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        {
+          "type": "if_else",
+          "name": "Fuori orario?",
+          "branches": [
+            {
+              "name": "Fuori orario",
+              "match": "any",
+              "conditions": [
+                { "dateTime": "day_week", "operator": "==", "value": "weekend" },
+                { "dateTime": "time", "operator": "<" }
+              ],
+              "steps": [{ "type": "sms", "name": "Fuori orario", "body": "Ti rispondiamo appena riapriamo." }]
+            },
+            {
+              "name": "In orario",
+              "conditions": [{ "dateTime": "day_week", "operator": "==", "value": "weekday" }],
+              "steps": [{ "type": "sms", "name": "In orario", "body": "Ti rispondiamo subito." }]
+            }
+          ]
+        }
+      ],
+      "message_exit": { "mode": "none", "reason": "fixture: verifica esclusivamente la condizione del ramo" }
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

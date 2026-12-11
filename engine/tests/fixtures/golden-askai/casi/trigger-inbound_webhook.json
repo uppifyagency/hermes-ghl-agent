@@ -1,0 +1,17 @@
+{
+  "voce": "inbound_webhook",
+  "tipo": "trigger",
+  "golden": "par-trigger.inbound_webhook.json",
+  "trigger": {
+    "kind": "inbound_webhook"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

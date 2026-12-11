@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to locations.allow.json. One entry per GoHighLevel location id. Every flag is ratified by a person; the engine never writes this file.",
+  "LOCATIONID0000000001": {
+    "client": "acme-dental",
+    "allowWrite": true
+  },
+  "TESTLOCATION00000001": {
+    "client": "test-location",
+    "allowWrite": true,
+    "probeAllowed": true
+  }
+}

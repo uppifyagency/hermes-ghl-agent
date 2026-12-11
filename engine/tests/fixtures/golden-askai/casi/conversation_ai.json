@@ -1,0 +1,77 @@
+{
+  "voce": "conversation_ai",
+  "tipo": "azione",
+  "golden": "par-conversation_ai.json",
+  "passi": [
+    {
+      "type": "conversation_ai",
+      "name": "Conversazione AI - Bot di default",
+      "question": "PROVA vuoi un appuntamento?",
+      "channel": "sms",
+      "timeout": {
+        "value": 1,
+        "unit": "hours"
+      },
+      "branches": [
+        {
+          "when": "no_match",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Nessuna risposta utile",
+              "body": "PROVA Nessuna risposta utile, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia:",
+      "motivo": "Ask AI scrive un solo ramo senza nodo transition e il server respinge (\"multipath-too-few-branches: Multi-path node has 1 entry in next, at least 2 required\"). Il compilatore scrive le due uscite di default della classe UI i3 (No Condition Met, Time Out) coi nodi transition, piu i rami dello spec."
+    },
+    {
+      "differenza": "attributes.transitions[1].",
+      "motivo": "vedi topologia: seconda uscita di default (Time Out, condition Bot times out) di addDefaultTransitions della classe UI."
+    },
+    {
+      "differenza": "attributes.channel.id:",
+      "motivo": "Ask AI lascia il canale vuoto (id -1); la classe UI lo respinge (validateChannel) e il server risponde ID is required., Name is required. (campagna 11/09): il compilatore lo pretende nello spec."
+    },
+    {
+      "differenza": "attributes.channel.name:",
+      "motivo": "vedi channel.id."
+    },
+    {
+      "differenza": "attributes.question:",
+      "motivo": "Ask AI non scrive la domanda; il server risponde Question is required.: il compilatore la pretende nello spec."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "question"
+      ],
+      "errore": "senza \"question\""
+    },
+    {
+      "togli": [
+        "channel"
+      ],
+      "errore": "senza \"channel\""
+    },
+    {
+      "togli": [
+        "timeout"
+      ],
+      "errore": "senza \"timeout\""
+    },
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches"
+    }
+  ]
+}

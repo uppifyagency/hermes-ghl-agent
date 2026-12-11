@@ -1,0 +1,37 @@
+{
+  "voce": "facebook_remove_from_custom_audience",
+  "tipo": "azione",
+  "golden": "par-facebook_remove_from_custom_audience.json",
+  "passi": [
+    {
+      "type": "facebook_remove_from_custom_audience",
+      "name": "Prova facebook_remove_from_custom_audience",
+      "accountId": "act_PROVA",
+      "audienceId": "000PROVA"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.facebook_account_id:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"A Facebook ad account must be selected.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    },
+    {
+      "differenza": "attributes.facebook_custom_audience_id:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"A custom audience must be selected.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "accountId"
+      ],
+      "errore": "senza \"accountId\""
+    },
+    {
+      "togli": [
+        "audienceId"
+      ],
+      "errore": "senza \"audienceId\""
+    }
+  ]
+}

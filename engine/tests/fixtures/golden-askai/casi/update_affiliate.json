@@ -1,0 +1,26 @@
+{
+  "voce": "update_affiliate",
+  "tipo": "azione",
+  "golden": "par-update_affiliate.json",
+  "passi": [
+    {
+      "type": "update_affiliate",
+      "name": "Prova update_affiliate",
+      "state": "active"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.affiliate_state: compilato \"active\", golden \"[REDACTED]\"",
+      "motivo": "il generatore dei golden ha oscurato il valore in formaInviata; formaAskAi dello stesso file porta \"active\", identico al compilato."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "state"
+      ],
+      "errore": "update_affiliate: \"state\""
+    }
+  ]
+}

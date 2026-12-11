@@ -1,0 +1,13 @@
+{
+  "voce": "ivr_hangup",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "ivr_hangup",
+      "name": "Prova ivr_hangup"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

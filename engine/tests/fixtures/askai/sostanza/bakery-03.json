@@ -1,0 +1,313 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/03-ai-bis-03-2-uscita-programmata-associazione-prenotazione-e-p",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 03.2 Uscita programmata - Associazione prenotazione e pratica\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 116-127, 166, 272-283, 319, 502\nVoce non governata dal compilatore: find_opportunity seleziona latest del contatto; il packet non documenta selezione tramite Identificativo appuntamento né il Tipo appuntamento dall'evento. Serve identità verificata per creare o avanzare la pratica corretta, specialmente con più opportunità.\nSolo workflow interno draft per associare prenotazioni e pratica esatta. Su Interventi tecnici distinguere Uscita di controllo, Intervento e Sopralluogo misure. Se richiesta telefonica nuova, creare con la nuova Create Opportunity direttamente in Uscita programmata Assistenza oppure Sopralluogo programmato Vendita. Se pratica esistente, aggiornarla anche da una fase saltata: Uscita programmata, Intervento programmato o Sopralluogo programmato secondo tipo. Su Consegne e installazioni associare pratica Vendita e portarla in Consegna programmata. Identificare sempre opportunità dell'evento tramite collegamento verificato: non latest. Scrivere Tipo appuntamento, Identificativo appuntamento, Tecnico assegnato e campi obbligatori della fonte. Coordinare con il principale di calendario già nello spec prima degli invii; nessuna seconda conferma o notifica tecnico. Nei due rami telefonici il principale contiene già attesa fino a 24 ore dopo l'appuntamento, verifica della fase e del form mancante, task al Tecnico assegnato e segnalazione Voce riepilogo uscita senza form o sopralluogo senza form. Collegare anche questi controlli alla pratica esatta appena creata sostituendo la selezione latest provvisoria: non duplicare attese, task o segnalazioni e non controllare un'altra opportunità del contatto. Collegare Form chiusura uscita e Form chiusura sopralluogo alla stessa pratica, inclusa compilazione senza sopralluogo dalla scheda. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+    "name": "[AI-bis] 03.2 Uscita programmata - Associazione prenotazione e pratica",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "a35757c0-3052-4ae0-ada1-13e5571f23de",
+        "order": 0,
+        "attributes": {
+          "language": "javascript"
+        },
+        "name": "Collega e aggiorna pratica verificata [[DA CONFERMARE: campo evento ID pratica]]",
+        "type": "custom_code",
+        "next": "fcc20f6a-7e96-406c-80ec-6a8db92a2cba",
+        "stepIndex": 1
+      },
+      {
+        "id": "fcc20f6a-7e96-406c-80ec-6a8db92a2cba",
+        "order": 1,
+        "attributes": {
+          "allowBackward": true,
+          "type": "internal_update_opportunity"
+        },
+        "name": "Aggiorna pratica esistente da fase saltata [[DA CONFERMARE: Tipo appuntamento e fasi]]",
+        "type": "internal_update_opportunity",
+        "workflowsActionType": "INTERNAL",
+        "parentKey": "a35757c0-3052-4ae0-ada1-13e5571f23de",
+        "next": "0af73a27-975e-48d3-91e1-c54019c23f95"
+      },
+      {
+        "id": "0af73a27-975e-48d3-91e1-c54019c23f95",
+        "order": 2,
+        "attributes": {
+          "language": "javascript"
+        },
+        "name": "Coordina controlli del calendario principale [[DA CONFERMARE: collegamento al workflow principale]]",
+        "type": "custom_code",
+        "parentKey": "fcc20f6a-7e96-406c-80ec-6a8db92a2cba",
+        "stepIndex": 2
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkyJFSMe89wgLHxHqCFd",
+        "type": "form_submission",
+        "masterType": "highlevel",
+        "name": "Form chiusura — associazione pratica",
+        "conditions": [
+          {
+            "operator": "is-any-of",
+            "field": "form.id",
+            "value": [
+              "FkKH2qi7nDKZKZkVE6VY",
+              "FkEannv6gSvNzvYxuWDW"
+            ],
+            "title": "Form is",
+            "type": "select-with-pagination",
+            "id": "c7699032-fa03-4aa1-936b-4e4c9a9f6423"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+        "active": false,
+        "deleted": false
+      },
+      {
+        "id": "Fk36Qdu5Lv4uXacwy7Md",
+        "type": "customer_appointment",
+        "masterType": "highlevel",
+        "name": "Prenotazione creata — associazione pratica",
+        "conditions": [
+          {
+            "operator": "is-any-of",
+            "field": "contactMode",
+            "value": [
+              "contact"
+            ],
+            "title": "Who should be enrolled into the workflow?",
+            "type": "input",
+            "id": "78ff3bba-d971-4ab3-8537-682a5328fba6"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "a35757c0-3052-4ae0-ada1-13e5571f23de",
+            "order": 0,
+            "attributes": {
+              "language": "javascript"
+            },
+            "name": "Collega e aggiorna pratica verificata [[DA CONFERMARE: campo evento ID pratica]]",
+            "type": "custom_code",
+            "next": "fcc20f6a-7e96-406c-80ec-6a8db92a2cba",
+            "stepIndex": 1
+          },
+          {
+            "id": "fcc20f6a-7e96-406c-80ec-6a8db92a2cba",
+            "order": 1,
+            "attributes": {
+              "allowBackward": true,
+              "type": "internal_update_opportunity"
+            },
+            "name": "Aggiorna pratica esistente da fase saltata [[DA CONFERMARE: Tipo appuntamento e fasi]]",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "parentKey": "a35757c0-3052-4ae0-ada1-13e5571f23de",
+            "next": "0af73a27-975e-48d3-91e1-c54019c23f95"
+          },
+          {
+            "id": "0af73a27-975e-48d3-91e1-c54019c23f95",
+            "order": 2,
+            "attributes": {
+              "language": "javascript"
+            },
+            "name": "Coordina controlli del calendario principale [[DA CONFERMARE: collegamento al workflow principale]]",
+            "type": "custom_code",
+            "parentKey": "fcc20f6a-7e96-406c-80ec-6a8db92a2cba",
+            "stepIndex": 2
+          }
+        ],
+        "triggers": [
+          {
+            "type": "customer_appointment",
+            "masterType": "highlevel",
+            "name": "Prenotazione creata — associazione pratica",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "contactMode",
+                "operator": "is-any-of",
+                "value": [
+                  "contact"
+                ],
+                "title": "Who should be enrolled into the workflow?",
+                "type": "input"
+              }
+            ],
+            "active": true,
+            "title": "Prenotazione creata — associazione pratica",
+            "workflowId": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+            "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "form_submission",
+            "masterType": "highlevel",
+            "name": "Form chiusura — associazione pratica",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "form.id",
+                "operator": "is-any-of",
+                "value": [
+                  "FkKH2qi7nDKZKZkVE6VY",
+                  "FkEannv6gSvNzvYxuWDW"
+                ],
+                "title": "Form is",
+                "type": "select-with-pagination"
+              }
+            ],
+            "active": true,
+            "title": "Form chiusura — associazione pratica",
+            "workflowId": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+            "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "f5b29669-77f9-4ff8-a6ab-739eec9641f6",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 03.2 Uscita programmata - Associazione prenotazione e pratica",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "f5b29669-77f9-4ff8-a6ab-739eec9641f6"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 03.2 Uscita programmata - Associazione prenotazione e pratica\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti; realizzare solo il workflow interno di associazione tra prenotazioni e pratica esatta.",
+            "reason": "È stato modificato solo questo workflow."
+          },
+          {
+            "id": "req_03",
+            "disposition": "setup_required",
+            "sourceText": "Avviare il workflow sugli eventi di prenotazione pertinenti alla fonte (righe 116-127, 166, 272-283, 319, 502), mantenendo disponibili Tipo appuntamento e Identificativo appuntamento dell'evento.",
+            "reason": "Il trigger di prenotazione è presente, ma seleziona tutti gli appuntamenti creati per i contatti. Scegli i calendari pertinenti alla fonte prima di usarlo."
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Identificare sempre l'opportunità/pratica dell'evento tramite collegamento verificato usando l'Identificativo appuntamento, non la latest del contatto, così da gestire correttamente più opportunità.",
+            "reason": "Completa il codice del passaggio di collegamento con il campo evento che contiene l’ID pratica verificato e la ricerca della pratica per tale ID."
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Dopo l'identificazione verificata della pratica, instradare i casi: su Interventi tecnici distinguere Uscita di controllo, Intervento e Sopralluogo misure; se richiesta telefonica nuova, creare con la nuova Create Opportunity direttamente in Uscita programmata Assistenza oppure Sopralluogo programmato Vendita; se pratica esistente, aggiornarla anche da una fase saltata a Uscita programmata, Intervento programmato o Sopralluogo programmato secondo tipo; su Consegne e installazioni associare la pratica Vendita e portarla in Consegna programmata.",
+            "reason": "Il passaggio per aggiornare una pratica esistente è presente e consente il ritorno a una fase precedente. Configura il Tipo appuntamento, le pratiche nuove e le pipeline e fasi richieste."
+          },
+          {
+            "id": "req_06",
+            "disposition": "setup_required",
+            "sourceText": "Sulla pratica esatta creata o aggiornata, scrivere Tipo appuntamento, Identificativo appuntamento, Tecnico assegnato e [[DA CONFERMARE: campi obbligatori della fonte alle righe 116-127, 166, 272-283, 319 e 502]].",
+            "reason": "Completa il codice di aggiornamento con i campi della pratica e i dati della fonte: Tipo appuntamento, Identificativo appuntamento, Tecnico assegnato e campi obbligatori."
+          },
+          {
+            "id": "req_07",
+            "disposition": "satisfied",
+            "sourceText": "Gestire le compilazioni di Form chiusura uscita e Form chiusura sopralluogo, inclusa la compilazione senza sopralluogo dalla scheda.",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "setup_required",
+            "sourceText": "Collegare Form chiusura uscita e Form chiusura sopralluogo alla stessa pratica esatta tramite collegamento verificato, inclusa la compilazione senza sopralluogo dalla scheda; non associare un'altra opportunità del contatto né usare la selezione latest.",
+            "reason": "Completa il collegamento verificato per le due compilazioni form e per la compilazione senza sopralluogo, usando l’ID pratica dell’evento."
+          },
+          {
+            "id": "req_09",
+            "disposition": "setup_required",
+            "sourceText": "Nei due rami telefonici, coordinare con il workflow principale di calendario già nello spec, prima degli invii, affinché l'attesa fino a 24 ore dopo l'appuntamento, la verifica della fase e del form mancante, il task al Tecnico assegnato e la segnalazione Voce riepilogo uscita senza form o sopralluogo senza form siano collegati alla pratica esatta appena creata invece della selezione latest provvisoria; non duplicare attese, task o segnalazioni e non inviare una seconda conferma o notifica tecnico.",
+            "reason": "Il passaggio di coordinamento è presente. Configura il collegamento al workflow principale senza duplicare attese, task, segnalazioni o notifiche."
+          },
+          {
+            "id": "req_10",
+            "disposition": "already_satisfied",
+            "sourceText": "Dove la fonte dice WhatsApp, usare un passo SMS: e' la regola, non una sostituzione arbitraria.",
+            "reason": "Non sono stati aggiunti messaggi WhatsApp o SMS."
+          },
+          {
+            "id": "req_11",
+            "disposition": "already_satisfied",
+            "sourceText": "Se un tag citato non esiste ancora, usarlo comunque con il nome della fonte nei passi che lo aggiungono.",
+            "reason": "Non sono stati aggiunti passaggi di tag."
+          },
+          {
+            "id": "req_12",
+            "disposition": "already_satisfied",
+            "sourceText": "Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.",
+            "reason": "Il dato mancante è indicato nei passaggi come conferma necessaria."
+          },
+          {
+            "id": "req_13",
+            "disposition": "already_satisfied",
+            "sourceText": "Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.",
+            "reason": "Non sono stati aggiunti assegnatari o notifiche."
+          }
+        ]
+      }
+    }
+  ]
+}

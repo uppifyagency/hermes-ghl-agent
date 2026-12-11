@@ -1,0 +1,30 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/test-location/askai-v3/semplice-1793863494947/readback.json",
+    "client": "test-location",
+    "richiesta": "readback.json di askai-v3: workflow salvato da Ask AI e riletto dal server",
+    "data": "2026-11-05",
+    "rilettoDalServer": true,
+    "generatoDa": "sottoalbero dello step nominato, id -> <step:N>, nomi -> <nome>"
+  },
+  "templates": [
+    {
+      "id": "<step:1>",
+      "order": 0,
+      "attributes": {
+        "type": "specific_date",
+        "specificDateInputMode": "dynamic",
+        "dynamicSpecificDate": "{{opportunity.forecast_expected_close_date}}",
+        "specificDateProceed": "before",
+        "specificDateOffsetDays": 7,
+        "specificDatePassed": "next",
+        "isHybridAction": true,
+        "hybridActionType": "wait",
+        "convertToMultipath": false,
+        "transitions": []
+      },
+      "name": "<nome>",
+      "type": "wait"
+    }
+  ]
+}

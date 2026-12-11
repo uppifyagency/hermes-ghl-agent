@@ -1,0 +1,49 @@
+{
+  "type": "customer_reply",
+  "kind": "trigger",
+  "tipoGhl": "customer_reply",
+  "esito": "riletta",
+  "soloTipo": true,
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [],
+    "type": "customer_reply",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Customer Replied su qualsiasi canale",
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "customer_reply",
+    "name": "Customer Replied su qualsiasi canale",
+    "filters": [],
+    "conditions": []
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/02-parita-02-attese",
+    "prompt": "\"[PARITA] 02 attese\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

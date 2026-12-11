@@ -1,0 +1,30 @@
+{
+  "voce": "workflow_ai_generate_image",
+  "tipo": "azione",
+  "golden": "par-workflow_ai_generate_image.json",
+  "passi": [
+    {
+      "type": "workflow_ai_generate_image",
+      "name": "Prova workflow_ai_generate_image",
+      "prompt": "PROVA logo barca a vela, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.prompt:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Prompt: String must contain at least 1 character(s)\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    },
+    {
+      "differenza": "nodo[0].stepIndex:",
+      "motivo": "La UI numera workflow_ai_generate_image (vKe nel bundle, index.js) e chain() segue la UI; Ask AI in PAR2/04 non gli ha messo stepIndex. Senza numero la variabile {{workflow_ai_generate_image.N...}} non ha un N."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "prompt"
+      ],
+      "errore": "workflow_ai_generate_image senza \"prompt\""
+    }
+  ]
+}

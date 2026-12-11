@@ -1,0 +1,117 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/test-location/askai-v3/semplice-1793863796755/readback.json",
+    "client": "test-location",
+    "richiesta": "readback.json di askai-v3: workflow salvato da Ask AI e riletto dal server",
+    "data": "2026-11-05",
+    "rilettoDalServer": true,
+    "generatoDa": "templates del readback, id -> <step:N>, nomi -> <nome>, id di pipeline e fase -> segnaposto"
+  },
+  "templates": [
+    {
+      "id": "<step:1>",
+      "order": 0,
+      "attributes": {
+        "__customInputFields__": [
+          {
+            "filterField": "pipeline_id",
+            "secondValue": "<pipeline:id>",
+            "value": "eq"
+          },
+          {
+            "filterField": "status",
+            "secondValue": "open",
+            "value": "eq"
+          }
+        ],
+        "transitions": [
+          {
+            "name": "Opportunity Found",
+            "conditionType": "pre-defined",
+            "fields": {
+              "branchKey": "predefined_Opportunity Found"
+            },
+            "id": "<step:2>",
+            "__irTransitionId__": "predefined_Opportunity Found"
+          },
+          {
+            "name": "Opportunity Not Found",
+            "conditionType": "pre-defined",
+            "fields": {
+              "branchKey": "predefined_Opportunity Not Found"
+            },
+            "id": "<step:4>",
+            "__irTransitionId__": "predefined_Opportunity Not Found"
+          }
+        ],
+        "type": "find_opportunity",
+        "convertToMultipath": true,
+        "cat": "multi-path",
+        "__name__": "<nome>"
+      },
+      "name": "<nome>",
+      "type": "find_opportunity",
+      "workflowsActionType": "INTERNAL",
+      "cat": "multi-path",
+      "next": [
+        "<step:2>",
+        "<step:4>"
+      ]
+    },
+    {
+      "id": "<step:2>",
+      "order": 1,
+      "attributes": {},
+      "name": "<nome>",
+      "type": "transition",
+      "cat": "transition",
+      "parent": "<step:1>",
+      "parentKey": "<step:1>",
+      "next": "<step:3>"
+    },
+    {
+      "id": "<step:3>",
+      "order": 0,
+      "attributes": {
+        "html": "<testo>"
+      },
+      "name": "<nome>",
+      "type": "add_notes",
+      "parent": "<step:2>",
+      "parentKey": "<step:2>"
+    },
+    {
+      "id": "<step:4>",
+      "order": 1,
+      "attributes": {},
+      "name": "<nome>",
+      "type": "transition",
+      "cat": "transition",
+      "parent": "<step:1>",
+      "parentKey": "<step:1>",
+      "next": "<step:5>"
+    },
+    {
+      "id": "<step:5>",
+      "order": 0,
+      "attributes": {
+        "pipelineId": "<pipeline:id>",
+        "pipelineStageId": "<fase:id>",
+        "__customInputFields__": [
+          {
+            "filterField": "status",
+            "value": "open",
+            "dataType": "SINGLE_OPTIONS",
+            "valueFieldType": "select"
+          }
+        ],
+        "type": "internal_create_opportunity"
+      },
+      "name": "<nome>",
+      "type": "internal_create_opportunity",
+      "workflowsActionType": "INTERNAL",
+      "parent": "<step:4>",
+      "parentKey": "<step:4>"
+    }
+  ]
+}

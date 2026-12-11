@@ -1,0 +1,25 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "`unit: \"giorni\"` invece di `days`. E' la trappola in cima a CLAUDE.md vista da vicino:",
+    "il server accetta il valore, lo rilegge intatto, e l'attesa non fa quello che dice.",
+    "Le unita' confermate sono quelle viste in un payload reale — minutes, hours, days —",
+    "e per aggiungerne una serve un probe, non una supposizione."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Attesa con unita' inventata",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "wait", "name": "Aspetta tre giorni", "value": 3, "unit": "giorni" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

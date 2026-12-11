@@ -1,0 +1,17 @@
+{
+  "voce": "remove_assigned_user",
+  "tipo": "azione",
+  "golden": "par-remove_assigned_user.json",
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "remove_assigned_user",
+      "name": "Prova rimuovi assegnatario"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

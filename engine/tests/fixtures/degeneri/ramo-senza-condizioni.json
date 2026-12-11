@@ -1,0 +1,34 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Una biforcazione con un ramo senza condizione. Il server accetta un ramo con",
+    "`segments[].conditions: []` e lo rilegge intatto: sul canvas ci sono due strade e i",
+    "contatti prendono sempre la prima. E' il difetto peggiore di una condizione, perche'",
+    "somiglia in tutto a una che funziona — e nessuno dei quattro livelli di prova guarda",
+    "dentro le condizioni di un ramo."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Biforcazione che manda tutti da una parte",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        {
+          "type": "if_else",
+          "name": "Ha risposto?",
+          "branches": [
+            { "name": "Si", "steps": [{ "type": "sms", "name": "Grazie", "body": "Grazie della risposta!" }] },
+            { "name": "No", "notHasTag": "cliente-attivo", "steps": [{ "type": "sms", "name": "Sollecito", "body": "Ci sei?" }] }
+          ]
+        }
+      ],
+      "message_exit": { "mode": "none", "reason": "fixture: verifica esclusivamente la condizione del ramo" }
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

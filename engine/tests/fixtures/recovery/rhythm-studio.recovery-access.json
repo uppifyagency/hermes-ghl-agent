@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-04T12:29:21.985Z",
+  "client": "rhythm-studio",
+  "locationId": "LOC00000000000000009",
+  "workflowId": "cee3a585-b88a-416c-b050-14b2540f591d",
+  "requestedPagePath": "/v2/location/LOC00000000000000009/automation/workflow/cee3a585-b88a-416c-b050-14b2540f591d",
+  "observedPagePath": "/v2/location/LOC00000000000000009/suspended",
+  "state": "blocked",
+  "evidence": "ACCOUNT_SUSPENDED",
+  "nextCheckAt": "2026-10-04T12:44:21.985Z",
+  "schemaVersion": 1,
+  "artifactType": "ghl-recovery-access",
+  "workflowVerified": false,
+  "blockedGenerationId": "932d4e46-5380-4bec-856b-30b7a5e5f4ae",
+  "blockedAt": "2026-10-03T03:52:59.080Z",
+  "blockedProof": {
+    "at": "2026-10-03T03:52:59.080Z",
+    "client": "rhythm-studio",
+    "locationId": "LOC00000000000000009",
+    "workflowId": "cee3a585-b88a-416c-b050-14b2540f591d",
+    "requestedPagePath": "/v2/location/LOC00000000000000009/automation/workflow/cee3a585-b88a-416c-b050-14b2540f591d",
+    "observedPagePath": "/v2/location/LOC00000000000000009/suspended",
+    "state": "blocked",
+    "evidence": "ACCOUNT_SUSPENDED",
+    "nextCheckAt": "2026-10-03T04:07:59.080Z",
+    "schemaVersion": 1,
+    "artifactType": "ghl-recovery-access",
+    "workflowVerified": false,
+    "blockedGenerationId": "932d4e46-5380-4bec-856b-30b7a5e5f4ae",
+    "blockedAt": "2026-10-03T03:52:59.080Z"
+  },
+  "accessRestoration": null
+}

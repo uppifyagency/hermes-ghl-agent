@@ -1,0 +1,189 @@
+{
+  "source": "harbor-bistro/askai/AI1R/04-ai1-05-1-incarico-proposto-invio-documento",
+  "prompt": "Crea un workflow chiamato \"[AI1] 05.1 Incarico proposto - Invio documento\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 129\nVoce non governata dal compilatore: Evento documento incarico inviato non presente nei trigger governati; non usare pagamento o tag come firma.\nWorkflow draft principale sull'invio del documento incarico deciso manualmente dall'agente: sposta l'esatta opportunità Acquisizione incarico in Incarico proposto e invia SMS di conferma dell'invio al proprietario con [[DA CONFERMARE: link firma del documento effettivamente inviato]]. Non inviare automaticamente il contratto: l'invio è deciso dall'agente. Il workflow deterministico di fase gestisce solo task ai giorni sette e quindici dall'invio. Conserva ingresso manuale per firma di persona: in quel caso nessuna falsa conferma di invio digitale.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "ac7d0e6e-dde4-4b25-94c7-ba98c9f00912",
+    "name": "[AI1] 05.1 Incarico proposto - Invio documento",
+    "status": "draft",
+    "version": 2,
+    "templates": [],
+    "triggers": [],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "85855edc-479f-4abc-8143-d4e94d14b0e6",
+            "order": 0,
+            "attributes": {
+              "type": "internal_update_opportunity"
+            },
+            "name": "Sposta opportunità in Incarico proposto",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "next": "09fa71ea-e786-481b-af05-987406711c8b"
+          },
+          {
+            "id": "09fa71ea-e786-481b-af05-987406711c8b",
+            "order": 1,
+            "attributes": {
+              "type": "sms",
+              "sms": {
+                "body": "Conferma invio del documento incarico. [[DA CONFERMARE: link firma del documento effettivamente inviato]]",
+                "assignedOwners": [
+                  "opportunity_owner"
+                ]
+              }
+            },
+            "name": "SMS di conferma invio al proprietario",
+            "type": "internal_notification",
+            "parentKey": "85855edc-479f-4abc-8143-d4e94d14b0e6",
+            "next": "4324fd31-6111-4504-b1ca-c8a7ae0f1ddc"
+          },
+          {
+            "id": "4324fd31-6111-4504-b1ca-c8a7ae0f1ddc",
+            "order": 2,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 7
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi 7 giorni dall'invio",
+            "type": "wait",
+            "parentKey": "09fa71ea-e786-481b-af05-987406711c8b",
+            "next": "5b1e7f2f-ae21-4621-9b0b-1b46b0f920f8"
+          },
+          {
+            "id": "5b1e7f2f-ae21-4621-9b0b-1b46b0f920f8",
+            "order": 3,
+            "attributes": {
+              "type": "task_notification",
+              "title": "Follow-up documento incarico — giorno 7",
+              "body": "<p>[[DA CONFERMARE: testo e assegnatario del task del giorno 7]]</p>"
+            },
+            "name": "Task follow-up giorno 7",
+            "type": "task-notification",
+            "parentKey": "4324fd31-6111-4504-b1ca-c8a7ae0f1ddc",
+            "next": "88d5548c-5c9e-4624-99dd-1b092c58e852",
+            "stepIndex": 1
+          },
+          {
+            "id": "88d5548c-5c9e-4624-99dd-1b092c58e852",
+            "order": 4,
+            "attributes": {
+              "type": "time",
+              "startAfter": {
+                "when": "after",
+                "type": "days",
+                "value": 8
+              },
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi fino al giorno 15 dall'invio",
+            "type": "wait",
+            "parentKey": "5b1e7f2f-ae21-4621-9b0b-1b46b0f920f8",
+            "next": "bedeff8d-6e49-4105-a857-54166c0a845c"
+          },
+          {
+            "id": "bedeff8d-6e49-4105-a857-54166c0a845c",
+            "order": 5,
+            "attributes": {
+              "type": "task_notification",
+              "title": "Follow-up documento incarico — giorno 15",
+              "body": "<p>[[DA CONFERMARE: testo e assegnatario del task del giorno 15]]</p>"
+            },
+            "name": "Task follow-up giorno 15",
+            "type": "task-notification",
+            "parentKey": "88d5548c-5c9e-4624-99dd-1b092c58e852",
+            "stepIndex": 2
+          }
+        ],
+        "triggers": [],
+        "name": "[AI1] 05.1 Incarico proposto - Invio documento",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "ac7d0e6e-dde4-4b25-94c7-ba98c9f00912"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 05.1 Incarico proposto - Invio documento\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti.",
+            "reason": "Nessun altro workflow è stato modificato."
+          },
+          {
+            "id": "req_03",
+            "disposition": "unsupported",
+            "sourceText": "Workflow draft principale sull'invio del documento incarico deciso manualmente dall'agente; conserva ingresso manuale per firma di persona. L'ingresso per firma di persona non deve generare una falsa conferma di invio digitale. Evento documento incarico inviato non presente nei trigger governati; non usare pagamento o tag come firma.",
+            "reason": "Non è disponibile un evento governato per l'invio manuale del documento. Non è stato aggiunto alcun trigger automatico: l'iscrizione resta manuale, inclusa la firma di persona."
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Sposta l'esatta opportunità Acquisizione incarico in Incarico proposto.",
+            "reason": "Il passo di spostamento è stato aggiunto, ma devi selezionare sul canvas l'opportunità esatta “Acquisizione incarico” e la pipeline con la fase “Incarico proposto”."
+          },
+          {
+            "id": "req_05",
+            "disposition": "satisfied",
+            "sourceText": "Invia SMS di conferma dell'invio al proprietario con [[DA CONFERMARE: link firma del documento effettivamente inviato]].",
+            "reason": null
+          },
+          {
+            "id": "req_06",
+            "disposition": "already_satisfied",
+            "sourceText": "Non inviare automaticamente il contratto: l'invio è deciso dall'agente.",
+            "reason": "Non è stato aggiunto alcun passo che invii automaticamente il contratto."
+          },
+          {
+            "id": "req_07",
+            "disposition": "satisfied",
+            "sourceText": "Il workflow deterministico di fase gestisce solo task ai giorni sette e quindici dall'invio: attendi 7 giorni dall'invio e crea il relativo task, poi crea il relativo task a 15 giorni dall'invio. Per i testi o dati dei task non forniti dalla fonte, usa [[DA CONFERMARE: cosa manca]] dentro il passo.",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "already_satisfied",
+            "sourceText": "Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria. Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono. Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.",
+            "reason": "Non sono stati aggiunti passi WhatsApp o tag. Nessuna persona non presente tra gli utenti della location è stata indicata per l'assegnazione."
+          }
+        ]
+      }
+    }
+  ]
+}

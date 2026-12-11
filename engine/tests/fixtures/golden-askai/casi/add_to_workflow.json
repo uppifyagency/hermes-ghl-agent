@@ -1,0 +1,30 @@
+{
+  "voce": "add_to_workflow",
+  "tipo": "azione",
+  "golden": "par-add_to_workflow.json",
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "add_to_workflow",
+      "name": "Prova aggiungi al workflow",
+      "workflow": "{{inv.workflow}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.workflow_id:",
+      "motivo": "Ask AI lascia vuoto il workflow di destinazione e l'auto-save la respinge (\"Workflow is required.\", par-add_to_workflow). Noi mettiamo l'id stringa risolto dall'inventario: con un array il server risponde \"Workflow: Expected string, received array\" (campagna 11/09)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "workflow"
+      ],
+      "errore": "add_to_workflow senza \"workflow\""
+    }
+  ]
+}

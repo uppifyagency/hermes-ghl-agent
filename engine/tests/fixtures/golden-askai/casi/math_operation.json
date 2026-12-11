@@ -1,0 +1,53 @@
+{
+  "voce": "math_operation",
+  "tipo": "azione",
+  "golden": "par-math_operation.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "math_operation",
+      "name": "Incrementa Numero Rata",
+      "field": "Numero Rata",
+      "operator": "add",
+      "value": 1
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.selectField:",
+      "motivo": "il golden e' la forma che Ask AI ha lasciato vuota ed e' stata rifiutata; noi scriviamo l'id del campo custom sorgente, come la UI (transformCustomFields)."
+    },
+    {
+      "differenza": "nodo[0].attributes.selectFieldtype:",
+      "motivo": "tipo del campo sorgente (numerical/date, UX nel bundle); vuoto nel golden rifiutato."
+    },
+    {
+      "differenza": "nodo[0].attributes.updateField:",
+      "motivo": "id del campo di destinazione (fieldOptionsForUpdate usa l'id); vuoto nel golden rifiutato."
+    },
+    {
+      "differenza": "nodo[0].attributes.updateFieldType:",
+      "motivo": "la UI lo confronta con selectFieldtype (hasDifferentType): senza, l'editor segnala \"Select Field and Update Field Type should be same\". Ask AI non lo scrive."
+    },
+    {
+      "differenza": "nodo[0].attributes.operators[0].value:",
+      "motivo": "il valore dello spec (1); il golden porta il default 0 della UI, cioe' un'operazione che non cambia niente."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "field"
+      ],
+      "errore": "math_operation senza \"field\""
+    },
+    {
+      "togli": [
+        "value"
+      ],
+      "errore": "math_operation senza \"value\" numerico"
+    }
+  ]
+}

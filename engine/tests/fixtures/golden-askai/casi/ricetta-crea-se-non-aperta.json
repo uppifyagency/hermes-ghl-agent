@@ -1,0 +1,48 @@
+{
+  "voce": "find_opportunity",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Crea solo se non ce n e una aperta, filtro tenuto dal server ma non provato in esecuzione. Usala quando la fonte chiede di non duplicare la richiesta di un contatto che ne ha gia una in corso. find_opportunity con pipeline e status open cerca solo una pratica aperta. La forma e tenuta dal server; che una chiusa piu recente non conti e dedotto, l esecuzione non e provata. Ramo found: la richiesta e gia aperta, nota e notifica. Ramo not_found: crea. Se la fonte vuole un altra azione sulla richiesta aperta, cambia solo i passi del ramo found.",
+  "trigger": {
+    "kind": "form_submitted",
+    "form": "{{inv.form}}"
+  },
+  "passi": [
+    {
+      "type": "find_opportunity",
+      "name": "Richiesta gia aperta?",
+      "pipeline": "{{inv.pipeline}}",
+      "status": "open",
+      "branches": [
+        {
+          "when": "found",
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Nota richiesta ripetuta",
+              "body": "PROVA nuova richiesta con una gia aperta, cancellabile"
+            },
+            {
+              "type": "internal_notification",
+              "name": "Avvisa il referente",
+              "subject": "PROVA richiesta ripetuta",
+              "body": "PROVA {{contact.name}} ha una richiesta gia aperta, cancellabile",
+              "assignTo": "{{inv.utente}}"
+            }
+          ]
+        },
+        {
+          "when": "not_found",
+          "steps": [
+            {
+              "type": "internal_create_opportunity",
+              "name": "Crea la richiesta",
+              "pipeline": "{{inv.pipeline}}",
+              "stage": "{{inv.fase}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

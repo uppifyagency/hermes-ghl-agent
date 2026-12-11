@@ -1,0 +1,24 @@
+{
+  "voce": "dnd_contact",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "dnd_contact",
+      "name": "Prova DND",
+      "mode": "enable"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "mode"
+      ],
+      "errore": "dnd_contact con \"mode\" non governato"
+    }
+  ]
+}

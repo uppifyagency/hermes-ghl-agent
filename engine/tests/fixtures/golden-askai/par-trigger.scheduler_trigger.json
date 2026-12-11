@@ -1,0 +1,49 @@
+{
+  "type": "scheduler_trigger",
+  "kind": "trigger",
+  "tipoGhl": "scheduler_trigger",
+  "esito": "riletta",
+  "soloTipo": true,
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [],
+    "type": "scheduler_trigger",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Scheduler: ogni lunedì alle 09:00 (Europe/Rome)",
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "scheduler_trigger",
+    "name": "Scheduler: ogni lunedÃ¬ alle 09:00 (Europe/Rome)",
+    "filters": [],
+    "conditions": []
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/10-parita-10-pianificato",
+    "prompt": "\"[PARITA] 10 pianificato\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

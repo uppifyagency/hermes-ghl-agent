@@ -1,0 +1,15 @@
+{
+  "voce": "update_opportunity_field",
+  "tipo": "azione",
+  "trigger": {
+    "kind": "opportunity_created",
+    "pipeline": "{{inv.pipeline}}"
+  },
+  "passi": [
+    {
+      "type": "update_opportunity_field",
+      "field": "Note trattativa",
+      "value": "Pronto"
+    }
+  ]
+}

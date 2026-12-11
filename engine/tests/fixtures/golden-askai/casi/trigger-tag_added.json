@@ -1,0 +1,25 @@
+{
+  "voce": "tag_added",
+  "tipo": "trigger",
+  "golden": null,
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "tag"
+      ],
+      "errore": "trigger tag_added senza \"tag\""
+    }
+  ]
+}

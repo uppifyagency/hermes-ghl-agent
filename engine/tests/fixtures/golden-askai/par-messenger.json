@@ -1,0 +1,55 @@
+{
+  "type": "messenger",
+  "kind": "action",
+  "tipoGhl": "messenger",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for fb_interactive_messenger (<UUID_1>): Name is required., Condition is required., Condition Type is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "messenger",
+    "id": "<UUID_2>",
+    "name": "Invia messaggio Messenger",
+    "next": "<UUID_1>",
+    "attributes": {
+      "body": "Ciao da Messenger",
+      "template_id": "",
+      "attachments": [],
+      "urlAttachments": []
+    },
+    "parentKey": "<UUID_3>",
+    "order": 2
+  },
+  "formaAskAi": {
+    "type": "messenger",
+    "id": "<UUID_2>",
+    "name": "Invia messaggio Messenger",
+    "next": "<UUID_1>",
+    "attributes": {
+      "body": "Ciao da Messenger",
+      "template_id": "",
+      "attachments": [],
+      "urlAttachments": []
+    },
+    "parentKey": "<UUID_3>",
+    "parent": "<UUID_3>",
+    "order": 2
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook",
+    "prompt": "\"[PARITA2] 01 facebook\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

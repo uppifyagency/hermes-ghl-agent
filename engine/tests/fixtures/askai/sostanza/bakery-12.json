@@ -1,0 +1,718 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/12-ai-bis-riepilogo-giornaliero-dell-ufficio",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] Riepilogo giornaliero dell'ufficio\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 469-475\nVoce non governata dal compilatore: Task e notifiche sono governate; non esiste nella mappa la query aggregata di tutte le opportunità e schede con un'unica lista giornaliera e pulizia delle voci risolte.\nWorkflow draft pianificato ogni mattina, ora da confermare, per Oak Street Bakery. Produrre una sola lista di attività con scadenza in giornata per tutte le pratiche segnalate: contatti non risposti dopo un giorno senza prenotazione; uscite e sopralluoghi senza form a 24 ore dall'evento; preventivi da richiamare dopo tre giorni; attesa ricambi oltre dieci giorni; attesa merce oltre quindici; ricambi arrivati senza intervento e merce arrivata senza consegna dopo due giorni; ordini banco ancora Ordinato dopo quindici giorni e Arrivato non ritirato dopo ventuno; schede Elettrodomestici incomplete. Leggere Voce riepilogo sulle pratiche e verificare condizioni correnti e identità; rimuovere voci risolte. Non generare decine di notifiche singole: immediate solo nuove richieste, risposte clienti e valutazioni da uno a tre. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "c34e4a48-911c-45f1-b163-894a38d09557",
+    "name": "[AI-bis] Riepilogo giornaliero dell'ufficio",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+        "order": 0,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Origine del trigger",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Trigger in tempo reale",
+          "branches": [
+            {
+              "id": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+              "name": "Scheduler giornaliero",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "trigger",
+                      "conditionSubType": "trigger",
+                      "conditionOperator": "==",
+                      "conditionValue": "FkujpmAgQySxMx3nEsEg"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Instradamento riepilogo giornaliero",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "next": [
+          "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+          "15978ee4-a99a-532f-8fdd-9fef99d8d118"
+        ]
+      },
+      {
+        "id": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+        "order": 1,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Scheduler giornaliero",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+        "parentKey": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+        "sibling": [
+          "15978ee4-a99a-532f-8fdd-9fef99d8d118"
+        ],
+        "nodeType": "branch-yes",
+        "next": "422fa741-4b0d-49dc-8c95-2ca423e26d4c"
+      },
+      {
+        "id": "422fa741-4b0d-49dc-8c95-2ca423e26d4c",
+        "order": 0,
+        "attributes": {
+          "type": "task_notification",
+          "assignedTo": "FkwBTCA4s2Xes665ThBY",
+          "title": "Review umana — riepilogo giornaliero",
+          "body": "<p>[[DA CONFERMARE: lista giornaliera aggregata delle pratiche, verificata e ripulita dalle voci risolte]]</p>",
+          "dueDate": {
+            "duration": 0,
+            "unit": "days",
+            "time": null
+          }
+        },
+        "name": "Review umana — riepilogo giornaliero",
+        "type": "task-notification",
+        "parent": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+        "parentKey": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+        "stepIndex": 1
+      },
+      {
+        "id": "15978ee4-a99a-532f-8fdd-9fef99d8d118",
+        "order": 1,
+        "attributes": {
+          "else": true
+        },
+        "name": "Trigger in tempo reale",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+        "parentKey": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+        "sibling": [
+          "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f"
+        ],
+        "nodeType": "branch-no",
+        "next": "b2c5e984-295e-4b0c-952f-494f8b7dab44"
+      },
+      {
+        "id": "b2c5e984-295e-4b0c-952f-494f8b7dab44",
+        "order": 0,
+        "attributes": {
+          "type": "notification",
+          "notification": {
+            "type": "send_notification",
+            "title": "Nuova attività da gestire",
+            "body": "È presente una nuova richiesta, una risposta cliente oppure una valutazione da 1 a 3. Verifica subito la pratica.",
+            "userType": "user",
+            "selectedUser": "FkwBTCA4s2Xes665ThBY"
+          }
+        },
+        "name": "Notifica immediata a Oak Street Bakery",
+        "type": "internal_notification",
+        "parent": "15978ee4-a99a-532f-8fdd-9fef99d8d118",
+        "parentKey": "15978ee4-a99a-532f-8fdd-9fef99d8d118"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkC5iqYuSAQVW2yUj2t8",
+        "type": "customer_reply",
+        "masterType": "highlevel",
+        "name": "Risposta cliente",
+        "conditions": [],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+        "active": false,
+        "deleted": false
+      },
+      {
+        "id": "FkujpmAgQySxMx3nEsEg",
+        "type": "scheduler_trigger",
+        "masterType": "highlevel",
+        "name": "Riepilogo giornaliero — ora da confermare",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "scheduler.interval",
+            "value": "daily",
+            "title": "Interval",
+            "type": "select",
+            "id": "35ac593e-05bc-42a7-9a81-af58dcf2af0e"
+          },
+          {
+            "operator": "==",
+            "field": "scheduler.daily.times",
+            "value": [],
+            "title": "At what time",
+            "type": "multiselect",
+            "id": "94788e66-cad1-45f0-8cc8-33de4070ce4f"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+        "active": false,
+        "deleted": false
+      },
+      {
+        "id": "Fku4DVdDZdcAGQPyP8XM",
+        "type": "reputation_review_received",
+        "masterType": "internal",
+        "name": "Valutazione da 1 a 3",
+        "conditions": [
+          {
+            "operator": "between",
+            "field": "review.rating",
+            "value": [
+              1,
+              3
+            ],
+            "title": "Review Rating",
+            "type": "numerical",
+            "id": "review.rating"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+        "active": false,
+        "deleted": false
+      },
+      {
+        "id": "FkPjKFv6RUB9GnauyfAg",
+        "type": "contact_created",
+        "masterType": "highlevel",
+        "name": "Nuova richiesta",
+        "conditions": [],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "b2c5e984-295e-4b0c-952f-494f8b7dab44",
+            "order": 0,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "Nuova attività da gestire",
+                "body": "È presente una nuova richiesta, una risposta cliente oppure una valutazione da 1 a 3. Verifica subito la pratica.",
+                "userType": "user",
+                "selectedUser": "FkwBTCA4s2Xes665ThBY"
+              }
+            },
+            "name": "Notifica immediata a Oak Street Bakery",
+            "type": "internal_notification"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "scheduler_trigger",
+            "masterType": "highlevel",
+            "name": "Riepilogo giornaliero — ora da confermare",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "scheduler.interval",
+                "operator": "==",
+                "value": "daily",
+                "title": "Interval",
+                "type": "select"
+              },
+              {
+                "field": "scheduler.daily.times",
+                "operator": "==",
+                "value": [],
+                "title": "At what time",
+                "type": "multiselect"
+              }
+            ],
+            "active": true,
+            "title": "Riepilogo giornaliero — ora da confermare",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "contact_created",
+            "masterType": "highlevel",
+            "name": "Nuova richiesta",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [],
+            "active": true,
+            "title": "Nuova richiesta",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "customer_reply",
+            "masterType": "highlevel",
+            "name": "Risposta cliente",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [],
+            "active": true,
+            "title": "Risposta cliente",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "reputation_review_received",
+            "masterType": "internal",
+            "name": "Valutazione da 1 a 3",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "review.rating",
+                "operator": "between",
+                "value": [
+                  1,
+                  3
+                ],
+                "title": "Review Rating",
+                "type": "numerical"
+              }
+            ],
+            "active": true,
+            "title": "Valutazione da 1 a 3",
+            "workflowsTriggerType": "INTERNAL",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] Riepilogo giornaliero dell'ufficio",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] Riepilogo giornaliero dell'ufficio\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna pubblicazione o modifica ai workflow esistenti; il nuovo workflow deve restare solo draft.",
+            "reason": "Il workflow resta in bozza e non modifica altri workflow."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Workflow pianificato ogni mattina, [[DA CONFERMARE: ora di esecuzione]].",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "unsupported",
+            "sourceText": "Produrre una sola lista giornaliera di attività con scadenza in giornata per tutte le pratiche segnalate (fonte: righe 469-475): contatti non risposti dopo un giorno senza prenotazione; uscite e sopralluoghi senza form a 24 ore dall'evento; preventivi da richiamare dopo tre giorni; attesa ricambi oltre dieci giorni; attesa merce oltre quindici; ricambi arrivati senza intervento e merce arrivata senza consegna dopo due giorni; ordini banco ancora Ordinato dopo quindici giorni e Arrivato non ritirato dopo ventuno; schede Elettrodomestici incomplete. Leggere Voce riepilogo sulle pratiche, verificare condizioni correnti e identità, e rimuovere le voci risolte. Non generare decine di notifiche singole per queste voci.",
+            "reason": "Non è disponibile un passaggio che interroghi e consolidi tutte le opportunità e le schede in una sola lista giornaliera, verifichi le condizioni correnti e rimuova automaticamente le voci risolte."
+          },
+          {
+            "id": "req_05",
+            "disposition": "not_applied",
+            "sourceText": "Inviare a Oak Street Bakery l'unica lista giornaliera di attività; se Oak Street Bakery non è fra gli utenti della location, inviarla all'utente di servizio \"Automation Acme Agency\" con [[DA CONFERMARE: Oak Street Bakery]].",
+            "reason": "L’invio della lista giornaliera non può essere configurato perché la lista aggregata richiesta non è disponibile."
+          },
+          {
+            "id": "req_06",
+            "disposition": "satisfied",
+            "sourceText": "Rilevare nuove richieste per le quali deve essere inviata una notifica immediata.",
+            "reason": null
+          },
+          {
+            "id": "req_07",
+            "disposition": "satisfied",
+            "sourceText": "Inviare una notifica immediata per ogni nuova richiesta, senza includerla nelle decine di notifiche singole della lista giornaliera; destinatario Oak Street Bakery, oppure \"Automation Acme Agency\" con [[DA CONFERMARE: Oak Street Bakery]] se non è utente della location.",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "satisfied",
+            "sourceText": "Rilevare risposte clienti per le quali deve essere inviata una notifica immediata.",
+            "reason": null
+          },
+          {
+            "id": "req_09",
+            "disposition": "already_satisfied",
+            "sourceText": "Inviare una notifica immediata per ogni risposta cliente, senza includerla nelle decine di notifiche singole della lista giornaliera; destinatario Oak Street Bakery, oppure \"Automation Acme Agency\" con [[DA CONFERMARE: Oak Street Bakery]] se non è utente della location.",
+            "reason": "La notifica immediata è raggiunta anche dal trigger Risposta cliente."
+          },
+          {
+            "id": "req_10",
+            "disposition": "satisfied",
+            "sourceText": "Rilevare valutazioni da uno a tre per le quali deve essere inviata una notifica immediata.",
+            "reason": null
+          },
+          {
+            "id": "req_11",
+            "disposition": "already_satisfied",
+            "sourceText": "Inviare una notifica immediata per ogni valutazione da uno a tre, senza includerla nelle decine di notifiche singole della lista giornaliera; destinatario Oak Street Bakery, oppure \"Automation Acme Agency\" con [[DA CONFERMARE: Oak Street Bakery]] se non è utente della location.",
+            "reason": "La notifica immediata è raggiunta anche dal trigger Valutazione da 1 a 3."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+            "order": 0,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Origine del trigger",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Trigger in tempo reale",
+              "branches": [
+                {
+                  "id": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+                  "name": "Scheduler giornaliero",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "trigger",
+                          "conditionSubType": "trigger",
+                          "conditionOperator": "==",
+                          "conditionValue": "FkujpmAgQySxMx3nEsEg"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Instradamento riepilogo giornaliero",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "next": [
+              "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+              "15978ee4-a99a-532f-8fdd-9fef99d8d118"
+            ]
+          },
+          {
+            "id": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+            "order": 1,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Scheduler giornaliero",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+            "parentKey": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+            "sibling": [
+              "15978ee4-a99a-532f-8fdd-9fef99d8d118"
+            ],
+            "nodeType": "branch-yes",
+            "next": "422fa741-4b0d-49dc-8c95-2ca423e26d4c"
+          },
+          {
+            "id": "422fa741-4b0d-49dc-8c95-2ca423e26d4c",
+            "order": 2,
+            "attributes": {
+              "type": "task_notification",
+              "assignedTo": "FkwBTCA4s2Xes665ThBY",
+              "title": "Review umana — riepilogo giornaliero",
+              "body": "<p>[[DA CONFERMARE: lista giornaliera aggregata delle pratiche, verificata e ripulita dalle voci risolte]]</p>",
+              "dueDate": {
+                "duration": 0,
+                "unit": "days",
+                "time": null
+              }
+            },
+            "name": "Review umana — riepilogo giornaliero",
+            "type": "task-notification",
+            "parent": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+            "parentKey": "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f",
+            "stepIndex": 1
+          },
+          {
+            "id": "15978ee4-a99a-532f-8fdd-9fef99d8d118",
+            "order": 3,
+            "attributes": {
+              "else": true
+            },
+            "name": "Trigger in tempo reale",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+            "parentKey": "00a0c3ee-cd95-401e-aebf-2d15ac68a64f",
+            "sibling": [
+              "f09cdaae-ef72-40c7-8bbf-3ea1fdbdb04f"
+            ],
+            "nodeType": "branch-no",
+            "next": "b2c5e984-295e-4b0c-952f-494f8b7dab44"
+          },
+          {
+            "id": "b2c5e984-295e-4b0c-952f-494f8b7dab44",
+            "order": 4,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "Nuova attività da gestire",
+                "body": "È presente una nuova richiesta, una risposta cliente oppure una valutazione da 1 a 3. Verifica subito la pratica.",
+                "userType": "user",
+                "selectedUser": "FkwBTCA4s2Xes665ThBY"
+              }
+            },
+            "name": "Notifica immediata a Oak Street Bakery",
+            "type": "internal_notification",
+            "parent": "15978ee4-a99a-532f-8fdd-9fef99d8d118",
+            "parentKey": "15978ee4-a99a-532f-8fdd-9fef99d8d118"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "scheduler_trigger",
+            "masterType": "highlevel",
+            "name": "Riepilogo giornaliero — ora da confermare",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "scheduler.interval",
+                "value": "daily",
+                "title": "Interval",
+                "type": "select",
+                "id": "35ac593e-05bc-42a7-9a81-af58dcf2af0e"
+              },
+              {
+                "operator": "==",
+                "field": "scheduler.daily.times",
+                "value": [],
+                "title": "At what time",
+                "type": "multiselect",
+                "id": "94788e66-cad1-45f0-8cc8-33de4070ce4f"
+              }
+            ],
+            "active": true,
+            "title": "Riepilogo giornaliero — ora da confermare",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "id": "FkujpmAgQySxMx3nEsEg",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "contact_created",
+            "masterType": "highlevel",
+            "name": "Nuova richiesta",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [],
+            "active": true,
+            "title": "Nuova richiesta",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "id": "FkPjKFv6RUB9GnauyfAg",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "customer_reply",
+            "masterType": "highlevel",
+            "name": "Risposta cliente",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [],
+            "active": true,
+            "title": "Risposta cliente",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "id": "FkC5iqYuSAQVW2yUj2t8",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          },
+          {
+            "type": "reputation_review_received",
+            "masterType": "internal",
+            "name": "Valutazione da 1 a 3",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "between",
+                "field": "review.rating",
+                "value": [
+                  1,
+                  3
+                ],
+                "title": "Review Rating",
+                "type": "numerical",
+                "id": "review.rating"
+              }
+            ],
+            "active": true,
+            "title": "Valutazione da 1 a 3",
+            "workflowsTriggerType": "INTERNAL",
+            "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+            "location_id": "LOC00000000000000006",
+            "id": "Fku4DVdDZdcAGQPyP8XM",
+            "actions": [
+              {
+                "workflow_id": "c34e4a48-911c-45f1-b163-894a38d09557",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] Riepilogo giornaliero dell'ufficio",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "c34e4a48-911c-45f1-b163-894a38d09557"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "already_satisfied",
+            "sourceText": "Nel ramo scheduler_trigger, pianifica l'esecuzione giornaliera al mattino con [[DA CONFERMARE: ora del mattino]].",
+            "reason": "La pianificazione giornaliera è già presente; l'orario del mattino resta da impostare nel trigger."
+          },
+          {
+            "id": "req_02",
+            "disposition": "satisfied",
+            "sourceText": "Nel ramo scheduler_trigger aggiungi un solo passo giornaliero per Oak Street Bakery (FkwBTCA4s2Xes665ThBY), con testo: [[DA CONFERMARE: lista giornaliera aggregata delle pratiche, verificata e ripulita dalle voci risolte]], scadenza in giornata. Non inviare questo riepilogo dai trigger in tempo reale.",
+            "reason": null
+          },
+          {
+            "id": "req_03",
+            "disposition": "unsupported",
+            "sourceText": "Mantieni esplicitamente pendente per review umana l'aggregazione non supportata; il segnaposto non la soddisfa.",
+            "reason": "L'aggregazione e la pulizia automatica delle pratiche non sono disponibili nel workflow. Il task mantiene la review umana esplicitamente pendente."
+          }
+        ]
+      }
+    }
+  ]
+}
