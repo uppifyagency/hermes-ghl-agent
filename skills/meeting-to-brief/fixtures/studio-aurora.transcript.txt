@@ -1,0 +1,43 @@
+FIXTURE FITTIZIA. Studio Dentistico Aurora è uno studio inventato; tutti i nomi sono inventati.
+Studio Dentistico Aurora - call sui requisiti del CRM
+Trascrizione Google Meet, 2026-11-27
+Partecipanti: Marta Leone (agenzia, consulente strategica), Dott.ssa Elena Rinaldi (titolare dello studio), Giulia Ferri (segreteria dello studio)
+
+00:03 Marta Leone: Buongiorno. Oggi vorrei capire il percorso di un paziente nuovo, dalla prima richiesta al piano di cura.
+00:12 Elena Rinaldi: Volentieri. Siamo uno studio dentistico con tre poltrone, facciamo conservativa, igiene e ortodonzia.
+00:25 Elena Rinaldi: Il problema è che le richieste arrivano da tutte le parti e non sappiamo chi abbiamo richiamato.
+00:38 Marta Leone: Da dove arrivano?
+00:41 Giulia Ferri: Dal modulo "Richiedi una visita" sul sito, e poi telefonate. Le telefonate le inserisco io a mano.
+00:58 Marta Leone: Chi segue questo percorso?
+01:02 Elena Rinaldi: La segreteria, quindi Giulia. Io intervengo sulla visita e sul preventivo.
+01:20 Marta Leone: Partiamo dal modulo. Cosa succede quando arriva?
+01:24 Giulia Ferri: Vorrei che il paziente ricevesse subito un WhatsApp con il link per prenotare la prima visita.
+01:37 Giulia Ferri: E a me deve arrivare una notifica, così lo vedo subito.
+01:46 Marta Leone: Come chiamiamo questa fase?
+01:49 Giulia Ferri: "Nuova richiesta".
+02:05 Marta Leone: E se il paziente non prenota?
+02:08 Giulia Ferri: Dopo due giorni lo richiamo io. Mi serve un'attività da fare.
+02:20 Marta Leone: La prima visita: com'è il calendario?
+02:24 Elena Rinaldi: Il calendario si chiama "Prima visita", dura quarantacinque minuti, la faccio io.
+02:40 Giulia Ferri: Quando prenotano, va nella fase "Prima visita prenotata". Conferma via WhatsApp e un promemoria WhatsApp il giorno prima.
+03:01 Marta Leone: E se il paziente non si presenta?
+03:04 Giulia Ferri: Lo segno come non presentato e lo richiamo per fissare un'altra data.
+03:20 Marta Leone: Dopo la visita?
+03:23 Elena Rinaldi: Consegno il preventivo in studio e sposto io il paziente in "Preventivo consegnato".
+03:38 Elena Rinaldi: Se dopo sette giorni non ha accettato, mandiamo un WhatsApp per chiedere se ha domande.
+03:52 Giulia Ferri: Magari con un pulsante "Voglio parlarne" che apre la chat.
+04:06 Marta Leone: E se accetta?
+04:09 Elena Rinaldi: Va in "Piano di cura accettato" e Giulia fissa le sedute.
+04:22 Marta Leone: Se rifiuta?
+04:25 Elena Rinaldi: Si chiude come perso. Le ragioni di solito sono il costo o che va da un altro studio.
+04:45 Marta Leone: Altre automazioni?
+04:48 Elena Rinaldi: Il richiamo igiene. Ogni sei mesi dall'ultima seduta di igiene il paziente deve ricevere un messaggio per prenotare.
+05:05 Elena Rinaldi: E nel messaggio offriamo uno sconto sulla seduta, la percentuale la decidiamo.
+05:20 Marta Leone: Su che canale il richiamo?
+05:23 Giulia Ferri: Non saprei, forse SMS, forse WhatsApp.
+05:40 Elena Rinaldi: Poi gli auguri di compleanno, una mail.
+05:52 Marta Leone: Campi da salvare?
+05:55 Elena Rinaldi: Sul paziente la data di nascita e la data dell'ultima seduta di igiene. Ai pazienti di ortodonzia mettiamo un tag.
+06:12 Marta Leone: Come si chiama il tag?
+06:15 Elena Rinaldi: Ortodonzia, credo. Lo verifico.
+06:30 Marta Leone: Perfetto, vi mando il documento.
