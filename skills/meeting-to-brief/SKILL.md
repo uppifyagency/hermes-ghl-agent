@@ -95,9 +95,9 @@ Ask only what a spec needs. Do not ask about copy tone or design.
 ## WhatsApp
 
 Write "WhatsApp" wherever the client said WhatsApp: the brief records the requirement, not
-the implementation. The spec stage follows the source repo rule (Delera lane: a WhatsApp
-message is prepared as an SMS node and the provider routing is reported as pending), so do
-not convert it here. Two cases go to To confirm:
+the implementation. The spec stage applies the engine's WhatsApp rule (a WhatsApp message
+is prepared as an SMS node and the provider routing is reported as pending), so do not
+convert it here. Two cases go to To confirm:
 
 - the client asked for **buttons, quick replies or interactive templates**: GHL message
   nodes carry only a text body. Ask whether a plain text message with a reply keyword or a
