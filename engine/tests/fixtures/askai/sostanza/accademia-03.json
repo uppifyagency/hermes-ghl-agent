@@ -1,0 +1,962 @@
+{
+  "source": "aurora-academy/askai/AI1R/03-ai1-02-1-vinto-cross-sell-conferma-dopo-completamento",
+  "prompt": "Crea un workflow chiamato \"[AI1] 02.1 Vinto - Cross Sell - conferma dopo completamento\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 219-225\nVoce non governata dal compilatore: Gate valore opportunità valorizzato e tag accademia acquistata: variante di condizione non governata dal router documentato; parità if_else v2 parziale.\nPredisporre in draft solo la conferma iscrizione Cross Sell. Quando il commerciale ha compilato valore e tag accademia acquistata sulla corretta opportunità Cross Sell in Vinto, aggiornare tag con il nuovo corso, conservare corsi precedenti, inviare WhatsApp con nodo SMS ed email di conferma con riepilogo corso, date e sede, poi notifica app alla Segreteria didattica per il nuovo gruppo classe. Prima del completamento non inviare. Escludere il contatto dalle campagne sul corso già acquistato e conservarlo nelle proposte complementari. Mantenere valore per report cross-sell separati. Dati corso/date/sede e tassonomia ancora da approvare: [[DA CONFERMARE: dati mancanti]]. Nessun mittente o destinatario inventato; segreteria resta destinatario originale da risolvere con servizio e review.\nNon inventare asset mancanti o sostituire canali. Le configurazioni umane pendenti devono restare esplicite.",
+  "readback": {
+    "id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+    "name": "[AI1] 02.1 Vinto - Cross Sell - conferma dopo completamento",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "33d55fd3-db74-4a07-8b83-32cf92839891",
+        "order": 0,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Review: valore opp. compilato e [[DA CONFERMARE: tag accademia acquistata]] su Cross Sell/Vinto",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Non completato",
+          "branches": [
+            {
+              "name": "Completato",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "monetaryParsedValue",
+                      "conditionOperator": "has_value"
+                    },
+                    {
+                      "conditionType": "contact_detail",
+                      "conditionSubType": "tags",
+                      "conditionOperator": "index-of-true",
+                      "conditionValue": [
+                        {
+                          "id": "accademia acquistata",
+                          "value": "accademia acquistata"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "id": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+              "__irBranchId__": "completato"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Gate completamento Cross Sell",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "next": [
+          "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+          "70e66e96-4bff-5615-9cc6-70bf93df7769"
+        ]
+      },
+      {
+        "id": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+        "order": 1,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Completato",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+        "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+        "sibling": [
+          "70e66e96-4bff-5615-9cc6-70bf93df7769"
+        ],
+        "nodeType": "branch-yes",
+        "next": "4f13a71c-86ec-4bc5-a108-6dfa65083b59"
+      },
+      {
+        "id": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+        "order": 0,
+        "attributes": {
+          "type": "add_contact_tag",
+          "tags": [
+            "[[da confermare: tag nuovo corso]]"
+          ]
+        },
+        "name": "Aggiungi tag nuovo corso",
+        "type": "add_contact_tag",
+        "parent": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+        "parentKey": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+        "next": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23"
+      },
+      {
+        "id": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+        "order": 1,
+        "attributes": {
+          "body": "Confermiamo la tua iscrizione. Riceverai presto i dettagli del corso."
+        },
+        "name": "Conferma SMS",
+        "type": "sms",
+        "parentKey": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+        "parent": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+        "next": "4817af32-b7cd-4c07-be4d-1fc71cd3039b"
+      },
+      {
+        "id": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+        "order": 2,
+        "attributes": {
+          "subject": "[[DA CONFERMARE: corso, date, sede]]",
+          "html": "<p>[[DA CONFERMARE: corso, date, sede]]</p>"
+        },
+        "name": "Email conferma iscrizione",
+        "type": "email",
+        "parentKey": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+        "parent": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+        "next": "3abaa0e3-0797-49df-8c32-291996e3aca4"
+      },
+      {
+        "id": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+        "order": 3,
+        "attributes": {
+          "type": "notification",
+          "notification": {
+            "type": "send_notification",
+            "title": "",
+            "body": ""
+          }
+        },
+        "name": "Notifica app Segreteria didattica",
+        "type": "internal_notification",
+        "parentKey": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+        "parent": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+        "next": "e20d291e-f417-4b02-a47e-74a39471f02c"
+      },
+      {
+        "id": "e20d291e-f417-4b02-a47e-74a39471f02c",
+        "order": 4,
+        "attributes": {
+          "type": "notification",
+          "notification": {
+            "type": "send_notification",
+            "title": "Review campagne corso acquistato",
+            "body": "[[DA CONFERMARE: campagne del corso acquistato da escludere e relativi target]]; conservare le proposte complementari",
+            "userType": "user",
+            "selectedUser": "LOC00000000000000003"
+          }
+        },
+        "name": "Nota interna Automation Acme Agency",
+        "type": "internal_notification",
+        "parentKey": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+        "parent": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52"
+      },
+      {
+        "id": "70e66e96-4bff-5615-9cc6-70bf93df7769",
+        "order": 1,
+        "attributes": {
+          "else": true
+        },
+        "name": "Non completato",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+        "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+        "sibling": [
+          "fe570e15-cee5-4d3d-9b45-a34bd72d7b52"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkZsQ9wpyykih6jYCmqr",
+        "type": "opportunity_changed",
+        "masterType": "highlevel",
+        "name": "Opportunità Cross Sell in Vinto",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkVPREuaz5kBUAcS65CG",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "446011cc-131e-47c5-a0e5-c32fa9c71d43"
+          },
+          {
+            "operator": "has-changed-to",
+            "field": "opportunity.status",
+            "value": "won",
+            "title": "Status",
+            "type": "select",
+            "id": "831e9315-edca-414d-a513-c0bed48daba3"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "order": 0,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Completamento Cross Sell",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Non completato",
+              "branches": [
+                {
+                  "name": "Completato",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": []
+                    }
+                  ],
+                  "id": "a47e7344-6957-4999-9d0b-2f9d991b4819",
+                  "__irBranchId__": "completato"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Gate completamento Cross Sell",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "next": [
+              "a47e7344-6957-4999-9d0b-2f9d991b4819",
+              "70e66e96-4bff-5615-9cc6-70bf93df7769"
+            ]
+          },
+          {
+            "id": "a47e7344-6957-4999-9d0b-2f9d991b4819",
+            "order": 1,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Completato",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "sibling": [
+              "70e66e96-4bff-5615-9cc6-70bf93df7769"
+            ],
+            "nodeType": "branch-yes",
+            "next": "4f13a71c-86ec-4bc5-a108-6dfa65083b59"
+          },
+          {
+            "id": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "order": 2,
+            "attributes": {
+              "type": "add_contact_tag",
+              "tags": []
+            },
+            "name": "Aggiungi tag nuovo corso",
+            "type": "add_contact_tag",
+            "parent": "a47e7344-6957-4999-9d0b-2f9d991b4819",
+            "parentKey": "a47e7344-6957-4999-9d0b-2f9d991b4819",
+            "next": "4f658ded-de85-4552-b85b-f3aa80eb76b5"
+          },
+          {
+            "id": "4f658ded-de85-4552-b85b-f3aa80eb76b5",
+            "order": 3,
+            "attributes": {
+              "from_phone_number": "",
+              "template_id": "",
+              "type": "send_whatsapp_message"
+            },
+            "name": "Conferma WhatsApp",
+            "type": "send_whatsapp_message",
+            "workflowsActionType": "INTERNAL",
+            "parentKey": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "parent": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "next": "4817af32-b7cd-4c07-be4d-1fc71cd3039b"
+          },
+          {
+            "id": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "order": 4,
+            "attributes": {
+              "subject": "",
+              "html": ""
+            },
+            "name": "Email conferma iscrizione",
+            "type": "email",
+            "parentKey": "4f658ded-de85-4552-b85b-f3aa80eb76b5",
+            "parent": "4f658ded-de85-4552-b85b-f3aa80eb76b5",
+            "next": "3abaa0e3-0797-49df-8c32-291996e3aca4"
+          },
+          {
+            "id": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+            "order": 5,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "",
+                "body": ""
+              }
+            },
+            "name": "Notifica app Segreteria didattica",
+            "type": "internal_notification",
+            "parentKey": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "parent": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "next": "84bb035c-1987-4215-83fa-c00b7cc2910f"
+          },
+          {
+            "id": "84bb035c-1987-4215-83fa-c00b7cc2910f",
+            "order": 6,
+            "attributes": {
+              "type": "remove_from_workflow"
+            },
+            "name": "Escludi dalle campagne del corso acquistato",
+            "type": "remove_from_workflow",
+            "parentKey": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+            "parent": "3abaa0e3-0797-49df-8c32-291996e3aca4"
+          },
+          {
+            "id": "70e66e96-4bff-5615-9cc6-70bf93df7769",
+            "order": 7,
+            "attributes": {
+              "else": true
+            },
+            "name": "Non completato",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "sibling": [
+              "a47e7344-6957-4999-9d0b-2f9d991b4819"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "opportunity_changed",
+            "masterType": "highlevel",
+            "name": "Opportunità Cross Sell in Vinto",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.pipelineId",
+                "operator": "==",
+                "value": "FkVPREuaz5kBUAcS65CG",
+                "title": "In pipeline",
+                "type": "select"
+              },
+              {
+                "field": "opportunity.status",
+                "operator": "has-changed-to",
+                "value": "won",
+                "title": "Status",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Opportunità Cross Sell in Vinto",
+            "workflowId": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "location_id": "LOC00000000000000005",
+            "actions": [
+              {
+                "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 02.1 Vinto - Cross Sell - conferma dopo completamento",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "138c5b18-3bd6-430e-98b2-869675195bd1"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 02.1 Vinto - Cross Sell - conferma dopo completamento\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti.",
+            "reason": "Non sono stati modificati workflow esistenti."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Predisporre la conferma iscrizione Cross Sell solo per la corretta opportunità Cross Sell in Vinto.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "Dopo l'avvio, inserire un gate che lasci proseguire solo quando il commerciale ha compilato il valore opportunità e il tag accademia acquistata sulla corretta opportunità Cross Sell in Vinto; la variante di condizione è non governata dal router documentato e la parità if_else v2 è parziale. Prima del completamento non inviare. Nel percorso che supera il gate: aggiornare il tag con il nuovo corso conservando i corsi precedenti; inviare WhatsApp con nodo SMS; inviare email di conferma con riepilogo corso, date e sede; inviare una notifica app alla Segreteria didattica per il nuovo gruppo classe; escludere il contatto dalle campagne sul corso già acquistato e conservarlo nelle proposte complementari; mantenere il valore per report cross-sell separati. Dati corso/date/sede e tassonomia ancora da approvare: [[DA CONFERMARE: dati mancanti]]. Non inventare asset mancanti o sostituire canali. Nessun mittente o destinatario inventato; Segreteria didattica resta il destinatario originale da risolvere con servizio e review. Le configurazioni umane pendenti devono restare esplicite.",
+            "reason": "Select at least one tag (or custom tag). (attributes) Subject is required when no template is selected. (attributes) A message body (or html) is required when no template is selected. Attachments are NOT sufficient. (attributes) Choose the condition on the canvas before using this step. (attributes.branches) tags must be completed on the canvas. (attributes.tags) Select From Phone Number must be completed on the canvas. (attributes.from_phone_number) Select WhatsApp Template must be completed on the canvas. (attributes.template_id) subject must be completed on the canvas. (attributes.subject) Completa il gate con il valore opportunità e un tag Accademia esistente, poi configura il tag del nuovo corso, numero e modello WhatsApp, dati corso/date/sede nell’email, destinatario della Segreteria didattica e campagne del corso da escludere."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "order": 0,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Completamento Cross Sell: valore e tag acquistata",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Non completato",
+              "branches": [
+                {
+                  "name": "Completato",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "monetaryParsedValue",
+                          "conditionOperator": "has_value"
+                        },
+                        {
+                          "conditionType": "contact_detail",
+                          "conditionSubType": "tags",
+                          "conditionOperator": "index-of-true",
+                          "conditionValue": [
+                            {
+                              "id": "accademia acquistata",
+                              "value": "accademia acquistata"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "21faa347-ed0f-4dc9-a679-39671fc48d98",
+                  "__irBranchId__": "completato"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Gate completamento Cross Sell",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "next": [
+              "21faa347-ed0f-4dc9-a679-39671fc48d98",
+              "70e66e96-4bff-5615-9cc6-70bf93df7769"
+            ]
+          },
+          {
+            "id": "21faa347-ed0f-4dc9-a679-39671fc48d98",
+            "order": 1,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Completato",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "sibling": [
+              "70e66e96-4bff-5615-9cc6-70bf93df7769"
+            ],
+            "nodeType": "branch-yes",
+            "next": "4f13a71c-86ec-4bc5-a108-6dfa65083b59"
+          },
+          {
+            "id": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "order": 2,
+            "attributes": {
+              "type": "add_contact_tag",
+              "tags": [
+                "[[da confermare: tag nuovo corso]]"
+              ]
+            },
+            "name": "Aggiungi tag nuovo corso",
+            "type": "add_contact_tag",
+            "parent": "21faa347-ed0f-4dc9-a679-39671fc48d98",
+            "parentKey": "21faa347-ed0f-4dc9-a679-39671fc48d98",
+            "next": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23"
+          },
+          {
+            "id": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+            "order": 3,
+            "attributes": {
+              "body": "Confermiamo la tua iscrizione. Riceverai presto i dettagli del corso."
+            },
+            "name": "Conferma SMS",
+            "type": "sms",
+            "parentKey": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "parent": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "next": "4817af32-b7cd-4c07-be4d-1fc71cd3039b"
+          },
+          {
+            "id": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "order": 4,
+            "attributes": {
+              "subject": "[[DA CONFERMARE: corso, date, sede]]",
+              "html": "<p>[[DA CONFERMARE: corso, date, sede]]</p>"
+            },
+            "name": "Email conferma iscrizione",
+            "type": "email",
+            "next": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+            "parentKey": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+            "parent": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23"
+          },
+          {
+            "id": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+            "order": 5,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "",
+                "body": ""
+              }
+            },
+            "name": "Notifica app Segreteria didattica",
+            "type": "internal_notification",
+            "parentKey": "4817af32-b7cd-4c07-be4d-1fc71cd3039b"
+          },
+          {
+            "id": "70e66e96-4bff-5615-9cc6-70bf93df7769",
+            "order": 6,
+            "attributes": {
+              "else": true
+            },
+            "name": "Non completato",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "sibling": [
+              "21faa347-ed0f-4dc9-a679-39671fc48d98"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "opportunity_changed",
+            "masterType": "highlevel",
+            "name": "Opportunità Cross Sell in Vinto",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "FkVPREuaz5kBUAcS65CG",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "446011cc-131e-47c5-a0e5-c32fa9c71d43"
+              },
+              {
+                "operator": "has-changed-to",
+                "field": "opportunity.status",
+                "value": "won",
+                "title": "Status",
+                "type": "select",
+                "id": "831e9315-edca-414d-a513-c0bed48daba3"
+              }
+            ],
+            "active": true,
+            "title": "Opportunità Cross Sell in Vinto",
+            "workflowId": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "location_id": "LOC00000000000000005",
+            "id": "FkZsQ9wpyykih6jYCmqr",
+            "actions": [
+              {
+                "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 02.1 Vinto - Cross Sell - conferma dopo completamento",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "138c5b18-3bd6-430e-98b2-869675195bd1"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "«Escludi dalle campagne del corso acquistato»: errore target assente; senza asset noto omettilo dalla variante salvabile.",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "not_applied",
+            "sourceText": "Mantieni l’esclusione dalle campagne del corso acquistato pendente in review.",
+            "reason": "L’esclusione resta in revisione: indica le campagne o i workflow da cui rimuovere il contatto prima di aggiungerla di nuovo."
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Conserva trigger Cross Sell/Vinto.",
+            "reason": "Il trigger resta limitato alla pipeline Cross Sell e al passaggio a Vinto."
+          },
+          {
+            "id": "req_04",
+            "disposition": "setup_required",
+            "sourceText": "«Gate completamento Cross Sell»: configura il percorso Completato richiedendo valore compilato e tag accademia acquistata su Cross Sell/Vinto.",
+            "reason": "Choose the condition on the canvas before using this step. (attributes.branches) Completa il percorso Completato con il controllo su valore opportunità compilato e seleziona un tag «accademia acquistata» esistente."
+          },
+          {
+            "id": "req_05",
+            "disposition": "satisfied",
+            "sourceText": "«Aggiungi tag nuovo corso»: usa [[DA CONFERMARE: tag nuovo corso]].",
+            "reason": null
+          },
+          {
+            "id": "req_06",
+            "disposition": "satisfied",
+            "sourceText": "Usa SMS, non WhatsApp: sostituisci «Conferma WhatsApp» con una conferma SMS.",
+            "reason": null
+          },
+          {
+            "id": "req_07",
+            "disposition": "satisfied",
+            "sourceText": "Email con oggetto e corpo [[DA CONFERMARE: corso, date, sede]].",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "already_satisfied",
+            "sourceText": "Salva e rileggi.",
+            "reason": "Le modifiche sono state salvate e il workflow è stato riletto con esito positivo."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "order": 0,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Review: valore opp. compilato e [[DA CONFERMARE: tag accademia acquistata]] su Cross Sell/Vinto",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Non completato",
+              "branches": [
+                {
+                  "name": "Completato",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "monetaryParsedValue",
+                          "conditionOperator": "has_value"
+                        },
+                        {
+                          "conditionType": "contact_detail",
+                          "conditionSubType": "tags",
+                          "conditionOperator": "index-of-true",
+                          "conditionValue": [
+                            {
+                              "id": "accademia acquistata",
+                              "value": "accademia acquistata"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+                  "__irBranchId__": "completato"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Gate completamento Cross Sell",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "next": [
+              "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+              "70e66e96-4bff-5615-9cc6-70bf93df7769"
+            ]
+          },
+          {
+            "id": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+            "order": 1,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Completato",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "sibling": [
+              "70e66e96-4bff-5615-9cc6-70bf93df7769"
+            ],
+            "nodeType": "branch-yes",
+            "next": "4f13a71c-86ec-4bc5-a108-6dfa65083b59"
+          },
+          {
+            "id": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "order": 2,
+            "attributes": {
+              "type": "add_contact_tag",
+              "tags": [
+                "[[da confermare: tag nuovo corso]]"
+              ]
+            },
+            "name": "Aggiungi tag nuovo corso",
+            "type": "add_contact_tag",
+            "parent": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+            "parentKey": "fe570e15-cee5-4d3d-9b45-a34bd72d7b52",
+            "next": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23"
+          },
+          {
+            "id": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+            "order": 3,
+            "attributes": {
+              "body": "Confermiamo la tua iscrizione. Riceverai presto i dettagli del corso."
+            },
+            "name": "Conferma SMS",
+            "type": "sms",
+            "parentKey": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "parent": "4f13a71c-86ec-4bc5-a108-6dfa65083b59",
+            "next": "4817af32-b7cd-4c07-be4d-1fc71cd3039b"
+          },
+          {
+            "id": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "order": 4,
+            "attributes": {
+              "subject": "[[DA CONFERMARE: corso, date, sede]]",
+              "html": "<p>[[DA CONFERMARE: corso, date, sede]]</p>"
+            },
+            "name": "Email conferma iscrizione",
+            "type": "email",
+            "parentKey": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+            "parent": "0f424ed0-1c4b-4e0b-9d07-e7571a099a23",
+            "next": "3abaa0e3-0797-49df-8c32-291996e3aca4"
+          },
+          {
+            "id": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+            "order": 5,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "",
+                "body": ""
+              }
+            },
+            "name": "Notifica app Segreteria didattica",
+            "type": "internal_notification",
+            "parentKey": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "parent": "4817af32-b7cd-4c07-be4d-1fc71cd3039b",
+            "next": "e20d291e-f417-4b02-a47e-74a39471f02c"
+          },
+          {
+            "id": "e20d291e-f417-4b02-a47e-74a39471f02c",
+            "order": 6,
+            "attributes": {
+              "type": "notification",
+              "notification": {
+                "type": "send_notification",
+                "title": "Review campagne corso acquistato",
+                "body": "[[DA CONFERMARE: campagne del corso acquistato da escludere e relativi target]]; conservare le proposte complementari",
+                "userType": "user",
+                "selectedUser": "LOC00000000000000003"
+              }
+            },
+            "name": "Nota interna Automation Acme Agency",
+            "type": "internal_notification",
+            "parentKey": "3abaa0e3-0797-49df-8c32-291996e3aca4",
+            "parent": "3abaa0e3-0797-49df-8c32-291996e3aca4"
+          },
+          {
+            "id": "70e66e96-4bff-5615-9cc6-70bf93df7769",
+            "order": 7,
+            "attributes": {
+              "else": true
+            },
+            "name": "Non completato",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "parentKey": "33d55fd3-db74-4a07-8b83-32cf92839891",
+            "sibling": [
+              "fe570e15-cee5-4d3d-9b45-a34bd72d7b52"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "opportunity_changed",
+            "masterType": "highlevel",
+            "name": "Opportunità Cross Sell in Vinto",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "FkVPREuaz5kBUAcS65CG",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "446011cc-131e-47c5-a0e5-c32fa9c71d43"
+              },
+              {
+                "operator": "has-changed-to",
+                "field": "opportunity.status",
+                "value": "won",
+                "title": "Status",
+                "type": "select",
+                "id": "831e9315-edca-414d-a513-c0bed48daba3"
+              }
+            ],
+            "active": true,
+            "title": "Opportunità Cross Sell in Vinto",
+            "workflowId": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+            "location_id": "LOC00000000000000005",
+            "id": "FkZsQ9wpyykih6jYCmqr",
+            "actions": [
+              {
+                "workflow_id": "138c5b18-3bd6-430e-98b2-869675195bd1",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 02.1 Vinto - Cross Sell - conferma dopo completamento",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "138c5b18-3bd6-430e-98b2-869675195bd1"
+        },
+        "outcome": "complete",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Per req_02 aggiungi una nota interna ad Automation Acme Agency: «[[DA CONFERMARE: campagne del corso acquistato da escludere e relativi target]]; conservare le proposte complementari».",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Non eseguire rimozioni senza target.",
+            "reason": "Non è presente alcuna rimozione senza un target configurato."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Mantieni esplicita la review del Gate completamento Cross Sell: valore opportunità compilato e tag accademia acquistata sulla corretta opportunità Cross Sell/Vinto; tassonomia [[DA CONFERMARE: tag accademia acquistata]].",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "already_satisfied",
+            "sourceText": "Conserva trigger e passi esistenti.",
+            "reason": "I trigger e i passaggi esistenti sono stati mantenuti."
+          },
+          {
+            "id": "req_05",
+            "disposition": "already_satisfied",
+            "sourceText": "Salva e rileggi.",
+            "reason": "Le modifiche sono salvate e il workflow è stato riletto."
+          },
+          {
+            "id": "req_06",
+            "disposition": "already_satisfied",
+            "sourceText": "non modificare altri workflow",
+            "reason": "È stato modificato solo questo workflow."
+          }
+        ]
+      }
+    }
+  ]
+}

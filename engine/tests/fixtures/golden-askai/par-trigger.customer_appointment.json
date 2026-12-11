@@ -1,0 +1,69 @@
+{
+  "type": "customer_appointment",
+  "kind": "trigger",
+  "tipoGhl": "customer_appointment",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "ASSET_CALENDAR_NOT_FOUND: Referenced Calendar does not exist or does not belong to this location."
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "deleted": false,
+    "active": false,
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "calendar.id",
+        "value": "consulenza spot",
+        "title": "In calendar",
+        "type": "select",
+        "id": "<UUID_1>"
+      }
+    ],
+    "type": "customer_appointment",
+    "masterType": "highlevel",
+    "workflow_id": "<WORKFLOW_ID>",
+    "location_id": "<LOCATION_ID>",
+    "name": "Prenotazione appuntamento sul calendario 'consulenza spot'",
+    "belongs_to": "workflow"
+  },
+  "formaAskAi": {
+    "type": "customer_appointment",
+    "name": "Prenotazione appuntamento sul calendario 'consulenza spot'",
+    "filters": [
+      "calendar.id == consulenza spot"
+    ],
+    "conditions": [
+      {
+        "title": "In calendar",
+        "type": "select",
+        "value": "consulenza spot",
+        "operator": "==",
+        "field": "calendar.id"
+      }
+    ]
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/06-parita-06-appuntamento",
+    "prompt": "\"[PARITA] 06 appuntamento\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

@@ -1,0 +1,43 @@
+{
+  "type": "update_custom_value",
+  "kind": "action",
+  "tipoGhl": "update_custom_value",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Custom Value is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for update_custom_value (<UUID_1>): Custom Value is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "update_custom_value",
+    "id": "<UUID_1>",
+    "name": "Aggiorna custom value Parita",
+    "next": "<UUID_2>",
+    "attributes": {},
+    "order": 0
+  },
+  "formaAskAi": {
+    "type": "update_custom_value",
+    "id": "<UUID_1>",
+    "name": "Aggiorna custom value Parita",
+    "next": "<UUID_2>",
+    "attributes": {},
+    "parentKey": null,
+    "order": 0
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/08-parita2-08-valori",
+    "prompt": "\"[PARITA2] 08 valori\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

@@ -1,0 +1,38 @@
+{
+  "voce": "sms",
+  "tipo": "azione",
+  "golden": "era-sms.json",
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova sms",
+      "body": "PROVA {{contact.first_name}}, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.assignedOwners:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.alsoNotifyContactFollowers:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.alsoNotifyOpportunityFollowers:",
+      "motivo": "default che la UI di Ask AI aggiunge; il server salva e valida anche senza (forma nostra riletta e validata su 26 workflow consegnati). Famiglia 3 decide se allinearsi."
+    },
+    {
+      "differenza": "attributes.attachments:",
+      "motivo": "forma dell'editor (A.sms in wf.mjs): Ask AI non lo scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "sms senza \"body\""
+    }
+  ]
+}

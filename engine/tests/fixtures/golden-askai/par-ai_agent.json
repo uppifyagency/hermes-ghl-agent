@@ -1,0 +1,149 @@
+{
+  "type": "ai_agent",
+  "kind": "action",
+  "tipoGhl": "ai_agent",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "non-raggiunta",
+    "status": 400,
+    "errore": "Workflow structure is invalid: Multi-path node has 1 entry in next - at least 2 required"
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: conversation_ai (<UUID_1>): Question is required.; workflow_ai_generate_image (<UUID_2>): Prompt: String must contain at least 1 character(s)"
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "ai_agent",
+    "id": "<UUID_3>",
+    "name": "AI Agent - Riassumi note contatto",
+    "next": "<UUID_1>",
+    "attributes": {
+      "type": "ai_agent",
+      "prompt": "Sei un AI Agent interno in un workflow GoHighLevel. Il tuo compito è riassumere tutte le note associate al contatto corrente.\n\nIstruzioni operative:\n- Recupera tutte le note disponibili per il contatto (note manuali, note da chiamate, appunti da conversazioni, ecc.).\n- Analizza l’intera cronologia delle note, dando priorità agli eventi più recenti ma senza tralasciare quelli importanti.\n- Genera un riassunto in italiano, chiaro e sintetico, che includa:\n  1. Contesto generale del contatto e dell’interazione con l’azienda.\n  2. Cronologia essenziale degli eventi principali in ordine temporale.\n  3. Stato attuale della relazione/attività.\n  4. Prossimi passi suggeriti per il team, in forma di elenco puntato.\n- Usa uno stile professionale ma semplice, con frasi brevi e facilmente leggibili, in terza persona.\n- Se non esistono note, restituisci esattamente: \"Nessuna nota presente per questo contatto.\"",
+      "outputFormat": "text",
+      "outputDescription": "",
+      "model": "gpt-6-luna",
+      "tools": [
+        {
+          "id": "<UUID_4>",
+          "toolName": "lc_openrouter_generate_response",
+          "description": "Strumento LLM generico richiesto per l’esecuzione dell’AI Agent.",
+          "attributes": {
+            "type": "lc_openrouter_generate_response"
+          },
+          "workflowsActionType": "INTEGRATION_AI",
+          "letAIDecideAll": true
+        },
+        {
+          "id": "<UUID_5>",
+          "toolName": "add_notes",
+          "description": "Salva nel profilo del contatto un appunto con il riassunto generato dall'AI Agent.",
+          "attributes": {
+            "type": "add_notes",
+            "__tool_schema__": {
+              "html": {
+                "field": "html",
+                "title": "Note",
+                "fieldType": "rich-text",
+                "helpText": "Note content",
+                "required": true
+              },
+              "title": {
+                "field": "title",
+                "title": "Title",
+                "fieldType": "string",
+                "helpText": "Optional title for the note",
+                "required": false
+              },
+              "color": {
+                "field": "color",
+                "title": "Color",
+                "fieldType": "string",
+                "helpText": "Optional background color hex code (e.g. #d3f8df)",
+                "required": false
+              }
+            }
+          },
+          "workflowsActionType": "INTERNAL",
+          "letAIDecideAll": false
+        }
+      ],
+      "memoryEnabled": false
+    },
+    "order": 0,
+    "stepIndex": 1
+  },
+  "formaAskAi": {
+    "type": "ai_agent",
+    "id": "<UUID_3>",
+    "name": "AI Agent - Riassumi note contatto",
+    "next": "<UUID_1>",
+    "attributes": {
+      "type": "ai_agent",
+      "prompt": "Sei un AI Agent interno in un workflow GoHighLevel. Il tuo compito Ã¨ riassumere tutte le note associate al contatto corrente.\n\nIstruzioni operative:\n- Recupera tutte le note disponibili per il contatto (note manuali, note da chiamate, appunti da conversazioni, ecc.).\n- Analizza lâ€™intera cronologia delle note, dando prioritÃ  agli eventi piÃ¹ recenti ma senza tralasciare quelli importanti.\n- Genera un riassunto in italiano, chiaro e sintetico, che includa:\n  1. Contesto generale del contatto e dellâ€™interazione con lâ€™azienda.\n  2. Cronologia essenziale degli eventi principali in ordine temporale.\n  3. Stato attuale della relazione/attivitÃ .\n  4. Prossimi passi suggeriti per il team, in forma di elenco puntato.\n- Usa uno stile professionale ma semplice, con frasi brevi e facilmente leggibili, in terza persona.\n- Se non esistono note, restituisci esattamente: \"Nessuna nota presente per questo contatto.\"",
+      "outputFormat": "text",
+      "outputDescription": "",
+      "model": "gpt-6-luna",
+      "tools": [
+        {
+          "id": "<UUID_4>",
+          "toolName": "lc_openrouter_generate_response",
+          "description": "Strumento LLM generico richiesto per lâ€™esecuzione dellâ€™AI Agent.",
+          "attributes": {
+            "type": "lc_openrouter_generate_response"
+          },
+          "workflowsActionType": "INTEGRATION_AI",
+          "letAIDecideAll": true
+        },
+        {
+          "id": "<UUID_5>",
+          "toolName": "add_notes",
+          "description": "Salva nel profilo del contatto un appunto con il riassunto generato dall'AI Agent.",
+          "attributes": {
+            "type": "add_notes",
+            "__tool_schema__": {
+              "html": {
+                "field": "html",
+                "title": "Note",
+                "fieldType": "rich-text",
+                "helpText": "Note content",
+                "required": true
+              },
+              "title": {
+                "field": "title",
+                "title": "Title",
+                "fieldType": "string",
+                "helpText": "Optional title for the note",
+                "required": false
+              },
+              "color": {
+                "field": "color",
+                "title": "Color",
+                "fieldType": "string",
+                "helpText": "Optional background color hex code (e.g. #d3f8df)",
+                "required": false
+              }
+            }
+          },
+          "workflowsActionType": "INTERNAL",
+          "letAIDecideAll": false
+        }
+      ],
+      "memoryEnabled": false
+    },
+    "parentKey": null,
+    "order": 0,
+    "stepIndex": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/04-parita2-04-ai",
+    "prompt": "\"[PARITA2] 04 ai\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

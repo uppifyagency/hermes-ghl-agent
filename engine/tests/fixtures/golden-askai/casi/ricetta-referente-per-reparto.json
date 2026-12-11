@@ -1,0 +1,31 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Referente scelto dal campo della pratica. Usala quando la fonte manda notifica o task al referente del reparto, della linea o della pratica, e il referente dipende da un campo dell opportunita (Reparto, Linea, Preparato da). Un if_else con un ramo per ogni valore del campo (opportunityField, operator selected) e in ogni ramo notifica o task con assignTo uguale al nome del referente di quel valore, come lo scrive la fonte; una persona che non e utente va in setup.user_map. contact_owner e il proprietario del contatto, non il referente della pratica: usalo solo se la fonte dice proprietario del contatto. Un referente fisso (team consumo, Sergio) si scrive col nome, senza if_else. Vuole un opportunita in contesto: trigger di opportunita o ramo found di un find_opportunity.",
+  "trigger": { "kind": "pipeline_stage_entered", "pipeline": "{{inv.pipeline}}", "stage": "{{inv.fase}}" },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Referente del reparto",
+      "branches": [
+        {
+          "name": "Reparto A",
+          "conditions": [{ "opportunityField": "{{inv.campoOpportunitaScelta}}", "operator": "selected", "value": "{{inv.opzioneOpportunitaScelta}}" }],
+          "steps": [
+            { "type": "internal_notification", "name": "Avvisa referente A", "channel": "app", "title": "PROVA richiamare, cancellabile", "body": "PROVA nuovo tentativo per {{contact.name}}, cancellabile", "assignTo": "{{inv.utente}}" },
+            { "type": "task", "name": "Task referente A", "title": "PROVA richiamare, cancellabile", "body": "PROVA richiamare {{contact.name}}, cancellabile", "assignTo": "{{inv.utente}}", "dueDateMinuti": 1440 }
+          ]
+        },
+        {
+          "name": "Altro reparto",
+          "conditions": [{ "opportunityField": "{{inv.campoOpportunitaScelta}}", "operator": "not_selected", "value": "{{inv.opzioneOpportunitaScelta}}" }],
+          "steps": [
+            { "type": "internal_notification", "name": "Avvisa referente B", "channel": "app", "title": "PROVA richiamare, cancellabile", "body": "PROVA nuovo tentativo per {{contact.name}}, cancellabile", "assignTo": "{{inv.utente}}" },
+            { "type": "task", "name": "Task referente B", "title": "PROVA richiamare, cancellabile", "body": "PROVA richiamare {{contact.name}}, cancellabile", "assignTo": "{{inv.utente}}", "dueDateMinuti": 1440 }
+          ]
+        }
+      ]
+    }
+  ]
+}

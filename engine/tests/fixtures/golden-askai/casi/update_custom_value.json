@@ -1,0 +1,40 @@
+{
+  "voce": "update_custom_value",
+  "tipo": "azione",
+  "golden": "par-update_custom_value.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "update_custom_value",
+      "name": "Aggiorna custom value Parita",
+      "customValue": "{{inv.customValue}}",
+      "value": "https://example.invalid/prova-2"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.custom_value_id:",
+      "motivo": "il campo che il server pretende: il golden Ask AI ha attributes {} ed e' respinto con \"Custom Value is required.\"; va l'id, col nome il validatore risponde Referenced asset(s) missing (campagna 11/09)."
+    },
+    {
+      "differenza": "nodo[0].attributes.new_value:",
+      "motivo": "il nuovo valore; il validatore della UI lo pretende (new_value_required), Ask AI non lo scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "customValue"
+      ],
+      "errore": "update_custom_value senza \"customValue\""
+    },
+    {
+      "togli": [
+        "value"
+      ],
+      "errore": "update_custom_value senza \"value\""
+    }
+  ]
+}

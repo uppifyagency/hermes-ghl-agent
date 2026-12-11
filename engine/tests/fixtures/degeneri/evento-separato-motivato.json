@@ -1,0 +1,54 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "fixture",
+  "run": "DEGEN",
+  "generated_by": "fixture: secondo workflow che scrive al contatto, separato per richiesta della fonte",
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Prima visita",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "fixture"
+      },
+      "steps": [
+        {
+          "type": "sms",
+          "name": "Conferma",
+          "body": "Visita confermata"
+        },
+        {
+          "type": "email",
+          "name": "Conferma email",
+          "subject": "Conferma email",
+          "body": "Conferma email"
+        }
+      ]
+    },
+    {
+      "name": "Prima visita - Convenzione",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "evento_separato": {
+        "reason": "La fonte chiede un workflow separato per la convenzione, gestito da un altro reparto."
+      },
+      "steps": [
+        {
+          "type": "sms",
+          "name": "Convenzione",
+          "body": "Info sulla convenzione"
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

@@ -1,0 +1,10 @@
+Crea un workflow chiamato "05. 3° colloquio / colloquio convalida — sollecito (Acquisizione)".
+
+Trigger: Pipeline Stage Changed, pipeline "Acquisizione", fase "3° colloquio / colloquio convalida (due calendari)".
+
+1. Attendi 5 giorni.
+2. Se l'opportunità è ancora in questa fase e non è stato inviato il contratto né prenotato un ulteriore appuntamento, invia una Internal Notification via email a Marzia Monti per il sollecito.
+3. Se l'opportunità è avanzata o il contratto/appuntamento risulta presente, termina senza notificare.
+
+Non creare SMS, email al lead o task.
+Non fare domande: se manca un dato usa il default e procedi. Costruisci esattamente i passi elencati.

@@ -1,0 +1,53 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": "askai-v3-wait-data-opportunita.json",
+  "trigger": {
+    "kind": "opportunity_created",
+    "pipeline": "{{inv.pipeline}}"
+  },
+  "passi": [
+    {
+      "type": "wait",
+      "name": "Sette giorni prima della chiusura prevista",
+      "opportunityDate": {
+        "field": "forecast_expected_close_date",
+        "when": "before",
+        "days": 7
+      },
+      "ifPassed": "next"
+    },
+    {
+      "type": "wait",
+      "name": "Il giorno della chiusura prevista",
+      "opportunityDate": {
+        "field": "forecast_expected_close_date",
+        "when": "on"
+      },
+      "ifPassed": "next"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.cat:",
+      "motivo": "il compilatore scrive lo stesso involucro per ogni wait, con name e cat action negli attributes (golden par-wait.*, tenuti dal server); Ask AI v3 qui non li scrive."
+    },
+    {
+      "differenza": "nodo[0].attributes.name:",
+      "motivo": "il compilatore scrive lo stesso involucro per ogni wait, con name e cat action negli attributes (golden par-wait.*, tenuti dal server); Ask AI v3 qui non li scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "opportunityDate"
+      ],
+      "errore": "attesa senza durata utile"
+    }
+  ]
+}

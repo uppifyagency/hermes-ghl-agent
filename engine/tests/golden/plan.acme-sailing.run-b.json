@@ -1,0 +1,1892 @@
+{
+  "_perche": [
+    "GOLDEN — non modificarlo a mano.",
+    "Prodotto da `npm run golden` compilando lo spec committato contro",
+    "tests/fixtures/inventory.json (inventario sintetico, id falsi e deterministici).",
+    "Il confronto lo fa `node tools/plan-check.mjs --spec <spec> --baseline <questo> --strict`,",
+    "e --strict vuol dire che anche un attributo o una riga di diagnostica sono deriva.",
+    "Se il diff qui dentro ti sorprende, il difetto e' nel compilatore, non nel golden."
+  ],
+  "plan": [
+    {
+      "name": "07. Saldo effettuato (Gestione Post Vendita)",
+      "triggers": [
+        {
+          "status": "draft",
+          "schedule_config": {},
+          "conditions": [
+            {
+              "operator": "==",
+              "field": "opportunity.pipelineId",
+              "value": "FkadvaAduD5szrF3GWqe",
+              "title": "In pipeline",
+              "type": "select",
+              "id": "w01-001"
+            },
+            {
+              "operator": "==",
+              "field": "opportunity.pipelineStageId",
+              "value": "8992fff8-f659-4835-a189-537e4026e0d1",
+              "title": "In fase",
+              "type": "select",
+              "id": "w01-002"
+            },
+            {
+              "operator": "==",
+              "field": "opportunity.status",
+              "value": "open",
+              "title": "Status",
+              "type": "select",
+              "id": "w01-003"
+            }
+          ],
+          "type": "pipeline_stage_updated",
+          "masterType": "highlevel",
+          "name": "Entra in fase \"Saldo effettuato\"",
+          "actions": [
+            {
+              "type": "add_to_workflow"
+            }
+          ],
+          "active": true
+        }
+      ],
+      "triggerFailed": false,
+      "steps": [
+        {
+          "id": "w01-004",
+          "type": "email",
+          "name": "Email conferma saldo",
+          "attributes": {
+            "isCloned": false,
+            "fieldDefaults": {},
+            "trackingOptions": {
+              "hasTrackingLinks": false,
+              "hasUtmTracking": false,
+              "hasTags": false
+            },
+            "conditions": [],
+            "html": "<div style=\"font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#12303d\"><p>Ciao {{contact.first_name}},</p><p>abbiamo registrato il saldo: la tua vacanza in barca a vela e completamente saldata. Grazie.</p><p>Da qui in avanti ci sono solo cose piacevoli: a breve ricevi le informazioni di imbarco, i consigli per la valigia e il contatto del tuo skipper.</p><p>A presto,<br><strong>Il team di Acme Sailing</strong></p></div>",
+            "from_name": "Mittente Fixture",
+            "from_email": "mittente@example.invalid",
+            "subject": "Saldo ricevuto: tutto in ordine",
+            "attachments": []
+          }
+        },
+        {
+          "id": "w01-005",
+          "type": "sms",
+          "name": "SMS conferma saldo (il documento dice WhatsApp: su GHL si usa SMS)",
+          "attributes": {
+            "body": "Ciao {{contact.first_name}}, saldo ricevuto: la tua vacanza Acme Sailing e completamente saldata. Grazie! A breve ti mandiamo le info di imbarco.",
+            "attachments": []
+          }
+        }
+      ],
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 7. Saldo effettuato",
+      "messageExit": {
+        "mode": "none",
+        "reason": "Email e SMS sono conferme parallele del saldo completato, non una sequenza di solleciti."
+      }
+    }
+  ],
+  "errors": [
+    "\"01. Nuovo lead (Gestione Lead Commerciali)\": trigger form_submitted: il trigger form_submission senza modulo scatterebbe su QUALUNQUE modulo della location. Aggiungi \"formId\" al trigger, oppure \"anyForm\": true se e' davvero voluto.",
+    "\"01. Nuovo lead (Gestione Lead Commerciali)\": steps[10]: internal_update_opportunity senza opportunita nel contesto (trigger form_submitted): associazione alla pratica non provata. La creazione di un'opportunita non prova la selezione per l'update. Serve un contesto evento provato oppure un find_opportunity esplicito nel ramo found. Il find governato seleziona latest del contatto: non identifica la pratica esatta dell'evento.",
+    "destinatario user: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+    "\"02. Da chiamare (Gestione Lead Commerciali)\" — passo \"Notifica interna all'utente assegnato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "destinatario assignTo: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+    "trigger appointment_status in \"03. Preventivo da creare (Gestione Lead Commerciali)\" non e' governato: non lo trasformo in customer_appointment senza prova della condizione di stato.",
+    "\"03. Preventivo da creare (Gestione Lead Commerciali)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Offerta inviata (Gestione Lead Commerciali)\" — passo \"Notifica interna al commerciale di riferimento\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Acquisto non completato (Gestione Lead Commerciali)\" — passo \"Notifica interna al commerciale\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Non interessato (Gestione Lead Commerciali)\" — passo \"Notifica interna al commerciale\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"07. Acquisto effettuato (Gestione Lead Commerciali)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. Fattura da emettere (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+    "\"02. Fattura emessa (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Contratto da creare (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Contratto inviato (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Contratto firmato (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Saldo da effettuare (Gestione Post Vendita)\" — passo \"Notifica interna di monitoraggio saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Saldo da effettuare (Gestione Post Vendita)\" — passo \"Notifica interna di escalation saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. In attesa (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. In attesa (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. In attesa (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Seconda rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Seconda rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Seconda rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Terza rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Terza rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Terza rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Quarta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Quarta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Quarta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Quinta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Quinta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Quinta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "tag \"pagamenti terminati\" non esiste sulla location: nessun tag implicito. Dichiaralo nel blocco setup.tags e riesegui setup/read-back prima di compilare.",
+    "\"06. Pagamenti terminato (Gestione Pagamenti)\" — passo \"Notifica interna di chiusura\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "tag \"servizio concluso\" non esiste sulla location: nessun tag implicito. Dichiaralo nel blocco setup.tags e riesegui setup/read-back prima di compilare.",
+    "destinatario assignTo: \"Acme Agency\" — il nome parziale ha candidati ma non e' una prova sufficiente [fuzzy_match_requires_approval] Candidati: Automation Acme Agency"
+  ],
+  "globalErrors": [],
+  "warnings": [
+    "tag \"no recensione\" non esiste, ma \"no-recensione\" si': uso quello esistente per non crearne un gemello.",
+    "merge tag non verificati: l'inventario non porta fieldKey e standardFields per confrontarli (inventario di prima della discovery con le chiavi, o campi che il setup di questa run deve ancora creare): {{contact.email}}, {{contact.first_name}}, {{contact.phone}}."
+  ],
+  "workflowResults": [
+    {
+      "name": "01. Nuovo lead (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 1. Nuovo lead",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"01. Nuovo lead (Gestione Lead Commerciali)\": trigger form_submitted: il trigger form_submission senza modulo scatterebbe su QUALUNQUE modulo della location. Aggiungi \"formId\" al trigger, oppure \"anyForm\": true se e' davvero voluto.",
+        "\"01. Nuovo lead (Gestione Lead Commerciali)\": steps[10]: internal_update_opportunity senza opportunita nel contesto (trigger form_submitted): associazione alla pratica non provata. La creazione di un'opportunita non prova la selezione per l'update. Serve un contesto evento provato oppure un find_opportunity esplicito nel ramo found. Il find governato seleziona latest del contatto: non identifica la pratica esatta dell'evento."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "02. Da chiamare (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 2. Da chiamare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "destinatario user: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"02. Da chiamare (Gestione Lead Commerciali)\" — passo \"Notifica interna all'utente assegnato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/1/steps/0/user/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/1/steps/0/user/0",
+            "field": "user",
+            "legacy": true,
+            "userId": null,
+            "name": "Marta",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/1/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/1/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Marta",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "03. Preventivo da creare (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 3. Preventivo da creare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "trigger appointment_status in \"03. Preventivo da creare (Gestione Lead Commerciali)\" non e' governato: non lo trasformo in customer_appointment senza prova della condizione di stato.",
+        "\"03. Preventivo da creare (Gestione Lead Commerciali)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "04. Offerta inviata (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 4. Offerta inviata",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"04. Offerta inviata (Gestione Lead Commerciali)\" — passo \"Notifica interna al commerciale di riferimento\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/3/steps/6/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/3/steps/6/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Marta",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "05. Acquisto non completato (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 5. Acquisto non completato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "destinatario assignTo: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"05. Acquisto non completato (Gestione Lead Commerciali)\" — passo \"Notifica interna al commerciale\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/4/steps/0/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/4/steps/0/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Marta",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "06. Non interessato (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 6. Non interessato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "destinatario assignTo: \"Marta\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"06. Non interessato (Gestione Lead Commerciali)\" — passo \"Notifica interna al commerciale\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/5/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/5/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Marta",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "07. Acquisto effettuato (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 7. Acquisto effettuato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"07. Acquisto effettuato (Gestione Lead Commerciali)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "01. Fattura da emettere (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 1. Fattura da emettere",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"01. Fattura da emettere (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/7/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/7/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "02. Fattura emessa (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 2. Fattura emessa",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"02. Fattura emessa (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/8/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/8/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "03. Contratto da creare (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 3. Contratto da creare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"03. Contratto da creare (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/9/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/9/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "04. Contratto inviato (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 4. Contratto inviato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"04. Contratto inviato (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/10/steps/7/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/10/steps/7/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "05. Contratto firmato (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 5. Contratto firmato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"05. Contratto firmato (Gestione Post Vendita)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0]."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/11/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/11/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "06. Saldo da effettuare (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 6. Saldo da effettuare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"06. Saldo da effettuare (Gestione Post Vendita)\" — passo \"Notifica interna di monitoraggio saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"06. Saldo da effettuare (Gestione Post Vendita)\" — passo \"Notifica interna di escalation saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/12/steps/4/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/12/steps/4/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/12/steps/7/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/12/steps/7/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "07. Saldo effettuato (Gestione Post Vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 7. Saldo effettuato",
+      "outcome": "accepted",
+      "applicable": true,
+      "errors": [],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "01. In attesa (Gestione Pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 1. In attesa",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"01. In attesa (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"01. In attesa (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"01. In attesa (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/14/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/14/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/14/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/14/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/14/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/14/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "02. Seconda rata da pagare (Gestione Pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 2. Seconda rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"02. Seconda rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"02. Seconda rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"02. Seconda rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/15/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/15/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/15/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/15/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/15/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/15/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "03. Terza rata da pagare (Gestione Pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 3. Terza rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"03. Terza rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"03. Terza rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"03. Terza rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/16/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/16/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/16/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/16/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/16/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/16/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "04. Quarta rata da pagare (Gestione Pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 4. Quarta rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"04. Quarta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"04. Quarta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"04. Quarta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/17/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/17/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/17/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/17/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/17/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/17/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "05. Quinta rata da pagare (Gestione Pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 5. Quinta rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"05. Quinta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna il giorno della scadenza\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "destinatario assignTo: \"Jane Doe\" — nessun utente unico e coerente nella membership della location [user_not_found] nessun fallback automatico a users[0].",
+        "\"05. Quinta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna primo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"05. Quinta rata da pagare (Gestione Pagamenti)\" — passo \"Notifica interna secondo controllo a +7 giorni\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/18/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/18/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/18/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/18/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/18/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "blocked",
+          "code": "user_not_found",
+          "reason": "nessun utente unico e coerente nella membership della location",
+          "intent": {
+            "path": "/workflows/18/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Jane Doe",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [],
+          "selected": null,
+          "method": "name",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "06. Pagamenti terminato (Gestione Pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 6. Pagamenti Terminato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "tag \"pagamenti terminati\" non esiste sulla location: nessun tag implicito. Dichiaralo nel blocco setup.tags e riesegui setup/read-back prima di compilare.",
+        "\"06. Pagamenti terminato (Gestione Pagamenti)\" — passo \"Notifica interna di chiusura\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Recensione",
+      "source": "Recensione > Passaggi chiave > Recensione",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "tag \"servizio concluso\" non esiste sulla location: nessun tag implicito. Dichiaralo nel blocco setup.tags e riesegui setup/read-back prima di compilare."
+      ],
+      "warnings": [
+        "tag \"no recensione\" non esiste, ma \"no-recensione\" si': uso quello esistente per non crearne un gemello."
+      ],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Verifica delle mail",
+      "source": "Verifica delle mail > Passaggi chiave > 1. Verifica automatica e correzione degli errori piu comuni nell'indirizzo email",
+      "outcome": "needs_approval",
+      "applicable": false,
+      "errors": [
+        "destinatario assignTo: \"Acme Agency\" — il nome parziale ha candidati ma non e' una prova sufficiente [fuzzy_match_requires_approval] Candidati: Automation Acme Agency"
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/21/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "needs_approval",
+          "code": "fuzzy_match_requires_approval",
+          "reason": "il nome parziale ha candidati ma non e' una prova sufficiente",
+          "intent": {
+            "path": "/workflows/21/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": null,
+          "method": "fuzzy_name_requires_approval",
+          "evidence": [],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    }
+  ],
+  "recipientResolutions": [
+    {
+      "path": "/workflows/1/steps/0/user/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/1/steps/0/user/0",
+        "field": "user",
+        "legacy": true,
+        "userId": null,
+        "name": "Marta",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/1/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/1/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Marta",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/3/steps/6/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/3/steps/6/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Marta",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/4/steps/0/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/4/steps/0/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Marta",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/5/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/5/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Marta",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/7/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/7/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/8/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/8/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/9/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/9/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/10/steps/7/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/10/steps/7/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/11/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/11/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/12/steps/4/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/12/steps/4/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/12/steps/7/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/12/steps/7/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/14/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/14/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/14/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/14/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/14/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/14/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/15/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/15/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/15/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/15/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/15/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/15/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/16/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/16/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/16/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/16/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/16/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/16/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/17/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/17/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/17/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/17/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/17/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/17/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/18/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/18/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/18/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/18/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/18/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "blocked",
+      "code": "user_not_found",
+      "reason": "nessun utente unico e coerente nella membership della location",
+      "intent": {
+        "path": "/workflows/18/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Jane Doe",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [],
+      "selected": null,
+      "method": "name",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/21/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "needs_approval",
+      "code": "fuzzy_match_requires_approval",
+      "reason": "il nome parziale ha candidati ma non e' una prova sufficiente",
+      "intent": {
+        "path": "/workflows/21/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": null,
+      "method": "fuzzy_name_requires_approval",
+      "evidence": [],
+      "warnings": [],
+      "proposal": null
+    }
+  ],
+  "recipientResolverVersion": "2.0.0",
+  "manual": [
+    "LIMITE NOTO DEL BUILDER 1 - Find Opportunity + Go To in \"03. Preventivo da creare (Gestione Lead Commerciali)\": il blocco Find Opportunity (ramo Found -> solo Update Opportunity; ramo Not Found -> Create Opportunity nella pipeline \"Gestione Lead Commerciali\" fase \"Preventivo da creare\" + Go To verso il passo \"Attendi 24 ore\") non esiste come tipo di step ne nel builder ne nel compilatore: va cablato a mano dopo la generazione. ~30 secondi.",
+    "LIMITE NOTO DEL BUILDER 2 - Testi dei messaggi: SMS ed email sono scritti in questa spec ma vanno riletti e rifiniti a mano, in particolare i link (link_prenotazione_call, link_acquisto_destinazione, link_modulo_dati_fatturazione, link_firma_contratto, link_recensione).",
+    "Creazione dell'opportunita post vendita alla compilazione del modulo dati e fatturazione: non esiste un workflow di fase che possa farlo (il trigger e l'invio del modulo, non un ingresso in fase). Va cablato a mano un workflow sul form. Attenzione: il documento e in conflitto sulla fase di destinazione (fase 7 della pipeline lead dice \"Fattura da emettere\", fase 3 della post vendita dice \"Contratto da creare\").",
+    "Ramificazione della fase \"Contratto firmato\": se la modalita e acconto e saldo -> wait fino a 60 giorni prima della data evento e spostamento in \"Saldo da effettuare\"; se e rateale -> creazione opportunita nella pipeline \"Gestione Pagamenti\", fase \"In attesa\". Il campo \"Modalita Pagamento\" va valorizzato dal referente e le due ramificazioni cablate a mano: il builder non gestisce If-Else in modo affidabile.",
+    "Reminder rate (pipeline Gestione Pagamenti): i wait \"7 giorni prima della scadenza\" e \"il giorno della scadenza\" vanno agganciati al campo data \"Scadenza Rata\" dell'opportunita. Nella spec sono attese sequenziali dall'ingresso in fase: senza il collegamento alla data reale i promemoria partono nel momento sbagliato.",
+    "Uscita dal workflow al cambio fase: tutte le condizioni \"se l'opportunita si trova ancora in questa fase\" del documento sono diventate invii a tempo (regola 2 della skill). Va configurata su ogni workflow di fase l'uscita al cambio fase, altrimenti i solleciti partono anche a pratica chiusa.",
+    "Verifica delle mail: l'azione Custom Code e premium (0,01 $ per esecuzione) e va abilitata sulla location. L'aggiornamento automatico del campo email in base a hasError richiede una condizione, quindi resta manuale. Il validatore interno premium (passaggio 2 del documento) richiede configurazione da parte di un Admin Acme Agency e la ricarica del Wallet Acme Agency: https://supporto.example.io/support/solutions/articles/202000097841-verifica-delle-email-dei-tuoi-clienti-in-Acme Agency",
+    "Automazione Recensione: l'aggiunta del tag \"recensione\" quando il contatto lascia la recensione richiede un trigger sul modulo o sulla pagina di recensione, da collegare a mano. Nel workflow resta solo il tag \"no recensione\" a fine flusso.",
+    "Moduli del sito: definire la struttura (Elementor o altro) e collegarli con l'inbound webhook di Acme Agency; verificare che i parametri UTM (utm_source, utm_medium, utm_term, utm_campaign, utm_content) arrivino dalla sorgente e siano mappati sui campi contatto.",
+    "Link di pagamento: crearne uno per destinazione finale e collegarli al valore personalizzato usato in \"04. Offerta inviata\".",
+    "Lost reason: il documento non fornisce i testi. Concordarli col cliente, crearli in piattaforma e ricordare che l'inserimento resta manuale a carico del commerciale (fase \"Non interessato\").",
+    "Dashboard di Monitoraggio Performance: non genera alcun workflow. Va costruita in piattaforma con le 3 metriche top (lead del mese, tasso di conversione lead-clienti, fatturato del mese), il funnel di pipeline, lead e conversioni per canale, task pending e scadute, appuntamenti della settimana, link di acquisto non pagati e appuntamenti cancellati da ricontattare. Referente: Giulia.",
+    "Utenti: mappare gli utenti GHL reali dietro \"Marta\" e \"Jane Doe\" e riassegnare notifiche interne e task.",
+    "Avanzamenti di fase manuali (regola 5 della skill, NON inseriti nei workflow): \"Da chiamare\" -> fase successiva; \"Fattura da emettere\" -> \"Fattura emessa\"; \"Contratto da creare\" -> \"Contratto inviato\"; \"Contratto inviato\" -> \"Contratto firmato\" (serve il trigger dello strumento di firma); \"Saldo da effettuare\" -> \"Saldo effettuato\"; avanzamento tra le rate della pipeline Gestione Pagamenti."
+  ],
+  "unverified": [],
+  "openQuestions": [
+    "Chi sono gli utenti GHL dietro \"Marta\" e \"Giulia\" / \"Jane Doe\"? \"Giulia\" (dashboard) e \"Jane Doe\" (post vendita) sono la stessa persona?",
+    "Il documento indica WhatsApp in quasi tutte le comunicazioni. La regola 1 della skill lo traduce sempre in SMS + email, perche GHL invia SMS: va confermato col cliente, oppure serve valutare un'integrazione WhatsApp Business esterna.",
+    "Quali sono le destinazioni in vendita e quanti link di pagamento vanno creati? La destinazione si seleziona su un campo a scelta singola o in altro modo?",
+    "L'opportunita post vendita va creata in \"Fattura da emettere\" o direttamente in \"Contratto da creare\"? Le due indicazioni del documento sono in conflitto.",
+    "Il modulo dati e fatturazione e uno per pratica o uno per partecipante? La fase 3 della post vendita parla di \"tutti i partecipanti\": se sono moduli individuali serve un conteggio contro il numero di partecipanti.",
+    "Il campo \"Data Evento\" e valorizzato sull'opportunita? Serve per il wait a 60 giorni prima dell'evento della fase \"Contratto firmato\".",
+    "Le date di scadenza delle rate sono valorizzate al momento della creazione del piano rateale? Senza di esse i reminder a -7 giorni non sono calcolabili.",
+    "Il documento non prevede le automazioni standalone che la skill si aspetta di solito (Recupero Lead, stagionali come Compleanno e Natale, upsell, referral). Vanno aggiunte per Acme Sailing, in particolare un Recupero Lead sulle opportunita perse?",
+    "Qual e il tag che il commerciale applica a fine servizio per avviare la Recensione? In questa spec e \"servizio concluso\": il documento parla invece di inserimento manuale del contatto nell'automazione."
+  ],
+  "locationId": "FIXTURELOCATION0001"
+}

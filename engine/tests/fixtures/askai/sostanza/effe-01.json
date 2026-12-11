@@ -1,0 +1,1124 @@
+{
+  "source": "harbor-sofas/askai/AI-bisR/01-ai-bis-04-1-preventivo-follow-up-del-giovedi",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 04.1 Preventivo - Follow-up del giovedì\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 80-81\nVoce non governata dal compilatore: La variante wait su giorno della settimana e fascia oraria non è governata dalle forme wait documentate (durata, appointment, specific_date, overdue).\nCrea in draft il solo follow-up cliente all'ingresso in Acquisizione, fase Preventivo. Invia un SMS il primo giovedì utile fra le 18:00 e le 19:00, poi il giovedì successivo nella stessa fascia. Prima di ciascun invio verifica che la medesima opportunità sia ancora aperta in Preventivo e senza acquisto; termina quando acquista. Testo: Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti. Nessuna email. Non aggiungere la notifica a 20 giorni, già coperta dal principale Preventivo. Confermare fuso Europe/Rome e inclusione del giovedì corrente prima di attivare. Conservare identità della singola opportunità: un contatto può avere più trattative.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+    "name": "[AI-bis] 04.1 Preventivo - Follow-up del giovedì",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "971d6012-f7f2-4a3a-ad1f-07a3c5ea859b",
+        "order": 0,
+        "attributes": {
+          "type": "recurring_schedule",
+          "recurringFrequency": "weekly",
+          "recurringWeeklyDays": [
+            4
+          ],
+          "recurringTimeHour": 6,
+          "recurringTimeMinute": 0,
+          "recurringTimePeriod": "PM",
+          "recurringProceed": "on",
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi primo giovedì utile 18:00–19:00 — fuso account [[DA CONFERMARE: Europe/Rome e inclusione giovedì corrente]]",
+        "type": "wait",
+        "next": "0f526825-f641-4e39-8e1c-5db30a12774e",
+        "advanceCanvasMeta": {
+          "isDisabled": true
+        }
+      },
+      {
+        "id": "0f526825-f641-4e39-8e1c-5db30a12774e",
+        "order": 1,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "[[DA CONFERMARE: collegamento alla stessa opportunità; non usare controlli sul solo contatto]]",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Termina",
+          "branches": [
+            {
+              "name": "Invia SMS",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "status",
+                      "conditionOperator": "==",
+                      "conditionValue": "open"
+                    },
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineId",
+                      "conditionOperator": "==",
+                      "conditionValue": "FkrU2DtgreEizK9vqmbQ"
+                    },
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineStageId",
+                      "conditionOperator": "==",
+                      "conditionValue": "9d19ec48-1424-401a-a09d-eba4bed0e6c5"
+                    }
+                  ]
+                }
+              ],
+              "id": "4a656fd4-564f-4769-94ac-d46ebec82855",
+              "__irBranchId__": "invia sms"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Review umana: verifica stessa opportunità prima del primo SMS",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "971d6012-f7f2-4a3a-ad1f-07a3c5ea859b",
+        "next": [
+          "4a656fd4-564f-4769-94ac-d46ebec82855",
+          "b17b3884-88d6-5451-ab0c-e11367a05f1d"
+        ],
+        "advanceCanvasMeta": {
+          "isDisabled": true
+        }
+      },
+      {
+        "id": "4a656fd4-564f-4769-94ac-d46ebec82855",
+        "order": 2,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Invia SMS",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "0f526825-f641-4e39-8e1c-5db30a12774e",
+        "parentKey": "0f526825-f641-4e39-8e1c-5db30a12774e",
+        "sibling": [
+          "b17b3884-88d6-5451-ab0c-e11367a05f1d"
+        ],
+        "nodeType": "branch-yes",
+        "next": "535958d6-6f78-4ef9-9611-db2f2e3f879c"
+      },
+      {
+        "id": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+        "order": 0,
+        "attributes": {
+          "body": "Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti."
+        },
+        "name": "Primo SMS follow-up preventivo",
+        "type": "sms",
+        "parent": "4a656fd4-564f-4769-94ac-d46ebec82855",
+        "parentKey": "4a656fd4-564f-4769-94ac-d46ebec82855",
+        "next": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+        "advanceCanvasMeta": {
+          "isDisabled": true
+        }
+      },
+      {
+        "id": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+        "order": 1,
+        "attributes": {
+          "type": "recurring_schedule",
+          "recurringFrequency": "weekly",
+          "recurringWeeklyDays": [
+            4
+          ],
+          "recurringTimeHour": 6,
+          "recurringTimeMinute": 0,
+          "recurringTimePeriod": "PM",
+          "recurringProceed": "on",
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi giovedì successivo 18:00–19:00 — fuso account [[DA CONFERMARE: Europe/Rome e inclusione giovedì corrente]]",
+        "type": "wait",
+        "parentKey": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+        "parent": "4a656fd4-564f-4769-94ac-d46ebec82855",
+        "next": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+        "advanceCanvasMeta": {
+          "isDisabled": true
+        }
+      },
+      {
+        "id": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+        "order": 2,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "[[DA CONFERMARE: collegamento alla stessa opportunità; non usare controlli sul solo contatto]]",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Termina",
+          "branches": [
+            {
+              "name": "Invia SMS",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "status",
+                      "conditionOperator": "==",
+                      "conditionValue": "open"
+                    },
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineId",
+                      "conditionOperator": "==",
+                      "conditionValue": "FkrU2DtgreEizK9vqmbQ"
+                    },
+                    {
+                      "conditionType": "opportunities",
+                      "conditionSubType": "pipelineStageId",
+                      "conditionOperator": "==",
+                      "conditionValue": "9d19ec48-1424-401a-a09d-eba4bed0e6c5"
+                    }
+                  ]
+                }
+              ],
+              "id": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+              "__irBranchId__": "invia sms"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Review umana: verifica stessa opportunità prima del secondo SMS",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+        "parent": "4a656fd4-564f-4769-94ac-d46ebec82855",
+        "next": [
+          "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+          "47d2d2c4-5de3-5b75-9334-927648958700"
+        ],
+        "advanceCanvasMeta": {
+          "isDisabled": true
+        }
+      },
+      {
+        "id": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+        "order": 3,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Invia SMS",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+        "parentKey": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+        "sibling": [
+          "47d2d2c4-5de3-5b75-9334-927648958700"
+        ],
+        "nodeType": "branch-yes",
+        "next": "d0edc671-a0e2-4821-b6b3-69790aec2fc1"
+      },
+      {
+        "id": "d0edc671-a0e2-4821-b6b3-69790aec2fc1",
+        "order": 0,
+        "attributes": {
+          "body": "Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti."
+        },
+        "name": "Secondo SMS follow-up preventivo",
+        "type": "sms",
+        "parent": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+        "parentKey": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+        "advanceCanvasMeta": {
+          "isDisabled": true
+        }
+      },
+      {
+        "id": "47d2d2c4-5de3-5b75-9334-927648958700",
+        "order": 3,
+        "attributes": {
+          "else": true
+        },
+        "name": "Termina",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+        "parentKey": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+        "sibling": [
+          "c546e164-a706-4a0c-af60-9e5b2f9692b6"
+        ],
+        "nodeType": "branch-no"
+      },
+      {
+        "id": "b17b3884-88d6-5451-ab0c-e11367a05f1d",
+        "order": 2,
+        "attributes": {
+          "else": true
+        },
+        "name": "Termina",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "0f526825-f641-4e39-8e1c-5db30a12774e",
+        "parentKey": "0f526825-f641-4e39-8e1c-5db30a12774e",
+        "sibling": [
+          "4a656fd4-564f-4769-94ac-d46ebec82855"
+        ],
+        "nodeType": "branch-no"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkakspiTujKYXDEf8DwF",
+        "type": "pipeline_stage_updated",
+        "masterType": "highlevel",
+        "name": "Ingresso Acquisizione — Preventivo",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkrU2DtgreEizK9vqmbQ",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "a2acc1f0-ce4a-4841-8070-09ec34de2049"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "9d19ec48-1424-401a-a09d-eba4bed0e6c5",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "f45950ac-f4be-40e7-9d6b-d7bc03d229c8"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "971d6012-f7f2-4a3a-ad1f-07a3c5ea859b",
+            "order": 0,
+            "attributes": {
+              "type": "recurring_schedule",
+              "recurringFrequency": "weekly",
+              "recurringWeeklyDays": [
+                4
+              ],
+              "recurringTimeHour": 6,
+              "recurringTimeMinute": 0,
+              "recurringTimePeriod": "PM",
+              "recurringProceed": "on",
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi primo giovedì utile 18:00–19:00 [[DA CONFERMARE: inclusione del giovedì corrente prima di attivare]]",
+            "type": "wait",
+            "next": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Opportunità ancora aperta in Preventivo",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Termina",
+              "branches": [
+                {
+                  "name": "Invia SMS",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "status",
+                          "conditionOperator": "==",
+                          "conditionValue": "open"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "FkrU2DtgreEizK9vqmbQ"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "9d19ec48-1424-401a-a09d-eba4bed0e6c5"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "e0a3551d-6178-480a-8b4b-2f4d6e8b9eb0",
+                  "__irBranchId__": "invia sms"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica opportunità prima del primo SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "971d6012-f7f2-4a3a-ad1f-07a3c5ea859b",
+            "next": [
+              "e0a3551d-6178-480a-8b4b-2f4d6e8b9eb0",
+              "b17b3884-88d6-5451-ab0c-e11367a05f1d"
+            ],
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "e0a3551d-6178-480a-8b4b-2f4d6e8b9eb0",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Invia SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "parentKey": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "sibling": [
+              "b17b3884-88d6-5451-ab0c-e11367a05f1d"
+            ],
+            "nodeType": "branch-yes",
+            "next": "535958d6-6f78-4ef9-9611-db2f2e3f879c"
+          },
+          {
+            "id": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+            "order": 3,
+            "attributes": {
+              "body": "Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti."
+            },
+            "name": "Primo SMS follow-up preventivo",
+            "type": "sms",
+            "parent": "e0a3551d-6178-480a-8b4b-2f4d6e8b9eb0",
+            "parentKey": "e0a3551d-6178-480a-8b4b-2f4d6e8b9eb0",
+            "next": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "order": 4,
+            "attributes": {
+              "type": "recurring_schedule",
+              "recurringFrequency": "weekly",
+              "recurringWeeklyDays": [
+                4
+              ],
+              "recurringTimeHour": 6,
+              "recurringTimeMinute": 0,
+              "recurringTimePeriod": "PM",
+              "recurringProceed": "on",
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi giovedì successivo 18:00–19:00",
+            "type": "wait",
+            "parentKey": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+            "parent": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+            "next": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "order": 5,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Opportunità ancora aperta in Preventivo",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Termina",
+              "branches": [
+                {
+                  "name": "Invia SMS",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "status",
+                          "conditionOperator": "==",
+                          "conditionValue": "open"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "FkrU2DtgreEizK9vqmbQ"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "9d19ec48-1424-401a-a09d-eba4bed0e6c5"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "2c65718c-d1ed-4143-a7ea-14eb9c40973c",
+                  "__irBranchId__": "invia sms"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Verifica opportunità prima del secondo SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "parent": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "next": [
+              "2c65718c-d1ed-4143-a7ea-14eb9c40973c",
+              "47d2d2c4-5de3-5b75-9334-927648958700"
+            ],
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "2c65718c-d1ed-4143-a7ea-14eb9c40973c",
+            "order": 6,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Invia SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "parentKey": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "sibling": [
+              "47d2d2c4-5de3-5b75-9334-927648958700"
+            ],
+            "nodeType": "branch-yes",
+            "next": "d0edc671-a0e2-4821-b6b3-69790aec2fc1"
+          },
+          {
+            "id": "d0edc671-a0e2-4821-b6b3-69790aec2fc1",
+            "order": 7,
+            "attributes": {
+              "body": "Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti."
+            },
+            "name": "Secondo SMS follow-up preventivo",
+            "type": "sms",
+            "parent": "2c65718c-d1ed-4143-a7ea-14eb9c40973c",
+            "parentKey": "2c65718c-d1ed-4143-a7ea-14eb9c40973c",
+            "next": "560f5587-7d39-4789-ab32-b763db113fad",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "560f5587-7d39-4789-ab32-b763db113fad",
+            "order": 8,
+            "attributes": {
+              "type": "workflow_goal",
+              "op": "or",
+              "action": "exit",
+              "segments": [
+                {
+                  "op": "or",
+                  "conditions": [
+                    {
+                      "id": "52e62d3f-44f0-44ff-a0ad-84e1e5748522",
+                      "goal_condition": "payment_received",
+                      "extras": {
+                        "paymentStatuses": [
+                          "succeeded"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "name": "Termina al pagamento [[DA CONFERMARE: prodotto acquistato e collegamento alla stessa opportunità]]",
+            "type": "workflow_goal",
+            "parentKey": "d0edc671-a0e2-4821-b6b3-69790aec2fc1",
+            "parent": "d0edc671-a0e2-4821-b6b3-69790aec2fc1",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "47d2d2c4-5de3-5b75-9334-927648958700",
+            "order": 9,
+            "attributes": {
+              "else": true
+            },
+            "name": "Termina",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "parentKey": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "sibling": [
+              "2c65718c-d1ed-4143-a7ea-14eb9c40973c"
+            ],
+            "nodeType": "branch-no"
+          },
+          {
+            "id": "b17b3884-88d6-5451-ab0c-e11367a05f1d",
+            "order": 10,
+            "attributes": {
+              "else": true
+            },
+            "name": "Termina",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "parentKey": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "sibling": [
+              "e0a3551d-6178-480a-8b4b-2f4d6e8b9eb0"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso Acquisizione — Preventivo",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.pipelineId",
+                "operator": "==",
+                "value": "FkrU2DtgreEizK9vqmbQ",
+                "title": "In pipeline",
+                "type": "select"
+              },
+              {
+                "field": "opportunity.pipelineStageId",
+                "operator": "==",
+                "value": "9d19ec48-1424-401a-a09d-eba4bed0e6c5",
+                "title": "Pipeline stage",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso Acquisizione — Preventivo",
+            "workflowId": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+            "workflow_id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+            "location_id": "LOC00000000000000010",
+            "actions": [
+              {
+                "workflow_id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 04.1 Preventivo - Follow-up del giovedì",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 04.1 Preventivo - Follow-up del giovedì\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Conservare identità della singola opportunità: un contatto può avere più trattative.",
+            "reason": "The requested settings are already configured."
+          },
+          {
+            "id": "req_03",
+            "disposition": "unsupported",
+            "sourceText": "Confermare fuso Europe/Rome prima di attivare.",
+            "reason": "Il fuso del workflow può essere solo fuso dell’account o fuso del contatto; Europe/Rome non è selezionabile."
+          },
+          {
+            "id": "req_04",
+            "disposition": "satisfied",
+            "sourceText": "Crea il solo follow-up cliente all'ingresso in Acquisizione, fase Preventivo.",
+            "reason": null
+          },
+          {
+            "id": "req_05",
+            "disposition": "satisfied",
+            "sourceText": "Attendere il primo giovedì utile fra le 18:00 e le 19:00, con [[DA CONFERMARE: inclusione del giovedì corrente prima di attivare]].",
+            "reason": null
+          },
+          {
+            "id": "req_06",
+            "disposition": "setup_required",
+            "sourceText": "Prima del primo invio verifica che la medesima opportunità sia ancora aperta in Preventivo e senza acquisto.",
+            "reason": "La verifica di opportunità aperta nella pipeline e fase è configurata. Manca una fonte evento o un campo che attesti l’assenza di acquisto per la stessa opportunità."
+          },
+          {
+            "id": "req_07",
+            "disposition": "satisfied",
+            "sourceText": "Invia un SMS: Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti.",
+            "reason": null
+          },
+          {
+            "id": "req_08",
+            "disposition": "satisfied",
+            "sourceText": "Dopo il primo invio, attendere il giovedì successivo nella stessa fascia fra le 18:00 e le 19:00.",
+            "reason": null
+          },
+          {
+            "id": "req_09",
+            "disposition": "setup_required",
+            "sourceText": "Prima del secondo invio verifica che la medesima opportunità sia ancora aperta in Preventivo e senza acquisto.",
+            "reason": "La verifica di opportunità aperta nella pipeline e fase è configurata. Manca una fonte evento o un campo che attesti l’assenza di acquisto per la stessa opportunità."
+          },
+          {
+            "id": "req_10",
+            "disposition": "satisfied",
+            "sourceText": "Invia il secondo SMS: Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti.",
+            "reason": null
+          },
+          {
+            "id": "req_11",
+            "disposition": "setup_required",
+            "sourceText": "Termina il follow-up quando la medesima opportunità acquista.",
+            "reason": "Product is required for a payment-received goal. (attributes.segments[0].conditions[0]) Imposta il prodotto acquistato e conferma come collegare il pagamento alla stessa opportunità. Senza questi dati il traguardo non può fermare il solo follow-up della trattativa corretta."
+          },
+          {
+            "id": "req_12",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna email.",
+            "reason": "Non sono presenti azioni email nel workflow."
+          },
+          {
+            "id": "req_13",
+            "disposition": "already_satisfied",
+            "sourceText": "Non aggiungere la notifica a 20 giorni, già coperta dal principale Preventivo.",
+            "reason": "Non è presente alcuna notifica a 20 giorni nel workflow."
+          },
+          {
+            "id": "req_14",
+            "disposition": "already_satisfied",
+            "sourceText": "Solo draft: non pubblicare e non modificare altri workflow.",
+            "reason": "Il workflow resta in bozza e non modifica altri workflow."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "971d6012-f7f2-4a3a-ad1f-07a3c5ea859b",
+            "order": 0,
+            "attributes": {
+              "type": "recurring_schedule",
+              "recurringFrequency": "weekly",
+              "recurringWeeklyDays": [
+                4
+              ],
+              "recurringTimeHour": 6,
+              "recurringTimeMinute": 0,
+              "recurringTimePeriod": "PM",
+              "recurringProceed": "on",
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi primo giovedì utile 18:00–19:00 — fuso account [[DA CONFERMARE: Europe/Rome e inclusione giovedì corrente]]",
+            "type": "wait",
+            "next": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "order": 1,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "[[DA CONFERMARE: collegamento alla stessa opportunità; non usare controlli sul solo contatto]]",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Termina",
+              "branches": [
+                {
+                  "name": "Invia SMS",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "status",
+                          "conditionOperator": "==",
+                          "conditionValue": "open"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "FkrU2DtgreEizK9vqmbQ"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "9d19ec48-1424-401a-a09d-eba4bed0e6c5"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "4a656fd4-564f-4769-94ac-d46ebec82855",
+                  "__irBranchId__": "invia sms"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Review umana: verifica stessa opportunità prima del primo SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "971d6012-f7f2-4a3a-ad1f-07a3c5ea859b",
+            "next": [
+              "4a656fd4-564f-4769-94ac-d46ebec82855",
+              "b17b3884-88d6-5451-ab0c-e11367a05f1d"
+            ],
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "4a656fd4-564f-4769-94ac-d46ebec82855",
+            "order": 2,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Invia SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "parentKey": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "sibling": [
+              "b17b3884-88d6-5451-ab0c-e11367a05f1d"
+            ],
+            "nodeType": "branch-yes",
+            "next": "535958d6-6f78-4ef9-9611-db2f2e3f879c"
+          },
+          {
+            "id": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+            "order": 3,
+            "attributes": {
+              "body": "Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti."
+            },
+            "name": "Primo SMS follow-up preventivo",
+            "type": "sms",
+            "parent": "4a656fd4-564f-4769-94ac-d46ebec82855",
+            "parentKey": "4a656fd4-564f-4769-94ac-d46ebec82855",
+            "next": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "order": 4,
+            "attributes": {
+              "type": "recurring_schedule",
+              "recurringFrequency": "weekly",
+              "recurringWeeklyDays": [
+                4
+              ],
+              "recurringTimeHour": 6,
+              "recurringTimeMinute": 0,
+              "recurringTimePeriod": "PM",
+              "recurringProceed": "on",
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi giovedì successivo 18:00–19:00 — fuso account [[DA CONFERMARE: Europe/Rome e inclusione giovedì corrente]]",
+            "type": "wait",
+            "parentKey": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+            "parent": "535958d6-6f78-4ef9-9611-db2f2e3f879c",
+            "next": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "order": 5,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "[[DA CONFERMARE: collegamento alla stessa opportunità; non usare controlli sul solo contatto]]",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Termina",
+              "branches": [
+                {
+                  "name": "Invia SMS",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "status",
+                          "conditionOperator": "==",
+                          "conditionValue": "open"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineId",
+                          "conditionOperator": "==",
+                          "conditionValue": "FkrU2DtgreEizK9vqmbQ"
+                        },
+                        {
+                          "conditionType": "opportunities",
+                          "conditionSubType": "pipelineStageId",
+                          "conditionOperator": "==",
+                          "conditionValue": "9d19ec48-1424-401a-a09d-eba4bed0e6c5"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+                  "__irBranchId__": "invia sms"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Review umana: verifica stessa opportunità prima del secondo SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "parent": "9d0fb7ba-47d1-4a5b-af89-271c86edef9a",
+            "next": [
+              "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+              "47d2d2c4-5de3-5b75-9334-927648958700"
+            ],
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+            "order": 6,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Invia SMS",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "parentKey": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "sibling": [
+              "47d2d2c4-5de3-5b75-9334-927648958700"
+            ],
+            "nodeType": "branch-yes",
+            "next": "d0edc671-a0e2-4821-b6b3-69790aec2fc1"
+          },
+          {
+            "id": "d0edc671-a0e2-4821-b6b3-69790aec2fc1",
+            "order": 7,
+            "attributes": {
+              "body": "Ciao {{contact.first_name}}, hai avuto modo di valutare il nostro preventivo? Siamo disponibili per chiarimenti."
+            },
+            "name": "Secondo SMS follow-up preventivo",
+            "type": "sms",
+            "parent": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+            "parentKey": "c546e164-a706-4a0c-af60-9e5b2f9692b6",
+            "advanceCanvasMeta": {
+              "isDisabled": true
+            }
+          },
+          {
+            "id": "47d2d2c4-5de3-5b75-9334-927648958700",
+            "order": 8,
+            "attributes": {
+              "else": true
+            },
+            "name": "Termina",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "parentKey": "d7faabd5-5fee-42c1-adf2-cc81c27117f8",
+            "sibling": [
+              "c546e164-a706-4a0c-af60-9e5b2f9692b6"
+            ],
+            "nodeType": "branch-no"
+          },
+          {
+            "id": "b17b3884-88d6-5451-ab0c-e11367a05f1d",
+            "order": 9,
+            "attributes": {
+              "else": true
+            },
+            "name": "Termina",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "parentKey": "0f526825-f641-4e39-8e1c-5db30a12774e",
+            "sibling": [
+              "4a656fd4-564f-4769-94ac-d46ebec82855"
+            ],
+            "nodeType": "branch-no"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "pipeline_stage_updated",
+            "masterType": "highlevel",
+            "name": "Ingresso Acquisizione — Preventivo",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineId",
+                "value": "FkrU2DtgreEizK9vqmbQ",
+                "title": "In pipeline",
+                "type": "select",
+                "id": "a2acc1f0-ce4a-4841-8070-09ec34de2049"
+              },
+              {
+                "operator": "==",
+                "field": "opportunity.pipelineStageId",
+                "value": "9d19ec48-1424-401a-a09d-eba4bed0e6c5",
+                "title": "Pipeline stage",
+                "type": "select",
+                "id": "f45950ac-f4be-40e7-9d6b-d7bc03d229c8"
+              }
+            ],
+            "active": true,
+            "title": "Ingresso Acquisizione — Preventivo",
+            "workflowId": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+            "workflow_id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+            "location_id": "LOC00000000000000010",
+            "id": "FkakspiTujKYXDEf8DwF",
+            "actions": [
+              {
+                "workflow_id": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 04.1 Preventivo - Follow-up del giovedì",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "65da6484-ba2c-4e88-ab0a-69a0b060cb6b"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "setup_required",
+            "sourceText": "Sostituisci il goal payment-received che richiede Product con due controlli salvabili sulla stessa opportunità, uno prima di ciascun SMS: prosegui solo se la stessa opportunità è aperta in Acquisizione > Preventivo; termina se è in Acquisto. Se il legame alla singola opportunità non è supportato, lascia entrambi i controlli esplicitamente pendenti per review umana senza controlli sul solo contatto.",
+            "reason": "I controlli restano disabilitati e richiedono una review umana: la configurazione disponibile non prova il collegamento alla singola opportunità, quindi non è stato aggiunto alcun controllo basato solo sul contatto."
+          },
+          {
+            "id": "req_02",
+            "disposition": "satisfied",
+            "sourceText": "Configura le due attese del giovedì per usare il fuso account: [[DA CONFERMARE: Europe/Rome e inclusione giovedì corrente]].",
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

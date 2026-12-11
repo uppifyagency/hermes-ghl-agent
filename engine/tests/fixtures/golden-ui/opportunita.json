@@ -1,0 +1,46 @@
+{
+  "provenienza": {
+    "data": "2026-10-06",
+    "location": "test-location (TESTLOC0000000000001)",
+    "workflow": "8ccd90cd-f4ed-4f7b-86c9-8b15e3063641 \"[GAP2] 03 Create Opportunity moderna\"",
+    "come": "passi compilati a mano nel pannello dell'editor e salvati con Save action (auto-save della UI), poi riletti con `node bin/ghl.mjs discover --client test-location` (artifacts/test-location/discovery/workflow-shapes.json, chiave steps)",
+    "nota": "Sono gli attributes come il server li rilegge dopo un salvataggio da UI. La forma con fase/stato/lostReason come attributi diretti il server la accetta e la rilegge identica, ma l'editor non la mostra e al primo salvataggio da UI la cancella."
+  },
+  "asset": {
+    "pipeline": { "id": "oGNrBQEXSlVLgwpqxfCj", "name": "Verifica capacità GHL 02 ottobre" },
+    "fase": { "id": "92fc9c36-0a01-40c3-9536-c1c6bc7bcde6", "name": "Nuovo" },
+    "lostReason": { "id": "6ac236d68a62317f477358d4", "name": "Dati Incompleti" }
+  },
+  "catture": {
+    "internal_create_opportunity": {
+      "step": "44af46b7-ed8d-40dc-abf5-c9aff9c24a19",
+      "inUi": "Pipeline; Pipeline Stage = Nuovo; Status = Won; Opportunity Name = PROVA {{contact.name}}; Opportunity Value = 150",
+      "attributes": {
+        "pipelineId": "oGNrBQEXSlVLgwpqxfCj",
+        "__customInputFields__": [
+          { "__customInputs__": {}, "dataType": "SINGLE_OPTIONS", "filterField": "pipelineStageId", "value": "92fc9c36-0a01-40c3-9536-c1c6bc7bcde6", "valueFieldType": "select" },
+          { "__customInputs__": {}, "dataType": "SINGLE_OPTIONS", "filterField": "status", "value": "won", "valueFieldType": "select" },
+          { "__customInputs__": {}, "dataType": "TEXT", "filterField": "name", "value": "PROVA {{contact.name}}", "valueFieldType": "string" },
+          { "__customInputs__": {}, "dataType": "NUMERICAL", "filterField": "monetaryValue", "value": 150, "valueFieldType": "numerical" }
+        ],
+        "type": "internal_create_opportunity",
+        "__customInputs__": {}
+      }
+    },
+    "internal_update_opportunity": {
+      "step": "1a7be29a-8d10-4e0d-a551-e0fc7a45d5ab",
+      "inUi": "Pipeline = Verifica capacità GHL 02 ottobre; Pipeline Stage = Nuovo; Status = Lost; Lost Reason = Dati Incompleti; Allow backward off",
+      "attributes": {
+        "allowBackward": false,
+        "type": "internal_update_opportunity",
+        "__customInputFields__": [
+          { "__customInputs__": {}, "dataType": "SINGLE_OPTIONS", "filterField": "pipelineId", "value": "oGNrBQEXSlVLgwpqxfCj", "valueFieldType": "select" },
+          { "__customInputs__": {}, "dataType": "SINGLE_OPTIONS", "filterField": "pipelineStageId", "value": "92fc9c36-0a01-40c3-9536-c1c6bc7bcde6", "valueFieldType": "select" },
+          { "__customInputs__": {}, "dataType": "SINGLE_OPTIONS", "filterField": "status", "value": "lost", "valueFieldType": "select" },
+          { "__customInputs__": {}, "dataType": "SINGLE_OPTIONS", "filterField": "lostReasonId", "value": "6ac236d68a62317f477358d4", "valueFieldType": "select" }
+        ],
+        "__customInputs__": {}
+      }
+    }
+  }
+}

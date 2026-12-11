@@ -1,0 +1,25 @@
+{
+  "voce": "invoice",
+  "tipo": "trigger",
+  "golden": "par-trigger.invoice.json",
+  "trigger": {
+    "kind": "invoice",
+    "status": "paid"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "status"
+      ],
+      "errore": "senza \"status\""
+    }
+  ]
+}

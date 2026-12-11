@@ -1,0 +1,55 @@
+{
+  "type": "review_request",
+  "kind": "action",
+  "tipoGhl": "review_request",
+  "esito": "riletta",
+  "validate": {
+    "esito": "non-raggiunta",
+    "status": 400,
+    "errore": "Referenced asset(s) missing from this location: Calendar 'consulenza spot'."
+  },
+  "validateSoloPassi": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "type": "review_request",
+    "id": "<UUID_1>",
+    "name": "Invia richiesta recensione via SMS",
+    "next": "<UUID_2>",
+    "attributes": {
+      "review_type": "sms",
+      "overrideReviewLink": ""
+    },
+    "parentKey": "<UUID_3>",
+    "order": 1
+  },
+  "formaInviata": null,
+  "formaAskAi": {
+    "type": "review_request",
+    "id": "<UUID_1>",
+    "name": "Invia richiesta recensione via SMS",
+    "next": "<UUID_2>",
+    "attributes": {
+      "review_type": "sms",
+      "overrideReviewLink": ""
+    },
+    "parentKey": "<UUID_3>",
+    "parent": "<UUID_3>",
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/06-parita-06-appuntamento",
+    "prompt": "\"[PARITA] 06 appuntamento\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

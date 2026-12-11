@@ -1,0 +1,25 @@
+{
+  "voce": "task_added",
+  "tipo": "trigger",
+  "golden": "par-trigger.task_added.json",
+  "trigger": {
+    "kind": "task_added",
+    "any": true
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "any"
+      ],
+      "errore": "senza \"any\": true"
+    }
+  ]
+}

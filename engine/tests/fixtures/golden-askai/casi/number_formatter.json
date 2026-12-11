@@ -1,0 +1,58 @@
+{
+  "voce": "number_formatter",
+  "tipo": "azione",
+  "golden": "par-number_formatter.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "number_formatter",
+      "name": "Formatta valore come EUR",
+      "action": "number_to_currency",
+      "from": "{{opportunity.monetary_value}}",
+      "currencyLocale": "it-IT",
+      "currencyCode": "EUR_IT"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.action:",
+      "motivo": "il golden Ask AI e' rifiutato (\"Action is required\"): action viene da actionOptions della UI."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.fromField:",
+      "motivo": "il campo da formattare; il golden rifiutato lo lascia vuoto."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.fromFieldType:",
+      "motivo": "setFieldTypes() nel bundle: dal nome dell'azione, <da>_to_<a>."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.toFieldType:",
+      "motivo": "come fromFieldType."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.options.currency.currencyLocale:",
+      "motivo": "opzione obbligatoria per number_to_currency (isValidNumberToCurrency)."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.options.currency.currencyCode:",
+      "motivo": "come currencyLocale."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "action"
+      ],
+      "errore": "number_formatter senza \"action\" valida"
+    },
+    {
+      "togli": [
+        "currencyCode"
+      ],
+      "errore": "number_to_currency vuole"
+    }
+  ]
+}

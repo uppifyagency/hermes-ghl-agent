@@ -1,0 +1,36 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": "par-wait.specific_date.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "wait",
+      "name": "Attesa fino al 31/12/2026 10:00",
+      "date": "2026-12-31",
+      "time": "10:00",
+      "ifPassed": "next"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l'attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.specificDateProceed:",
+      "motivo": "Ask AI scrive before con offset zero, che il validatore della UI marca \"Wait step is not configured\" (gPe nel bundle: before/after vogliono un offset). Per \"aspetta fino a data e ora\" la UI usa on (default di WaitStepV2)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "time"
+      ],
+      "errore": "senza \"time\" valido"
+    }
+  ]
+}

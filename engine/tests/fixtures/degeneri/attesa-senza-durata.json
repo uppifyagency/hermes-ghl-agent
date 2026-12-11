@@ -1,0 +1,27 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un `wait` senza `value`. Lo step si scrive con `startAfter.value` assente, quindi non",
+    "aspetta: la sequenza si schiaccia e i messaggi che il documento distanziava di giorni",
+    "partono tutti insieme. Nessuno dei quattro livelli guarda dentro `startAfter`, e nel",
+    "canvas lo step c'e' come tutti gli altri.",
+    "",
+    "Stesso file, secondo caso: un'unita' d'attesa mai confermata su questa API."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Attesa senza durata",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "wait", "name": "Aspetta", "unit": "days" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

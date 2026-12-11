@@ -1,0 +1,134 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "fixture",
+  "run": "DEGEN",
+  "generated_by": "fixture: principale sull evento e aiutante manual avviato con add_to_workflow (forma C)",
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Prima visita",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "steps": [
+        {
+          "type": "if_else",
+          "name": "Privacy mancante?",
+          "branches": [
+            {
+              "name": "Mancante",
+              "conditions": [
+                {
+                  "opportunityField": "Privacy firmata",
+                  "operator": "not_selected",
+                  "value": "esitata"
+                }
+              ],
+              "steps": [
+                {
+                  "type": "sms",
+                  "name": "Conferma con privacy",
+                  "body": "Visita confermata. Privacy: <link>"
+                },
+                {
+                  "type": "add_to_workflow",
+                  "name": "Avvia promemoria privacy",
+                  "workflow": "Promemoria privacy"
+                }
+              ]
+            },
+            {
+              "name": "Presente",
+              "steps": [
+                {
+                  "type": "sms",
+                  "name": "Conferma",
+                  "body": "Visita confermata"
+                }
+              ],
+              "conditions": [
+                {
+                  "opportunityField": "Privacy firmata",
+                  "operator": "selected",
+                  "value": "esitata"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Promemoria privacy",
+      "trigger": {
+        "kind": "manual",
+        "note": "avviato dal principale"
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "fixture"
+      },
+      "steps": [
+        {
+          "type": "find_opportunity",
+          "name": "Trova opportunita",
+          "pipeline": "Gestione Lead Commerciali",
+          "branches": [
+            {
+              "when": "found",
+              "steps": [
+                {
+                  "type": "wait",
+                  "name": "Attendi un giorno",
+                  "value": 1,
+                  "unit": "days"
+                },
+                {
+                  "type": "wait_condition",
+                  "name": "Promemoria privacy?",
+                  "opportunityField": "Privacy firmata",
+                  "operator": "selected",
+                  "value": "esitata",
+                  "timeout": {
+                    "value": 1,
+                    "unit": "minutes"
+                  },
+                  "branches": [
+                    {
+                      "when": "met",
+                      "steps": []
+                    },
+                    {
+                      "when": "timeout",
+                      "steps": [
+                        {
+                          "type": "sms",
+                          "name": "Promemoria Promemoria privacy",
+                          "body": "Ricorda Promemoria privacy"
+                        },
+                        {
+                          "type": "goto",
+                          "name": "Ripeti Promemoria privacy",
+                          "to": "Attendi un giorno"
+                        }
+                      ]
+                    }
+                  ],
+                  "allowEmptyExit": true
+                }
+              ]
+            },
+            {
+              "when": "not_found",
+              "steps": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

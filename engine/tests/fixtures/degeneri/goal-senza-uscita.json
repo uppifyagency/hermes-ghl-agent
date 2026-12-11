@@ -1,0 +1,26 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un obiettivo di uscita senza `whenUnmet`. Il campo dice cosa fa il contatto che ARRIVA",
+    "al passo senza aver raggiunto l'obiettivo: `exit` lo fa uscire dalla sequenza,",
+    "`continue` gliela fa finire, `wait` lo tiene fermo li'. Tre comportamenti diversi per",
+    "una persona vera, e nessuno e' il default ovvio — quindi la scelta la fa lo spec, non",
+    "il compilatore. Senza il campo il server salverebbe comunque."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Obiettivo senza uscita dichiarata",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "goal", "name": "Se risponde, salta il resto", "tag": "cliente-attivo" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

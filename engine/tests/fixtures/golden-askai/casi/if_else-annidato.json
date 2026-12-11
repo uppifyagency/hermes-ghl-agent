@@ -1,0 +1,84 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Prova esterno",
+      "branches": [
+        {
+          "name": "Ha il tag",
+          "hasTag": "{{inv.tag}}",
+          "steps": [
+            {
+              "type": "find_opportunity",
+              "name": "Prova cerca nel ramo",
+              "branches": [
+                {
+                  "when": "found",
+                  "steps": [
+                    {
+                      "type": "sms",
+                      "name": "Trovata",
+                      "body": "PROVA trovata, cancellabile"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Senza tag",
+          "notHasTag": "{{inv.tag}}",
+          "steps": [
+            {
+              "type": "if_else",
+              "name": "Prova interno",
+              "branches": [
+                {
+                  "name": "Aperta",
+                  "conditions": [
+                    {
+                      "opportunityStatus": "open"
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "type": "sms",
+                      "name": "Interno si",
+                      "body": "PROVA interno si, cancellabile"
+                    }
+                  ]
+                },
+                {
+                  "name": "Non aperta",
+                  "conditions": [
+                    {
+                      "opportunityStatus": "open",
+                      "operator": "!="
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "type": "sms",
+                      "name": "Interno no",
+                      "body": "PROVA interno no, cancellabile"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

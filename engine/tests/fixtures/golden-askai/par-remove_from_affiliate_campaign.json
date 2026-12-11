@@ -1,0 +1,43 @@
+{
+  "type": "remove_from_affiliate_campaign",
+  "kind": "action",
+  "tipoGhl": "remove_from_affiliate_campaign",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Campaign is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: add_to_affiliate_campaign (<UUID_1>): Campaign is required.; remove_from_affiliate_campaign (<UUID_2>): Campaign is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "remove_from_affiliate_campaign",
+    "id": "<UUID_2>",
+    "name": "Rimuovi da Affiliate Campaign (predefinita)",
+    "attributes": {},
+    "parentKey": "<UUID_1>",
+    "order": 3
+  },
+  "formaAskAi": {
+    "type": "remove_from_affiliate_campaign",
+    "id": "<UUID_2>",
+    "name": "Rimuovi da Affiliate Campaign (predefinita)",
+    "attributes": {},
+    "parentKey": "<UUID_1>",
+    "parent": "<UUID_1>",
+    "order": 3
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/02-parita2-02-affiliate",
+    "prompt": "\"[PARITA2] 02 affiliate\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

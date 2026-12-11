@@ -1,0 +1,64 @@
+{
+  "type": "workflow_ai_generate_image",
+  "kind": "action",
+  "tipoGhl": "workflow_ai_generate_image",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Prompt: String must contain at least 1 character(s)"
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: conversation_ai (<UUID_1>): Question is required.; workflow_ai_generate_image (<UUID_2>): Prompt: String must contain at least 1 character(s)"
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "workflow_ai_generate_image",
+    "id": "<UUID_2>",
+    "name": "Generazione immagine AI - Logo barca a vela",
+    "attributes": {
+      "type": "workflow_ai_generate_image",
+      "model": "gpt-image-2",
+      "prompt": "",
+      "additionalSettings": {
+        "size": "1:1",
+        "quality": "auto",
+        "background": "auto",
+        "outputFormat": "png"
+      }
+    },
+    "parentKey": "<UUID_3>",
+    "parent": "<UUID_3>",
+    "order": 0
+  },
+  "formaAskAi": {
+    "type": "workflow_ai_generate_image",
+    "id": "<UUID_2>",
+    "name": "Generazione immagine AI - Logo barca a vela",
+    "attributes": {
+      "type": "workflow_ai_generate_image",
+      "model": "gpt-image-2",
+      "prompt": "",
+      "additionalSettings": {
+        "size": "1:1",
+        "quality": "auto",
+        "background": "auto",
+        "outputFormat": "png"
+      }
+    },
+    "parentKey": "<UUID_3>",
+    "parent": "<UUID_3>",
+    "order": 2
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/04-parita2-04-ai",
+    "prompt": "\"[PARITA2] 04 ai\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

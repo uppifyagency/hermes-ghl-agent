@@ -1,0 +1,49 @@
+{
+  "type": "update_affiliate",
+  "kind": "action",
+  "tipoGhl": "update_affiliate",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "non-raggiunta",
+    "status": 400,
+    "errore": "Action validation failed: add_to_affiliate_campaign (<UUID_1>): Campaign is required.; remove_from_affiliate_campaign (<UUID_2>): Campaign is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: add_to_affiliate_campaign (<UUID_1>): Campaign is required.; remove_from_affiliate_campaign (<UUID_2>): Campaign is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "update_affiliate",
+    "id": "<UUID_3>",
+    "name": "Aggiorna Affiliate",
+    "next": "<UUID_1>",
+    "attributes": {
+      "affiliate_state": "[REDACTED]"
+    },
+    "parentKey": "<UUID_4>",
+    "order": 1
+  },
+  "formaAskAi": {
+    "type": "update_affiliate",
+    "id": "<UUID_3>",
+    "name": "Aggiorna Affiliate",
+    "next": "<UUID_1>",
+    "attributes": {
+      "affiliate_state": "active"
+    },
+    "parentKey": "<UUID_4>",
+    "parent": "<UUID_4>",
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/02-parita2-02-affiliate",
+    "prompt": "\"[PARITA2] 02 affiliate\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

@@ -1,0 +1,44 @@
+{
+  "voce": "add_appointment_booking_ai_bot",
+  "tipo": "azione",
+  "golden": "par-add_appointment_booking_ai_bot.json",
+  "passi": [
+    {
+      "type": "add_appointment_booking_ai_bot",
+      "name": "Prova add_appointment_booking_ai_bot",
+      "calendar": "{{inv.calendario}}",
+      "timeout": 1,
+      "firstMessage": "Do you want to book an appointment?"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.calendar_id:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Calendar is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive. Il calendario si risolve in id sull'inventario."
+    },
+    {
+      "differenza": "attributes.timeout_time:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Timeout Time is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "calendar"
+      ],
+      "errore": "senza \"calendar\""
+    },
+    {
+      "togli": [
+        "timeout"
+      ],
+      "errore": "senza \"timeout\""
+    },
+    {
+      "togli": [
+        "firstMessage"
+      ],
+      "errore": "senza \"firstMessage\""
+    }
+  ]
+}

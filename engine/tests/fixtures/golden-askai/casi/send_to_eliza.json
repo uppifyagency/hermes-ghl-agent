@@ -1,0 +1,13 @@
+{
+  "voce": "send_to_eliza",
+  "tipo": "azione",
+  "golden": "par-send_to_eliza.json",
+  "passi": [
+    {
+      "type": "send_to_eliza",
+      "name": "Prova send_to_eliza"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

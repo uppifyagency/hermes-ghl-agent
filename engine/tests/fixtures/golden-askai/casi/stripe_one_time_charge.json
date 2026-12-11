@@ -1,0 +1,59 @@
+{
+  "voce": "stripe_one_time_charge",
+  "tipo": "azione",
+  "golden": "par-stripe_one_time_charge.json",
+  "passi": [
+    {
+      "type": "stripe_one_time_charge",
+      "name": "Prova stripe_one_time_charge",
+      "amount": 10,
+      "currency": "EUR",
+      "description": "PROVA, cancellabile",
+      "customerId": "{{contact.stripe_customer_id}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.amount:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Amount is required.; Currency is required.; Description is required.; Stripe Customer is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    },
+    {
+      "differenza": "attributes.currency:",
+      "motivo": "vedi amount."
+    },
+    {
+      "differenza": "attributes.description:",
+      "motivo": "vedi amount."
+    },
+    {
+      "differenza": "attributes.stripe_customer_id:",
+      "motivo": "vedi amount. Nome del campo dal validatore della UI (lAe)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "amount"
+      ],
+      "errore": "senza \"amount\""
+    },
+    {
+      "togli": [
+        "currency"
+      ],
+      "errore": "senza \"currency\""
+    },
+    {
+      "togli": [
+        "description"
+      ],
+      "errore": "senza \"description\""
+    },
+    {
+      "togli": [
+        "customerId"
+      ],
+      "errore": "senza \"customerId\""
+    }
+  ]
+}

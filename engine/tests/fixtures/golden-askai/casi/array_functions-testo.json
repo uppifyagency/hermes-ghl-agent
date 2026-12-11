@@ -1,0 +1,40 @@
+{
+  "voce": "array_functions",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "custom_code",
+      "name": "Array di prova",
+      "code": "output = { items: [{ nome: 'a', prezzo: 10 }, { nome: 'b', prezzo: 20 }] };"
+    },
+    {
+      "type": "array_functions",
+      "name": "Elenca i nomi",
+      "action": "format_as_text",
+      "from": "{{custom_code.1.output.items}}",
+      "detailField": "nome",
+      "displayFormat": "custom_separator",
+      "separator": " | "
+    },
+    {
+      "type": "array_functions",
+      "name": "Primo elemento",
+      "action": "find_by_index",
+      "from": "{{custom_code.1.output.items}}",
+      "index": 0
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "separator"
+      ],
+      "errore": "senza \"separator\""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "voce": "goal",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "goal",
+      "name": "Prova obiettivo",
+      "tag": "{{inv.tag}}",
+      "whenUnmet": "exit"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "tag"
+      ],
+      "errore": "goal senza \"tag\""
+    },
+    {
+      "togli": [
+        "whenUnmet"
+      ],
+      "errore": "goal senza \"whenUnmet\""
+    }
+  ]
+}

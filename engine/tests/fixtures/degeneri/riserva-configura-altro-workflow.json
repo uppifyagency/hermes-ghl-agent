@@ -1,0 +1,94 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il preflight della riserva",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Le prime due voci di `askai_reserve` sono quelle vere scritte su harbor-bistro il",
+    "08/12/2026 (run AI1): non chiedono un workflow nuovo, chiedono di configurare il principale",
+    "Rogito fissato e i workflow Visita fissata (enrollment Guests only, Contact and guests).",
+    "Il prompt di riserva comincia sempre con \"Crea un workflow chiamato ...\": Ask AI ha creato",
+    "un secondo principale, e i contatti avrebbero ricevuto i messaggi due volte.",
+    "",
+    "Le altre sette sono voci legittime della stessa spec e devono restare verdi: creano un",
+    "workflow nuovo e nominano il principale o un altro workflow solo come contesto (\"il",
+    "principale crea gia' task\", \"iscrivere al workflow Anniversario del rogito\"), oppure",
+    "aggiornano un campo (\"Aggiorna Percentuale completamento documenti\")."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Promemoria preventivo",
+      "source_section": "fixture",
+      "trigger": {
+        "kind": "tag_added",
+        "tag": "lead-nuovo"
+      },
+      "steps": [
+        {
+          "type": "sms",
+          "name": "Promemoria",
+          "body": "Ti ricordiamo il preventivo."
+        }
+      ]
+    }
+  ],
+  "askai_reserve": [
+    {
+      "name": "Visita fissata - Enrollment ospiti",
+      "source_section": "riga 335",
+      "reason": "Enrollment Guests only non ha campo DSL documentato nel trigger appointment; non è mancanza di calendario.",
+      "prompt": "Configurazione draft interna per i workflow Visita fissata e Visita fissata - Pratica ospite sull'appuntamento Visita immobile: selezionare Guests only, acquirente ospite, nessun enrollment del proprietario primario. Non creare ulteriori messaggi o conferme: tutti sono già nel principale Visita fissata. Non aggiungere interazioni WhatsApp."
+    },
+    {
+      "name": "Rogito fissato - Enrollment contatto e ospiti",
+      "source_section": "riga 258",
+      "reason": "Enrollment Contact and guests e identità opportunità del proprietario non rappresentati nel trigger appointment governato.",
+      "prompt": "Configurazione draft interna del principale Rogito fissato su calendario Rogito: enrollment Contact and guests per conferma e reminder SMS a proprietario primario e acquirente ospite. Non creare nuovi messaggi o un secondo principale. Lo spostamento della pratica Immobile deve riferirsi all'immobile del proprietario, non cercare una pratica dell'acquirente. Verificare identità appuntamento e pratica prima di applicare."
+    },
+    {
+      "name": "Lead acquisizione - Benvenuto sito",
+      "source_section": "riga 85",
+      "reason": "Condizione nativa presenza telefono con fallback email non rappresentata nel vocabolario governato del router; non è una mancanza del canale.",
+      "prompt": "Crea un solo workflow draft sul form Valutazione immobile per il benvenuto: se il contatto ha telefono invia un SMS predisposto per WhatsApp, altrimenti invia email. Non creare una seconda opportunità: la crea già il workflow deterministico del form. Ringrazia per la richiesta di valutazione senza inventare tempi. Collegato a Acquisizione incarico, Lead acquisizione. Nessun prefisso run."
+    },
+    {
+      "name": "Incarico proposto - Invio documento",
+      "source_section": "riga 129",
+      "reason": "Evento documento incarico inviato non presente nei trigger governati; non usare pagamento o tag come firma.",
+      "prompt": "Workflow draft principale sull'invio del documento incarico deciso manualmente dall'agente: sposta l'esatta opportunità Acquisizione incarico in Incarico proposto e invia SMS di conferma dell'invio al proprietario con [[DA CONFERMARE: link firma del documento effettivamente inviato]]. Non inviare automaticamente il contratto: l'invio è deciso dall'agente. Il workflow deterministico di fase gestisce solo task ai giorni sette e quindici dall'invio. Conserva ingresso manuale per firma di persona: in quel caso nessuna falsa conferma di invio digitale."
+    },
+    {
+      "name": "Incarico firmato - Firma documento",
+      "source_section": "riga 139",
+      "reason": "Evento firma documento specifico non presente nei trigger governati.",
+      "prompt": "Workflow draft interno sulla firma effettiva del contratto incarico, non su un tag inventato: sposta esatta pratica Acquisizione incarico in Incarico firmato. Il principale di fase già invia SMS ed email, imposta Vinto e crea Immobile / Incarico acquisito. Preserva identità contatto, agente e indirizzo nel passaggio tra pratiche; non selezionare automaticamente l'ultima pratica se il contatto ha più immobili."
+    },
+    {
+      "name": "Stima consegnata - promemoria ogni sette giorni",
+      "source_section": "riga 122",
+      "reason": "Ciclo con condizione fase e goto non esprimibile nel router governato: goto nei rami if_else vietato e fase non leggibile in wait_condition.",
+      "prompt": "Workflow draft solo interno sull'ingresso Acquisizione incarico / Stima consegnata: il principale crea già task al giorno dieci. Questo workflow aspetta diciassette giorni dall'ingresso, verifica che la medesima opportunità sia ancora in Stima consegnata e crea task Risentire il proprietario al suo agente. Ripete attesa sette giorni e controllo fase finché resta in fase; all'uscita termina. Nessun messaggio al proprietario e nessun invio stima. Non ricominciare il conteggio all'ingresso di un'altra fase."
+    },
+    {
+      "name": "Incarico acquisito - Percentuale documenti e semaforo",
+      "source_section": "righe 195-196, 202",
+      "reason": "Aggregazione reattiva delle nove checkbox della specifica opportunità e smart tag visivo per opportunità non hanno variante governata documentata; non sostituire con tag contatto.",
+      "prompt": "Workflow draft interno a ogni spunta documentale della specifica opportunità Immobile, in qualunque sua fase. Calcola percentuale documenti presenti sulle nove checkbox: Documento d'identità del proprietario, APE, Planimetria catastale, Visura catastale, Planimetria tavolare, Visura tavolare, Atto di provenienza, Conformità impianti, Spese condominiali. Aggiorna Percentuale completamento documenti e Smart tag semaforo: rosso sotto sessanta percento, arancione da sessanta, verde solo con Ok notaio. Verde già predisposto nel workflow Istruttoria notaio - Ok notaio; evitare aggiornamenti ricorsivi. Checklist manuale finché integrazione Claude non attiva. Visibile su tutte le fasi; mai confondere immobili dello stesso contatto."
+    },
+    {
+      "name": "Visita fatta - Fine appuntamento",
+      "source_section": "riga 338",
+      "reason": "Trigger fine appuntamento temporale ed enrollment Guests only non rappresentati nel kind appointment con soli calendario e status.",
+      "prompt": "Workflow draft interno alla fine dell'appuntamento Visita immobile, solo ospiti acquirenti: sposta esatta opportunità Acquirente in Visita fatta. Non usare stato showed come equivalente automatico della fine dell'appuntamento senza verifica. Il principale di fase manda già feedback il giorno dopo e task a tre giorni dalla visita se ancora in fase. Nessun messaggio al proprietario."
+    },
+    {
+      "name": "Anniversario del rogito - Ricorrenza per pratica",
+      "source_section": "riga 410",
+      "reason": "Ricorrenza annuale basata sulla data della specifica opportunità e selezione di due contatti collegati non governata da custom_date_reminder che accetta solo campo contatto.",
+      "prompt": "Un workflow draft interno per ogni anniversario annuale della data effettiva rogito della pratica Immobile / Rogitato: iscrivere proprietario e acquirente corretti al workflow Anniversario del rogito, che contiene già SMS ed email. Non creare altre comunicazioni. Conservare più immobili e più date per lo stesso contatto, non sovrascrivere tutto con una sola data di contatto. Data effettiva e relazione tra persone da verificare."
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

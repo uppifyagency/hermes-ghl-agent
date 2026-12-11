@@ -1,0 +1,27 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un task senza `assignTo`. Il server lo salva, la rilettura lo conta, `validate-workflows`",
+    "dice valido e nello screenshot lo step c'e': quattro verdi su un task che nella lista dei",
+    "task del cliente non compare a nessuno. E' successo davvero — 30 task su Acme Sailing e 6 su",
+    "Bluebird-movers: gli spec portavano `assignTo` su tutti, e `A.task` buttava il campo.",
+    "Il campo giusto e' `assignedTo` e vuole l'id utente (provato il 10/09/2026: con un nome",
+    "il server risponde `Referenced asset(s) missing from this location: User '<nome>'`)."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Task che non arriva a nessuno",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "task-notification", "name": "Richiamare il lead", "title": "Richiamare {{contact.name}}", "body": "Chiamare entro oggi." }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

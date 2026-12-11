@@ -1,0 +1,80 @@
+{
+  "type": "custom_webhook",
+  "kind": "action",
+  "tipoGhl": "custom_webhook",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "webhook-missing-url: A webhook URL is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for add_to_workflow (<UUID_1>): Workflow is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "custom_webhook",
+    "id": "<UUID_2>",
+    "name": "Invia Custom Webhook a Parita",
+    "next": "<UUID_1>",
+    "attributes": {
+      "event": "CUSTOM",
+      "method": "POST",
+      "url": "",
+      "body": {
+        "contentType": "application/json",
+        "rawData": "{\n  \"id\": \"{{contact.id}}\",\n  \"name\": \"{{contact.name}}\",\n  \"email\": \"{{contact.email}}\",\n  \"phone\": \"{{contact.phone}}\"\n}",
+        "keyValueData": []
+      },
+      "headers": [],
+      "parameters": [],
+      "authorization": "[REDACTED]",
+      "saveResponse": false,
+      "webhookResponse": {
+        "selectedContact": ""
+      }
+    },
+    "order": 0,
+    "stepIndex": 1
+  },
+  "formaAskAi": {
+    "type": "custom_webhook",
+    "id": "<UUID_2>",
+    "name": "Invia Custom Webhook a Parita",
+    "next": "<UUID_1>",
+    "attributes": {
+      "event": "CUSTOM",
+      "method": "POST",
+      "url": "",
+      "body": {
+        "contentType": "application/json",
+        "rawData": "{\n  \"id\": \"{{contact.id}}\",\n  \"name\": \"{{contact.name}}\",\n  \"email\": \"{{contact.email}}\",\n  \"phone\": \"{{contact.phone}}\"\n}",
+        "keyValueData": []
+      },
+      "headers": [],
+      "parameters": [],
+      "authorization": {
+        "type": "NONE",
+        "data": null
+      },
+      "saveResponse": false,
+      "webhookResponse": {
+        "selectedContact": ""
+      }
+    },
+    "parentKey": null,
+    "order": 0,
+    "stepIndex": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/05-parita-05-webhook",
+    "prompt": "\"[PARITA] 05 webhook\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

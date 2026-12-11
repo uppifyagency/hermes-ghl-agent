@@ -1,0 +1,84 @@
+{
+  "type": "wait:specific_date",
+  "kind": "action",
+  "tipoGhl": "wait",
+  "esito": "riletta",
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "type": "wait",
+    "id": "<UUID_1>",
+    "name": "Attesa fino al 31/12/2026 10:00",
+    "next": "<UUID_2>",
+    "attributes": {
+      "type": "specific_date",
+      "convertToMultipath": false,
+      "hybridActionType": "wait",
+      "isHybridAction": true,
+      "name": "Attesa fino al 31/12/2026 10:00",
+      "cat": "action",
+      "transitions": [],
+      "specificDateInputMode": "standard",
+      "specificDate": "2026-12-31",
+      "specificTimeHour": 10,
+      "specificTimeMinute": 0,
+      "specificTimeSecond": 0,
+      "specificTimePeriod": "AM",
+      "specificDateProceed": "before",
+      "specificDateOffsetDays": 0,
+      "specificDateOffsetHours": 0,
+      "specificDateOffsetMinutes": 0,
+      "specificDatePassed": "next",
+      "specificDateStep": ""
+    },
+    "order": 0
+  },
+  "formaInviata": null,
+  "formaAskAi": {
+    "type": "wait",
+    "id": "<UUID_1>",
+    "name": "Attesa fino al 31/12/2026 10:00",
+    "next": "<UUID_2>",
+    "attributes": {
+      "type": "specific_date",
+      "convertToMultipath": false,
+      "hybridActionType": "wait",
+      "isHybridAction": true,
+      "name": "Attesa fino al 31/12/2026 10:00",
+      "cat": "action",
+      "transitions": [],
+      "specificDateInputMode": "standard",
+      "specificDate": "2026-12-31",
+      "specificTimeHour": 10,
+      "specificTimeMinute": 0,
+      "specificTimeSecond": 0,
+      "specificTimePeriod": "AM",
+      "specificDateProceed": "before",
+      "specificDateOffsetDays": 0,
+      "specificDateOffsetHours": 0,
+      "specificDateOffsetMinutes": 0,
+      "specificDatePassed": "next",
+      "specificDateStep": ""
+    },
+    "parentKey": null,
+    "order": 0
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/02-parita-02-attese",
+    "prompt": "\"[PARITA] 02 attese\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": [
+    "artifacts/test-location/askai/PAR/07-parita-07-task"
+  ]
+}

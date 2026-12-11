@@ -1,0 +1,24 @@
+{
+  "voce": "add_notes",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "add_notes",
+      "name": "Prova nota",
+      "body": "PROVA nota, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "body"
+      ],
+      "errore": "nota senza \"body\""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "add_to_workflow",
+  "kind": "action",
+  "tipoGhl": "add_to_workflow",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Workflow is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for add_to_workflow (<UUID_1>): Workflow is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "add_to_workflow",
+    "id": "<UUID_1>",
+    "name": "Aggiungi al workflow [PARITA] 01 contatto",
+    "attributes": {
+      "input_trigger_params": false,
+      "type": "add_to_workflow"
+    },
+    "parentKey": "<UUID_2>",
+    "order": 1
+  },
+  "formaAskAi": {
+    "type": "add_to_workflow",
+    "id": "<UUID_1>",
+    "name": "Aggiungi al workflow [PARITA] 01 contatto",
+    "attributes": {
+      "input_trigger_params": false,
+      "type": "add_to_workflow"
+    },
+    "parentKey": "<UUID_2>",
+    "parent": "<UUID_2>",
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/05-parita-05-webhook",
+    "prompt": "\"[PARITA] 05 webhook\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

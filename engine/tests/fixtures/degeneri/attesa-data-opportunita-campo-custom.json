@@ -1,0 +1,31 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un attesa fino a N giorni prima di un campo data custom dell opportunita. Il merge tag di un",
+    "campo custom nella data dinamica non e provato: il server salverebbe qualunque {{...}} e a",
+    "runtime l attesa non avrebbe una data. Solo forecast_expected_close_date e provato."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Attesa su campo custom",
+      "source_section": "fixture",
+      "trigger": { "kind": "opportunity_created", "pipeline": "Check-up ai" },
+      "steps": [
+        {
+          "type": "wait",
+          "name": "Una settimana prima della scadenza",
+          "opportunityDate": { "field": "Data scadenza contratto", "when": "before", "days": 7 },
+          "ifPassed": "next"
+        },
+        { "type": "add_notes", "name": "Promemoria", "body": "Scadenza tra una settimana." }
+      ],
+      "message_exit": { "mode": "none", "reason": "fixture: verifica esclusivamente l attesa" }
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

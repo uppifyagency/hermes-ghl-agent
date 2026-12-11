@@ -1,0 +1,29 @@
+{
+  "voce": "event_start_date",
+  "tipo": "azione",
+  "golden": "era-event_start_date.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "event_start_date",
+      "name": "Imposta data evento",
+      "value": "{{appointment.start_time}}"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l'attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "value"
+      ],
+      "errore": "event_start_date senza \"value\" valido"
+    }
+  ]
+}

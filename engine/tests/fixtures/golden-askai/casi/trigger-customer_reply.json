@@ -1,0 +1,25 @@
+{
+  "voce": "customer_reply",
+  "tipo": "trigger",
+  "golden": "par-trigger.customer_reply.json",
+  "trigger": {
+    "kind": "customer_reply",
+    "any": true
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "any"
+      ],
+      "errore": "senza \"any\": true"
+    }
+  ]
+}

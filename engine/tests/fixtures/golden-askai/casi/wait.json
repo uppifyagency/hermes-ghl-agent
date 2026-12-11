@@ -1,0 +1,30 @@
+{
+  "voce": "wait",
+  "tipo": "azione",
+  "golden": "era-wait.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "wait",
+      "name": "Attendi 5 giorni",
+      "value": 5,
+      "unit": "days"
+    },
+    {
+      "type": "sms",
+      "name": "Dopo l'attesa",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "value"
+      ],
+      "errore": "attesa senza durata utile"
+    }
+  ]
+}

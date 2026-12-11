@@ -1,0 +1,117 @@
+{
+  "type": "conversation_ai",
+  "kind": "action",
+  "tipoGhl": "conversation_ai",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "multipath-too-few-branches: Multi-path node has 1 entry in next - at least 2 required; Question is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: conversation_ai (<UUID_1>): Question is required.; workflow_ai_generate_image (<UUID_2>): Prompt: String must contain at least 1 character(s)"
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "conversation_ai",
+    "id": "<UUID_1>",
+    "name": "Conversazione AI - Bot di default",
+    "attributes": {
+      "transitions": [
+        {
+          "id": "<UUID_3>",
+          "name": "No Condition Met",
+          "condition": "No Condition Met",
+          "conditionType": "default",
+          "isPrimaryBranch": false,
+          "description": "",
+          "attributes": {}
+        }
+      ],
+      "type": "conversation_ai",
+      "name": "Conversation AI",
+      "__name__": "Conversazione AI - Bot di default",
+      "convertToMultipath": true,
+      "cat": "multi-path",
+      "showAdvBotConfig": false,
+      "personality": "",
+      "intent": "",
+      "additionalInstructions": "",
+      "channel": {
+        "id": -1,
+        "name": ""
+      },
+      "timeout": {
+        "value": 1,
+        "type": "hours"
+      },
+      "skipAction": true,
+      "botResponsesLimit": 5,
+      "aiReplyWaitTime": 10
+    },
+    "parentKey": "<UUID_4>",
+    "cat": "multi-path",
+    "convertToMultipath": true,
+    "next": [
+      "<UUID_3>"
+    ],
+    "order": 1
+  },
+  "formaAskAi": {
+    "type": "conversation_ai",
+    "id": "<UUID_1>",
+    "name": "Conversazione AI - Bot di default",
+    "attributes": {
+      "transitions": [
+        {
+          "id": "<UUID_3>",
+          "name": "No Condition Met",
+          "condition": "No Condition Met",
+          "conditionType": "default",
+          "isPrimaryBranch": false,
+          "description": "",
+          "attributes": {}
+        }
+      ],
+      "type": "conversation_ai",
+      "name": "Conversation AI",
+      "__name__": "Conversazione AI - Bot di default",
+      "convertToMultipath": true,
+      "cat": "multi-path",
+      "showAdvBotConfig": false,
+      "personality": "",
+      "intent": "",
+      "additionalInstructions": "",
+      "channel": {
+        "id": -1,
+        "name": ""
+      },
+      "timeout": {
+        "value": 1,
+        "type": "hours"
+      },
+      "skipAction": true,
+      "botResponsesLimit": 5,
+      "aiReplyWaitTime": 10
+    },
+    "parentKey": "<UUID_4>",
+    "parent": "<UUID_4>",
+    "cat": "multi-path",
+    "convertToMultipath": true,
+    "next": [
+      "<UUID_3>"
+    ],
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/04-parita2-04-ai",
+    "prompt": "\"[PARITA2] 04 ai\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

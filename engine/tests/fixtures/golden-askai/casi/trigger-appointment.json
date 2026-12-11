@@ -1,0 +1,32 @@
+{
+  "voce": "appointment",
+  "tipo": "trigger",
+  "golden": "era-trigger-appointment.json",
+  "trigger": {
+    "kind": "appointment",
+    "calendar": "{{inv.calendario}}",
+    "status": "confirmed"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "calendar"
+      ],
+      "errore": "senza \"calendar\""
+    },
+    {
+      "togli": [
+        "status"
+      ],
+      "errore": "senza \"status\""
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": "askai-v3-if_else-data-ora.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Fuori orario?",
+      "branches": [
+        {
+          "name": "Fuori orario",
+          "match": "any",
+          "conditions": [
+            {
+              "dateTime": "day_week",
+              "operator": "==",
+              "value": "weekend"
+            },
+            {
+              "dateTime": "time",
+              "operator": "<",
+              "value": 9
+            },
+            {
+              "dateTime": "time",
+              "operator": ">=",
+              "value": 18
+            }
+          ],
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo fuori orario",
+              "body": "PROVA fuori orario, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "In orario",
+          "conditions": [
+            {
+              "dateTime": "day_week",
+              "operator": "==",
+              "value": "weekday"
+            },
+            {
+              "dateTime": "time",
+              "operator": ">=",
+              "value": 9
+            },
+            {
+              "dateTime": "time",
+              "operator": "<",
+              "value": 18
+            }
+          ],
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ramo in orario",
+              "body": "PROVA in orario, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "nodo[0].type:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "attributes.currentRecipeType:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "attributes.if:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "attributes.version:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "branches[0].branchType:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "branches[0].__irBranchId__:",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "nodo[0].attributes.operator:",
+      "motivo": "OR fra le condizioni del ramo: il compilatore mette `or` sul segmento e lascia `and` sul ramo e sul nodo, la forma del router V1 tenuta e letta nel pannello il 02/10/2026 (knowledge/azioni/router-lowering-capability.json). Con un segmento solo l operatore del ramo non lega niente; Ask AI scrive or a tutti e tre i livelli."
+    },
+    {
+      "differenza": "branches[0].operator:",
+      "motivo": "OR fra le condizioni del ramo: il compilatore mette `or` sul segmento e lascia `and` sul ramo e sul nodo, la forma del router V1 tenuta e letta nel pannello il 02/10/2026 (knowledge/azioni/router-lowering-capability.json). Con un segmento solo l operatore del ramo non lega niente; Ask AI scrive or a tutti e tre i livelli."
+    },
+    {
+      "differenza": "segments[0].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "conditions[0].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "conditions[0].operator:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "conditions[1].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "conditions[1].operator:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "conditions[2].id:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "conditions[2].operator:",
+      "motivo": "il router vuole un id e `operator: and` su ogni segmento e condizione (\"Op is required\", 10/09/2026); Ask AI V2 non li scrive."
+    },
+    {
+      "differenza": "attributes.branches[1].",
+      "motivo": "il secondo ramo \"In orario\" e il ramo esplicito che il router V1 vuole (ogni ramo ha condizioni); Ask AI lascia il caso al branch-no."
+    },
+    {
+      "differenza": "ramo0[0].",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "ramo1[0].",
+      "motivo": "il compilatore scrive `router` V1 (forma provata il 10/09/2026, anche a vista, e rivalidata con prova-voce); Ask AI scrive `if_else` V2 con un ramo e un branch-no. Le condizioni date_time sono le stesse del golden, campo per campo."
+    },
+    {
+      "differenza": "ramo0[1].",
+      "motivo": "il primo passo del ramo nel golden e un secondo if_else della prova Ask AI (tag gia avvisato); il caso mette un sms: il pezzo confrontato e il nodo con le condizioni date_time."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "voce": "ivr_say",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "ivr_say",
+      "name": "Prova ivr_say",
+      "message": "Hello, this is an automated message",
+      "language": "en-US"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "message"
+      ],
+      "errore": "ivr_say senza \"message\""
+    },
+    {
+      "togli": [
+        "language"
+      ],
+      "errore": "senza \"language\""
+    }
+  ]
+}

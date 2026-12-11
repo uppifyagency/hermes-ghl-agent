@@ -1,0 +1,25 @@
+{
+  "voce": "contact_engagement_score",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "contact_engagement_score",
+      "name": "Prova punteggio",
+      "operator": "Add",
+      "points": 1
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "operator"
+      ],
+      "errore": "operator non confermato"
+    }
+  ]
+}

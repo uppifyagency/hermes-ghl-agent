@@ -1,0 +1,31 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Trigger opportunity_decay con la pipeline e senza `days`: il controllo offline",
+    "deve fermarlo prima del setup, non solo la compilazione con l'inventario."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Opportunita ferma",
+      "source_section": "fixture",
+      "trigger": {
+        "kind": "opportunity_decay",
+        "pipeline": "check-up ai"
+      },
+      "steps": [
+        {
+          "type": "wait",
+          "name": "Aspetta tre giorni",
+          "value": 3,
+          "unit": "days"
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

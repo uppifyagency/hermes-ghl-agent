@@ -1,0 +1,143 @@
+{
+  "source": "harbor-bistro/askai/AI1R/10-ai1-03-3-visita-fissata-enrollment-ospiti",
+  "prompt": "Crea un workflow chiamato \"[AI1] 03.3 Visita fissata - Enrollment ospiti\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 335\nVoce non governata dal compilatore: Enrollment Guests only non ha campo DSL documentato nel trigger appointment; non è mancanza di calendario.\nConfigurazione draft interna per i workflow Visita fissata e Visita fissata - Pratica ospite sull'appuntamento Visita immobile: selezionare Guests only, acquirente ospite, nessun enrollment del proprietario primario. Non creare ulteriori messaggi o conferme: tutti sono già nel principale Visita fissata. Non aggiungere interazioni WhatsApp.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "626da3e7-1198-4091-9964-5777e01dac79",
+    "name": "[AI1] 03.3 Visita fissata - Enrollment ospiti",
+    "status": "draft",
+    "version": 3,
+    "templates": [],
+    "triggers": [
+      {
+        "id": "FkgZJBjhrk2zaY3R7dLK",
+        "type": "appointment",
+        "masterType": "highlevel",
+        "name": "Visita immobile — solo ospiti",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "calendar.id",
+            "value": "FkRZugxtqHcM7dqKyzBD",
+            "title": "In calendar",
+            "type": "select",
+            "id": "20d66952-c5ee-4d85-b2c6-e91bb509149f"
+          },
+          {
+            "operator": "is-any-of",
+            "field": "contactMode",
+            "value": [
+              "guest"
+            ],
+            "title": "Who should be enrolled into the workflow?",
+            "type": "input",
+            "id": "ea2ed44b-0ae4-428f-8c4d-6aa584c224ea"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "626da3e7-1198-4091-9964-5777e01dac79",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "626da3e7-1198-4091-9964-5777e01dac79",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": false,
+      "candidato": {
+        "actions": [],
+        "triggers": [
+          {
+            "type": "appointment",
+            "masterType": "highlevel",
+            "name": "Visita immobile — solo ospiti",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "calendar.id",
+                "operator": "==",
+                "value": "FkRZugxtqHcM7dqKyzBD",
+                "title": "In calendar",
+                "type": "select"
+              },
+              {
+                "field": "contactMode",
+                "operator": "is-any-of",
+                "value": [
+                  "guest"
+                ],
+                "title": "Who should be enrolled into the workflow?",
+                "type": "input"
+              }
+            ],
+            "active": true,
+            "title": "Visita immobile — solo ospiti",
+            "workflowId": "626da3e7-1198-4091-9964-5777e01dac79",
+            "workflow_id": "626da3e7-1198-4091-9964-5777e01dac79",
+            "location_id": "LOC00000000000000007",
+            "actions": [
+              {
+                "workflow_id": "626da3e7-1198-4091-9964-5777e01dac79",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 03.3 Visita fissata - Enrollment ospiti",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "626da3e7-1198-4091-9964-5777e01dac79"
+        },
+        "outcome": "complete",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 03.3 Visita fissata - Enrollment ospiti\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "satisfied",
+            "sourceText": "Fonte: riga 335. Configurazione draft interna sull'appuntamento Visita immobile: selezionare Guests only, acquirente ospite, nessun enrollment del proprietario primario. Enrollment Guests only non ha campo DSL documentato nel trigger appointment; non è mancanza di calendario.",
+            "reason": null
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Non creare ulteriori messaggi o conferme: tutti sono già nel principale Visita fissata. Non aggiungere interazioni WhatsApp.",
+            "reason": "Questo workflow non contiene messaggi, conferme o interazioni WhatsApp aggiuntive."
+          },
+          {
+            "id": "req_04",
+            "disposition": "already_satisfied",
+            "sourceText": "Nessuna modifica ai workflow esistenti, inclusi Visita fissata e Visita fissata - Pratica ospite.",
+            "reason": "Sono state modificate solo le impostazioni e il contenuto del workflow richiesto."
+          }
+        ]
+      }
+    }
+  ]
+}

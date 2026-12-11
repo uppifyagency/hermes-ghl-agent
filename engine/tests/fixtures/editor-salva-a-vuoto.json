@@ -1,0 +1,373 @@
+{
+  "fonte": "test-location 09/12/2026, PR A3: workflow di scarto 15ac4a7f letto prima e dopo il salvataggio dal pannello del find_opportunity senza modifiche (tmp/a3 del worktree at-find-implicito)",
+  "prima": {
+    "templates": [
+      {
+        "id": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "type": "find_opportunity",
+        "name": "Trova opportunita per A3 sposta pratica",
+        "attributes": {
+          "transitions": [
+            {
+              "id": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+              "fields": {},
+              "name": "Opportunity Found",
+              "conditionType": "pre-defined",
+              "meta": {
+                "__branchKey__": "predefined_Opportunity Found"
+              }
+            },
+            {
+              "id": "6872b53e-cec6-4617-ac58-0fd31150b4f8",
+              "fields": {},
+              "name": "Opportunity Not Found",
+              "conditionType": "pre-defined",
+              "meta": {
+                "__branchKey__": "predefined_Opportunity Not Found"
+              }
+            }
+          ],
+          "type": "find_opportunity",
+          "name": "Trova opportunita per A3 sposta pratica",
+          "__name__": "Trova opportunita per A3 sposta pratica",
+          "convertToMultipath": true,
+          "cat": "multi-path",
+          "__customInputFields__": [
+            {
+              "filterField": "pipeline_id",
+              "secondValue": "Fkf2vQ8GVAe8CtC7ebUZ",
+              "value": "eq"
+            },
+            {
+              "filterField": "status",
+              "secondValue": "open",
+              "value": "eq"
+            }
+          ]
+        },
+        "workflowsActionType": "INTERNAL",
+        "cat": "multi-path",
+        "convertToMultipath": true,
+        "next": [
+          "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+          "6872b53e-cec6-4617-ac58-0fd31150b4f8"
+        ],
+        "parentKey": null,
+        "order": 0
+      },
+      {
+        "id": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+        "name": "Opportunity Found",
+        "type": "transition",
+        "attributes": {},
+        "fields": {},
+        "conditionType": "pre-defined",
+        "meta": {
+          "__branchKey__": "predefined_Opportunity Found"
+        },
+        "cat": "transition",
+        "parentKey": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "parent": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "next": "60b1c60b-f2f8-41c8-ac3a-27ff3a8a4277",
+        "order": 1
+      },
+      {
+        "id": "60b1c60b-f2f8-41c8-ac3a-27ff3a8a4277",
+        "type": "internal_update_opportunity",
+        "name": "A3 sposta pratica",
+        "attributes": {
+          "allowBackward": false,
+          "type": "internal_update_opportunity",
+          "__customInputFields__": [
+            {
+              "__customInputs__": {},
+              "dataType": "SINGLE_OPTIONS",
+              "filterField": "pipelineId",
+              "value": "Fkf2vQ8GVAe8CtC7ebUZ",
+              "valueFieldType": "select"
+            },
+            {
+              "__customInputs__": {},
+              "dataType": "SINGLE_OPTIONS",
+              "filterField": "pipelineStageId",
+              "value": "e4f99422-3191-4785-a079-341a67ed40f7",
+              "valueFieldType": "select"
+            }
+          ],
+          "__customInputs__": {}
+        },
+        "workflowsActionType": "INTERNAL",
+        "next": "a4fee3bb-dbdf-4f7a-8dd4-9306d9269af6",
+        "parentKey": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+        "order": 2
+      },
+      {
+        "id": "a4fee3bb-dbdf-4f7a-8dd4-9306d9269af6",
+        "type": "add_notes",
+        "name": "A3 nota",
+        "attributes": {
+          "html": "PROVA A3 cancellabile"
+        },
+        "parentKey": "60b1c60b-f2f8-41c8-ac3a-27ff3a8a4277",
+        "order": 3
+      },
+      {
+        "id": "6872b53e-cec6-4617-ac58-0fd31150b4f8",
+        "name": "Opportunity Not Found",
+        "type": "transition",
+        "attributes": {},
+        "fields": {},
+        "conditionType": "pre-defined",
+        "meta": {
+          "__branchKey__": "predefined_Opportunity Not Found"
+        },
+        "cat": "transition",
+        "parentKey": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "parent": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "next": "375b36a2-db53-4be7-b426-bd307d5e0d83",
+        "order": 4
+      },
+      {
+        "id": "375b36a2-db53-4be7-b426-bd307d5e0d83",
+        "type": "add_notes",
+        "name": "A3 nota",
+        "attributes": {
+          "html": "PROVA A3 cancellabile"
+        },
+        "parentKey": "6872b53e-cec6-4617-ac58-0fd31150b4f8",
+        "order": 5
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkQvjt9ksZPEFpB59DD6",
+        "date_updated": "2026-12-09T12:25:10.397Z",
+        "date_added": "2026-12-09T12:25:10.397Z",
+        "deleted": false,
+        "active": false,
+        "actions": [
+          {
+            "type": "add_to_workflow",
+            "workflow_id": "15ac4a7f-b507-4569-9586-8fc0981a3d0e"
+          }
+        ],
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "calendar.id",
+            "value": "FksfafbLxzBeZK3UzLg2",
+            "title": "In calendar",
+            "type": "select",
+            "id": "0ee837c1-c1ec-43ce-b9b0-2566cf22d0bb"
+          },
+          {
+            "operator": "==",
+            "field": "appointment.status",
+            "value": "new",
+            "title": "Appointment status is",
+            "type": "select",
+            "id": "d1a72caa-ba09-42f4-924c-280dc51a69e8"
+          }
+        ],
+        "type": "appointment",
+        "masterType": "highlevel",
+        "workflow_id": "15ac4a7f-b507-4569-9586-8fc0981a3d0e",
+        "location_id": "TESTLOC0000000000001",
+        "name": "Appuntamento new",
+        "belongs_to": "workflow",
+        "schedule_config": {},
+        "last_conditions_change_at": "2026-12-09T12:25:10.397Z"
+      }
+    ]
+  },
+  "dopo": {
+    "templates": [
+      {
+        "id": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "type": "find_opportunity",
+        "name": "Trova opportunita per A3 sposta pratica",
+        "attributes": {
+          "transitions": [
+            {
+              "id": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+              "name": "Opportunity Found",
+              "fields": {},
+              "meta": {
+                "__branchKey__": "predefined_Opportunity Found"
+              },
+              "conditionType": "pre-defined"
+            },
+            {
+              "id": "6872b53e-cec6-4617-ac58-0fd31150b4f8",
+              "name": "Opportunity Not Found",
+              "fields": {},
+              "meta": {
+                "__branchKey__": "predefined_Opportunity Not Found"
+              },
+              "conditionType": "pre-defined"
+            }
+          ],
+          "type": "find_opportunity",
+          "name": "Trova opportunita per A3 sposta pratica",
+          "__name__": "Trova opportunita per A3 sposta pratica",
+          "convertToMultipath": true,
+          "cat": "multi-path",
+          "__customInputFields__": [
+            {
+              "filterField": "pipeline_id",
+              "secondValue": "Fkf2vQ8GVAe8CtC7ebUZ",
+              "value": "eq",
+              "secondValueEnd": "",
+              "secondValueDirection": "",
+              "secondValueTo": ""
+            },
+            {
+              "filterField": "status",
+              "secondValue": "open",
+              "value": "eq",
+              "secondValueEnd": "",
+              "secondValueDirection": "",
+              "secondValueTo": ""
+            }
+          ],
+          "sorting": "latest",
+          "__customInputs__": {}
+        },
+        "workflowsActionType": "INTERNAL",
+        "cat": "multi-path",
+        "convertToMultipath": true,
+        "next": [
+          "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+          "6872b53e-cec6-4617-ac58-0fd31150b4f8"
+        ],
+        "order": 0
+      },
+      {
+        "id": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+        "name": "Opportunity Found",
+        "type": "transition",
+        "attributes": {},
+        "fields": {},
+        "conditionType": "pre-defined",
+        "meta": {
+          "__branchKey__": "predefined_Opportunity Found"
+        },
+        "cat": "transition",
+        "parentKey": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "parent": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "next": "60b1c60b-f2f8-41c8-ac3a-27ff3a8a4277",
+        "order": 1
+      },
+      {
+        "id": "60b1c60b-f2f8-41c8-ac3a-27ff3a8a4277",
+        "type": "internal_update_opportunity",
+        "name": "A3 sposta pratica",
+        "attributes": {
+          "allowBackward": false,
+          "type": "internal_update_opportunity",
+          "__customInputFields__": [
+            {
+              "__customInputs__": {},
+              "dataType": "SINGLE_OPTIONS",
+              "filterField": "pipelineId",
+              "value": "Fkf2vQ8GVAe8CtC7ebUZ",
+              "valueFieldType": "select"
+            },
+            {
+              "__customInputs__": {},
+              "dataType": "SINGLE_OPTIONS",
+              "filterField": "pipelineStageId",
+              "value": "e4f99422-3191-4785-a079-341a67ed40f7",
+              "valueFieldType": "select"
+            }
+          ],
+          "__customInputs__": {}
+        },
+        "workflowsActionType": "INTERNAL",
+        "next": "a4fee3bb-dbdf-4f7a-8dd4-9306d9269af6",
+        "parentKey": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4",
+        "order": 0,
+        "parent": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4"
+      },
+      {
+        "id": "a4fee3bb-dbdf-4f7a-8dd4-9306d9269af6",
+        "type": "add_notes",
+        "name": "A3 nota",
+        "attributes": {
+          "html": "PROVA A3 cancellabile"
+        },
+        "parentKey": "60b1c60b-f2f8-41c8-ac3a-27ff3a8a4277",
+        "order": 1,
+        "parent": "1abe4607-e5b7-425f-9f1a-0a8b6bccb6c4"
+      },
+      {
+        "id": "6872b53e-cec6-4617-ac58-0fd31150b4f8",
+        "name": "Opportunity Not Found",
+        "type": "transition",
+        "attributes": {},
+        "fields": {},
+        "conditionType": "pre-defined",
+        "meta": {
+          "__branchKey__": "predefined_Opportunity Not Found"
+        },
+        "cat": "transition",
+        "parentKey": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "parent": "deb105f0-3c36-4aee-949d-fadd86294bdb",
+        "next": "375b36a2-db53-4be7-b426-bd307d5e0d83",
+        "order": 1
+      },
+      {
+        "id": "375b36a2-db53-4be7-b426-bd307d5e0d83",
+        "type": "add_notes",
+        "name": "A3 nota",
+        "attributes": {
+          "html": "PROVA A3 cancellabile"
+        },
+        "parentKey": "6872b53e-cec6-4617-ac58-0fd31150b4f8",
+        "order": 0,
+        "parent": "6872b53e-cec6-4617-ac58-0fd31150b4f8"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkQvjt9ksZPEFpB59DD6",
+        "date_updated": "2026-12-09T12:25:10.397Z",
+        "date_added": "2026-12-09T12:25:10.397Z",
+        "deleted": false,
+        "active": false,
+        "actions": [
+          {
+            "type": "add_to_workflow",
+            "workflow_id": "15ac4a7f-b507-4569-9586-8fc0981a3d0e"
+          }
+        ],
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "calendar.id",
+            "value": "FksfafbLxzBeZK3UzLg2",
+            "title": "In calendar",
+            "type": "select",
+            "id": "0ee837c1-c1ec-43ce-b9b0-2566cf22d0bb"
+          },
+          {
+            "operator": "==",
+            "field": "appointment.status",
+            "value": "new",
+            "title": "Appointment status is",
+            "type": "select",
+            "id": "d1a72caa-ba09-42f4-924c-280dc51a69e8"
+          }
+        ],
+        "type": "appointment",
+        "masterType": "highlevel",
+        "workflow_id": "15ac4a7f-b507-4569-9586-8fc0981a3d0e",
+        "location_id": "TESTLOC0000000000001",
+        "name": "Appuntamento new",
+        "belongs_to": "workflow",
+        "schedule_config": {},
+        "last_conditions_change_at": "2026-12-09T12:25:10.397Z"
+      }
+    ]
+  }
+}

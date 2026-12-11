@@ -1,0 +1,233 @@
+{
+  "source": "harbor-bistro/askai/AI1R/12-ai1-07-4-anniversario-del-rogito-ricorrenza-per-pratica",
+  "prompt": "Crea un workflow chiamato \"[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 410\nVoce non governata dal compilatore: Ricorrenza annuale basata sulla data della specifica opportunità e selezione di due contatti collegati non governata da custom_date_reminder che accetta solo campo contatto.\nUn workflow draft interno per ogni anniversario annuale della data effettiva rogito della pratica Immobile / Rogitato: iscrivere proprietario e acquirente corretti al workflow Anniversario del rogito, che contiene già SMS ed email. Non creare altre comunicazioni. Conservare più immobili e più date per lo stesso contatto, non sovrascrivere tutto con una sola data di contatto. Data effettiva e relazione tra persone da verificare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+    "name": "[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica",
+    "status": "draft",
+    "version": 4,
+    "templates": [
+      {
+        "id": "f4cb8275-a068-4c51-bd51-918185ebad26",
+        "order": 0,
+        "attributes": {
+          "associatedObject": "",
+          "type": "add_associated_records_of_an_opportunity_to_workflow"
+        },
+        "name": "Iscrivi proprietario e acquirente — [[DA CONFERMARE: relazione proprietario/acquirente e associatedObject sul canvas]]",
+        "type": "add_associated_records_of_an_opportunity_to_workflow",
+        "workflowsActionType": "INTERNAL"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkPY2BtX3WmkCJUZw2EA",
+        "type": "custom_date_reminder",
+        "masterType": "highlevel",
+        "name": "Ricorrenza annuale del rogito — [[DA CONFERMARE: campo della data effettiva del rogito della pratica]]",
+        "conditions": [
+          {
+            "operator": "custom-field-eq",
+            "field": "opportunity.customFields",
+            "value": "",
+            "title": "Opportunity date field",
+            "type": "select",
+            "id": "e09fcb8a-3ff8-4652-9aa3-e1373283a512"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "f4cb8275-a068-4c51-bd51-918185ebad26",
+            "order": 0,
+            "attributes": {
+              "associatedObject": "",
+              "type": "add_associated_records_of_an_opportunity_to_workflow"
+            },
+            "name": "Iscrivi proprietario e acquirente — [[DA CONFERMARE: modalità di individuazione di proprietario e acquirente collegati alla pratica]]",
+            "type": "add_associated_records_of_an_opportunity_to_workflow",
+            "workflowsActionType": "INTERNAL"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "custom_date_reminder",
+            "masterType": "highlevel",
+            "name": "Ricorrenza annuale del rogito — [[DA CONFERMARE: campo della data effettiva del rogito della pratica]]",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "opportunity.customFields",
+                "operator": "custom-field-eq",
+                "value": "",
+                "title": "Opportunity date field",
+                "type": "select"
+              }
+            ],
+            "active": true,
+            "title": "Ricorrenza annuale del rogito — [[DA CONFERMARE: campo della data effettiva del rogito della pratica]]",
+            "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+            "workflow_id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+            "location_id": "LOC00000000000000007",
+            "actions": [
+              {
+                "workflow_id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+                "type": "add_to_workflow"
+              }
+            ],
+            "match_year": false
+          }
+        ],
+        "name": "[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica\". Fonte: riga 410. Non modificare workflow esistenti.",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "setup_required",
+            "sourceText": "Nel nuovo workflow, configura l'iscrizione ricorrente ogni anno in base alla data effettiva del rogito della specifica opportunità \"Immobile / Rogitato\", non a una sola data del contatto, così da conservare più immobili e più date per lo stesso contatto. [[DA CONFERMARE: campo della data effettiva del rogito della pratica]]. La data effettiva è da verificare.",
+            "reason": "Choose the opportunity custom field 'data effettiva rogito' on the canvas. Seleziona il campo data effettiva del rogito dell’opportunità. La ricorrenza annuale resta incompleta finché il campo non è scelto."
+          },
+          {
+            "id": "req_03",
+            "disposition": "setup_required",
+            "sourceText": "Per ogni ricorrenza annuale, iscrivi al workflow esistente \"Anniversario del rogito\" il proprietario e l'acquirente corretti collegati alla specifica pratica; la relazione tra le persone è da verificare. [[DA CONFERMARE: modalità di individuazione di proprietario e acquirente collegati alla pratica]]. Il workflow di destinazione contiene già SMS ed email: non creare altre comunicazioni.",
+            "reason": "Select An Object must be completed on the canvas. (attributes.associatedObject) Completa nell’azione la selezione dei record collegati dell’opportunità, la mappatura di proprietario e acquirente e il workflow di destinazione. Il workflow da usare è \"[AI1] 07.3 Anniversario del rogito\"."
+          }
+        ]
+      }
+    },
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "f4cb8275-a068-4c51-bd51-918185ebad26",
+            "order": 0,
+            "attributes": {
+              "associatedObject": "",
+              "type": "add_associated_records_of_an_opportunity_to_workflow"
+            },
+            "name": "Iscrivi proprietario e acquirente — [[DA CONFERMARE: relazione proprietario/acquirente e associatedObject sul canvas]]",
+            "type": "add_associated_records_of_an_opportunity_to_workflow",
+            "workflowsActionType": "INTERNAL"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "custom_date_reminder",
+            "masterType": "highlevel",
+            "name": "Ricorrenza annuale del rogito — [[DA CONFERMARE: data effettiva del rogito per pratica e ricorrenza annuale per opportunità]]",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "operator": "custom-field-eq",
+                "field": "opportunity.customFields",
+                "value": "",
+                "title": "[[DA CONFERMARE: data effettiva del rogito per pratica e ricorrenza annuale per opportunità]]",
+                "type": "select",
+                "id": "e09fcb8a-3ff8-4652-9aa3-e1373283a512"
+              }
+            ],
+            "active": true,
+            "title": "Ricorrenza annuale del rogito — [[DA CONFERMARE: data effettiva del rogito per pratica e ricorrenza annuale per opportunità]]",
+            "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+            "workflow_id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+            "location_id": "LOC00000000000000007",
+            "id": "FkPY2BtX3WmkCJUZw2EA",
+            "actions": [
+              {
+                "workflow_id": "e2328ae3-1fbe-41b1-af78-b6857d58911b",
+                "type": "add_to_workflow"
+              }
+            ],
+            "match_year": false
+          }
+        ],
+        "name": "[AI1] 07.4 Anniversario del rogito - Ricorrenza per pratica",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "e2328ae3-1fbe-41b1-af78-b6857d58911b"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "setup_required",
+            "sourceText": "Mantieni il trigger e configura i filtri Immobile / Rogitato. custom_date_reminder usa un campo contatto: non soddisfa la ricorrenza per opportunità e non deve sovrascrivere date del contatto. Segna esplicitamente pendente [[DA CONFERMARE: data effettiva del rogito per pratica e ricorrenza annuale per opportunità]].",
+            "reason": "Il trigger resta sul canvas, ma non può configurare una ricorrenza annuale per opportunità senza sovrascrivere una data del contatto. Completa sul canvas la data effettiva del rogito per pratica e la ricorrenza annuale per opportunità."
+          },
+          {
+            "id": "req_02",
+            "disposition": "setup_required",
+            "sourceText": "Nell’azione esistente seleziona il workflow di destinazione \"[AI1] 07.3 Anniversario del rogito\". Segna esplicitamente pendente [[DA CONFERMARE: relazione proprietario/acquirente e associatedObject sul canvas]].",
+            "reason": "Select An Object must be completed on the canvas. (attributes.associatedObject) L’azione resta sul canvas, ma il campo di destinazione del workflow e la selezione di proprietario/acquirente sono disponibili solo sul canvas. Seleziona lì \"[AI1] 07.3 Anniversario del rogito\" e configura associatedObject e la relazione tra proprietario e acquirente."
+          },
+          {
+            "id": "req_03",
+            "disposition": "already_satisfied",
+            "sourceText": "Non creare comunicazioni.",
+            "reason": "Non sono presenti comunicazioni nel workflow."
+          },
+          {
+            "id": "req_04",
+            "disposition": "already_satisfied",
+            "sourceText": "Non modificare altri workflow.",
+            "reason": "Le modifiche riguardano solo questo workflow."
+          }
+        ]
+      }
+    }
+  ]
+}

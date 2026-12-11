@@ -1,0 +1,117 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/northwind-realty/askai/AI1/04-03-2-colloquio-roi-acquisizione/traffico.json",
+    "richiesta": "POST validate-workflows dopo auto-save (documento riletto)",
+    "data": "2026-09-23",
+    "validateDelWorkflow": {
+      "status": 400,
+      "valid": false,
+      "errori": [
+        {
+          "ruleId": "ASSET_CALENDAR_NOT_FOUND",
+          "assetType": "calendar",
+          "source": "trigger",
+          "triggerType": "appointment",
+          "severity": "error"
+        }
+      ]
+    },
+    "rilettoDalServer": true
+  },
+  "templates": [
+    {
+      "type": "if_else",
+      "id": "<step:1>",
+      "name": "<nome>",
+      "attributes": {
+        "currentRecipeType": "CUSTOM",
+        "branches": [
+          {
+            "name": "<nome>",
+            "operator": "and",
+            "segments": [
+              {
+                "operator": "and",
+                "conditions": [
+                  {
+                    "conditionType": "opportunities",
+                    "conditionSubType": "name",
+                    "conditionOperator": "==",
+                    "conditionValue": "<testo>"
+                  }
+                ]
+              }
+            ],
+            "id": "<step:2>"
+          }
+        ],
+        "if": true,
+        "operator": "and",
+        "conditionName": "<nome>",
+        "version": 2,
+        "noneBranchName": "None"
+      },
+      "parentKey": "<esterno>",
+      "parent": "<esterno>",
+      "nodeType": "condition-node",
+      "cat": "conditions",
+      "next": [
+        "<step:2>",
+        "<step:3>"
+      ],
+      "order": 0
+    },
+    {
+      "type": "if_else",
+      "id": "<step:2>",
+      "name": "<nome>",
+      "parentKey": "<step:1>",
+      "parent": "<step:1>",
+      "nodeType": "branch-yes",
+      "cat": "conditions",
+      "sibling": [
+        "<step:3>"
+      ],
+      "attributes": {
+        "if": false,
+        "conditionName": "Condition",
+        "operator": "and",
+        "branches": []
+      },
+      "order": 1
+    },
+    {
+      "type": "if_else",
+      "id": "<step:3>",
+      "name": "None",
+      "next": "<step:4>",
+      "parentKey": "<step:1>",
+      "parent": "<step:1>",
+      "nodeType": "branch-no",
+      "cat": "conditions",
+      "sibling": [
+        "<step:2>"
+      ],
+      "attributes": {
+        "else": true
+      },
+      "order": 1
+    },
+    {
+      "type": "sms",
+      "id": "<step:4>",
+      "name": "<nome>",
+      "attributes": {
+        "body": "<testo> {{contact.name}} {{appointment.start_time}} {{appointment.calendar_name}} {{user.name}}",
+        "assignedOwners": [
+          "contact_owner"
+        ],
+        "alsoNotifyContactFollowers": false,
+        "alsoNotifyOpportunityFollowers": false
+      },
+      "parentKey": "<step:3>",
+      "parent": "<step:3>",
+      "order": 0
+    }
+  ]
+}

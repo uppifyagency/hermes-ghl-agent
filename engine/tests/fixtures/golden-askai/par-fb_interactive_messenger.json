@@ -1,0 +1,99 @@
+{
+  "type": "fb_interactive_messenger",
+  "kind": "action",
+  "tipoGhl": "fb_interactive_messenger",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Name is required.; Condition is required.; Condition Type is required.; ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for fb_interactive_messenger (<UUID_1>): Name is required., Condition is required., Condition Type is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "fb_interactive_messenger",
+    "id": "<UUID_1>",
+    "name": "Facebook Interactive Messenger",
+    "attributes": {
+      "transitions": [
+        {
+          "id": "<UUID_2>",
+          "name": "Default Timeout",
+          "condition": "default",
+          "conditionType": "default",
+          "currentStepEnd": false
+        },
+        {
+          "id": "<UUID_3>"
+        }
+      ],
+      "type": "fb_interactive_messenger",
+      "name": "Facebook interactive messenger",
+      "__name__": "Facebook Interactive Messenger",
+      "convertToMultipath": true,
+      "cat": "multi-path",
+      "nonBranchingTransitions": [],
+      "timeout": 1,
+      "replyType": "comment_reply",
+      "actionType": "buttons"
+    },
+    "parentKey": "<UUID_4>",
+    "cat": "multi-path",
+    "convertToMultipath": true,
+    "next": [
+      "<UUID_2>",
+      "<UUID_3>"
+    ],
+    "order": 3
+  },
+  "formaAskAi": {
+    "type": "fb_interactive_messenger",
+    "id": "<UUID_1>",
+    "name": "Facebook Interactive Messenger",
+    "attributes": {
+      "transitions": [
+        {
+          "id": "<UUID_2>",
+          "name": "Default Timeout",
+          "condition": "default",
+          "conditionType": "default",
+          "currentStepEnd": false
+        },
+        {
+          "id": "<UUID_3>"
+        }
+      ],
+      "type": "fb_interactive_messenger",
+      "name": "Facebook interactive messenger",
+      "__name__": "Facebook Interactive Messenger",
+      "convertToMultipath": true,
+      "cat": "multi-path",
+      "nonBranchingTransitions": [],
+      "timeout": 1,
+      "replyType": "comment_reply",
+      "actionType": "buttons"
+    },
+    "parentKey": "<UUID_4>",
+    "parent": "<UUID_4>",
+    "cat": "multi-path",
+    "convertToMultipath": true,
+    "next": [
+      "<UUID_2>",
+      "<UUID_3>"
+    ],
+    "order": 3
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook",
+    "prompt": "\"[PARITA2] 01 facebook\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

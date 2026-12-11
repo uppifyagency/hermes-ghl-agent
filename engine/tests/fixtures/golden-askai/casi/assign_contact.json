@@ -1,0 +1,17 @@
+{
+  "voce": "assign_contact",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "assign_contact",
+      "name": "Prova assegna contatto",
+      "user": "{{inv.utente}}"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

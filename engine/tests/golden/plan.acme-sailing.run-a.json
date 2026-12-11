@@ -1,0 +1,5137 @@
+{
+  "_perche": [
+    "GOLDEN — non modificarlo a mano.",
+    "Prodotto da `npm run golden` compilando lo spec committato contro",
+    "tests/fixtures/inventory.json (inventario sintetico, id falsi e deterministici).",
+    "Il confronto lo fa `node tools/plan-check.mjs --spec <spec> --baseline <questo> --strict`,",
+    "e --strict vuol dire che anche un attributo o una riga di diagnostica sono deriva.",
+    "Se il diff qui dentro ti sorprende, il difetto e' nel compilatore, non nel golden."
+  ],
+  "plan": [
+    {
+      "name": "Pagamento acconto e saldo",
+      "triggers": [
+        {
+          "status": "draft",
+          "schedule_config": {},
+          "conditions": [
+            {
+              "operator": "index-of-true",
+              "field": "tagsAdded",
+              "value": "pagamento-acconto-saldo",
+              "title": "Tag added",
+              "type": "select",
+              "id": "tag-added"
+            }
+          ],
+          "type": "contact_tag",
+          "masterType": "highlevel",
+          "name": "Tag aggiunto: pagamento-acconto-saldo",
+          "actions": [
+            {
+              "type": "add_to_workflow"
+            }
+          ],
+          "active": true
+        }
+      ],
+      "triggerFailed": false,
+      "steps": [
+        {
+          "id": "w01-001",
+          "type": "wait",
+          "name": "Attendi fino a 60 giorni prima della data di partenza (wait su campo opportunita \"Data partenza\", offset -60 giorni)",
+          "attributes": {
+            "type": "time",
+            "startAfter": {
+              "type": "days",
+              "value": 60,
+              "when": "after"
+            },
+            "name": "Attendi fino a 60 giorni prima della data di partenza (wait su campo opportunita \"Data partenza\", offset -60 giorni)",
+            "cat": "action",
+            "timePeriodInputMode": "standard",
+            "unitInputMode": "standard",
+            "isHybridAction": true,
+            "hybridActionType": "wait",
+            "convertToMultipath": false,
+            "transitions": []
+          }
+        },
+        {
+          "id": "w01-002",
+          "type": "find_opportunity",
+          "name": "Trova opportunita per Sposta in Saldo da effettuare",
+          "attributes": {
+            "transitions": [
+              {
+                "id": "w01-003",
+                "fields": {},
+                "name": "Opportunity Found",
+                "conditionType": "pre-defined",
+                "meta": {
+                  "__branchKey__": "predefined_Opportunity Found"
+                }
+              },
+              {
+                "id": "w01-004",
+                "fields": {},
+                "name": "Opportunity Not Found",
+                "conditionType": "pre-defined",
+                "meta": {
+                  "__branchKey__": "predefined_Opportunity Not Found"
+                }
+              }
+            ],
+            "type": "find_opportunity",
+            "name": "Trova opportunita per Sposta in Saldo da effettuare",
+            "__name__": "Trova opportunita per Sposta in Saldo da effettuare",
+            "convertToMultipath": true,
+            "cat": "multi-path",
+            "__customInputFields__": [
+              {
+                "filterField": "pipeline_id",
+                "secondValue": "FkadvaAduD5szrF3GWqe",
+                "value": "eq"
+              },
+              {
+                "filterField": "status",
+                "secondValue": "open",
+                "value": "eq"
+              }
+            ]
+          },
+          "workflowsActionType": "INTERNAL",
+          "cat": "multi-path",
+          "convertToMultipath": true,
+          "percorsi": [
+            {
+              "nodo": {
+                "id": "w01-005",
+                "name": "Opportunity Found",
+                "type": "transition",
+                "attributes": {},
+                "fields": {},
+                "conditionType": "pre-defined",
+                "meta": {
+                  "__branchKey__": "predefined_Opportunity Found"
+                },
+                "cat": "transition"
+              },
+              "passi": [
+                {
+                  "id": "w01-006",
+                  "type": "internal_update_opportunity",
+                  "name": "Sposta in Saldo da effettuare",
+                  "attributes": {
+                    "allowBackward": false,
+                    "type": "internal_update_opportunity",
+                    "__customInputFields__": [
+                      {
+                        "__customInputs__": {},
+                        "dataType": "SINGLE_OPTIONS",
+                        "filterField": "pipelineId",
+                        "value": "FkadvaAduD5szrF3GWqe",
+                        "valueFieldType": "select"
+                      },
+                      {
+                        "__customInputs__": {},
+                        "dataType": "SINGLE_OPTIONS",
+                        "filterField": "pipelineStageId",
+                        "value": "7faef0df-f2b4-4cc7-a3f4-0195f0128790",
+                        "valueFieldType": "select"
+                      },
+                      {
+                        "__customInputs__": {},
+                        "dataType": "SINGLE_OPTIONS",
+                        "filterField": "status",
+                        "value": "open",
+                        "valueFieldType": "select"
+                      }
+                    ],
+                    "__customInputs__": {}
+                  },
+                  "workflowsActionType": "INTERNAL"
+                }
+              ]
+            },
+            {
+              "nodo": {
+                "id": "w01-007",
+                "name": "Opportunity Not Found",
+                "type": "transition",
+                "attributes": {},
+                "fields": {},
+                "conditionType": "pre-defined",
+                "meta": {
+                  "__branchKey__": "predefined_Opportunity Not Found"
+                },
+                "cat": "transition"
+              },
+              "passi": []
+            }
+          ]
+        }
+      ],
+      "source": "Pipeline gestione post vendita > 5. Contratto firmato (secondo punto: 60 giorni prima dell'evento)"
+    },
+    {
+      "name": "Verifica delle mail",
+      "triggers": [
+        {
+          "status": "draft",
+          "schedule_config": {},
+          "conditions": [],
+          "type": "contact_created",
+          "masterType": "highlevel",
+          "name": "Scatta alla creazione di una nuova scheda contatto, come previsto dal documento. Il primo passo esegue il codice di validazione fornito dal cliente (custom_code, azione premium: 0,01 $ per esecuzione) passando {{contact.email}} come inputData.email.",
+          "actions": [
+            {
+              "type": "add_to_workflow"
+            }
+          ],
+          "active": true
+        }
+      ],
+      "triggerFailed": false,
+      "steps": [
+        {
+          "id": "w02-001",
+          "type": "custom_code",
+          "name": "Passaggio 1 - Verifica e correzione typo del dominio email",
+          "attributes": {
+            "code": "function validateAndFixEmail(email) {\n  // Controllo base formato\n  const basicRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  if (!basicRegex.test(email)) {\n    return {\n      originalEmail: email,\n      fixedEmail: null,\n      hasError: true\n    };\n  }\n  // Estrai dominio\n  const emailParts = email.split('@');\n  const localPart = emailParts[0];\n  const domain = emailParts[1];\n  const lowerDomain = domain ? domain.toLowerCase() : '';\n\n  // Mappa errori comuni\n  const commonTypos = {\n    'gamil.com': 'gmail.com',\n    'gmial.com': 'gmail.com',\n    'gmai.com': 'gmail.com',\n    'gmail.it': 'gmail.com',\n    'gmail.con': 'gmail.com',\n    'gmailcom': 'gmail.com',\n    'hotmial.com': 'hotmail.com',\n    'hotmail.it': 'hotmail.com',\n    'hotnail.com': 'hotmail.com',\n    'hotmal.com': 'hotmail.com',\n    'yahoo.it': 'yahoo.com',\n    'yahooo.com': 'yahoo.com',\n    'yaho.com': 'yahoo.com',\n    'yahho.com': 'yahoo.com',\n    'outlok.com': 'outlook.com',\n    'outlook.it': 'outlook.com',\n    'outllook.com': 'outlook.com',\n    'outlok.it': 'outlook.com',\n    'iclud.com': 'icloud.com',\n    'icloud.it': 'icloud.com',\n    'icoud.com': 'icloud.com',\n    'iclould.com': 'icloud.com',\n    'libero.it': 'libero.it',\n    'virgilio.it': 'virgilio.it',\n    'tiscali.it': 'tiscali.it'\n  };\n  // Se trova un typo, restituisce la versione corretta\n  if (commonTypos[lowerDomain] && commonTypos[lowerDomain] !== lowerDomain) {\n    return {\n      originalEmail: email,\n      fixedEmail: localPart + '@' + commonTypos[lowerDomain],\n      hasError: true\n    };\n  }\n  // Nessun errore trovato\n  return {\n    originalEmail: email,\n    fixedEmail: email,\n    hasError: false\n  };\n}\n\nconst emailOriginale = inputData.email;\nconst result = validateAndFixEmail(emailOriginale);\n\noutput = result",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "w02-002",
+          "type": "add_notes",
+          "name": "Annota esito della verifica sulla scheda contatto",
+          "attributes": {
+            "html": "Verifica email automatica - originale: {{custom_code.originalEmail}} | suggerita: {{custom_code.fixedEmail}} | errore rilevato: {{custom_code.hasError}}"
+          }
+        },
+        {
+          "id": "w02-003",
+          "type": "add_contact_tag",
+          "name": "Tagga email da correggere (solo se hasError = true: richiede un if_else su {{custom_code.hasError}}, vedi open_questions)",
+          "attributes": {
+            "tags": [
+              "email-da-correggere"
+            ]
+          }
+        },
+        {
+          "id": "w02-004",
+          "type": "task-notification",
+          "name": "Task correzione anagrafica al referente Acme Agency",
+          "attributes": {
+            "title": "Correggere l'email di {{contact.name}}",
+            "body": "Il controllo automatico ha rilevato un possibile errore nel dominio email di {{contact.name}}. Originale: {{custom_code.originalEmail}} - suggerita: {{custom_code.fixedEmail}}. Verificare con il cliente e aggiornare la scheda contatto.",
+            "type": "task_notification",
+            "assignedTo": "FkVv6tSVW7JnZZDxUzpH"
+          },
+          "workflowsActionType": "INTERNAL"
+        },
+        {
+          "id": "w02-005",
+          "type": "email",
+          "name": "Passaggio 2 - Email di rettifica indirizzo al contatto",
+          "attributes": {
+            "isCloned": false,
+            "fieldDefaults": {},
+            "trackingOptions": {
+              "hasTrackingLinks": false,
+              "hasUtmTracking": false,
+              "hasTags": false
+            },
+            "conditions": [],
+            "html": "<div style=\"font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1c2b33\"><p>Ciao {{contact.first_name}},</p><p>ci risulta che l'indirizzo email che hai lasciato - <strong>{{contact.email}}</strong> - potrebbe contenere un piccolo errore di battitura, e non vorremmo che le informazioni sulla tua vacanza in barca finissero nel vuoto.</p><p>Se l'indirizzo corretto e <strong>{{custom_code.fixedEmail}}</strong>, o se e un altro, rispondi a questo messaggio scrivendocelo: lo sistemiamo noi in un attimo.</p><p>Se invece l'indirizzo e giusto così, non devi fare nulla.</p><p>A presto,<br><strong>Il team di Acme Sailing</strong></p></div>",
+            "from_name": "Mittente Fixture",
+            "from_email": "mittente@example.invalid",
+            "subject": "Possiamo confermare il tuo indirizzo email?",
+            "attachments": []
+          }
+        },
+        {
+          "id": "w02-006",
+          "type": "sms",
+          "name": "SMS di rettifica indirizzo (sostituisce il WhatsApp del documento)",
+          "attributes": {
+            "body": "Ciao {{contact.first_name}}, siamo Acme Sailing: l'email che ci hai lasciato ({{contact.email}}) potrebbe avere un errore di battitura. Ci scrivi qui quella corretta? Grazie!",
+            "attachments": []
+          }
+        }
+      ],
+      "source": "Verifica delle mail > Passaggi chiave > 1. Verifica automatica e correzione degli errori + 2. Validazione reale della mail tramite validatore interno",
+      "messageExit": {
+        "mode": "none",
+        "reason": "Email e SMS sono due canali paralleli di rettifica; il documento non definisce una sequenza di nurturing o un evento goal."
+      }
+    },
+    {
+      "name": "Recensione",
+      "triggers": [],
+      "triggerFailed": false,
+      "steps": [
+        {
+          "id": "w03-001",
+          "type": "wait",
+          "name": "Attendi 1 giorno dall'ingresso nell'automazione",
+          "attributes": {
+            "type": "time",
+            "startAfter": {
+              "type": "days",
+              "value": 1,
+              "when": "after"
+            },
+            "name": "Attendi 1 giorno dall'ingresso nell'automazione",
+            "cat": "action",
+            "timePeriodInputMode": "standard",
+            "unitInputMode": "standard",
+            "isHybridAction": true,
+            "hybridActionType": "wait",
+            "convertToMultipath": false,
+            "transitions": []
+          }
+        },
+        {
+          "id": "w03-002",
+          "type": "email",
+          "name": "Email richiesta di recensione",
+          "attributes": {
+            "isCloned": false,
+            "fieldDefaults": {},
+            "trackingOptions": {
+              "hasTrackingLinks": false,
+              "hasUtmTracking": false,
+              "hasTags": false
+            },
+            "conditions": [],
+            "html": "<div style=\"font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1c2b33\"><p>Ciao {{contact.first_name}},</p><p>speriamo che il rientro non sia stato troppo brusco e che tu abbia ancora un po' di sale addosso.</p><p>Ti chiediamo un favore che per noi vale molto: <strong>racconta com'e andata</strong>. Bastano tre righe sulla barca, sullo skipper, sui posti che hai visto. Chi sta valutando la sua prima vacanza a vela si fida più di te che di noi.</p><p><a href=\"{{custom_values.link_recensione}}\"><strong>Lascia la tua recensione</strong></a></p><p>E se qualcosa non ha funzionato come speravi, scrivilo a noi prima che al mondo: rispondi a questa email e ne parliamo.</p><p>A presto,<br><strong>Il team di Acme Sailing</strong></p></div>",
+            "from_name": "Mittente Fixture",
+            "from_email": "mittente@example.invalid",
+            "subject": "Com'e andata la tua vacanza in barca, {{contact.first_name}}?",
+            "attachments": []
+          }
+        },
+        {
+          "id": "w03-003",
+          "type": "sms",
+          "name": "SMS richiesta di recensione (sostituisce il WhatsApp del documento)",
+          "attributes": {
+            "body": "Ciao {{contact.first_name}}, siamo Acme Sailing. Ci racconti com'e andata la tua vacanza in barca? Bastano tre righe e per noi valgono tantissimo: {{custom_values.link_recensione}} Grazie!",
+            "attachments": []
+          }
+        },
+        {
+          "id": "w03-004",
+          "type": "wait",
+          "name": "Attendi 7 giorni senza recensione",
+          "attributes": {
+            "type": "time",
+            "startAfter": {
+              "type": "days",
+              "value": 7,
+              "when": "after"
+            },
+            "name": "Attendi 7 giorni senza recensione",
+            "cat": "action",
+            "timePeriodInputMode": "standard",
+            "unitInputMode": "standard",
+            "isHybridAction": true,
+            "hybridActionType": "wait",
+            "convertToMultipath": false,
+            "transitions": []
+          }
+        },
+        {
+          "id": "w03-005",
+          "type": "email",
+          "name": "Email sollecito recensione",
+          "attributes": {
+            "isCloned": false,
+            "fieldDefaults": {},
+            "trackingOptions": {
+              "hasTrackingLinks": false,
+              "hasUtmTracking": false,
+              "hasTags": false
+            },
+            "conditions": [],
+            "html": "<div style=\"font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1c2b33\"><p>Ciao {{contact.first_name}},</p><p>torniamo a chiedertelo una volta sola, poi ti lasciamo in pace: ci lasci una recensione della tua vacanza con Acme Sailing?</p><p><a href=\"{{custom_values.link_recensione}}\"><strong>Scrivi la tua recensione</strong></a></p><p>Non serve niente di elaborato: la cala che ti e rimasta in mente, com'era il tuo skipper, cosa diresti a un amico indeciso. Grazie davvero.</p><p>A presto,<br><strong>Il team di Acme Sailing</strong></p></div>",
+            "from_name": "Mittente Fixture",
+            "from_email": "mittente@example.invalid",
+            "subject": "Tre righe sulla tua vacanza a vela?",
+            "attachments": []
+          }
+        },
+        {
+          "id": "w03-006",
+          "type": "sms",
+          "name": "SMS sollecito recensione",
+          "attributes": {
+            "body": "Ciao {{contact.first_name}}, ultimo promemoria dal team Acme Sailing: ci lasci tre righe sulla tua vacanza in barca? {{custom_values.link_recensione}} Grazie di cuore!",
+            "attachments": []
+          }
+        },
+        {
+          "id": "w03-007",
+          "type": "add_contact_tag",
+          "name": "Tagga chi non ha lasciato la recensione a fine flusso",
+          "attributes": {
+            "tags": [
+              "no-recensione"
+            ]
+          }
+        },
+        {
+          "id": "w03-008",
+          "type": "workflow_goal",
+          "name": "Esci quando la recensione arriva",
+          "attributes": {
+            "action": "exit",
+            "op": "and",
+            "segments": [
+              {
+                "id": "w03-009",
+                "op": "and",
+                "conditions": [
+                  {
+                    "id": "w03-010",
+                    "op": "and",
+                    "goal_condition": "add_contact_tag",
+                    "extras": {
+                      "tags": [
+                        "recensione"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "source": "Recensione > Passaggi chiave > Recensione"
+    }
+  ],
+  "errors": [
+    "\"01. Nuovo lead (Gestione Lead Commerciali)\": steps[11]: internal_update_opportunity senza opportunita nel contesto (trigger form_submitted): associazione alla pratica non provata. La creazione di un'opportunita non prova la selezione per l'update. Serve un contesto evento provato oppure un find_opportunity esplicito nel ramo found. Il find governato seleziona latest del contatto: non identifica la pratica esatta dell'evento.",
+    "\"02. Da chiamare (Gestione Lead Commerciali)\" — passo \"Notifica interna email a Marta\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Da chiamare (Gestione Lead Commerciali)\" — passo \"Notifica interna SMS a Marta (sostituisce la notifica WhatsApp del documento)\": notifica interna: \"channel\" \"sms\" non e' fra email, app.",
+    "\"03. Preventivo da creare (Gestione Lead Commerciali)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Offerta inviata (Gestione Lead Commerciali)\" — passo \"Notifica interna mancato pagamento\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Acquisto non completato (Gestione Lead Commerciali)\" — passo \"Notifica interna acquisto non completato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Non interessato (Gestione Lead Commerciali)\" — passo \"Notifica interna opportunita persa\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"07. Acquisto effettuato (Gestione Lead Commerciali)\" — passo \"Notifica interna nuova vendita\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"Modulo dati e fatturazione compilato\" — passo \"Notifica interna avvio post vendita\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. Fattura da emettere (Gestione post vendita)\" — passo \"Notifica interna emissione fattura\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Fattura emessa (Gestione post vendita)\" — passo \"Notifica interna verifica pagamento fattura\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Contratto da creare (Gestione post vendita)\" — passo \"Notifica interna creazione contratto\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Contratto inviato (Gestione post vendita)\" — passo \"Notifica interna contratto non firmato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Contratto firmato (Gestione post vendita)\" — passo \"Notifica interna contratto firmato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"Pagamento rateale\" — passo \"Notifica interna apertura piano rateale\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Saldo da effettuare (Gestione post vendita)\" — passo \"Notifica interna primo controllo saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Saldo da effettuare (Gestione post vendita)\" — passo \"Notifica interna escalation saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"07. Saldo effettuato (Gestione post vendita)\" — passo \"Notifica interna pratica chiusa\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. In attesa (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza prima rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. In attesa (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni prima rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"01. In attesa (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni prima rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Seconda rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza seconda rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Seconda rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni seconda rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"02. Seconda rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni seconda rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Terza rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza terza rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Terza rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni terza rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"03. Terza rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni terza rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Quarta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza quarta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Quarta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni quarta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"04. Quarta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni quarta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Quinta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza quinta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Quinta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni quinta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"05. Quinta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni quinta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"06. Pagamenti terminato (Gestione pagamenti)\" — passo \"Notifica interna piano rateale completato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+    "\"Recensione ricevuta\" — passo \"Notifica interna nuova recensione\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+  ],
+  "globalErrors": [],
+  "warnings": [
+    "tag \"no recensione\" non esiste, ma \"no-recensione\" si': uso quello esistente per non crearne un gemello.",
+    "merge tag non verificati: l'inventario non porta fieldKey e standardFields per confrontarli (inventario di prima della discovery con le chiavi, o campi che il setup di questa run deve ancora creare): {{contact.email}}, {{contact.first_name}}, {{contact.phone}}, {{opportunity.destinazione}}."
+  ],
+  "workflowResults": [
+    {
+      "name": "01. Nuovo lead (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 1. Nuovo lead",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"01. Nuovo lead (Gestione Lead Commerciali)\": steps[11]: internal_update_opportunity senza opportunita nel contesto (trigger form_submitted): associazione alla pratica non provata. La creazione di un'opportunita non prova la selezione per l'update. Serve un contesto evento provato oppure un find_opportunity esplicito nel ramo found. Il find governato seleziona latest del contatto: non identifica la pratica esatta dell'evento."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "02. Da chiamare (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 2. Da chiamare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"02. Da chiamare (Gestione Lead Commerciali)\" — passo \"Notifica interna email a Marta\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"02. Da chiamare (Gestione Lead Commerciali)\" — passo \"Notifica interna SMS a Marta (sostituisce la notifica WhatsApp del documento)\": notifica interna: \"channel\" \"sms\" non e' fra email, app."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/1/steps/0/user/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/1/steps/0/user/0",
+            "field": "user",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/1/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/1/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "03. Preventivo da creare (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 3. Preventivo da creare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"03. Preventivo da creare (Gestione Lead Commerciali)\" — passo \"Notifica interna al referente del processo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/2/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/2/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "04. Offerta inviata (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 4. Offerta inviata",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"04. Offerta inviata (Gestione Lead Commerciali)\" — passo \"Notifica interna mancato pagamento\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/3/steps/6/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/3/steps/6/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "05. Acquisto non completato (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 5. Acquisto non completato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"05. Acquisto non completato (Gestione Lead Commerciali)\" — passo \"Notifica interna acquisto non completato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/4/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/4/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "06. Non interessato (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 6. Non interessato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"06. Non interessato (Gestione Lead Commerciali)\" — passo \"Notifica interna opportunita persa\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/5/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/5/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "07. Acquisto effettuato (Gestione Lead Commerciali)",
+      "source": "Processo Gestione Lead Commerciali > Passaggi chiave > 7. Acquisto effettuato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"07. Acquisto effettuato (Gestione Lead Commerciali)\" — passo \"Notifica interna nuova vendita\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Modulo dati e fatturazione compilato",
+      "source": "Processo Gestione Lead Commerciali > 7. Acquisto effettuato (ultimo capoverso) + Pipeline gestione post vendita > 1. Fattura da emettere",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"Modulo dati e fatturazione compilato\" — passo \"Notifica interna avvio post vendita\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "01. Fattura da emettere (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 1. Fattura da emettere",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"01. Fattura da emettere (Gestione post vendita)\" — passo \"Notifica interna emissione fattura\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/8/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/8/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "02. Fattura emessa (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 2. Fattura emessa",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"02. Fattura emessa (Gestione post vendita)\" — passo \"Notifica interna verifica pagamento fattura\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/9/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/9/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "03. Contratto da creare (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 3. Contratto da creare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"03. Contratto da creare (Gestione post vendita)\" — passo \"Notifica interna creazione contratto\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/10/steps/1/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/10/steps/1/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "04. Contratto inviato (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 4. Contratto inviato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"04. Contratto inviato (Gestione post vendita)\" — passo \"Notifica interna contratto non firmato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/11/steps/7/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/11/steps/7/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "05. Contratto firmato (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 5. Contratto firmato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"05. Contratto firmato (Gestione post vendita)\" — passo \"Notifica interna contratto firmato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/12/steps/3/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/12/steps/3/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Pagamento acconto e saldo",
+      "source": "Pipeline gestione post vendita > 5. Contratto firmato (secondo punto: 60 giorni prima dell'evento)",
+      "outcome": "accepted",
+      "applicable": true,
+      "errors": [],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Pagamento rateale",
+      "source": "Pipeline gestione post vendita > 5. Contratto firmato (terzo punto: pagamento rateale)",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"Pagamento rateale\" — passo \"Notifica interna apertura piano rateale\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/14/steps/2/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/14/steps/2/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "06. Saldo da effettuare (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 6. Saldo da effettuare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"06. Saldo da effettuare (Gestione post vendita)\" — passo \"Notifica interna primo controllo saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"06. Saldo da effettuare (Gestione post vendita)\" — passo \"Notifica interna escalation saldo\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/15/steps/4/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/15/steps/4/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/15/steps/7/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/15/steps/7/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "07. Saldo effettuato (Gestione post vendita)",
+      "source": "Pipeline gestione post vendita > Passaggi chiave > 7. Saldo effettuato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"07. Saldo effettuato (Gestione post vendita)\" — passo \"Notifica interna pratica chiusa\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "01. In attesa (Gestione pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 1. In attesa",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"01. In attesa (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza prima rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"01. In attesa (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni prima rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"01. In attesa (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni prima rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/17/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/17/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/17/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/17/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/17/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/17/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "02. Seconda rata da pagare (Gestione pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 2. Seconda rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"02. Seconda rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza seconda rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"02. Seconda rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni seconda rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"02. Seconda rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni seconda rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/18/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/18/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/18/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/18/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/18/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/18/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "03. Terza rata da pagare (Gestione pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 3. Terza rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"03. Terza rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza terza rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"03. Terza rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni terza rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"03. Terza rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni terza rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/19/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/19/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/19/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/19/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/19/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/19/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "04. Quarta rata da pagare (Gestione pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 4. Quarta rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"04. Quarta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza quarta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"04. Quarta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni quarta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"04. Quarta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni quarta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/20/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/20/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/20/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/20/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/20/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/20/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "05. Quinta rata da pagare (Gestione pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 5. Quinta rata da pagare",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"05. Quinta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - giorno di scadenza quinta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"05. Quinta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - primo controllo +7 giorni quinta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente.",
+        "\"05. Quinta rata da pagare (Gestione pagamenti)\" — passo \"Notifica interna - secondo controllo +14 giorni quinta rata\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/21/steps/5/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/21/steps/5/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/21/steps/8/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/21/steps/8/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        },
+        {
+          "path": "/workflows/21/steps/11/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/21/steps/11/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "06. Pagamenti terminato (Gestione pagamenti)",
+      "source": "Pipeline gestione pagamenti > Passaggi chiave > 6. Pagamenti Terminato",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"06. Pagamenti terminato (Gestione pagamenti)\" — passo \"Notifica interna piano rateale completato\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Verifica delle mail",
+      "source": "Verifica delle mail > Passaggi chiave > 1. Verifica automatica e correzione degli errori + 2. Validazione reale della mail tramite validatore interno",
+      "outcome": "accepted",
+      "applicable": true,
+      "errors": [],
+      "warnings": [],
+      "recipientResolutions": [
+        {
+          "path": "/workflows/23/steps/3/assignTo/0",
+          "resolverVersion": "2.0.0",
+          "outcome": "accepted",
+          "code": "exact_name",
+          "reason": "unico candidato con ID e membership verificati nella location",
+          "intent": {
+            "path": "/workflows/23/steps/3/assignTo/0",
+            "field": "assignTo",
+            "legacy": true,
+            "userId": null,
+            "name": "Automation Acme Agency",
+            "email": null,
+            "role": null,
+            "conflicts": [],
+            "valid": true
+          },
+          "candidates": [
+            {
+              "userId": "FkVv6tSVW7JnZZDxUzpH",
+              "name": "Automation Acme Agency",
+              "email": "automation.agency@example.invalid",
+              "role": "admin",
+              "jobRole": null,
+              "title": null,
+              "recipientRole": null,
+              "permissions": null,
+              "companyId": "FkmT3QvX4WxbXHDN9vtR",
+              "locationId": "FIXTURELOCATION0001",
+              "locationIds": [
+                "FIXTURELOCATION0001"
+              ],
+              "active": true,
+              "membership": {
+                "confirmed": true,
+                "state": "member",
+                "source": "user.locationIds"
+              }
+            }
+          ],
+          "selected": {
+            "userId": "FkVv6tSVW7JnZZDxUzpH",
+            "name": "Automation Acme Agency",
+            "email": "automation.agency@example.invalid",
+            "role": "admin",
+            "jobRole": null,
+            "title": null,
+            "recipientRole": null,
+            "permissions": null,
+            "companyId": "FkmT3QvX4WxbXHDN9vtR",
+            "locationId": "FIXTURELOCATION0001",
+            "locationIds": [
+              "FIXTURELOCATION0001"
+            ],
+            "active": true,
+            "membership": {
+              "confirmed": true,
+              "state": "member",
+              "source": "user.locationIds"
+            }
+          },
+          "method": "exact_name",
+          "evidence": [
+            "user_id_exists",
+            "location_membership",
+            "exact_name_match",
+            "explicit_user_map"
+          ],
+          "warnings": [],
+          "proposal": null
+        }
+      ],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Recensione",
+      "source": "Recensione > Passaggi chiave > Recensione",
+      "outcome": "accepted_with_warning",
+      "applicable": true,
+      "errors": [],
+      "warnings": [
+        "tag \"no recensione\" non esiste, ma \"no-recensione\" si': uso quello esistente per non crearne un gemello."
+      ],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    },
+    {
+      "name": "Recensione ricevuta",
+      "source": "Recensione > Note tecniche (etichetta \"recensione\" se il contatto lascia la recensione)",
+      "outcome": "blocked",
+      "applicable": false,
+      "errors": [
+        "\"Recensione ricevuta\" — passo \"Notifica interna nuova recensione\": internal_notification senza \"assignTo\"/\"recipient\". Il compilatore non indovina il destinatario dall'utente autenticato o da uno step precedente."
+      ],
+      "warnings": [
+        "tag \"no recensione\" non esiste, ma \"no-recensione\" si': uso quello esistente per non crearne un gemello."
+      ],
+      "recipientResolutions": [],
+      "droppedSteps": 0,
+      "provisionalRecipients": 0
+    }
+  ],
+  "recipientResolutions": [
+    {
+      "path": "/workflows/1/steps/0/user/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/1/steps/0/user/0",
+        "field": "user",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/1/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/1/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/2/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/2/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/3/steps/6/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/3/steps/6/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/4/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/4/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/5/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/5/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/8/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/8/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/9/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/9/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/10/steps/1/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/10/steps/1/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/11/steps/7/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/11/steps/7/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/12/steps/3/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/12/steps/3/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/14/steps/2/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/14/steps/2/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/15/steps/4/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/15/steps/4/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/15/steps/7/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/15/steps/7/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/17/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/17/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/17/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/17/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/17/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/17/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/18/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/18/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/18/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/18/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/18/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/18/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/19/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/19/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/19/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/19/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/19/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/19/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/20/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/20/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/20/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/20/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/20/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/20/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/21/steps/5/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/21/steps/5/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/21/steps/8/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/21/steps/8/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/21/steps/11/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/21/steps/11/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    },
+    {
+      "path": "/workflows/23/steps/3/assignTo/0",
+      "resolverVersion": "2.0.0",
+      "outcome": "accepted",
+      "code": "exact_name",
+      "reason": "unico candidato con ID e membership verificati nella location",
+      "intent": {
+        "path": "/workflows/23/steps/3/assignTo/0",
+        "field": "assignTo",
+        "legacy": true,
+        "userId": null,
+        "name": "Automation Acme Agency",
+        "email": null,
+        "role": null,
+        "conflicts": [],
+        "valid": true
+      },
+      "candidates": [
+        {
+          "userId": "FkVv6tSVW7JnZZDxUzpH",
+          "name": "Automation Acme Agency",
+          "email": "automation.agency@example.invalid",
+          "role": "admin",
+          "jobRole": null,
+          "title": null,
+          "recipientRole": null,
+          "permissions": null,
+          "companyId": "FkmT3QvX4WxbXHDN9vtR",
+          "locationId": "FIXTURELOCATION0001",
+          "locationIds": [
+            "FIXTURELOCATION0001"
+          ],
+          "active": true,
+          "membership": {
+            "confirmed": true,
+            "state": "member",
+            "source": "user.locationIds"
+          }
+        }
+      ],
+      "selected": {
+        "userId": "FkVv6tSVW7JnZZDxUzpH",
+        "name": "Automation Acme Agency",
+        "email": "automation.agency@example.invalid",
+        "role": "admin",
+        "jobRole": null,
+        "title": null,
+        "recipientRole": null,
+        "permissions": null,
+        "companyId": "FkmT3QvX4WxbXHDN9vtR",
+        "locationId": "FIXTURELOCATION0001",
+        "locationIds": [
+          "FIXTURELOCATION0001"
+        ],
+        "active": true,
+        "membership": {
+          "confirmed": true,
+          "state": "member",
+          "source": "user.locationIds"
+        }
+      },
+      "method": "exact_name",
+      "evidence": [
+        "user_id_exists",
+        "location_membership",
+        "exact_name_match",
+        "explicit_user_map"
+      ],
+      "warnings": [],
+      "proposal": null
+    }
+  ],
+  "recipientResolverVersion": "2.0.0",
+  "manual": [
+    "Dashboard di Monitoraggio Performance: non genera alcun workflow. Va costruita come dashboard nativa in piattaforma con le 3 metriche top (lead del mese, tasso di conversione lead-cliente, fatturato del mese), il funnel di pipeline a imbuto, lead per canale (torta) e conversioni per canale, task in pending e scadute, appuntamenti della settimana, numero di link di acquisto non pagati e appuntamenti cancellati da ricontattare. Referente: Giulia.",
+    "Definire la struttura dei moduli di contatto del sito (Elementor o altro) e collegarli tramite inbound webhook di Acme Agency prima di attivare il workflow 01. Nuovo lead.",
+    "Verificare che i parametri UTM (utm_source, utm_medium, utm_term, utm_campaign, utm_content) arrivino dalla sorgente web e siano mappati sui campi personalizzati del contatto: senza questa mappatura la sezione \"lead per canale\" della dashboard resta vuota.",
+    "Creare un link di pagamento per ogni destinazione finale e collegarlo a un valore personalizzato per destinazione (es. link_acquisto_eolie, link_acquisto_sardegna, link_acquisto_croazia), oppure a un unico valore personalizzato risolto in base al campo opportunita \"Destinazione\".",
+    "Creare i valori personalizzati usati nei template: link_prenotazione_call, link_acquisto_destinazione, link_modulo_dati_fatturazione, link_firma_contratto, link_recensione.",
+    "Attivare il validatore email interno Acme Agency (passaggio 2 di \"Verifica delle mail\"): richiede configurazione da parte di un Admin Acme Agency e la ricarica del Wallet Acme Agency. Non esiste un'azione workflow per questo controllo, va abilitato a livello di piattaforma. Guida: https://supporto.example.io/support/solutions/articles/202000097841-verifica-delle-email-dei-tuoi-clienti-in-Acme Agency",
+    "Abilitare le azioni premium sulla location: custom_code (0,01 $ per esecuzione) e necessario per il passaggio 1 di \"Verifica delle mail\".",
+    "Pipeline Gestione Lead Commerciali, fase 6 \"Non interessato\": l'inserimento della lost reason reale resta un'azione manuale del commerciale, come richiesto dal documento. Il workflow imposta solo uno stato perso con motivazione provvisoria e crea la task di rettifica.",
+    "Pipeline Gestione Lead Commerciali, fase 4 \"Offerta inviata\": nel caso di pagamento fuori dal link (bonifico, contanti), il commerciale deve esitare manualmente l'opportunita come vinta e spostarla in \"Acquisto effettuato\".",
+    "Pipeline post vendita, fase 1 \"Fattura da emettere\": l'avanzamento a \"Fattura emessa\" dopo l'invio della fattura resta manuale (il documento lo indica come manuale o automatico a seconda della configurazione).",
+    "Pipeline post vendita, fase 3 \"Contratto da creare\": l'avanzamento a \"Contratto inviato\" dopo la conferma dell'invio del contratto resta manuale.",
+    "Pipeline post vendita, fase 4 \"Contratto inviato\": lo spostamento automatico a \"Contratto firmato\" richiede un trigger dallo strumento di firma digitale (documento firmato). Senza integrazione, lo spostamento e manuale.",
+    "Pipeline post vendita, fase 5 \"Contratto firmato\": la modalita di pagamento (acconto/saldo oppure rateale) va valorizzata a mano dal referente applicando il tag \"pagamento-acconto-saldo\" o \"pagamento-rateale\", perché e il dato che biforca il flusso.",
+    "Pipeline post vendita, fase 6 \"Saldo da effettuare\": l'avanzamento a \"Saldo effettuato\" e manuale e avviene solo a pagamento verificato, come richiesto dal documento.",
+    "Pipeline gestione pagamenti: le date di scadenza delle rate vanno valorizzate a mano sull'opportunita al momento della creazione del piano rateale. Senza quelle date i reminder a -7 giorni non possono essere calcolati.",
+    "Automazione \"Recensione\": l'inserimento del contatto nell'automazione al termine del servizio e un'azione manuale del commerciale, come previsto dal documento.",
+    "Configurare su ogni workflow legato a una fase di pipeline l'uscita dal workflow al cambio fase o al raggiungimento dell'obiettivo, così che i controlli a tempo si fermino quando l'opportunita avanza (sostituisce le condizioni \"se l'opportunita si trova ancora in questa fase\" del documento).",
+    "Creare in piattaforma le lost reason elencate in setup.lost_reasons prima di attivare il workflow \"06. Non interessato\".",
+    "Creare i tag di location elencati in setup.tags prima di creare i trigger che li referenziano.",
+    "Mappare gli utenti GHL reali dietro i nomi \"Marta\", \"Giulia\", \"Jane Doe\" e \"Acme Agency\" e sostituire i campi assignTo con i relativi userId.",
+    "\"Pagamento acconto e saldo\": \"Trova opportunita per Sposta in Saldo da effettuare\" l'ha inserito il compilatore prima di \"Sposta in Saldo da effettuare\" e sceglie la pratica aperta piu' recente del contatto nella pipeline \"Gestione Post Vendita\": con due pratiche aperte dello stesso contatto in quella pipeline puo' non essere quella dell'evento.",
+    "\"Pagamento acconto e saldo\": NON VERIFICATO, \"Trova opportunita per Sposta in Saldo da effettuare\" cerca l'opportunita' con stato open: il server tiene il filtro sullo stato, ma nessuno l'ha visto scattare. Provare con un contatto che ha una pratica chiusa piu' recente di una aperta prima di pubblicare.",
+    "\"Recensione\": trigger manuale, il commerciale inserisce il contatto a mano.",
+    "\"Recensione ricevuta\": trigger manuale, il commerciale inserisce il contatto a mano."
+  ],
+  "unverified": [],
+  "openQuestions": [
+    "Chi sono gli utenti GHL reali dietro \"Marta\" (responsabile commerciale) e \"Giulia\" / \"Jane Doe\"? Servono gli userId per le azioni assign_user e per le task. \"Giulia\" (dashboard) e \"Jane Doe\" (post vendita e pagamenti) sono la stessa persona?",
+    "Il documento parla di \"link di pagamento suddivisi per destinazione finale\" ma non elenca le destinazioni. Quali sono le mete in vendita e quanti link di pagamento vanno creati? La selezione della destinazione avviene su un campo opportunita a scelta singola o in altro modo?",
+    "I moduli di contatto del sito sono realizzati con Elementor o con un altro strumento? Quanti moduli distinti esistono e vanno tutti a innescare lo stesso workflow \"01. Nuovo lead\"?",
+    "Il documento indica WhatsApp come canale in quasi tutte le comunicazioni, ma WhatsApp non e disponibile come azione workflow: in questa spec ogni \"email/WhatsApp\" e stato tradotto in una coppia email + SMS. Va bene l'SMS come sostituto, o si vuole valutare un'integrazione WhatsApp Business esterna?",
+    "Il modulo dati personali e di fatturazione e uno solo per tutti i partecipanti o uno per partecipante? Il documento dice sia \"il cliente compila il modulo\" (fase 7 lead) sia \"tutti i partecipanti hanno completato il modulo\" (fase 3 post vendita): se sono moduli per singolo partecipante serve un conteggio delle compilazioni contro il campo \"Numero partecipanti\" prima di creare l'opportunita in \"Contratto da creare\".",
+    "Nella pipeline post vendita, l'opportunita post vendita va creata in \"Fattura da emettere\" (come indicato nella fase 7 della pipeline lead) o direttamente in \"Contratto da creare\" (come indicato nella fase 3 della pipeline post vendita)? Le due indicazioni del documento sono in conflitto. In questa spec e stata scelta \"Fattura da emettere\".",
+    "Il campo \"Data partenza\" (o data dell'evento) e disponibile e valorizzato sull'opportunita? Serve per il wait a data \"60 giorni prima dell'evento\" della fase \"Contratto firmato\": senza quel campo lo spostamento in \"Saldo da effettuare\" non puo essere automatizzato.",
+    "Le scadenze delle rate: quante rate reali sono previste (il documento arriva alla quinta) e da cosa vengono calcolate le date? Sono definite in contratto e inserite a mano, oppure calcolabili a partire dalla data di firma o dalla data di partenza?",
+    "Nella pipeline pagamenti, il documento colloca il primo reminder \"a 7 giorni dalla scadenza\" e i controlli interni al giorno della scadenza, a +7 e a +14. In questa spec ogni fase parte all'ingresso in fase e il primo wait porta il flusso a 7 giorni prima della scadenza della rata: va confermato che l'ingresso in fase avvenga con almeno 7 giorni di margine sulla scadenza.",
+    "Lo strumento di firma del contratto: si usa un servizio di firma digitale integrabile (che permetterebbe lo spostamento automatico in \"Contratto firmato\" e il conteggio dei 3 e 4 giorni sul reale stato di firma) oppure il contratto viene inviato come PDF e la firma verificata a mano?",
+    "Su quale piattaforma vengono raccolte le recensioni (Google Business Profile, Trustpilot, form interno)? Da questo dipende se il tag \"recensione\" puo essere applicato automaticamente dal trigger nativo delle recensioni o se serve un link tracciato.",
+    "Nell'automazione \"Verifica delle mail\", i passi 3-6 (tag \"email-da-correggere\", task al referente, email e SMS di rettifica) devono partire solo quando il codice restituisce hasError = true. Questo e l'unico punto della spec che richiede davvero un if_else su {{custom_code.hasError}}: si conferma di introdurlo, oppure si preferisce lasciare il flusso lineare e gestire la rettifica manualmente dalla nota sulla scheda contatto?",
+    "Il documento non specifica se la comunicazione iniziale della fase 1 deve invitare a prenotare una call da calendario o annunciare che sara il commerciale a chiamare. In questa spec sono presenti entrambe le opzioni con un link di prenotazione: va confermato che esista un calendario GHL per Marta.",
+    "Le lost reason elencate in setup.lost_reasons sono una proposta: il documento richiede la motivazione della mancata vendita per le statistiche ma non fornisce l'elenco. Serve la lista definitiva dal cliente.",
+    "Il documento non indica il mittente delle comunicazioni (nome e indirizzo email) né un numero mittente per gli SMS. Servono per configurare i template."
+  ],
+  "locationId": "FIXTURELOCATION0001"
+}

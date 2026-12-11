@@ -1,0 +1,49 @@
+{
+  "type": "array_functions",
+  "kind": "action",
+  "tipoGhl": "array_functions",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Action is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: datetime_formatter (<UUID_1>): Action is required.; number_formatter (<UUID_2>): Action is required.; array_functions (<UUID_3>): Action is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "array_functions",
+    "id": "<UUID_3>",
+    "name": "Conta i tag del contatto",
+    "attributes": {
+      "type": "array_functions"
+    },
+    "parentKey": "<UUID_4>",
+    "order": 3,
+    "stepIndex": 1
+  },
+  "formaAskAi": {
+    "type": "array_functions",
+    "id": "<UUID_3>",
+    "name": "Conta i tag del contatto",
+    "attributes": {
+      "type": "array_functions"
+    },
+    "parentKey": "<UUID_4>",
+    "parent": "<UUID_4>",
+    "order": 3,
+    "stepIndex": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/03-parita-03-formattatori",
+    "prompt": "\"[PARITA] 03 formattatori\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

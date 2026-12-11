@@ -1,0 +1,44 @@
+{
+ "provatoIl": "2026-09-12T19:55:25.478Z",
+ "locationScope": "probe-test",
+ "conteggi": {
+  "piena": 4
+ },
+ "cause": {},
+ "azioni": [
+  {
+   "type": "workflow_split",
+   "esito": "piena",
+   "verdetto": "piena",
+   "campiCorretti": [
+    "paths",
+    "paths"
+   ],
+   "validateOk": true
+  },
+  {
+   "type": "update_appointment_status",
+   "esito": "piena",
+   "verdetto": "piena",
+   "campiCorretti": [],
+   "validateOk": true
+  },
+  {
+   "type": "remove_opportunity",
+   "esito": "piena",
+   "verdetto": "piena",
+   "campiCorretti": [
+    "opportunity_to_be_found",
+    "pipeline_id"
+   ],
+   "validateOk": true
+  },
+  {
+   "type": "find_opportunity",
+   "esito": "piena",
+   "verdetto": "piena",
+   "campiCorretti": [],
+   "validateOk": true
+  }
+ ]
+}

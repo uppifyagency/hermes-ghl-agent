@@ -1,0 +1,465 @@
+{
+  "source": "harbor-bistro/askai/AI1R/02-ai1-01-2-lead-acquisizione-inserzione-meta",
+  "prompt": "Crea un workflow chiamato \"[AI1] 01.2 Lead acquisizione - Inserzione Meta\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: riga 80, righe 84-85 e 448\nVoce non governata dal compilatore: Trigger lead form Meta specifico non governato dal catalogo trigger; condizione presenza telefono nativo non governata.\nUn workflow draft per invio form inserzione Meta tramite LeadConnector, asset da scegliere in review. Crea o aggiorna contatto, scrivi tag inserzione meta, crea nuova opportunità Acquisizione incarico / Lead acquisizione. Benvenuto con SMS per WhatsApp se telefono presente, altrimenti email. Il workflow di fase già crea il task Contattare il proprietario in giornata. Non inventare form o keyword.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea",
+    "name": "[AI1] 01.2 Lead acquisizione - Inserzione Meta",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "7964313e-7fcc-4d65-9e43-6122cd2c616c",
+        "order": 0,
+        "attributes": {
+          "fields": []
+        },
+        "name": "Crea o aggiorna contatto",
+        "type": "create_update_contact",
+        "next": "e0a9888a-1ad1-40ca-ac93-ca38c8b99e27"
+      },
+      {
+        "id": "e0a9888a-1ad1-40ca-ac93-ca38c8b99e27",
+        "order": 1,
+        "attributes": {
+          "tags": [
+            "inserzione meta"
+          ]
+        },
+        "name": "Aggiungi tag inserzione meta",
+        "type": "add_contact_tag",
+        "parentKey": "7964313e-7fcc-4d65-9e43-6122cd2c616c",
+        "next": "7a91030f-c9bd-423f-8266-a868ea9ee1fc"
+      },
+      {
+        "id": "7a91030f-c9bd-423f-8266-a868ea9ee1fc",
+        "order": 2,
+        "attributes": {
+          "pipelineId": "Fkwnxm4u3ZPzSkFZFFk7",
+          "pipelineStageId": "99ada854-38fb-484d-9b8a-d0c27c8e416f",
+          "__customInputFields__": [
+            {
+              "filterField": "name",
+              "value": "[[DA CONFERMARE: nome opportunità]]",
+              "dataType": "TEXT",
+              "valueFieldType": "string"
+            },
+            {
+              "filterField": "status",
+              "value": "open",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            }
+          ],
+          "type": "internal_create_opportunity"
+        },
+        "name": "Crea opportunità — Lead acquisizione",
+        "type": "internal_create_opportunity",
+        "workflowsActionType": "INTERNAL",
+        "parentKey": "e0a9888a-1ad1-40ca-ac93-ca38c8b99e27",
+        "next": "134c8529-13cf-4224-831b-f978da4a4426"
+      },
+      {
+        "id": "134c8529-13cf-4224-831b-f978da4a4426",
+        "order": 3,
+        "attributes": {
+          "currentRecipeType": "CUSTOM",
+          "conditionName": "Telefono presente",
+          "operator": "and",
+          "if": true,
+          "version": 2,
+          "noneBranchName": "Nessun telefono",
+          "branches": [
+            {
+              "name": "Telefono presente",
+              "operator": "and",
+              "segments": [
+                {
+                  "operator": "and",
+                  "conditions": [
+                    {
+                      "conditionType": "contact_detail",
+                      "conditionSubType": "phone",
+                      "conditionOperator": "has_value"
+                    }
+                  ]
+                }
+              ],
+              "id": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+              "__irBranchId__": "telefono presente"
+            }
+          ],
+          "showErrors": false,
+          "branchNameError": "Branch name cannot be empty!"
+        },
+        "name": "Telefono presente?",
+        "type": "if_else",
+        "cat": "conditions",
+        "nodeType": "condition-node",
+        "parentKey": "7a91030f-c9bd-423f-8266-a868ea9ee1fc",
+        "next": [
+          "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+          "c2b03459-60d9-5787-8289-29e94303fada"
+        ]
+      },
+      {
+        "id": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+        "order": 4,
+        "attributes": {
+          "if": false,
+          "conditionName": "Condition",
+          "operator": "and",
+          "branches": []
+        },
+        "name": "Telefono presente",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "134c8529-13cf-4224-831b-f978da4a4426",
+        "parentKey": "134c8529-13cf-4224-831b-f978da4a4426",
+        "sibling": [
+          "c2b03459-60d9-5787-8289-29e94303fada"
+        ],
+        "nodeType": "branch-yes",
+        "next": "0eace38c-f030-4746-970d-eade8cbe6ea3"
+      },
+      {
+        "id": "0eace38c-f030-4746-970d-eade8cbe6ea3",
+        "order": 0,
+        "attributes": {
+          "body": "[[DA CONFERMARE: testo SMS di benvenuto per WhatsApp]]"
+        },
+        "name": "Benvenuto SMS per WhatsApp",
+        "type": "sms",
+        "parent": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+        "parentKey": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712"
+      },
+      {
+        "id": "c2b03459-60d9-5787-8289-29e94303fada",
+        "order": 4,
+        "attributes": {
+          "else": true
+        },
+        "name": "Nessun telefono",
+        "type": "if_else",
+        "cat": "conditions",
+        "parent": "134c8529-13cf-4224-831b-f978da4a4426",
+        "parentKey": "134c8529-13cf-4224-831b-f978da4a4426",
+        "sibling": [
+          "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712"
+        ],
+        "nodeType": "branch-no",
+        "next": "fa078b92-cd88-43ec-8076-3be1eb97d5c2"
+      },
+      {
+        "id": "fa078b92-cd88-43ec-8076-3be1eb97d5c2",
+        "order": 0,
+        "attributes": {
+          "subject": "[[DA CONFERMARE: oggetto email di benvenuto]]",
+          "html": "<p>[[DA CONFERMARE: contenuto email di benvenuto]]</p>",
+          "emailRecipients": "enrolled_contacts"
+        },
+        "name": "Email di benvenuto",
+        "type": "email",
+        "parent": "c2b03459-60d9-5787-8289-29e94303fada",
+        "parentKey": "c2b03459-60d9-5787-8289-29e94303fada"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "Fk54BvpHT9f2YS8VcNrg",
+        "type": "facebook_lead_gen",
+        "masterType": "highlevel",
+        "name": "Lead form Meta — da selezionare in revisione",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "facebook.pageId",
+            "value": "",
+            "title": "Page is",
+            "type": "select",
+            "id": "34088884-2c91-44bf-8505-ee2c15cc5aab"
+          },
+          {
+            "operator": "is-any-of",
+            "field": "facebook.formId",
+            "value": [
+              "select"
+            ],
+            "title": "Form is",
+            "type": "multiselect",
+            "id": "572f565b-2119-4b60-9908-b954598fa949"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "7964313e-7fcc-4d65-9e43-6122cd2c616c",
+            "order": 0,
+            "attributes": {
+              "fields": []
+            },
+            "name": "Crea o aggiorna contatto",
+            "type": "create_update_contact",
+            "next": "e0a9888a-1ad1-40ca-ac93-ca38c8b99e27"
+          },
+          {
+            "id": "e0a9888a-1ad1-40ca-ac93-ca38c8b99e27",
+            "order": 1,
+            "attributes": {
+              "tags": [
+                "inserzione meta"
+              ]
+            },
+            "name": "Aggiungi tag inserzione meta",
+            "type": "add_contact_tag",
+            "parentKey": "7964313e-7fcc-4d65-9e43-6122cd2c616c",
+            "next": "7a91030f-c9bd-423f-8266-a868ea9ee1fc"
+          },
+          {
+            "id": "7a91030f-c9bd-423f-8266-a868ea9ee1fc",
+            "order": 2,
+            "attributes": {
+              "pipelineId": "Fkwnxm4u3ZPzSkFZFFk7",
+              "pipelineStageId": "99ada854-38fb-484d-9b8a-d0c27c8e416f",
+              "__customInputFields__": [
+                {
+                  "filterField": "name",
+                  "value": "[[DA CONFERMARE: nome opportunità]]",
+                  "dataType": "TEXT",
+                  "valueFieldType": "string"
+                },
+                {
+                  "filterField": "status",
+                  "value": "open",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                }
+              ],
+              "type": "internal_create_opportunity"
+            },
+            "name": "Crea opportunità — Lead acquisizione",
+            "type": "internal_create_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "parentKey": "e0a9888a-1ad1-40ca-ac93-ca38c8b99e27",
+            "next": "134c8529-13cf-4224-831b-f978da4a4426"
+          },
+          {
+            "id": "134c8529-13cf-4224-831b-f978da4a4426",
+            "order": 3,
+            "attributes": {
+              "currentRecipeType": "CUSTOM",
+              "conditionName": "Telefono presente",
+              "operator": "and",
+              "if": true,
+              "version": 2,
+              "noneBranchName": "Nessun telefono",
+              "branches": [
+                {
+                  "name": "Telefono presente",
+                  "operator": "and",
+                  "segments": [
+                    {
+                      "operator": "and",
+                      "conditions": [
+                        {
+                          "conditionType": "contact_detail",
+                          "conditionSubType": "phone",
+                          "conditionOperator": "has_value"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+                  "__irBranchId__": "telefono presente"
+                }
+              ],
+              "showErrors": false,
+              "branchNameError": "Branch name cannot be empty!"
+            },
+            "name": "Telefono presente?",
+            "type": "if_else",
+            "cat": "conditions",
+            "nodeType": "condition-node",
+            "parentKey": "7a91030f-c9bd-423f-8266-a868ea9ee1fc",
+            "next": [
+              "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+              "c2b03459-60d9-5787-8289-29e94303fada"
+            ]
+          },
+          {
+            "id": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+            "order": 4,
+            "attributes": {
+              "if": false,
+              "conditionName": "Condition",
+              "operator": "and",
+              "branches": []
+            },
+            "name": "Telefono presente",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "134c8529-13cf-4224-831b-f978da4a4426",
+            "parentKey": "134c8529-13cf-4224-831b-f978da4a4426",
+            "sibling": [
+              "c2b03459-60d9-5787-8289-29e94303fada"
+            ],
+            "nodeType": "branch-yes",
+            "next": "0eace38c-f030-4746-970d-eade8cbe6ea3"
+          },
+          {
+            "id": "0eace38c-f030-4746-970d-eade8cbe6ea3",
+            "order": 5,
+            "attributes": {
+              "body": "[[DA CONFERMARE: testo SMS di benvenuto per WhatsApp]]"
+            },
+            "name": "Benvenuto SMS per WhatsApp",
+            "type": "sms",
+            "parent": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712",
+            "parentKey": "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712"
+          },
+          {
+            "id": "c2b03459-60d9-5787-8289-29e94303fada",
+            "order": 6,
+            "attributes": {
+              "else": true
+            },
+            "name": "Nessun telefono",
+            "type": "if_else",
+            "cat": "conditions",
+            "parent": "134c8529-13cf-4224-831b-f978da4a4426",
+            "parentKey": "134c8529-13cf-4224-831b-f978da4a4426",
+            "sibling": [
+              "2c3e2ef8-5e59-41d9-bc5f-9e945bc93712"
+            ],
+            "nodeType": "branch-no",
+            "next": "fa078b92-cd88-43ec-8076-3be1eb97d5c2"
+          },
+          {
+            "id": "fa078b92-cd88-43ec-8076-3be1eb97d5c2",
+            "order": 7,
+            "attributes": {
+              "subject": "[[DA CONFERMARE: oggetto email di benvenuto]]",
+              "html": "<p>[[DA CONFERMARE: contenuto email di benvenuto]]</p>",
+              "emailRecipients": "enrolled_contacts"
+            },
+            "name": "Email di benvenuto",
+            "type": "email",
+            "parent": "c2b03459-60d9-5787-8289-29e94303fada",
+            "parentKey": "c2b03459-60d9-5787-8289-29e94303fada"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "facebook_lead_gen",
+            "masterType": "highlevel",
+            "name": "Lead form Meta — da selezionare in revisione",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "facebook.pageId",
+                "operator": "==",
+                "value": null,
+                "title": "Page is",
+                "type": "select"
+              },
+              {
+                "field": "facebook.formId",
+                "operator": "is-any-of",
+                "value": [],
+                "title": "Form is",
+                "type": "multiselect"
+              }
+            ],
+            "active": true,
+            "title": "Lead form Meta — da selezionare in revisione",
+            "workflowId": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea",
+            "workflow_id": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea",
+            "location_id": "LOC00000000000000007",
+            "actions": [
+              {
+                "workflow_id": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI1] 01.2 Lead acquisizione - Inserzione Meta",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "1dcb161b-b208-4ef6-bb95-e4cfa63db7ea"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI1] 01.2 Lead acquisizione - Inserzione Meta\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "setup_required",
+            "sourceText": "Fonte: riga 80, righe 84-85 e 448. Avvia il workflow alla ricezione di un lead da un form inserzione Meta tramite LeadConnector; usa il form Meta specifico indicato dalla fonte, senza inventare form o keyword, con asset da scegliere in review. Il trigger lead form Meta specifico non è governato dal catalogo trigger.",
+            "reason": "Choose the facebook page on the canvas."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Crea o aggiorna il contatto del lead acquisito.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "satisfied",
+            "sourceText": "Scrivi il tag \"inserzione meta\" sul contatto; se il tag non esiste ancora, usalo comunque con il nome della fonte nel passo che lo aggiunge.",
+            "reason": null
+          },
+          {
+            "id": "req_05",
+            "disposition": "satisfied",
+            "sourceText": "Crea una nuova opportunità nella pipeline \"Acquisizione incarico\" e fase \"Lead acquisizione\".",
+            "reason": null
+          },
+          {
+            "id": "req_06",
+            "disposition": "satisfied",
+            "sourceText": "Dopo le attività di acquisizione del lead, instrada in base alla presenza del telefono nativo: se il telefono è presente, invia un benvenuto con un passo SMS per WhatsApp; altrimenti invia un'email di benvenuto. La condizione di presenza telefono nativo non è governata. Dove la fonte dice WhatsApp usa un passo SMS. Poiché testo SMS e contenuto email non sono forniti, inserisci rispettivamente [[DA CONFERMARE: testo SMS di benvenuto per WhatsApp]] e [[DA CONFERMARE: contenuto email di benvenuto]] dentro i relativi passi.",
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

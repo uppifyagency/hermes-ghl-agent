@@ -1,0 +1,13 @@
+{
+  "source": "/home/ubuntu/work/ghl-automation/artifacts/aurora-academy/askai/AI1R/03-ai1-02-1-vinto-cross-sell-conferma-dopo-completamento/traffic.json#340",
+  "exchange": {
+    "id": 340,
+    "method": "PUT",
+    "url": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000005/6bb4567d-9ed2-474e-af09-2d34ffee1fe5/auto-save",
+    "response": {
+      "status": 400,
+      "body": "{\"errorMessage\":\"Action validation failed for remove_from_workflow (a7a5c75e-8aed-49d7-a60b-540052dfcfda): Workflow: At least one of workflow_id or allWorkflows: true is required — with neither set the step has nothing to remove the contact from.\",\"message\":\"'remove from workflow' has a configuration error. Please review this step and update its settings.\",\"messageKey\":\"INVALID_STEP_CONFIG\",\"errorMetadata\":{\"validationFailure\":true,\"validationType\":\"action\",\"errors\":[{\"message\":\"Workflow: At least one of workflow_id or allWorkflows: true is required — with neither set the step has nothing to remove the contact from.\",\"stepId\":\"a7a5c75e-8aed-49d7-a60b-540052dfcfda\",\"stepName\":\"Escludi dalle campagne del corso acquistato\",\"stepType\":\"remove_from_workflow\",\"source\":\"node\",\"ruleId\":\"unspecified\",\"severity\":\"error\"}]}}",
+      "complete": true
+    }
+  }
+}

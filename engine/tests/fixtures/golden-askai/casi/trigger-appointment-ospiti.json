@@ -1,0 +1,20 @@
+{
+  "voce": "appointment",
+  "tipo": "trigger",
+  "golden": null,
+  "trigger": {
+    "kind": "appointment",
+    "calendar": "{{inv.calendario}}",
+    "status": "confirmed",
+    "enroll": "guests"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

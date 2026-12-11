@@ -1,0 +1,21 @@
+{
+  "voce": "update_contact_field",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "update_contact_field",
+      "name": "Prova caselle",
+      "fields": [
+        {
+          "field": "{{inv.campoCaselle}}",
+          "value": "{{inv.opzioneCaselle}}"
+        }
+      ]
+    }
+  ],
+  "deviazioni": []
+}

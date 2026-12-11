@@ -1,0 +1,22 @@
+{
+  "voce": "wait_condition",
+  "tipo": "azione",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "wait_condition",
+      "name": "Attesa campo contatto presente",
+      "contactField": "{{inv.campo}}",
+      "operator": "has_value",
+      "timeout": { "value": 3, "unit": "days" },
+      "branches": [
+        { "when": "met", "steps": [ { "type": "add_notes", "name": "Campo presente", "body": "PROVA campo presente, cancellabile" } ] },
+        { "when": "timeout", "steps": [ { "type": "add_notes", "name": "Scaduto", "body": "PROVA scaduto, cancellabile" } ] }
+      ]
+    }
+  ]
+}

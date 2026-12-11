@@ -1,0 +1,239 @@
+{
+  "source": "oak-street-bakery/askai/AI-bisR/08-ai-bis-07-1-intervento-programmato-chiusura-a-silenzio-assen",
+  "prompt": "Crea un workflow chiamato \"[AI-bis] 07.1 Intervento programmato - Chiusura a silenzio-assenso\".\nSolo draft, nessuna pubblicazione o modifica ai workflow esistenti.\nFonte: righe 165-176\nVoce non governata dal compilatore: La DSL wait offre offset dall'appuntamento o data letterale, non la scadenza dinamica alle 20:00 della sua giornata e una selezione certa di appuntamento e pratica.\nSolo workflow interno draft collegato a Intervento programmato di Assistenza. Alla prenotazione di tipo Intervento su Interventi tecnici, programmare chiusura alle 20:00 del giorno dell'intervento. Prima verificare la stessa pratica, lo stesso appuntamento, la permanenza nella fase e che Esito non sia Da rivedere; annullamento o rinvio non devono chiudere altre pratiche. Se valido passare a Concluso. Conferma e reminder sono esclusivamente nel principale Uscita programmata, non duplicarli. Nessuna notifica individuale al tecnico alla prenotazione. Non pubblicare.\nRegole:\n- Dove la fonte dice WhatsApp usa un passo SMS: e' la regola, non una sostituzione arbitraria.\n- Se un tag citato non esiste ancora, usalo comunque con il nome della fonte nei passi che lo aggiungono.\n- Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.\n- Una persona che non e' fra gli utenti della location va all'utente di servizio \"Automation Acme Agency\", con [[DA CONFERMARE: nome della persona]] nel testo.\n- Solo draft: non pubblicare e non modificare altri workflow.",
+  "readback": {
+    "id": "bde2cdd1-4858-4696-acb1-b9e3ebcea931",
+    "name": "[AI-bis] 07.1 Intervento programmato - Chiusura a silenzio-assenso",
+    "status": "draft",
+    "version": 3,
+    "templates": [
+      {
+        "id": "28b6b3b4-9da9-4267-a4a0-aa5111a877aa",
+        "order": 0,
+        "attributes": {
+          "type": "specific_date",
+          "specificDateInputMode": "dynamic",
+          "dynamicSpecificDate": "{{appointment.only_start_date}}",
+          "specificDateProceed": "after",
+          "specificDateOffsetHours": 20,
+          "specificDatePassed": "exit",
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "convertToMultipath": false,
+          "transitions": []
+        },
+        "name": "Attendi fino alle 20:00 del giorno dell'intervento",
+        "type": "wait",
+        "next": "db80d45f-a066-4289-b87f-deef0a1e001a"
+      },
+      {
+        "id": "db80d45f-a066-4289-b87f-deef0a1e001a",
+        "order": 1,
+        "attributes": {
+          "__customInputFields__": [
+            {
+              "filterField": "pipelineId",
+              "value": "Fk9V7qNCxgXfN8GZvih4",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            },
+            {
+              "filterField": "pipelineStageId",
+              "value": "0e6ddd50-e0c8-4679-8f4c-84423a011d33",
+              "dataType": "SINGLE_OPTIONS",
+              "valueFieldType": "select"
+            }
+          ],
+          "type": "internal_update_opportunity"
+        },
+        "name": "Passa la pratica a Concluso — [[DA CONFERMARE: associazione certa pratica e appuntamento; verifica fase ed Esito]]",
+        "type": "internal_update_opportunity",
+        "workflowsActionType": "INTERNAL",
+        "parentKey": "28b6b3b4-9da9-4267-a4a0-aa5111a877aa"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "FkQH6en8BpW53YW9BUry",
+        "type": "customer_appointment",
+        "masterType": "highlevel",
+        "name": "Prenotazione — Interventi tecnici",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "calendar.id",
+            "value": "FknaStuitWL2EVQ3nXvP",
+            "title": "In calendar",
+            "type": "select",
+            "id": "7cf9d024-f70b-4f43-a950-b4f7fc010436"
+          },
+          {
+            "operator": "is-any-of",
+            "field": "contactMode",
+            "value": [
+              "contact"
+            ],
+            "title": "Who should be enrolled into the workflow?",
+            "type": "input",
+            "id": "2cdd87ff-1540-4c43-8e7c-0b461bee60ca"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "bde2cdd1-4858-4696-acb1-b9e3ebcea931",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "bde2cdd1-4858-4696-acb1-b9e3ebcea931",
+        "active": false,
+        "deleted": false
+      }
+    ],
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    }
+  },
+  "giri": [
+    {
+      "dialogo": true,
+      "candidato": {
+        "actions": [
+          {
+            "id": "28b6b3b4-9da9-4267-a4a0-aa5111a877aa",
+            "order": 0,
+            "attributes": {
+              "type": "specific_date",
+              "specificDateInputMode": "dynamic",
+              "dynamicSpecificDate": "{{appointment.only_start_date}}",
+              "specificDateProceed": "after",
+              "specificDateOffsetHours": 20,
+              "specificDatePassed": "exit",
+              "isHybridAction": true,
+              "hybridActionType": "wait",
+              "convertToMultipath": false,
+              "transitions": []
+            },
+            "name": "Attendi fino alle 20:00 del giorno dell'intervento",
+            "type": "wait",
+            "next": "db80d45f-a066-4289-b87f-deef0a1e001a"
+          },
+          {
+            "id": "db80d45f-a066-4289-b87f-deef0a1e001a",
+            "order": 1,
+            "attributes": {
+              "__customInputFields__": [
+                {
+                  "filterField": "pipelineId",
+                  "value": "Fk9V7qNCxgXfN8GZvih4",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                },
+                {
+                  "filterField": "pipelineStageId",
+                  "value": "0e6ddd50-e0c8-4679-8f4c-84423a011d33",
+                  "dataType": "SINGLE_OPTIONS",
+                  "valueFieldType": "select"
+                }
+              ],
+              "type": "internal_update_opportunity"
+            },
+            "name": "Passa la pratica a Concluso — [[DA CONFERMARE: associazione certa pratica e appuntamento; verifica fase ed Esito]]",
+            "type": "internal_update_opportunity",
+            "workflowsActionType": "INTERNAL",
+            "parentKey": "28b6b3b4-9da9-4267-a4a0-aa5111a877aa"
+          }
+        ],
+        "triggers": [
+          {
+            "type": "customer_appointment",
+            "masterType": "highlevel",
+            "name": "Prenotazione — Interventi tecnici",
+            "status": "draft",
+            "schedule_config": {},
+            "conditions": [
+              {
+                "field": "calendar.id",
+                "operator": "==",
+                "value": "FknaStuitWL2EVQ3nXvP",
+                "title": "In calendar",
+                "type": "select"
+              },
+              {
+                "field": "contactMode",
+                "operator": "is-any-of",
+                "value": [
+                  "contact"
+                ],
+                "title": "Who should be enrolled into the workflow?",
+                "type": "input"
+              }
+            ],
+            "active": true,
+            "title": "Prenotazione — Interventi tecnici",
+            "workflowId": "bde2cdd1-4858-4696-acb1-b9e3ebcea931",
+            "workflow_id": "bde2cdd1-4858-4696-acb1-b9e3ebcea931",
+            "location_id": "LOC00000000000000006",
+            "actions": [
+              {
+                "workflow_id": "bde2cdd1-4858-4696-acb1-b9e3ebcea931",
+                "type": "add_to_workflow"
+              }
+            ]
+          }
+        ],
+        "name": "[AI-bis] 07.1 Intervento programmato - Chiusura a silenzio-assenso",
+        "settings": {
+          "allowMultiple": true,
+          "allowMultipleOpportunity": true,
+          "stopOnResponse": false,
+          "autoMarkAsRead": false,
+          "timezone": "account"
+        }
+      },
+      "finalizzazione": {
+        "target": {
+          "workflowId": "bde2cdd1-4858-4696-acb1-b9e3ebcea931"
+        },
+        "outcome": "partially_applied",
+        "requirements": [
+          {
+            "id": "req_01",
+            "disposition": "satisfied",
+            "sourceText": "Crea un workflow chiamato \"[AI-bis] 07.1 Intervento programmato - Chiusura a silenzio-assenso\".",
+            "reason": null
+          },
+          {
+            "id": "req_02",
+            "disposition": "already_satisfied",
+            "sourceText": "Non modificare workflow esistenti; conferma e reminder sono esclusivamente nel principale Uscita programmata e non vanno duplicati in questo workflow; nessuna notifica individuale al tecnico alla prenotazione.",
+            "reason": "Questo workflow non contiene conferme, reminder o notifiche individuali al tecnico e non modifica altri workflow."
+          },
+          {
+            "id": "req_03",
+            "disposition": "satisfied",
+            "sourceText": "Solo workflow interno collegato a Intervento programmato di Assistenza: alla prenotazione di tipo Intervento su Interventi tecnici.",
+            "reason": null
+          },
+          {
+            "id": "req_04",
+            "disposition": "satisfied",
+            "sourceText": "Programmare la chiusura alle 20:00 del giorno dell'intervento. Voce non governata dal compilatore: La DSL wait offre offset dall'appuntamento o data letterale, non la scadenza dinamica alle 20:00 della sua giornata e una selezione certa di appuntamento e pratica.",
+            "reason": null
+          },
+          {
+            "id": "req_05",
+            "disposition": "setup_required",
+            "sourceText": "Prima verificare la stessa pratica, lo stesso appuntamento, la permanenza nella fase e che Esito non sia Da rivedere; annullamento o rinvio non devono chiudere altre pratiche. Se valido passare a Concluso; se non valido non chiudere la pratica. Un testo o un dato che la fonte non da' diventa [[DA CONFERMARE: cosa manca]] dentro il passo, non un passo tolto.",
+            "reason": "Il passaggio a Concluso è pronto solo quando una pratica è già nel contesto. Completa nel passo il collegamento certo alla stessa pratica e allo stesso appuntamento, la verifica della fase Intervento programmato e il controllo che Esito non sia Da rivedere."
+          }
+        ]
+      }
+    }
+  ]
+}

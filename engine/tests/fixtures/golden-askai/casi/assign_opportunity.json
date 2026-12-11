@@ -1,0 +1,24 @@
+{
+  "voce": "assign_opportunity",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "assign_opportunity",
+      "name": "Prova proprietario opportunita",
+      "user": "{{inv.utente}}"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "user"
+      ],
+      "errore": "senza \"user\"/\"recipient\""
+    }
+  ]
+}

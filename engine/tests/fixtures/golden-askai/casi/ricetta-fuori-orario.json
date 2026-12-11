@@ -1,0 +1,59 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Fuori orario, una volta finche il contatto non scrive in orario. Usala quando la fonte chiede una risposta automatica a chi scrive fuori dall orario di lavoro, senza ripeterla a ogni messaggio. Il tag di avviso va in setup.tags. Lo toglie solo un messaggio in orario: chi scrive soltanto fuori orario riceve l avviso una volta sola, non a ogni sera. Se la fonte vuole un avviso per ogni periodo fuori orario, questa ricetta non basta. Orari diversi da 9-18 cambiano solo i valori interi delle condizioni time.",
+  "trigger": {
+    "kind": "customer_reply",
+    "any": true
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Fuori orario?",
+      "branches": [
+        {
+          "name": "Fuori orario",
+          "match": "any",
+          "conditions": [
+            { "dateTime": "day_week", "operator": "==", "value": "weekend" },
+            { "dateTime": "time", "operator": "<", "value": 9 },
+            { "dateTime": "time", "operator": ">=", "value": 18 }
+          ],
+          "steps": [
+            {
+              "type": "if_else",
+              "name": "Gia avvisato?",
+              "branches": [
+                {
+                  "name": "Non avvisato",
+                  "conditions": [{ "notTag": "{{inv.tag}}" }],
+                  "steps": [
+                    { "type": "sms", "name": "Avviso fuori orario", "body": "PROVA fuori orario, cancellabile" },
+                    { "type": "add_contact_tag", "name": "Segna avvisato", "tags": ["{{inv.tag}}"] }
+                  ]
+                },
+                {
+                  "name": "Gia avvisato",
+                  "conditions": [{ "tag": "{{inv.tag}}" }],
+                  "steps": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "In orario",
+          "conditions": [
+            { "dateTime": "day_week", "operator": "==", "value": "weekday" },
+            { "dateTime": "time", "operator": ">=", "value": 9 },
+            { "dateTime": "time", "operator": "<", "value": 18 }
+          ],
+          "steps": [
+            { "type": "remove_contact_tag", "name": "Nuovo periodo", "tags": ["{{inv.tag}}"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "type": "internal_notification:notification",
+  "kind": "action",
+  "tipoGhl": "internal_notification",
+  "esito": "riletta",
+  "validate": {
+    "esito": "valida",
+    "status": 200
+  },
+  "autoSave": {
+    "status": 200,
+    "errore": null
+  },
+  "formaServer": {
+    "type": "internal_notification",
+    "id": "<UUID_1>",
+    "name": "Notifica interna SMS a <UTENTE_2>",
+    "attributes": {
+      "type": "notification",
+      "email": null,
+      "sms": null,
+      "userType": "user",
+      "whatsapp": null,
+      "notification": {
+        "title": "Task scaduto",
+        "body": "Task scaduto per {{contact.name}}",
+        "redirectPage": "contact",
+        "userType": "user",
+        "assignedOwners": null,
+        "alsoNotifyContactFollowers": false,
+        "alsoNotifyOpportunityFollowers": false
+      }
+    },
+    "parentKey": "<UUID_2>",
+    "order": 1
+  },
+  "formaInviata": null,
+  "formaAskAi": {
+    "type": "internal_notification",
+    "id": "<UUID_1>",
+    "name": "Notifica interna SMS a <UTENTE_2>",
+    "attributes": {
+      "type": "notification",
+      "email": null,
+      "sms": null,
+      "userType": "user",
+      "whatsapp": null,
+      "notification": {
+        "title": "Task scaduto",
+        "body": "Task scaduto per {{contact.name}}",
+        "redirectPage": "contact",
+        "userType": "user",
+        "assignedOwners": null,
+        "alsoNotifyContactFollowers": false,
+        "alsoNotifyOpportunityFollowers": false
+      }
+    },
+    "parentKey": "<UUID_2>",
+    "parent": "<UUID_2>",
+    "order": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/07-parita-07-task",
+    "prompt": "\"[PARITA] 07 task\".",
+    "data": "2026-09-23",
+    "validateDa": "rilettura",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": [
+    "artifacts/test-location/askai/PAR/11-parita-11-fattura",
+    "artifacts/test-location/askai/PAR/13-parita-13-scadenza-task"
+  ]
+}

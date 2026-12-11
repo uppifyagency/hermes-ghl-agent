@@ -1,0 +1,118 @@
+{
+  "provenienza": {
+    "fonte": "artifacts/northwind-realty/askai/AI1/02-02-1-colloquio-qualifica-acquisizione/traffico.json",
+    "richiesta": "POST validate-workflows dopo auto-save (documento riletto)",
+    "data": "2026-09-23",
+    "validateDelWorkflow": {
+      "status": 400,
+      "valid": false,
+      "errori": [
+        {
+          "ruleId": "ASSET_CALENDAR_NOT_FOUND",
+          "assetType": "calendar",
+          "source": "trigger",
+          "triggerType": "appointment",
+          "severity": "error"
+        }
+      ]
+    },
+    "rilettoDalServer": true
+  },
+  "templates": [
+    {
+      "type": "find_opportunity",
+      "id": "<step:1>",
+      "name": "<nome>",
+      "attributes": {
+        "transitions": [
+          {
+            "id": "<step:2>",
+            "fields": {},
+            "name": "Opportunity Found",
+            "conditionType": "pre-defined",
+            "meta": {
+              "__branchKey__": "predefined_Opportunity Found"
+            }
+          },
+          {
+            "id": "<step:4>",
+            "fields": {},
+            "name": "Opportunity Not Found",
+            "conditionType": "pre-defined",
+            "meta": {
+              "__branchKey__": "predefined_Opportunity Not Found"
+            }
+          }
+        ],
+        "type": "find_opportunity",
+        "name": "<nome>",
+        "__name__": "<nome>",
+        "convertToMultipath": true,
+        "cat": "multi-path",
+        "sorting": "latest"
+      },
+      "parentKey": "<esterno>",
+      "cat": "multi-path",
+      "convertToMultipath": true,
+      "next": [
+        "<step:2>",
+        "<step:4>"
+      ],
+      "workflowsActionType": "INTERNAL",
+      "order": 3
+    },
+    {
+      "id": "<step:2>",
+      "name": "Opportunity Found",
+      "type": "transition",
+      "next": "<step:3>",
+      "attributes": {},
+      "fields": {},
+      "conditionType": "pre-defined",
+      "meta": {
+        "__branchKey__": "predefined_Opportunity Found"
+      },
+      "parentKey": "<step:1>",
+      "parent": "<step:1>",
+      "cat": "transition",
+      "order": 4
+    },
+    {
+      "type": "email",
+      "id": "<step:3>",
+      "name": "<nome>",
+      "attributes": {
+        "subject": "<testo>",
+        "html": "<testo> {{contact.first_name}} {{appointment.start_date}} {{appointment.start_time}} {{user.name}}",
+        "from_name": "",
+        "from_email": "",
+        "cc": "",
+        "bcc": "",
+        "preHeader": "<testo>",
+        "assignedOwners": [
+          "contact_owner"
+        ],
+        "alsoNotifyContactFollowers": false,
+        "alsoNotifyOpportunityFollowers": false
+      },
+      "parentKey": "<step:2>",
+      "parent": "<step:2>",
+      "order": 0
+    },
+    {
+      "id": "<step:4>",
+      "name": "Opportunity Not Found",
+      "type": "transition",
+      "attributes": {},
+      "fields": {},
+      "conditionType": "pre-defined",
+      "meta": {
+        "__branchKey__": "predefined_Opportunity Not Found"
+      },
+      "parentKey": "<step:1>",
+      "parent": "<step:1>",
+      "cat": "transition",
+      "order": 4
+    }
+  ]
+}

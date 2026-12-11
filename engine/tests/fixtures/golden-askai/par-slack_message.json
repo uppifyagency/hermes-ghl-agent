@@ -1,0 +1,75 @@
+{
+  "type": "slack_message",
+  "kind": "action",
+  "tipoGhl": "slack_message",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "ID has an invalid value. Please choose a valid option."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: voicemail (<UUID_1>): Attachment is required.; slack_message (<UUID_2>): ID has an invalid value. Please choose a valid option."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "slack_message",
+    "id": "<UUID_2>",
+    "name": "Invia notifica Slack",
+    "attributes": {
+      "action": {
+        "id": "",
+        "name": ""
+      },
+      "integration": {
+        "id": "",
+        "name": "",
+        "idType": "altId"
+      },
+      "channel": {
+        "id": "",
+        "name": ""
+      },
+      "text": "",
+      "type": "slack_message"
+    },
+    "parentKey": "<UUID_1>",
+    "order": 2
+  },
+  "formaAskAi": {
+    "type": "slack_message",
+    "id": "<UUID_2>",
+    "name": "Invia notifica Slack",
+    "attributes": {
+      "action": {
+        "id": "",
+        "name": ""
+      },
+      "integration": {
+        "id": "",
+        "name": "",
+        "idType": "altId"
+      },
+      "channel": {
+        "id": "",
+        "name": ""
+      },
+      "text": "",
+      "type": "slack_message"
+    },
+    "parentKey": "<UUID_1>",
+    "parent": "<UUID_1>",
+    "order": 2
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/06-parita2-06-chiamate",
+    "prompt": "\"[PARITA2] 06 chiamate\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

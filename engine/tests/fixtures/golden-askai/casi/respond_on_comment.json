@@ -1,0 +1,23 @@
+{
+  "voce": "respond_on_comment",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "respond_on_comment",
+      "name": "Prova respond_on_comment",
+      "replies": [
+        "PROVA grazie del commento, cancellabile"
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "replies"
+      ],
+      "errore": "respond_on_comment senza \"replies\""
+    }
+  ]
+}

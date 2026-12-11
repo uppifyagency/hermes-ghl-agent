@@ -1,0 +1,24 @@
+{
+  "voce": "generate_booking_link",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "generate_booking_link",
+      "name": "Prova link",
+      "calendar": "{{inv.calendario}}"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "calendar"
+      ],
+      "errore": "generate_booking_link senza \"calendar\""
+    }
+  ]
+}

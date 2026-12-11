@@ -1,0 +1,1151 @@
+: --- stream 1 di 1 ---
+data: {"type":"data-workflow-event","data":"{\"type\":\"trace:init\",\"payload\":{\"traceId\":\"7fd8975f18badc20ffb88531f337f628\",\"spanId\":\"7dbb28c0fe66d845\",\"langfuseTraceUrl\":\"https://hipaa.cloud.langfuse.com/project/cmlzgg6xg0001ad071ceevae5/traces/7fd8975f18badc20ffb88531f337f628\"},\"timestamp\":1793122910418}"}
+
+data: {"type":"start","messageId":"lqA51wVWpGRLZK9V"}
+
+data: {"type":"start-step"}
+
+data: {"type":"tool-input-start","toolCallId":"call_tafq00X8svUN37oc90x39wpr","toolName":"author-workflow"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"{\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"user"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"Request"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"\":\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"C"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"rea"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" un"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" workflow"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" chiam"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ato"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" \\\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"["}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"SC"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ART"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"O"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"]"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" ask"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ai"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"-l"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ane"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" ok"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" LV"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"mv"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"q"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"z"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"2"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"b"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"nd"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"\\\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":".\\"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"n"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"A"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ggi"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ungi"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" il"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" trigger"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" Contact"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" Created"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" senza"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" fil"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"tri"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" e"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" una"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" sola"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" nota"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" interna"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" al"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" cont"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"atto"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" con"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" testo"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" \\\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"Pro"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"va"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" Ask"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" AI"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" lane"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" inter"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"a"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"\\\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"."}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" Ness"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"un"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" altro"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" passo"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"."}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" Mant"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ieni"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" es"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"att"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"amente"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" il"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" nome"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" richi"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"esto"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":","}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" gli"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" acc"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"enti"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" e"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" gli"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" apost"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ro"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"fi"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"."}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" Mant"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ien"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"ilo"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" in"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":" draft"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":".\",\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"requested"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"Mode"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"\":\""}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"build"}
+
+data: {"type":"tool-input-delta","toolCallId":"call_tafq00X8svUN37oc90x39wpr","inputTextDelta":"\"}"}
+
+data: {"type":"tool-input-available","toolCallId":"call_tafq00X8svUN37oc90x39wpr","toolName":"author-workflow","input":{"userRequest":"Crea un workflow chiamato \"[SCARTO] askai-lane ok LVmvqz2bnd\".\nAggiungi il trigger Contact Created senza filtri e una sola nota interna al contatto con testo \"Prova Ask AI lane intera\". Nessun altro passo. Mantieni esattamente il nome richiesto, gli accenti e gli apostrofi. Mantienilo in draft.","requestedMode":"build"},"providerMetadata":{"openai":{"itemId":"fc_07e50d1a8c992c03016ae0e25f764887d1806f5acbffcdc2d9"}}}
+
+data: {"type":"tool-output-available","toolCallId":"call_tafq00X8svUN37oc90x39wpr","output":{"success":false,"message":"Rate limit reached for author-workflow (50/day). Resets in 24 hours.","error":"RATE_LIMITED"},"providerMetadata":{"openai":{"itemId":"fc_07e50d1a8c992c03016ae0e25f764887d1806f5acbffcdc2d9"}}}
+
+data: {"type":"finish-step"}
+
+data: {"type":"start-step"}
+
+data: {"type":"text-start","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","providerMetadata":{"openai":{"itemId":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4"}}}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Non"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" posso"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" applic"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"are"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" modific"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"he"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" automatic"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"he"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" al"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" canvas"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" in"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" questo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" momento"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" perché"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" è"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" stato"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" raggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"unto"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" il"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" limite"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" gior"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"nal"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"iero"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" per"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" la"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cre"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"azione"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"/mod"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ifica"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" tramite"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" AI"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ("}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"50"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" al"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" giorno"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":")."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Pu"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"oi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" però"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ric"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"re"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"are"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" es"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"amente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" quello"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" che"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" hai"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" des"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"crit"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"to"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" segu"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"endo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" questi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" pass"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"aggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" manual"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"i"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"1"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Nome"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" del"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" workflow"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" In"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" alto"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":","}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nel"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" campo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" del"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nome"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":","}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" imp"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"osta"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" es"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"amente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"    "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" `["}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"SC"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ART"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"O"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"]"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ask"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ai"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"-l"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ane"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ok"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" LV"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"mv"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"q"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"z"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"2"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"b"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"nd"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"`"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Ver"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ifica"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" che"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" parentes"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"i"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":","}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" sp"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"azi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" e"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" minus"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"cole"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" siano"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ident"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ici"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"2"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"A"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" il"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" trigger"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" C"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"lic"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ca"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" su"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Add"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" trigger"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" /"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"A"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" trigger"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Se"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"lez"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"iona"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Contact"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Created"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Non"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" aggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungere"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" alc"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"un"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" filtro"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ("}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"l"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"asc"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ial"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" “"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"t"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"utti"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" i"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cont"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"atti"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"”"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" equivalente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":").\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Sal"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"va"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" il"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" trigger"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"3"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"A"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" la"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nota"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" interna"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" al"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cont"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"atto"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Dal"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nodo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" del"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" trigger"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Contact"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Created"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**,"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" clic"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ca"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" su"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"+"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" per"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" aggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungere"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" un"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"’"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"azione"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" S"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ce"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"gli"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" l"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"’"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"azione"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" di"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" tipo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Add"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Contact"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Note"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" /"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"A"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nota"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" al"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cont"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"atto"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ("}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" voce"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" equivalente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" per"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nota"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" interna"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":").\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Nel"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" campo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" testo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" della"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nota"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" inser"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"isci"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" es"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"amente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"    "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" `"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Pro"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"va"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Ask"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" AI"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" lane"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" inter"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"a"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"`\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Sal"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"va"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" l"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"’"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"azione"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"4"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"N"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ess"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"un"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" altro"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" passo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Non"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" aggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungere"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" altre"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" az"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ioni"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" condizioni"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" dopo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" la"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nota"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"5"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Mant"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ener"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"lo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" in"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" bo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"zza"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ("}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"draft"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":")**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Non"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" clic"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"care"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" su"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Publish"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" /"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" **"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"iva"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"**"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"."}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  "}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" -"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" L"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"asc"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ial"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nello"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" stato"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" di"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" bo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"zza"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" così"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" non"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" partir"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"à"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" fin"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ché"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" non"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" lo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" pub"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"b"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"lich"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"i"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" manual"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"mente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"Se"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" vuoi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":","}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" puoi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" descr"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"iv"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ermi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cosa"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" v"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"edi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" sul"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" canvas"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ("}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"nom"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"i"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" dei"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" bloc"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"chi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" e"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" colleg"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"amenti"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":")"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" e"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" ti"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" confer"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"mo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" che"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" la"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" struttura"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cor"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ris"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"pon"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"da"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" es"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"amente"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" a"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" quanto"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" richi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"esto"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":".\n\n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"~"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"related"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Come"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" fac"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"cio"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" a"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" limit"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"are"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" il"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" trigger"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Contact"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Created"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" solo"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" a"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cert"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"i"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" cont"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"atti"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"?"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"~"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"related"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Pos"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"so"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" aggi"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"ungere"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" più"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" note"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" interne"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" nello"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" stesso"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" workflow"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"?"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"  \n"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"~"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"related"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":":"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" Come"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" si"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"iva"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" dis"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"att"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"iva"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" un"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" workflow"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" una"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" volta"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":" creat"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"o"}
+
+data: {"type":"text-delta","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","delta":"?"}
+
+data: {"type":"text-end","id":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4","providerMetadata":{"openai":{"itemId":"msg_0da7313bdc4984e9016ae0e261389487d18455f57e49d477c4"}}}
+
+data: {"type":"finish-step"}
+
+data: {"type":"finish","finishReason":"stop"}
+
+data: [DONE]
+

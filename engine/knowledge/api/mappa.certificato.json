@@ -1,0 +1,12 @@
+{
+  "generataIl": "2026-09-22T15:02:34.608Z",
+  "cliente": "test-location",
+  "locationId": "TESTLOC0000000000001",
+  "comando": "node bin/ghl.mjs mappa-api --client test-location",
+  "risorse": 25,
+  "giroCompleto": 23,
+  "muri": 6,
+  "residui": 1,
+  "sha256Grezzo": "9c094fdc5a3cc4564e5b403b3acb0f3e3fb893bd003debbbd2cac7153354e5b5",
+  "sha256Mappa": "4586efcaaa041adaa0ad7b287b73c3960454b222b375c113f9a0f4bbf0bdbff9"
+}

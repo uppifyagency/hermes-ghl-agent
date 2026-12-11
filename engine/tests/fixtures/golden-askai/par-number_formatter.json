@@ -1,0 +1,57 @@
+{
+  "type": "number_formatter",
+  "kind": "action",
+  "tipoGhl": "number_formatter",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "Action is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: datetime_formatter (<UUID_1>): Action is required.; number_formatter (<UUID_2>): Action is required.; array_functions (<UUID_3>): Action is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "number_formatter",
+    "id": "<UUID_2>",
+    "name": "Formatta Valore Opportunità come EUR",
+    "next": "<UUID_4>",
+    "attributes": {
+      "type": "number_formatter",
+      "format": {
+        "fromField": ""
+      }
+    },
+    "parentKey": "<UUID_1>",
+    "order": 1,
+    "stepIndex": 1
+  },
+  "formaAskAi": {
+    "type": "number_formatter",
+    "id": "<UUID_2>",
+    "name": "Formatta Valore OpportunitÃ  come EUR",
+    "next": "<UUID_4>",
+    "attributes": {
+      "type": "number_formatter",
+      "format": {
+        "fromField": ""
+      }
+    },
+    "parentKey": "<UUID_1>",
+    "parent": "<UUID_1>",
+    "order": 1,
+    "stepIndex": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/03-parita-03-formattatori",
+    "prompt": "\"[PARITA] 03 formattatori\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

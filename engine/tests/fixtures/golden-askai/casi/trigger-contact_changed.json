@@ -1,0 +1,25 @@
+{
+  "voce": "contact_changed",
+  "tipo": "trigger",
+  "golden": "par-trigger.contact_changed.json",
+  "trigger": {
+    "kind": "contact_changed",
+    "field": "assignedTo"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "field"
+      ],
+      "errore": "senza \"field\""
+    }
+  ]
+}

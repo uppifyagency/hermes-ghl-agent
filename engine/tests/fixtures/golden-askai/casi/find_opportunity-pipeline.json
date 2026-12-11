@@ -1,0 +1,43 @@
+{
+  "voce": "find_opportunity",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "find_opportunity",
+      "name": "Prova cerca opportunita in pipeline",
+      "pipeline": "{{inv.pipeline}}",
+      "branches": [
+        {
+          "when": "found",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Prova trovata",
+              "body": "PROVA trovata, cancellabile"
+            }
+          ]
+        },
+        {
+          "when": "not_found",
+          "steps": [
+            {
+              "type": "add_contact_tag",
+              "name": "Prova non trovata",
+              "tags": [
+                "{{inv.tag}}"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

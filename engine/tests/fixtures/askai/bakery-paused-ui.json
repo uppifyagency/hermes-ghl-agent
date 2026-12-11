@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-22T22:12:49.783Z",
+  "locationId": "LOC00000000000000006",
+  "url": "https://app.gohighlevel.com/v2/location/LOC00000000000000006/suspended",
+  "pausedScreen": true,
+  "loginWall": false,
+  "body": " Supporto\nAD\nThis account has been paused\nChange payment method\nRetry payment\nIf you think this is a mistake, please contact info@example.it for resolution.",
+  "frames": [
+    "https://app.gohighlevel.com/v2/location/LOC00000000000000006/suspended",
+    "https://js.stripe.com/v3/controller-with-preconnect-e1f3fefabe8a37c8a3585e1851cdaa99.html#__shared_params__[version]=v3&__shared_params__[light_experiment_assignments]=%7B%22token%22%3A%22d87e8482-9e2e-4308-9480-3f5ed2b67799%22%2C%22assignments%22%3A%7B%22ewcs_integration_error_fatal_reclassification%22%3A%7B%22variant%22%3A%22treatment%22%2C%22population%22%3A1%7D%7D%2C%22unqualifiedExperiments%22%3A%7B%22react_version_18_v4%22%3A0.5%7D%7D&apiKey=pk_live_MtxwO3obi7pfD7UZlGkfR2yj&stripeAccount=acct_1MUAQ8BJsl3yF4or&stripeJsId=d87e8482-9e2e-4308-9480-3f5ed2b67799&stripeObjId=sobj-2360077a-fec2-451f-a23c-f5478551c3b9&firstStripeInstanceCreatedLatency=136&controllerCount=1&isCheckout=false&stripeJsLoadTime=1792707167897.9001&manualBrowserDeprecationRollout=false&mids[guid]=NA&mids[muid]=5612942d-fdbf-49c8-bc44-b3fd3151f1e7c9b0ba&mids[sid]=NA&referrer=https%3A%2F%2Fapp.gohighlevel.com%2Fv2%2Flocation%2FLOC00000000000000006%2Fsuspended&controllerId=__privateStripeController6601",
+    "https://js.stripe.com/v3/m-outer-3437aaddcdf6922d623e172c2d6f9278.html#url=https%3A%2F%2Fapp.gohighlevel.com%2Fv2%2Flocation%2FLOC00000000000000006%2Fsuspended&title=Acme Agency%20-%20La%20prima%20piattaforma%20italiana%20di%20marketing%20guidato&referrer=&muid=5612942d-fdbf-49c8-bc44-b3fd3151f1e7c9b0ba&sid=NA&version=6&preview=false&__shared_params__[version]=v3",
+    "https://m.stripe.network/inner.html#url=https%3A%2F%2Fapp.gohighlevel.com%2Fv2%2Flocation%2FLOC00000000000000006%2Fsuspended&title=Acme Agency%20-%20La%20prima%20piattaforma%20italiana%20di%20marketing%20guidato&referrer=&muid=5612942d-fdbf-49c8-bc44-b3fd3151f1e7c9b0ba&sid=NA&version=6&preview=false&__shared_params__[version]=v3"
+  ],
+  "readOnly": true
+}

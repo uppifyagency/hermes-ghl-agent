@@ -1,0 +1,22 @@
+{
+  "voce": "call",
+  "tipo": "azione",
+  "golden": "par-call.json",
+  "passi": [
+    {
+      "type": "call",
+      "name": "Prova call",
+      "timeout": 30,
+      "whisper": "Stai per connetterti con un rappresentante."
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "timeout"
+      ],
+      "errore": "call senza \"timeout\""
+    }
+  ]
+}

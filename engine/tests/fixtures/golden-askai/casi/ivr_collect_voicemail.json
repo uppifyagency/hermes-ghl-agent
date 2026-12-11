@@ -1,0 +1,13 @@
+{
+  "voce": "ivr_collect_voicemail",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "ivr_collect_voicemail",
+      "name": "Prova ivr_collect_voicemail"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

@@ -1,0 +1,26 @@
+{
+  "voce": "membership_revoke_offer",
+  "tipo": "azione",
+  "golden": "par-membership_revoke_offer.json",
+  "passi": [
+    {
+      "type": "membership_revoke_offer",
+      "name": "Prova membership_revoke_offer",
+      "offerId": "PROVAofferta0001"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.offer_id:",
+      "motivo": "Ask AI lascia il campo vuoto e il server respinge lo step (\"Offer is required.\"): il compilatore lo pretende nello spec (regola 7) e lo scrive."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "offerId"
+      ],
+      "errore": "senza \"offerId\""
+    }
+  ]
+}

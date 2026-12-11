@@ -1,0 +1,51 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Campi a scelta singola",
+      "branches": [
+        {
+          "name": "Opportunita con opzione",
+          "conditions": [
+            {
+              "opportunityField": "{{inv.campoOpportunitaScelta}}",
+              "operator": "selected",
+              "value": "{{inv.opzioneOpportunitaScelta}}"
+            }
+          ],
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Ramo opzione",
+              "body": "PROVA opzione scelta, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "Contatto senza opzione",
+          "conditions": [
+            {
+              "contactField": "{{inv.campoScelta}}",
+              "operator": "not_selected",
+              "value": "{{inv.opzioneScelta}}"
+            }
+          ],
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Ramo senza opzione",
+              "body": "PROVA opzione non scelta, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

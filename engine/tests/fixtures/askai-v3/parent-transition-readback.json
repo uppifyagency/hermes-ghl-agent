@@ -1,0 +1,709 @@
+{
+  "source": {
+    "protocol": "/home/ubuntu/work/ghl-automation/artifacts/aurora-academy/askai/AI1R/01-ai1-02-1-non-risposto-checkbox-e-tentativi/protocol.json",
+    "readback": "/home/ubuntu/work/ghl-automation/artifacts/aurora-academy/askai/AI1R/01-ai1-02-1-non-risposto-checkbox-e-tentativi/readback.json",
+    "description": "Copia dei campi consumati dal confronto, senza derivare expected dalla rilettura."
+  },
+  "expected": {
+    "actions": [
+      {
+        "id": "638a76de-3577-417e-aba3-6f5c8a0dab44",
+        "order": 0,
+        "attributes": {
+          "type": "internal_update_opportunity"
+        },
+        "name": "Aggiorna Tentativi di contatto",
+        "type": "internal_update_opportunity",
+        "workflowsActionType": "INTERNAL",
+        "next": "10c94a9e-5beb-4ef8-90d3-0ce7d4a71204"
+      },
+      {
+        "id": "10c94a9e-5beb-4ef8-90d3-0ce7d4a71204",
+        "order": 1,
+        "attributes": {
+          "body": "Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]]."
+        },
+        "name": "SMS — Tentata chiamata",
+        "type": "sms",
+        "parentKey": "638a76de-3577-417e-aba3-6f5c8a0dab44",
+        "next": "9e3cacc0-bbe9-4529-92b4-e41bb4aa36f6"
+      },
+      {
+        "id": "9e3cacc0-bbe9-4529-92b4-e41bb4aa36f6",
+        "order": 2,
+        "attributes": {
+          "subject": "Tentata chiamata",
+          "html": "<p>Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]].</p>"
+        },
+        "name": "Email — Tentata chiamata",
+        "type": "email",
+        "parentKey": "10c94a9e-5beb-4ef8-90d3-0ce7d4a71204",
+        "next": "7b30940b-567b-4c17-937c-17f8781980be"
+      },
+      {
+        "id": "7b30940b-567b-4c17-937c-17f8781980be",
+        "order": 3,
+        "attributes": {
+          "html": "<p>Tentativo di contatto avviato.</p>",
+          "title": "Tentata chiamata"
+        },
+        "name": "Nota — Tentata chiamata",
+        "type": "add_notes",
+        "parentKey": "9e3cacc0-bbe9-4529-92b4-e41bb4aa36f6",
+        "next": "37932b56-df4a-43f0-b7e6-d968d5dac6a5"
+      },
+      {
+        "id": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "order": 4,
+        "attributes": {
+          "type": "user_replied",
+          "channel": [
+            "any_channel"
+          ],
+          "repliedBy": [
+            "any_user"
+          ],
+          "convertToMultipath": true,
+          "startAfter": {
+            "when": "after",
+            "type": "days",
+            "value": 1
+          },
+          "transitions": [
+            {
+              "name": "wait",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": true,
+              "attributes": {
+                "description": "What will happen when specified conditions are met",
+                "type": "wait_user_replied"
+              },
+              "condition": "primary",
+              "id": "11fb6639-8be3-4ff2-ae97-916195849cf8",
+              "__irTransitionId__": "primary"
+            },
+            {
+              "name": "timeout",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": false,
+              "attributes": {
+                "type": "wait_timeout",
+                "description": "What will happen after timeout"
+              },
+              "condition": "timeout",
+              "id": "a520c2b1-8f48-4598-a607-bcb71b294266",
+              "__irTransitionId__": "timeout"
+            }
+          ],
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "name": "Attendi risposta dopo il primo tentativo"
+        },
+        "name": "Attendi risposta dopo il primo tentativo",
+        "type": "wait",
+        "cat": "multi-path",
+        "next": [
+          "11fb6639-8be3-4ff2-ae97-916195849cf8",
+          "a520c2b1-8f48-4598-a607-bcb71b294266"
+        ],
+        "parentKey": "7b30940b-567b-4c17-937c-17f8781980be"
+      },
+      {
+        "id": "11fb6639-8be3-4ff2-ae97-916195849cf8",
+        "order": 5,
+        "attributes": {
+          "description": "What will happen when specified conditions are met",
+          "type": "wait_user_replied"
+        },
+        "name": "wait",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "parentKey": "37932b56-df4a-43f0-b7e6-d968d5dac6a5"
+      },
+      {
+        "id": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "order": 6,
+        "attributes": {
+          "type": "wait_timeout",
+          "description": "What will happen after timeout"
+        },
+        "name": "timeout",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "parentKey": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "next": "33c22e51-16f6-486c-b562-69838229b97a"
+      },
+      {
+        "id": "33c22e51-16f6-486c-b562-69838229b97a",
+        "order": 7,
+        "attributes": {
+          "body": "Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]]."
+        },
+        "name": "SMS — Secondo tentativo",
+        "type": "sms",
+        "parent": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "parentKey": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "next": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb"
+      },
+      {
+        "id": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb",
+        "order": 8,
+        "attributes": {
+          "subject": "Tentata chiamata",
+          "html": "<p>Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]].</p>"
+        },
+        "name": "Email — Secondo tentativo",
+        "type": "email",
+        "parentKey": "33c22e51-16f6-486c-b562-69838229b97a",
+        "parent": "33c22e51-16f6-486c-b562-69838229b97a",
+        "next": "62d61130-ddf3-44ca-a7d4-88905fd4780a"
+      },
+      {
+        "id": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "order": 9,
+        "attributes": {
+          "type": "user_replied",
+          "channel": [
+            "any_channel"
+          ],
+          "repliedBy": [
+            "any_user"
+          ],
+          "convertToMultipath": true,
+          "startAfter": {
+            "when": "after",
+            "type": "days",
+            "value": 1
+          },
+          "transitions": [
+            {
+              "name": "wait",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": true,
+              "attributes": {
+                "description": "What will happen when specified conditions are met",
+                "type": "wait_user_replied"
+              },
+              "condition": "primary",
+              "id": "8b9ff946-1142-4a35-993a-634cc0561422",
+              "__irTransitionId__": "primary"
+            },
+            {
+              "name": "timeout",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": false,
+              "attributes": {
+                "type": "wait_timeout",
+                "description": "What will happen after timeout"
+              },
+              "condition": "timeout",
+              "id": "977466e2-c094-4f6a-8412-fafba7240508",
+              "__irTransitionId__": "timeout"
+            }
+          ],
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "name": "Attendi risposta dopo il secondo tentativo"
+        },
+        "name": "Attendi risposta dopo il secondo tentativo",
+        "type": "wait",
+        "cat": "multi-path",
+        "next": [
+          "8b9ff946-1142-4a35-993a-634cc0561422",
+          "977466e2-c094-4f6a-8412-fafba7240508"
+        ],
+        "parentKey": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb",
+        "parent": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb"
+      },
+      {
+        "id": "8b9ff946-1142-4a35-993a-634cc0561422",
+        "order": 10,
+        "attributes": {
+          "description": "What will happen when specified conditions are met",
+          "type": "wait_user_replied"
+        },
+        "name": "wait",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "parentKey": "62d61130-ddf3-44ca-a7d4-88905fd4780a"
+      },
+      {
+        "id": "977466e2-c094-4f6a-8412-fafba7240508",
+        "order": 11,
+        "attributes": {
+          "type": "wait_timeout",
+          "description": "What will happen after timeout"
+        },
+        "name": "timeout",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "parentKey": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "next": "7368c321-50b3-433a-89e4-d84c3f3bef7d"
+      },
+      {
+        "id": "7368c321-50b3-433a-89e4-d84c3f3bef7d",
+        "order": 12,
+        "attributes": {
+          "body": "Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]]."
+        },
+        "name": "SMS — Terzo tentativo",
+        "type": "sms",
+        "parent": "977466e2-c094-4f6a-8412-fafba7240508",
+        "parentKey": "977466e2-c094-4f6a-8412-fafba7240508",
+        "next": "7e22be76-40b8-4b29-bee2-2fe988a17078"
+      },
+      {
+        "id": "7e22be76-40b8-4b29-bee2-2fe988a17078",
+        "order": 13,
+        "attributes": {
+          "subject": "Tentata chiamata",
+          "html": "<p>Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]].</p>"
+        },
+        "name": "Email — Terzo tentativo",
+        "type": "email",
+        "parentKey": "7368c321-50b3-433a-89e4-d84c3f3bef7d",
+        "parent": "7368c321-50b3-433a-89e4-d84c3f3bef7d",
+        "next": "8b953583-dc61-490f-b169-626fa8f94bfe"
+      },
+      {
+        "id": "8b953583-dc61-490f-b169-626fa8f94bfe",
+        "order": 14,
+        "attributes": {
+          "type": "sms",
+          "sms": {
+            "body": "[[DA CONFERMARE: commerciale assegnato]]",
+            "userType": "user",
+            "selectedUser": [
+              "LOC00000000000000003"
+            ]
+          }
+        },
+        "name": "Notifica SMS — Automation Acme Agency",
+        "type": "internal_notification",
+        "parentKey": "7e22be76-40b8-4b29-bee2-2fe988a17078",
+        "parent": "7e22be76-40b8-4b29-bee2-2fe988a17078",
+        "next": "adf1db47-053f-4795-8259-75c5c9e1114d"
+      },
+      {
+        "id": "adf1db47-053f-4795-8259-75c5c9e1114d",
+        "order": 15,
+        "attributes": {
+          "type": "email",
+          "email": {
+            "subject": "Tentata chiamata",
+            "html": "<p>[[DA CONFERMARE: commerciale assegnato]]</p>",
+            "userType": "user",
+            "selectedUser": [
+              "LOC00000000000000003"
+            ]
+          }
+        },
+        "name": "Notifica email — Automation Acme Agency",
+        "type": "internal_notification",
+        "parentKey": "8b953583-dc61-490f-b169-626fa8f94bfe",
+        "parent": "8b953583-dc61-490f-b169-626fa8f94bfe"
+      }
+    ],
+    "triggers": [
+      {
+        "type": "opportunity_changed",
+        "masterType": "highlevel",
+        "name": "Modifica opportunità in Acquisizione — Non risposto",
+        "status": "draft",
+        "schedule_config": {},
+        "conditions": [
+          {
+            "field": "opportunity.pipelineId",
+            "operator": "==",
+            "value": "FkirhEjb4VgpQUU2VpS3",
+            "title": "In pipeline",
+            "type": "select"
+          },
+          {
+            "field": "opportunity.pipelineStageId",
+            "operator": "==",
+            "value": "e39c5494-7998-4cac-8b83-635660aa4239",
+            "title": "Pipeline stage",
+            "type": "select"
+          }
+        ],
+        "active": true,
+        "title": "Modifica opportunità in Acquisizione — Non risposto",
+        "workflowId": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+        "workflow_id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+        "location_id": "LOC00000000000000005",
+        "actions": [
+          {
+            "workflow_id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+            "type": "add_to_workflow"
+          }
+        ]
+      }
+    ],
+    "name": "[AI1] 02.1 Non risposto - checkbox e tentativi",
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account"
+    }
+  },
+  "readback": {
+    "id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+    "locationId": "LOC00000000000000005",
+    "name": "[AI1] 02.1 Non risposto - checkbox e tentativi",
+    "status": "draft",
+    "settings": {
+      "allowMultiple": true,
+      "allowMultipleOpportunity": true,
+      "stopOnResponse": false,
+      "autoMarkAsRead": false,
+      "timezone": "account",
+      "window": null
+    },
+    "templates": [
+      {
+        "id": "638a76de-3577-417e-aba3-6f5c8a0dab44",
+        "order": 0,
+        "attributes": {
+          "type": "internal_update_opportunity"
+        },
+        "name": "Aggiorna Tentativi di contatto",
+        "type": "internal_update_opportunity",
+        "workflowsActionType": "INTERNAL",
+        "next": "10c94a9e-5beb-4ef8-90d3-0ce7d4a71204"
+      },
+      {
+        "id": "10c94a9e-5beb-4ef8-90d3-0ce7d4a71204",
+        "order": 1,
+        "attributes": {
+          "body": "Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]]."
+        },
+        "name": "SMS — Tentata chiamata",
+        "type": "sms",
+        "parentKey": "638a76de-3577-417e-aba3-6f5c8a0dab44",
+        "next": "9e3cacc0-bbe9-4529-92b4-e41bb4aa36f6"
+      },
+      {
+        "id": "9e3cacc0-bbe9-4529-92b4-e41bb4aa36f6",
+        "order": 2,
+        "attributes": {
+          "subject": "Tentata chiamata",
+          "html": "<p>Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]].</p>"
+        },
+        "name": "Email — Tentata chiamata",
+        "type": "email",
+        "parentKey": "10c94a9e-5beb-4ef8-90d3-0ce7d4a71204",
+        "next": "7b30940b-567b-4c17-937c-17f8781980be"
+      },
+      {
+        "id": "7b30940b-567b-4c17-937c-17f8781980be",
+        "order": 3,
+        "attributes": {
+          "html": "<p>Tentativo di contatto avviato.</p>",
+          "title": "Tentata chiamata"
+        },
+        "name": "Nota — Tentata chiamata",
+        "type": "add_notes",
+        "parentKey": "9e3cacc0-bbe9-4529-92b4-e41bb4aa36f6",
+        "next": "37932b56-df4a-43f0-b7e6-d968d5dac6a5"
+      },
+      {
+        "id": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "order": 4,
+        "attributes": {
+          "type": "user_replied",
+          "channel": [
+            "any_channel"
+          ],
+          "repliedBy": [
+            "any_user"
+          ],
+          "convertToMultipath": true,
+          "startAfter": {
+            "when": "after",
+            "type": "days",
+            "value": 1
+          },
+          "transitions": [
+            {
+              "name": "wait",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": true,
+              "attributes": {
+                "description": "What will happen when specified conditions are met",
+                "type": "wait_user_replied"
+              },
+              "condition": "primary",
+              "id": "11fb6639-8be3-4ff2-ae97-916195849cf8",
+              "__irTransitionId__": "primary"
+            },
+            {
+              "name": "timeout",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": false,
+              "attributes": {
+                "type": "wait_timeout",
+                "description": "What will happen after timeout"
+              },
+              "condition": "timeout",
+              "id": "a520c2b1-8f48-4598-a607-bcb71b294266",
+              "__irTransitionId__": "timeout"
+            }
+          ],
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "name": "Attendi risposta dopo il primo tentativo"
+        },
+        "name": "Attendi risposta dopo il primo tentativo",
+        "type": "wait",
+        "cat": "multi-path",
+        "next": [
+          "11fb6639-8be3-4ff2-ae97-916195849cf8",
+          "a520c2b1-8f48-4598-a607-bcb71b294266"
+        ],
+        "parentKey": "7b30940b-567b-4c17-937c-17f8781980be"
+      },
+      {
+        "id": "11fb6639-8be3-4ff2-ae97-916195849cf8",
+        "order": 5,
+        "attributes": {
+          "description": "What will happen when specified conditions are met",
+          "type": "wait_user_replied"
+        },
+        "name": "wait",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "parentKey": "37932b56-df4a-43f0-b7e6-d968d5dac6a5"
+      },
+      {
+        "id": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "order": 5,
+        "attributes": {
+          "type": "wait_timeout",
+          "description": "What will happen after timeout"
+        },
+        "name": "timeout",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "parentKey": "37932b56-df4a-43f0-b7e6-d968d5dac6a5",
+        "next": "33c22e51-16f6-486c-b562-69838229b97a"
+      },
+      {
+        "id": "33c22e51-16f6-486c-b562-69838229b97a",
+        "order": 0,
+        "attributes": {
+          "body": "Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]]."
+        },
+        "name": "SMS — Secondo tentativo",
+        "type": "sms",
+        "parent": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "parentKey": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "next": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb"
+      },
+      {
+        "id": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb",
+        "order": 1,
+        "attributes": {
+          "subject": "Tentata chiamata",
+          "html": "<p>Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]].</p>"
+        },
+        "name": "Email — Secondo tentativo",
+        "type": "email",
+        "parentKey": "33c22e51-16f6-486c-b562-69838229b97a",
+        "parent": "a520c2b1-8f48-4598-a607-bcb71b294266",
+        "next": "62d61130-ddf3-44ca-a7d4-88905fd4780a"
+      },
+      {
+        "id": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "order": 2,
+        "attributes": {
+          "type": "user_replied",
+          "channel": [
+            "any_channel"
+          ],
+          "repliedBy": [
+            "any_user"
+          ],
+          "convertToMultipath": true,
+          "startAfter": {
+            "when": "after",
+            "type": "days",
+            "value": 1
+          },
+          "transitions": [
+            {
+              "name": "wait",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": true,
+              "attributes": {
+                "description": "What will happen when specified conditions are met",
+                "type": "wait_user_replied"
+              },
+              "condition": "primary",
+              "id": "8b9ff946-1142-4a35-993a-634cc0561422",
+              "__irTransitionId__": "primary"
+            },
+            {
+              "name": "timeout",
+              "conditionType": "user-defined",
+              "isPrimaryBranch": false,
+              "attributes": {
+                "type": "wait_timeout",
+                "description": "What will happen after timeout"
+              },
+              "condition": "timeout",
+              "id": "977466e2-c094-4f6a-8412-fafba7240508",
+              "__irTransitionId__": "timeout"
+            }
+          ],
+          "isHybridAction": true,
+          "hybridActionType": "wait",
+          "name": "Attendi risposta dopo il secondo tentativo"
+        },
+        "name": "Attendi risposta dopo il secondo tentativo",
+        "type": "wait",
+        "cat": "multi-path",
+        "next": [
+          "8b9ff946-1142-4a35-993a-634cc0561422",
+          "977466e2-c094-4f6a-8412-fafba7240508"
+        ],
+        "parentKey": "33f8ccc6-ee41-43d6-9bc0-852ad38058bb",
+        "parent": "a520c2b1-8f48-4598-a607-bcb71b294266"
+      },
+      {
+        "id": "8b9ff946-1142-4a35-993a-634cc0561422",
+        "order": 3,
+        "attributes": {
+          "description": "What will happen when specified conditions are met",
+          "type": "wait_user_replied"
+        },
+        "name": "wait",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "parentKey": "62d61130-ddf3-44ca-a7d4-88905fd4780a"
+      },
+      {
+        "id": "977466e2-c094-4f6a-8412-fafba7240508",
+        "order": 3,
+        "attributes": {
+          "type": "wait_timeout",
+          "description": "What will happen after timeout"
+        },
+        "name": "timeout",
+        "type": "transition",
+        "cat": "transition",
+        "parent": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "parentKey": "62d61130-ddf3-44ca-a7d4-88905fd4780a",
+        "next": "7368c321-50b3-433a-89e4-d84c3f3bef7d"
+      },
+      {
+        "id": "7368c321-50b3-433a-89e4-d84c3f3bef7d",
+        "order": 0,
+        "attributes": {
+          "body": "Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]]."
+        },
+        "name": "SMS — Terzo tentativo",
+        "type": "sms",
+        "parent": "977466e2-c094-4f6a-8412-fafba7240508",
+        "parentKey": "977466e2-c094-4f6a-8412-fafba7240508",
+        "next": "7e22be76-40b8-4b29-bee2-2fe988a17078"
+      },
+      {
+        "id": "7e22be76-40b8-4b29-bee2-2fe988a17078",
+        "order": 1,
+        "attributes": {
+          "subject": "Tentata chiamata",
+          "html": "<p>Tentata chiamata, prenota qui [[DA CONFERMARE: link primo appuntamento]].</p>"
+        },
+        "name": "Email — Terzo tentativo",
+        "type": "email",
+        "parentKey": "7368c321-50b3-433a-89e4-d84c3f3bef7d",
+        "parent": "977466e2-c094-4f6a-8412-fafba7240508",
+        "next": "8b953583-dc61-490f-b169-626fa8f94bfe"
+      },
+      {
+        "id": "8b953583-dc61-490f-b169-626fa8f94bfe",
+        "order": 2,
+        "attributes": {
+          "type": "sms",
+          "sms": {
+            "body": "[[DA CONFERMARE: commerciale assegnato]]",
+            "userType": "user",
+            "selectedUser": [
+              "LOC00000000000000003"
+            ]
+          }
+        },
+        "name": "Notifica SMS — Automation Acme Agency",
+        "type": "internal_notification",
+        "parentKey": "7e22be76-40b8-4b29-bee2-2fe988a17078",
+        "parent": "977466e2-c094-4f6a-8412-fafba7240508",
+        "next": "adf1db47-053f-4795-8259-75c5c9e1114d"
+      },
+      {
+        "id": "adf1db47-053f-4795-8259-75c5c9e1114d",
+        "order": 3,
+        "attributes": {
+          "type": "email",
+          "email": {
+            "subject": "Tentata chiamata",
+            "html": "<p>[[DA CONFERMARE: commerciale assegnato]]</p>",
+            "userType": "user",
+            "selectedUser": [
+              "LOC00000000000000003"
+            ]
+          }
+        },
+        "name": "Notifica email — Automation Acme Agency",
+        "type": "internal_notification",
+        "parentKey": "8b953583-dc61-490f-b169-626fa8f94bfe",
+        "parent": "977466e2-c094-4f6a-8412-fafba7240508"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "Fkp7YeNS8xg24bcTdXYq",
+        "type": "opportunity_changed",
+        "masterType": "highlevel",
+        "name": "Modifica opportunità in Acquisizione — Non risposto",
+        "conditions": [
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineId",
+            "value": "FkirhEjb4VgpQUU2VpS3",
+            "title": "In pipeline",
+            "type": "select",
+            "id": "34733fa9-97b0-427b-bcc8-bcba5d46142f"
+          },
+          {
+            "operator": "==",
+            "field": "opportunity.pipelineStageId",
+            "value": "e39c5494-7998-4cac-8b83-635660aa4239",
+            "title": "Pipeline stage",
+            "type": "select",
+            "id": "57fcade6-3546-40e1-afb2-693697d1a12d"
+          }
+        ],
+        "schedule_config": {},
+        "actions": [
+          {
+            "workflow_id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+            "type": "add_to_workflow"
+          }
+        ],
+        "workflow_id": "0de903d9-c5ea-4f79-a2f4-c3028c578859",
+        "active": false,
+        "deleted": false
+      }
+    ]
+  }
+}

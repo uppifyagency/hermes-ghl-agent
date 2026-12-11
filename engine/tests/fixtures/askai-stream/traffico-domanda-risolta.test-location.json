@@ -1,0 +1,80 @@
+[
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/auto-save/settings",
+  "b": ""
+ },
+ {
+  "f": "req",
+  "m": "POST",
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/v3/ai/build-workflow",
+  "b": ""
+ },
+ {
+  "f": "req",
+  "m": "POST",
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/validate-workflows",
+  "b": "{\"_id\":\"3b86907e-86d0-40a8-a733-5c4359da2b3d\"}"
+ },
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/validate-workflows",
+  "b": ""
+ },
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/v3/ai/build-workflow",
+  "b": ""
+ },
+ {
+  "f": "req",
+  "m": "POST",
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/v3/ai/build-workflow",
+  "b": ""
+ },
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/v3/ai/build-workflow",
+  "b": ""
+ },
+ {
+  "f": "req",
+  "m": "PUT",
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/auto-save",
+  "b": ""
+ },
+ {
+  "f": "req",
+  "m": "POST",
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/validate-workflows",
+  "b": "{\"_id\":\"3b86907e-86d0-40a8-a733-5c4359da2b3d\"}"
+ },
+ {
+  "f": "req",
+  "m": "POST",
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/commit-auto-save",
+  "b": ""
+ },
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/auto-save",
+  "b": ""
+ },
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/validate-workflows",
+  "b": ""
+ },
+ {
+  "f": "res",
+  "s": 200,
+  "u": "https://backend.leadconnectorhq.com/workflow/LOC/3b86907e-86d0-40a8-a733-5c4359da2b3d/commit-auto-save",
+  "b": ""
+ }
+]

@@ -1,0 +1,28 @@
+{
+  "voce": "chatgpt",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "chatgpt",
+      "name": "Prova chatgpt",
+      "prompt": "PROVA riassumi {{contact.name}}, cancellabile",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "prompt"
+      ],
+      "errore": "chatgpt senza \"prompt\""
+    },
+    {
+      "togli": [
+        "apiKeyEnv"
+      ],
+      "errore": "chatgpt senza \"apiKeyEnv\""
+    }
+  ]
+}

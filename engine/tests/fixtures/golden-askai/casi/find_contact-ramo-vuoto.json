@@ -1,0 +1,60 @@
+{
+  "voce": "find_contact",
+  "tipo": "azione",
+  "golden": "par-find_contact.json",
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "find_contact",
+      "name": "Prova cerca contatto",
+      "fields": [
+        {
+          "field": "email",
+          "value": "{{contact.email}}"
+        }
+      ],
+      "branches": [
+        {
+          "when": "found",
+          "steps": [
+            {
+              "type": "remove_assigned_user",
+              "name": "Prova trovato"
+            }
+          ]
+        },
+        {
+          "when": "not_found",
+          "steps": []
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia:",
+      "motivo": "il golden par-find_contact porta solo lo step (formaServer): i due transition e i passi delle uscite non ci sono. Sono confrontati nel caso find_opportunity e verificati dal vivo (rilettura per tipo e riletturaMultiPath)."
+    },
+    {
+      "differenza": "nodo[0].attributes.name:",
+      "motivo": "nome libero dello step."
+    },
+    {
+      "differenza": "nodo[0].attributes.__name__:",
+      "motivo": "nome libero dello step."
+    },
+    {
+      "differenza": "nodo[0].attributes.fields[0].value:",
+      "motivo": "Ask AI ha scritto `{updated_contact.email}` (graffa singola, variabile di un altro contesto); noi `{{contact.email}}`, la variabile del contatto del workflow."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": ["fields"],
+      "errore": "find_contact senza \"fields\""
+    }
+  ]
+}

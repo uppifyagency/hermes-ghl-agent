@@ -1,0 +1,48 @@
+{
+  "type": "inbound_webhook",
+  "kind": "trigger",
+  "tipoGhl": "inbound_webhook",
+  "esito": "riletta",
+  "soloTipo": true,
+  "validate": {
+    "esito": "non-raggiunta",
+    "status": 400,
+    "errore": "Workflow has invalid node values: A webhook URL is required."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for add_to_workflow (<UUID_1>): Workflow is required."
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "type": "inbound_webhook",
+    "masterType": "highlevel",
+    "name": "Inbound Webhook",
+    "conditions": [],
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "workflow_id": "<WORKFLOW_ID>",
+    "active": false,
+    "deleted": false
+  },
+  "formaAskAi": {
+    "type": "inbound_webhook",
+    "name": "Inbound Webhook",
+    "filters": [],
+    "conditions": []
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/05-parita-05-webhook",
+    "prompt": "\"[PARITA] 05 webhook\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

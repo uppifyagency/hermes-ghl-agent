@@ -1,0 +1,47 @@
+{
+  "voce": "create_opportunity",
+  "tipo": "azione",
+  "golden": "era-create_opportunity.json",
+  "passi": [
+    {
+      "type": "create_opportunity",
+      "name": "Prova opportunita",
+      "pipeline": "{{inv.pipeline}}",
+      "stage": "{{inv.fase}}"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "attributes.pipeline_stage_id:",
+      "motivo": "Ask AI scrive la fase in pipeline_stage_id, noi in stage_id (riletto e validato sui workflow consegnati). Il server tiene entrambi: quale legga davvero all'esecuzione non e' provato. Famiglia 1."
+    },
+    {
+      "differenza": "attributes.stage_id:",
+      "motivo": "vedi pipeline_stage_id."
+    },
+    {
+      "differenza": "attributes.opportunity_source:",
+      "motivo": "valore libero: noi 'Automazione', Ask AI 'default'."
+    },
+    {
+      "differenza": "attributes.monetary_value:",
+      "motivo": "noi 0 (numero), Ask AI '' (stringa): il server accetta entrambi."
+    },
+    {
+      "differenza": "attributes.opportunity_status:",
+      "motivo": "Ask AI dichiara lo stato 'open'; noi no, e l'opportunita' nasce open di default. Famiglia 1 decide."
+    },
+    {
+      "differenza": "attributes.fields:",
+      "motivo": "noi mandiamo fields: [] perche' senza il server rispondeva INVALID_FIELD_VALUE (knowledge/trappole/api-scrittura.md); Ask AI non lo manda, e su ERA il validatore si e' fermato prima (form per nome)."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "stage"
+      ],
+      "errore": "non esiste nella pipeline"
+    }
+  ]
+}

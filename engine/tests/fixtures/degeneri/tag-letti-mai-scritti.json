@@ -1,0 +1,46 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "tests/fixtures/degeneri/tag-letti-mai-scritti.fonte.md",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Il caso Manfrini AI1: quattro tag letti da trigger e condizioni che nessun passo",
+    "mette e che la fonte non nomina come tag. GHL crea il tag al primo uso, quindi",
+    "nessun errore: il trigger aspetta un evento che non arriva e i rami non scattano.",
+    "La checklist manuale li cita tutti, e non basta. In piu' un tag dichiarato e mai usato."
+  ],
+  "setup": { "tags": ["pazienti della giornata", "giudizio positivo", "problema segnalato", "newsletter periodica", "tag dimenticato"] },
+  "workflows": [
+    {
+      "name": "Richiesta recensione",
+      "source_section": "righe 1-2",
+      "trigger": { "kind": "tag_added", "tag": "pazienti della giornata" },
+      "steps": [
+        {
+          "type": "if_else",
+          "name": "Giudizio",
+          "branches": [
+            { "name": "Positivo", "hasTag": "giudizio positivo", "steps": [{ "type": "sms", "name": "Link Google", "body": "Grazie! Lascia una recensione." }] },
+            { "name": "Problema", "conditions": [{ "tag": "problema segnalato" }], "steps": [{ "type": "add_notes", "name": "Nota", "body": "Feedback negativo da gestire." }] }
+          ]
+        }
+      ],
+      "message_exit": { "mode": "none", "reason": "fixture: verifica soltanto i tag" }
+    },
+    {
+      "name": "Newsletter",
+      "source_section": "righe 3-4",
+      "trigger": { "kind": "contact_created" },
+      "steps": [
+        { "type": "wait_condition", "name": "Iscritto", "tag": "newsletter periodica", "timeout": { "value": 3, "unit": "days" },
+          "branches": [{ "when": "met", "steps": [{ "type": "sms", "name": "Benvenuto", "body": "Benvenuto nella newsletter." }] }] }
+      ],
+      "message_exit": { "mode": "none", "reason": "fixture: verifica soltanto i tag" }
+    }
+  ],
+  "manual_checklist": [
+    "Righe 1-2: l'agenda quotidiana applica pazienti della giornata; collegare la raccolta giudizio ai tag giudizio positivo/problema segnalato.",
+    "Righe 3-4: segmentare con il tag newsletter periodica."
+  ],
+  "open_questions": []
+}

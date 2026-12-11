@@ -1,0 +1,27 @@
+{
+  "source": "Riproduzioni sintetiche dei falsi verdi nel confronto, senza scritture GHL",
+  "giri": [],
+  "codice": [
+    {
+      "nome": "spazi dentro una stringa",
+      "candidato": "return 'a  b';",
+      "server": "return 'a b';"
+    },
+    {
+      "nome": "newline dopo un commento",
+      "candidato": "// nota\nreturn 1;",
+      "server": "// nota return 1;"
+    },
+    {
+      "nome": "newline dopo return",
+      "candidato": "return\n1;",
+      "server": "return 1;"
+    }
+  ],
+  "trigger": {
+    "type": "invoice",
+    "name": "Fattura pagata",
+    "conditions": [{ "field": "invoice.status", "operator": "==", "value": "paid" }],
+    "filters": ["status = Paid"]
+  }
+}

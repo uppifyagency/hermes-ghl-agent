@@ -1,0 +1,83 @@
+{
+  "type": "opportunity_decay",
+  "kind": "trigger",
+  "tipoGhl": "opportunity_decay",
+  "esito": "riletta",
+  "soloTipo": false,
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "ASSET_PIPELINE_NOT_FOUND: Referenced Pipeline does not exist or does not belong to this location."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed: remove_opportunity (<UUID_1>): Opportunity To Be Found is required.; add_notes (<UUID_2>): Color: Expected string, received null"
+  },
+  "formaServer": {
+    "id": "<ID_1>",
+    "type": "opportunity_decay",
+    "masterType": "highlevel",
+    "name": "Opportunità ferma 7 giorni in Gestione Lead Commerciali",
+    "conditions": [
+      {
+        "operator": "==",
+        "field": "opportunity.pipelineId",
+        "value": "Gestione Lead Commerciali",
+        "title": "In pipeline",
+        "type": "select",
+        "id": "<UUID_3>"
+      },
+      {
+        "operator": "time-diff-now-gte",
+        "field": "opportunity.lastActionDate",
+        "value": 7,
+        "title": "Duration in days",
+        "type": "number",
+        "id": "<UUID_4>"
+      }
+    ],
+    "actions": [
+      {
+        "workflow_id": "<WORKFLOW_ID>",
+        "type": "add_to_workflow"
+      }
+    ],
+    "workflow_id": "<WORKFLOW_ID>",
+    "active": false,
+    "deleted": false
+  },
+  "formaAskAi": {
+    "type": "opportunity_decay",
+    "name": "OpportunitÃ  ferma 7 giorni in Gestione Lead Commerciali",
+    "filters": [
+      "Pipeline Ã¨ 'Gestione Lead Commerciali'",
+      "Giorni senza attivitÃ  Ã¨ maggiore o uguale a 7"
+    ],
+    "conditions": [
+      {
+        "title": "In pipeline",
+        "type": "select",
+        "value": "Gestione Lead Commerciali",
+        "operator": "==",
+        "field": "opportunity.pipelineId"
+      },
+      {
+        "title": "Duration in days",
+        "type": "number",
+        "value": 7,
+        "operator": "time-diff-now-gte",
+        "field": "opportunity.lastActionDate"
+      }
+    ]
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR",
+    "cartella": "artifacts/test-location/askai/PAR/08-parita-08-opportunita-ferma",
+    "prompt": "\"[PARITA] 08 opportunita ferma\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

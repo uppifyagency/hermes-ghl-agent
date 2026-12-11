@@ -1,0 +1,49 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Presenza dei campi custom",
+      "branches": [
+        {
+          "name": "Campo opportunita vuoto",
+          "conditions": [
+            {
+              "opportunityField": "{{inv.campoOpportunita}}",
+              "operator": "has_no_value"
+            }
+          ],
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Ramo vuoto",
+              "body": "PROVA campo opportunita vuoto, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "Campo contatto presente",
+          "conditions": [
+            {
+              "contactField": "{{inv.campo}}",
+              "operator": "has_value"
+            }
+          ],
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Ramo presente",
+              "body": "PROVA campo contatto presente, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

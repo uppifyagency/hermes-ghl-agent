@@ -1,0 +1,10 @@
+: synthetic UTF-8 fixture; canonical shape from edit, Italian strings are test data
+
+data: {"type":"tool-input-start","toolCallId":"terminal-98791100-760a-49c3-8b09-71362d2f1fcb","toolName":"finalizeWorkflow"}
+
+data: {"type":"tool-output-available","toolCallId":"terminal-98791100-760a-49c3-8b09-71362d2f1fcb","output":{"contractVersion":"workflow-authoring-result-v2","target":{"locationId":"TESTLOC0000000000001","workflowId":"a8187eef-8ffe-4ffe-b69e-e5b77af82bdb","editorType":"standard"},"outcome":"complete","candidate":{"id":"a8187eef-8ffe-4ffe-b69e-e5b77af82bdb","name":"[SINTETICO] Attività già pronta","workflowData":{"templates":[{"id":"8f9845c8-e6dc-4b27-8e96-61d8663de3fb","order":0,"attributes":{"html":"<p>Caffè, città, però, più, sì e l’attività</p>"},"name":"Baseline","type":"add_notes","next":"afea2595-b1ae-42dd-b475-26b49e8f3c46"},{"id":"afea2595-b1ae-42dd-b475-26b49e8f3c46","order":1,"attributes":{"type":"add_notes","html":"<p>È già così, l’attività può continuare</p>"},"name":"Nota interna","type":"add_notes","parentKey":"8f9845c8-e6dc-4b27-8e96-61d8663de3fb"}]},"triggers":[],"allowMultiple":false,"allowMultipleOpportunity":false,"stopOnResponse":false,"autoMarkAsRead":false,"timezone":"account"}}}
+
+data: {"type":"finish","finishReason":"stop"}
+
+data: [DONE]
+

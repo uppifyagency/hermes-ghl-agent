@@ -1,0 +1,48 @@
+{
+  "voce": "workflow_split",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "tag_added",
+    "tag": "{{inv.tag}}"
+  },
+  "passi": [
+    {
+      "type": "workflow_split",
+      "name": "Prova split",
+      "branches": [
+        {
+          "name": "Percorso A",
+          "percent": 50,
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Prova A",
+              "body": "PROVA A, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "Percorso B",
+          "percent": 50,
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Prova B",
+              "body": "PROVA B, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches deve essere un array"
+    }
+  ]
+}

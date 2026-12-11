@@ -1,0 +1,13 @@
+{
+  "voce": "opportunity_changed",
+  "tipo": "trigger",
+  "trigger": {
+    "kind": "opportunity_changed"
+  },
+  "passi": [
+    {
+      "type": "add_notes",
+      "body": "Evento ricevuto"
+    }
+  ]
+}

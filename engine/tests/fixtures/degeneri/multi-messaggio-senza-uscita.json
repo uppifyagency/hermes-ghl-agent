@@ -1,0 +1,29 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "fixture",
+  "run": "DEGEN",
+  "generated_by": "fixture per il cancello message_exit",
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Sequenza senza uscita",
+      "source_section": "fixture",
+      "trigger": { "kind": "manual", "note": "fixture" },
+      "steps": [
+        {
+          "type": "email",
+          "name": "Prima email",
+          "subject": "Ciao",
+          "body": "Primo messaggio"
+        },
+        {
+          "type": "sms",
+          "name": "Secondo messaggio",
+          "body": "Secondo messaggio"
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

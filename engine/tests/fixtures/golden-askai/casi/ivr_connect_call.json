@@ -1,0 +1,23 @@
+{
+  "voce": "ivr_connect_call",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "ivr_connect_call",
+      "name": "Prova ivr_connect_call",
+      "connectTo": [
+        "{{inv.utente}}"
+      ]
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "connectTo"
+      ],
+      "errore": "ivr_connect_call senza \"connectTo\""
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "voce": "if_else",
+  "tipo": "azione",
+  "golden": null,
+  "trigger": {
+    "kind": "pipeline_stage_entered",
+    "pipeline": "{{inv.pipeline}}",
+    "stage": "{{inv.fase}}"
+  },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Campo numerico",
+      "branches": [
+        {
+          "name": "Numero uguale a 3",
+          "conditions": [
+            {
+              "opportunityField": "{{inv.campoOpportunitaNumero}}",
+              "operator": "==",
+              "value": "3"
+            }
+          ],
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Ramo uguale",
+              "body": "PROVA ramo uguale, cancellabile"
+            }
+          ]
+        },
+        {
+          "name": "Numero diverso da 3",
+          "conditions": [
+            {
+              "opportunityField": "{{inv.campoOpportunitaNumero}}",
+              "operator": "!=",
+              "value": "3"
+            }
+          ],
+          "steps": [
+            {
+              "type": "add_notes",
+              "name": "Ramo diverso",
+              "body": "PROVA ramo diverso, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

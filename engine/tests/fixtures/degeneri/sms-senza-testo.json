@@ -1,0 +1,26 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Uno `sms` senza `body`. Senza il cancello nel compilatore questo spec arriva in fondo",
+    "verde su tutti e quattro i livelli: `JSON.stringify` butta l'`undefined`, il server",
+    "accetta `{attachments: []}`, la rilettura conta 1 step, la review confronta un atteso",
+    "assente e passa (il confronto e' asimmetrico), e nello screenshot lo step c'e'.",
+    "Il cliente lo scopre quando un contatto riceve un SMS vuoto."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "SMS vuoto",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "sms", "name": "Messaggio di benvenuto" }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

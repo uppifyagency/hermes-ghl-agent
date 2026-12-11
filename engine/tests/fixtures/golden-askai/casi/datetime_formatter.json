@@ -1,0 +1,54 @@
+{
+  "voce": "datetime_formatter",
+  "tipo": "azione",
+  "golden": "par-datetime_formatter.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "datetime_formatter",
+      "name": "Formatta data di nascita",
+      "action": "format_date",
+      "from": "{{contact.date_of_birth}}",
+      "fromFormat": "YYYY-MM-DD",
+      "toFormat": "DD/MM/YYYY"
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "nodo[0].attributes.action:",
+      "motivo": "il golden Ask AI e' rifiutato da validate proprio per questo (\"Action is required\"): action viene da actionOptions della UI (format_date, format_datetime, compare_dates)."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.type:",
+      "motivo": "selectAction() nel bundle: format.type = action senza \"format_\"."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.fromField:",
+      "motivo": "campo sorgente, assente nel golden rifiutato."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.fromFormat:",
+      "motivo": "formato di lettura, assente nel golden rifiutato."
+    },
+    {
+      "differenza": "nodo[0].attributes.format.toFormat:",
+      "motivo": "formato di uscita da dateFormatOptions, assente nel golden rifiutato."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "action"
+      ],
+      "errore": "datetime_formatter senza \"action\" valida"
+    },
+    {
+      "togli": [
+        "from"
+      ],
+      "errore": "datetime_formatter senza \"from\""
+    }
+  ]
+}

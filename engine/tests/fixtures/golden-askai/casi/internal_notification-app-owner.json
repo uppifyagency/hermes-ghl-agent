@@ -1,0 +1,17 @@
+{
+  "voce": "internal_notification",
+  "tipo": "azione",
+  "golden": null,
+  "passi": [
+    {
+      "type": "internal_notification",
+      "name": "Prova internal_notification app contact_owner",
+      "channel": "app",
+      "title": "Task scaduto",
+      "body": "Task scaduto per {{contact.name}}",
+      "assignTo": "contact_owner"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": []
+}

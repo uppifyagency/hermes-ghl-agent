@@ -1,0 +1,183 @@
+{
+  "client": "Acme Sailing",
+  "source_doc": "fixture",
+  "run": "DEGEN",
+  "generated_by": "fixture: quattro workflow sulla stessa fase, tre scrivono all ingresso (Manfrini AI1)",
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Prima visita prenotata",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "fixture"
+      },
+      "steps": [
+        {
+          "type": "sms",
+          "name": "Conferma",
+          "body": "Visita confermata"
+        },
+        {
+          "type": "email",
+          "name": "Conferma email",
+          "subject": "Conferma email",
+          "body": "Conferma email"
+        }
+      ]
+    },
+    {
+      "name": "Prima visita - Privacy",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare",
+        "name": "Privacy"
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "fixture"
+      },
+      "steps": [
+        {
+          "type": "if_else",
+          "name": "Privacy mancante?",
+          "branches": [
+            {
+              "name": "Mancante",
+              "conditions": [
+                {
+                  "opportunityField": "Privacy firmata",
+                  "operator": "not_selected",
+                  "value": "esitata"
+                }
+              ],
+              "steps": [
+                {
+                  "type": "sms",
+                  "name": "Privacy",
+                  "body": "Firma la privacy"
+                },
+                {
+                  "type": "email",
+                  "name": "Privacy email",
+                  "subject": "Privacy email",
+                  "body": "Privacy email"
+                }
+              ]
+            },
+            {
+              "name": "Presente",
+              "steps": [],
+              "conditions": [
+                {
+                  "opportunityField": "Privacy firmata",
+                  "operator": "selected",
+                  "value": "esitata"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prima visita - Reminder privacy",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "Da chiamare"
+      },
+      "steps": [
+        {
+          "type": "wait_condition",
+          "name": "Privacy firmata?",
+          "opportunityField": "Privacy firmata",
+          "operator": "selected",
+          "value": "esitata",
+          "timeout": {
+            "value": 1,
+            "unit": "minutes"
+          },
+          "branches": [
+            {
+              "when": "met",
+              "steps": []
+            },
+            {
+              "when": "timeout",
+              "steps": [
+                {
+                  "type": "sms",
+                  "name": "Promemoria privacy",
+                  "body": "Ricorda la privacy"
+                }
+              ]
+            }
+          ],
+          "allowEmptyExit": true
+        }
+      ]
+    },
+    {
+      "name": "Prima visita - Anamnesi",
+      "trigger": {
+        "kind": "pipeline_stage_entered",
+        "pipeline": "Gestione Lead Commerciali",
+        "stage": "  DA CHIAMARE "
+      },
+      "message_exit": {
+        "mode": "none",
+        "reason": "fixture"
+      },
+      "steps": [
+        {
+          "type": "if_else",
+          "name": "Anamnesi mancante?",
+          "branches": [
+            {
+              "name": "Mancante",
+              "conditions": [
+                {
+                  "opportunityField": "Anamnesi compilata",
+                  "operator": "not_selected",
+                  "value": "esitata"
+                }
+              ],
+              "steps": [
+                {
+                  "type": "sms",
+                  "name": "Anamnesi",
+                  "body": "Compila l anamnesi"
+                },
+                {
+                  "type": "email",
+                  "name": "Anamnesi email",
+                  "subject": "Anamnesi email",
+                  "body": "Anamnesi email"
+                }
+              ]
+            },
+            {
+              "name": "Presente",
+              "steps": [],
+              "conditions": [
+                {
+                  "opportunityField": "Anamnesi compilata",
+                  "operator": "selected",
+                  "value": "esitata"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

@@ -1,0 +1,24 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il compilatore",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Un campo custom citato per nome che la location non ha. Prima del controllo dei testi",
+    "il body arrivava nel draft com'era: un nome inventato, o un merge tag che GHL rende vuoto,",
+    "dentro un SMS al contatto. Nessun livello guardava i testi liberi."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Conferma ritiro",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "sms", "name": "Conferma", "body": "Il ritiro e' in [[CAMPO: Indirizzo di ritiro]]." }
+      ]
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}

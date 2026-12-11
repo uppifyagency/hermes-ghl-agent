@@ -1,0 +1,16 @@
+{
+  "id": "7028cbe6-4147-4de8-8847-ae542b0d23b9",
+  "name": "3rd Interview Follow-up",
+  "status": "draft",
+  "version": 2,
+  "steps": 4,
+  "stepTypes": [
+    "wait",
+    "if_else",
+    "if_else",
+    "if_else"
+  ],
+  "triggers": [],
+  "triggerIds": [],
+  "impronta": "00dce0c1213dfb07019a2a2074441d59"
+}

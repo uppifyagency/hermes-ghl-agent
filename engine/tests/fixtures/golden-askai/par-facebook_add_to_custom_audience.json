@@ -1,0 +1,51 @@
+{
+  "type": "facebook_add_to_custom_audience",
+  "kind": "action",
+  "tipoGhl": "facebook_add_to_custom_audience",
+  "esito": "rifiutata",
+  "validate": {
+    "esito": "respinta",
+    "status": 400,
+    "errore": "fb-audience-missing-account-id: A Facebook ad account must be selected.; fb-audience-missing-audience-id: A custom audience must be selected.; ASSET_INTEGRATION_NOT_CONNECTED: Required facebook integration is not connected for this location."
+  },
+  "autoSave": {
+    "status": 400,
+    "errore": "Action validation failed for fb_interactive_messenger (<UUID_1>): Name is required., Condition is required., Condition Type is required."
+  },
+  "formaServer": null,
+  "formaInviata": {
+    "type": "facebook_add_to_custom_audience",
+    "id": "<UUID_2>",
+    "name": "Aggiungi a Facebook Custom Audience",
+    "next": "<UUID_3>",
+    "attributes": {
+      "type": "facebook_add_to_custom_audience",
+      "facebook_account_id": "",
+      "facebook_custom_audience_id": ""
+    },
+    "order": 0
+  },
+  "formaAskAi": {
+    "type": "facebook_add_to_custom_audience",
+    "id": "<UUID_2>",
+    "name": "Aggiungi a Facebook Custom Audience",
+    "next": "<UUID_3>",
+    "attributes": {
+      "type": "facebook_add_to_custom_audience",
+      "facebook_account_id": "",
+      "facebook_custom_audience_id": ""
+    },
+    "parentKey": null,
+    "order": 0
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/01-parita2-01-facebook",
+    "prompt": "\"[PARITA2] 01 facebook\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

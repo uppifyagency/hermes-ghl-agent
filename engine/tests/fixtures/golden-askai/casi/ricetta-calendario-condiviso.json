@@ -1,0 +1,48 @@
+{
+  "voce": "find_opportunity",
+  "tipo": "azione",
+  "golden": null,
+  "ricetta": "Calendario condiviso fra pipeline, la pratica scelta dal reparto della prenotazione e dalla fase. Usala quando la fonte usa lo stesso calendario per pratiche di piu pipeline o reparti: l appuntamento non dice a quale pratica appartiene, lo dice solo un campo del contatto che il modulo del calendario compila a ogni prenotazione. Il campo e un custom field del contatto a scelta singola con un opzione per reparto, in setup.custom_fields con model contact e un nome diverso dal campo Reparto dell opportunita; la domanda obbligatoria nel modulo del calendario condiviso e il collegamento del modulo al calendario vanno sempre in manual_checklist, perche setup non li crea; se la fonte non dice come il paziente indica il reparto, la domanda va anche fra le domande aperte. Un appuntamento creato dallo staff o confermato senza modulo lascia il campo della prenotazione precedente e puo spostare la pratica sbagliata: va in manual_checklist. Un workflow per calendario manda conferma e reminder senza toccare pratiche; un workflow per pipeline, con lo stesso trigger appointment, apre con un if_else sul campo del contatto (selected sull opzione del suo reparto, ramo Altro reparto vuoto con not_selected) e solo in quel ramo fa find_opportunity con pipeline e status open, e nel ramo found un if_else con match any sulle fasi da cui la fonte fa partire lo spostamento: solo li update_opportunity e la notifica al referente. La fase d arrivo non e fra quelle di partenza, se no una seconda prenotazione rimanda l avviso. Il ramo Altra fase e not_found restano vuoti. Il confronto della fase, il segmento OR e la lettura del campo compilato dalla prenotazione non sono provati in esecuzione.",
+  "trigger": { "kind": "appointment", "calendar": "{{inv.calendario}}", "status": "confirmed" },
+  "passi": [
+    {
+      "type": "if_else",
+      "name": "Prenotazione di questo reparto?",
+      "branches": [
+        { "name": "Questo reparto",
+          "conditions": [ { "contactField": "{{inv.campoScelta}}", "operator": "selected", "value": "{{inv.opzioneScelta}}" } ],
+          "steps": [
+        {
+          "type": "find_opportunity",
+          "name": "Pratica aperta di questa pipeline?",
+          "pipeline": "{{inv.pipeline}}",
+          "status": "open",
+          "branches": [
+            { "when": "found", "steps": [
+              {
+                "type": "if_else",
+                "name": "In attesa di questo appuntamento?",
+                "branches": [
+                  { "name": "Prima dell appuntamento", "match": "any",
+                    "conditions": [ { "pipeline": "{{inv.pipeline}}", "stage": "{{inv.fase}}" }, { "pipeline": "{{inv.pipeline}}", "stage": "{{inv.faseIniziale}}" } ],
+                    "steps": [
+                      { "type": "update_opportunity", "name": "Sposta nella fase dell appuntamento", "pipeline": "{{inv.pipeline}}", "stage": "{{inv.faseSuccessiva}}" },
+                      { "type": "internal_notification", "name": "Avvisa il referente", "channel": "app", "title": "PROVA appuntamento prenotato, cancellabile", "body": "PROVA appuntamento per {{contact.name}}, cancellabile", "assignTo": "{{inv.utente}}" }
+                    ] },
+                  { "name": "Altra fase",
+                    "conditions": [ { "pipeline": "{{inv.pipeline}}", "stage": "{{inv.fase}}", "operator": "!=" }, { "pipeline": "{{inv.pipeline}}", "stage": "{{inv.faseIniziale}}", "operator": "!=" } ],
+                    "steps": [] }
+                ]
+              }
+            ] },
+            { "when": "not_found", "allowEmptyExit": true, "steps": [] }
+          ]
+        }
+          ] },
+        { "name": "Altro reparto",
+          "conditions": [ { "contactField": "{{inv.campoScelta}}", "operator": "not_selected", "value": "{{inv.opzioneScelta}}" } ],
+          "steps": [] }
+      ]
+    }
+  ]
+}

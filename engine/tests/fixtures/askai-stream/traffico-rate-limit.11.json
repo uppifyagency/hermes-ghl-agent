@@ -1,0 +1,47 @@
+[
+  {
+    "f": "req",
+    "m": "POST",
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000008",
+    "b": "",
+    "t": 1790167236345
+  },
+  {
+    "f": "res",
+    "m": "POST",
+    "s": 200,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000008",
+    "b": "{\"id\":\"83b09393-6dac-4239-9375-e026e211894e\",\"assetWarnings\":[]}",
+    "t": 1790167236770
+  },
+  {
+    "f": "req",
+    "m": "POST",
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000008/v3/ai/build-workflow",
+    "b": "",
+    "t": 1790167240027
+  },
+  {
+    "f": "res",
+    "m": "POST",
+    "s": 429,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000008/v3/ai/build-workflow",
+    "b": "{\"error\":\"Rate limit reached for build-workflow (50/day). Resets in 24 hours.\"}",
+    "t": 1790167240333
+  },
+  {
+    "f": "req",
+    "m": "POST",
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000008/83b09393-6dac-4239-9375-e026e211894e/validate-workflows",
+    "b": "",
+    "t": 1790167240355
+  },
+  {
+    "f": "res",
+    "m": "POST",
+    "s": 200,
+    "u": "https://backend.leadconnectorhq.com/workflow/LOC00000000000000008/83b09393-6dac-4239-9375-e026e211894e/validate-workflows",
+    "b": "{\"valid\":true,\"message\":\"Validation successful\",\"assetWarnings\":[]}",
+    "t": 1790167240643
+  }
+]

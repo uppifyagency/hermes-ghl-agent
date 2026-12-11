@@ -1,0 +1,71 @@
+{
+  "voce": "wait_condition",
+  "tipo": "azione",
+  "golden": "par-wait.condition.json",
+  "trigger": {
+    "kind": "contact_created"
+  },
+  "passi": [
+    {
+      "type": "wait_condition",
+      "name": "Attesa tag 'parita-risposto' con timeout 3 giorni",
+      "tag": "{{inv.tag}}",
+      "timeout": {
+        "value": 3,
+        "unit": "days"
+      },
+      "branches": [
+        {
+          "when": "met",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Ha il tag",
+              "body": "PROVA, cancellabile"
+            }
+          ]
+        },
+        {
+          "when": "timeout",
+          "steps": [
+            {
+              "type": "sms",
+              "name": "Scaduto",
+              "body": "PROVA, cancellabile"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deviazioni": [
+    {
+      "differenza": "topologia: compilato wait{transition > sms | transition > sms}, golden wait{ | }",
+      "motivo": "il golden par-* conserva solo lo step radice, senza i nodi transition e i loro passi (scripts/golden-askai.mjs); i nodi transition compilati seguono il readback di PAR/02 (type transition, cat transition, condition primary/timeout)."
+    },
+    {
+      "differenza": "nodo[0].attributes.condition.",
+      "motivo": "il contenitore e' quello che la UI salva (condition.branches[].segments, if, conditionName, version, noneBranchName, isWait sulla condizione), catturato su test-location il 02/12/2026: con condition.segments al primo livello, la forma di Ask AI di questo golden, la UI segna l'attesa con «At least one condition branch is required» (knowledge/azioni/condizione-campo-custom.md). Il golden ha anche una seconda condizione inventata (last_appointment == \"3 days\") che esprime il timeout, gia' in startAfter."
+    }
+  ],
+  "degeneri": [
+    {
+      "togli": [
+        "timeout"
+      ],
+      "errore": "wait_condition senza \"timeout\" utile"
+    },
+    {
+      "togli": [
+        "tag"
+      ],
+      "errore": "esattamente una condizione"
+    },
+    {
+      "togli": [
+        "branches"
+      ],
+      "errore": "branches"
+    }
+  ]
+}

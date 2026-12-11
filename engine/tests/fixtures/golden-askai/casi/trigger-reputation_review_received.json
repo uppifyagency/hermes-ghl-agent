@@ -1,0 +1,29 @@
+{
+  "voce": "reputation_review_received",
+  "tipo": "trigger",
+  "golden": "par-trigger.reputation_review_received.json",
+  "trigger": {
+    "kind": "reputation_review_received",
+    "name": "Valutazione da 1 a 3",
+    "ratingRange": [
+      1,
+      3
+    ]
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "ratingRange"
+      ],
+      "errore": "ratingRange"
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "_perche": [
+    "Inventario SINTETICO, non una lettura dell'account. Sta qui e non in artifacts/",
+    "perche' artifacts/ e' gitignorato: un golden confrontato con un file che nessuno",
+    "puo' ricostruire non e' un golden, e' l'ultima esecuzione riuscita di chi era al",
+    "computer.",
+    "",
+    "I NOMI sono quelli veri della location di prova (sono gia' negli spec committati);",
+    "gli ID sono derivati da sha256('fixture:'+nome), quindi deterministici e falsi.",
+    "Le email sono @example.invalid.",
+    "",
+    "Non va risincronizzato con la location. Il golden serve a vedere se cambia il",
+    "COMPILATORE, non se il cliente ha aggiunto una fase: se l'inventario si muove",
+    "con l'account, il confronto non dice piu' niente."
+  ],
+  "location": {
+    "id": "FIXTURELOCATION0001",
+    "name": "Location di prova",
+    "companyId": "FkmT3QvX4WxbXHDN9vtR",
+    "country": "IT",
+    "timezone": "Europe/Rome",
+    "email": "nessuno@example.invalid"
+  },
+  "_meta": {
+    "usersLocationScoped": true,
+    "usersCompanyScoped": true,
+    "locationId": "FIXTURELOCATION0001",
+    "source": "/users/?locationId=FIXTURELOCATION0001"
+  },
+  "pipelines": [
+    {
+      "id": "FkRnwcA77ecMi2PWsxuu",
+      "name": "check-up ai",
+      "stages": [
+        {
+          "id": "18c17ed9-3791-4a66-abb9-da8a03f18db5",
+          "name": "lead",
+          "position": 0
+        },
+        {
+          "id": "ff1ed13d-567e-4933-a1ab-d2f74f6dd09d",
+          "name": "check-up pagato",
+          "position": 1
+        },
+        {
+          "id": "ab7b128d-d793-4dfb-aef2-c2d1e4681864",
+          "name": "call di scoperta fatta",
+          "position": 2
+        },
+        {
+          "id": "2130727e-df41-4576-af03-60e085efdd28",
+          "name": "report consegnato",
+          "position": 3
+        },
+        {
+          "id": "247d02f0-d60a-4229-a388-fd258f217f55",
+          "name": "call di revisione fatta",
+          "position": 4
+        },
+        {
+          "id": "86619367-839f-4679-a30a-962f8ac83f1a",
+          "name": "implementazione proposta",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "FkPeP2xJQgb6NW9WMyyk",
+      "name": "Gestione Lead Commerciali",
+      "stages": [
+        {
+          "id": "2740dafb-e688-46ed-a4d3-f378e98a5337",
+          "name": "Nuovo lead",
+          "position": 0
+        },
+        {
+          "id": "ca6da4f3-4ac2-4b18-ad14-f73c3b6546b2",
+          "name": "Da chiamare",
+          "position": 1
+        },
+        {
+          "id": "7a2d2dcd-1115-441a-a761-91abc79bf890",
+          "name": "Preventivo da creare",
+          "position": 2
+        },
+        {
+          "id": "809dd618-dac6-4ebd-a6ee-5be03726069a",
+          "name": "Offerta inviata",
+          "position": 3
+        },
+        {
+          "id": "398ebb47-82c3-45cf-a148-232943a40f05",
+          "name": "Acquisto non completato",
+          "position": 4
+        },
+        {
+          "id": "e41fd6ac-7da0-4f3d-aa0a-aa1f2f381e22",
+          "name": "Non interessato",
+          "position": 5
+        },
+        {
+          "id": "4883f1ed-7a84-4482-a6e6-6f1da2f21602",
+          "name": "Acquisto effettuato",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "FkXarUTnUfP4p3vYZJWe",
+      "name": "Gestione Pagamenti",
+      "stages": [
+        {
+          "id": "8993dd17-4fd9-4e36-a915-002eb54f0bc5",
+          "name": "In attesa",
+          "position": 0
+        },
+        {
+          "id": "4c53db02-c3ba-457b-a95b-e2d5625e5852",
+          "name": "Seconda rata da pagare",
+          "position": 1
+        },
+        {
+          "id": "9579f08c-40d3-4b38-a780-bd57f53d4d99",
+          "name": "Terza rata da pagare",
+          "position": 2
+        },
+        {
+          "id": "0dc001a6-4604-469b-a66f-5e1ac2a6be35",
+          "name": "Quarta rata da pagare",
+          "position": 3
+        },
+        {
+          "id": "a7f69d6a-ba9f-4b65-a406-4cb80f1df1dd",
+          "name": "Quinta rata da pagare",
+          "position": 4
+        },
+        {
+          "id": "6ed063d2-0b95-4dbf-a788-18eca13e31b5",
+          "name": "Pagamenti terminato",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "FkadvaAduD5szrF3GWqe",
+      "name": "Gestione Post Vendita",
+      "stages": [
+        {
+          "id": "6456d7cb-72ed-4cc5-aff2-8053c4fb8633",
+          "name": "Fattura da emettere",
+          "position": 0
+        },
+        {
+          "id": "2ac35753-0712-40b8-a6fc-31d0b8ac46f2",
+          "name": "Fattura emessa",
+          "position": 1
+        },
+        {
+          "id": "f8fd36a6-9a3b-454d-a142-b7de3cdbf7af",
+          "name": "Contratto da creare",
+          "position": 2
+        },
+        {
+          "id": "8ffa4ade-15e7-4ec6-a01b-1791baf890a0",
+          "name": "Contratto inviato",
+          "position": 3
+        },
+        {
+          "id": "fff6f833-5264-421d-adc5-cceafe2f90ef",
+          "name": "Contratto firmato",
+          "position": 4
+        },
+        {
+          "id": "7faef0df-f2b4-4cc7-a3f4-0195f0128790",
+          "name": "Saldo da effettuare",
+          "position": 5
+        },
+        {
+          "id": "8992fff8-f659-4835-a189-537e4026e0d1",
+          "name": "Saldo effettuato",
+          "position": 6
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "acquisto-non-completato",
+    "checkup-interessato",
+    "checkup-pagato",
+    "checkup-prenotato",
+    "cliente",
+    "cliente-tour",
+    "contratto-firmato",
+    "da-chiamare",
+    "dati-fatturazione-ricevuti",
+    "email-da-correggere",
+    "il-fortino",
+    "interesse-consulenza-spot",
+    "lead-acme-sailing",
+    "lead-nuovo",
+    "lead-sito",
+    "lead-tour",
+    "modulo-compilato",
+    "modulo-dati-da-compilare",
+    "newsletter",
+    "newsletter-da-confermare",
+    "no-recensione",
+    "non-interessato",
+    "nudge-checkup-inviato",
+    "pagamento-acconto-saldo",
+    "pagamento-rateale",
+    "recensione",
+    "welcome-fortino-fatto"
+  ],
+  "customFields": [
+    {
+      "id": "FkgPicCmS4nfzd7B4AdV",
+      "name": "Destinazione",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkigLwcHrXtZ552i8VXX",
+      "name": "Scadenza Rata",
+      "dataType": "DATE",
+      "model": "contact"
+    },
+    {
+      "id": "FkbHysFMyaCPBT8nC5F6",
+      "name": "Numero Rata",
+      "dataType": "NUMERICAL",
+      "model": "contact"
+    },
+    {
+      "id": "FkHtqRkMhyWUh5Tkef53",
+      "name": "Email corretta suggerita",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkfKLAdXun3rmg9ye5FE",
+      "name": "dove perde tempo",
+      "dataType": "LARGE_TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "Fksa72awfnktEWwGUZwQ",
+      "name": "Scadenza quarta rata",
+      "dataType": "DATE",
+      "model": "opportunity"
+    },
+    {
+      "id": "FkyCPeyMb5ZyzqVPUA73",
+      "name": "Data Evento",
+      "dataType": "DATE",
+      "model": "contact"
+    },
+    {
+      "id": "Fk2Uug8PVx7LMKdk3bx5",
+      "name": "Note trattativa",
+      "dataType": "LARGE_TEXT",
+      "model": "opportunity"
+    },
+    {
+      "id": "FkdbMqhdWrC8HyjUwEt2",
+      "name": "dipendenti",
+      "dataType": "NUMERICAL",
+      "model": "contact"
+    },
+    {
+      "id": "FkN7YnXvmps6qcKpXk4j",
+      "name": "Email originale rilevata",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "Fk2yQzHFzhSY7PULyfsJ",
+      "name": "Numero partecipanti",
+      "dataType": "NUMERICAL",
+      "model": "opportunity"
+    },
+    {
+      "id": "Fk8ETAXG6NWTYVCQ5f3k",
+      "name": "Scadenza seconda rata",
+      "dataType": "DATE",
+      "model": "opportunity"
+    },
+    {
+      "id": "FknNzrfRgugCcWZ8myZ8",
+      "name": "azienda",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkmCm2bPiixUJPiXEWSa",
+      "name": "UTM Campaign",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkmqB75WSvsmEhm4qF4k",
+      "name": "Data partenza",
+      "dataType": "DATE",
+      "model": "opportunity"
+    },
+    {
+      "id": "FkNjbxuFT8Sm4xUHu2JX",
+      "name": "Scadenza terza rata",
+      "dataType": "DATE",
+      "model": "opportunity"
+    },
+    {
+      "id": "FkZ7BUhy7MLaCaWNUqMe",
+      "name": "UTM Term",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkbLtcWTyeuP3BnrrhDU",
+      "name": "Scadenza quinta rata",
+      "dataType": "DATE",
+      "model": "opportunity"
+    },
+    {
+      "id": "FkHg7r73fmfBvyaBr7sR",
+      "name": "Modalita Pagamento",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkS3PyAmBywVzUJiReRu",
+      "name": "UTM Source",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "Fk8sdjaxghMdcwZjYs6p",
+      "name": "origine lead",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkUd8c9WtNvpX8KLJLAX",
+      "name": "Errore email rilevato",
+      "dataType": "CHECKBOX",
+      "model": "contact"
+    },
+    {
+      "id": "Fk9DjRgCZ7cHKfA34g5c",
+      "name": "UTM Medium",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkHpnPJPhJHuxYw2vS2q",
+      "name": "Scadenza prima rata",
+      "dataType": "DATE",
+      "model": "opportunity"
+    },
+    {
+      "id": "FkMtCLE5xfg3d2f6CQux",
+      "name": "UTM Content",
+      "dataType": "TEXT",
+      "model": "contact"
+    },
+    {
+      "id": "FkHC7mb9LipJzjMQMiPg",
+      "name": "Modalita di pagamento",
+      "dataType": "SINGLE_OPTIONS",
+      "model": "opportunity"
+    }
+  ],
+  "customValues": [],
+  "lostReasons": [
+    { "id": "lost-reason-fixture-1", "name": "Non più interessato alla vacanza in barca" },
+    { "id": "lost-reason-fixture-2", "name": "No risposta Preventivo" }
+  ],
+  "users": [
+    {
+      "id": "FkVv6tSVW7JnZZDxUzpH",
+      "name": "Automation Acme Agency",
+      "email": "automation.agency@example.invalid",
+      "role": "admin",
+      "companyId": "FkmT3QvX4WxbXHDN9vtR",
+      "locationIds": ["FIXTURELOCATION0001"]
+    },
+    {
+      "id": "Fk3xrwWQmHf67aYvEG3m",
+      "name": "Piero t",
+      "email": "piero.t@example.invalid",
+      "role": "admin",
+      "companyId": "FkmT3QvX4WxbXHDN9vtR",
+      "locationIds": ["FIXTURELOCATION0001"]
+    }
+  ],
+  "calendars": [
+    {
+      "id": "Fk6A7KfTygpa6AdzayhN",
+      "name": "consulenza spot"
+    },
+    {
+      "id": "FkY2Jwdqf7X2uQ49cqgg",
+      "name": "check-up ai"
+    }
+  ],
+  "workflowsPublic": []
+}

@@ -1,0 +1,44 @@
+{
+  "type": "ivr_collect_voicemail",
+  "kind": "action",
+  "tipoGhl": "ivr_collect_voicemail",
+  "esito": "proposta",
+  "validate": {
+    "esito": "assente",
+    "nota": "validate verde solo sul guscio vuoto"
+  },
+  "autoSave": null,
+  "formaServer": null,
+  "formaInviata": null,
+  "formaAskAi": {
+    "type": "ivr_collect_voicemail",
+    "id": "<UUID_1>",
+    "name": "IVR Record Voicemail",
+    "next": "<UUID_2>",
+    "attributes": {
+      "timeout": 5,
+      "maxLength": 3600,
+      "playBeep": true,
+      "isSayPlayOn": false,
+      "sayPlayAttributes": {
+        "loop": 1,
+        "widgetType": "say",
+        "message": "Please record your message after the beep."
+      }
+    },
+    "parentKey": "<UUID_3>",
+    "parent": "<UUID_3>",
+    "order": 1,
+    "stepIndex": 1
+  },
+  "provenienza": {
+    "client": "test-location",
+    "run": "PAR2",
+    "cartella": "artifacts/test-location/askai/PAR2/07-parita2-07-ivr",
+    "prompt": "\"[PARITA2] 07 ivr\".",
+    "data": "2026-09-23",
+    "validateDa": "ui",
+    "generatoDa": "scripts/golden-askai.mjs"
+  },
+  "altreOccorrenze": []
+}

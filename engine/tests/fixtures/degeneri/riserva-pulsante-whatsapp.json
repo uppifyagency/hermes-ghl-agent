@@ -1,0 +1,64 @@
+{
+  "client": "Fixture",
+  "run": "DEG",
+  "source_doc": "nessuno: spec degenere, serve a far fallire il preflight della riserva",
+  "generated_by": "fixture del banco di prova",
+  "_perche": [
+    "Le prime tre voci di `askai_reserve` sono quelle vere scritte su oak-street-bakery il",
+    "26/10/2026 (run AI-bis): chiedono un pulsante o una quick reply WhatsApp sui nodi SMS.",
+    "GHL non espone nessun controllo interattivo sul nodo messaggio di un workflow, quindi",
+    "Ask AI non poteva costruirle. Sono costate cinque generazioni della quota da 48 al",
+    "giorno, due fallite e una chiusa `unsupported`, senza niente di consegnabile.",
+    "",
+    "Le ultime due voci sono legittime e devono restare verdi. La quarta nomina WhatsApp e",
+    "SMS insieme, come fa la regola 1 di Acme Agency (dove la fonte dice WhatsApp si scrive sms):",
+    "quella coppia da sola non e' un difetto. La quinta chiede un pulsante vero, su un form,",
+    "con un promemoria SMS: pulsante piu' SMS senza WhatsApp non e' un difetto. Serve la",
+    "terna completa."
+  ],
+  "setup": {},
+  "workflows": [
+    {
+      "name": "Promemoria preventivo",
+      "source_section": "fixture",
+      "trigger": { "kind": "tag_added", "tag": "lead-nuovo" },
+      "steps": [
+        { "type": "sms", "name": "Promemoria", "body": "Ti ricordiamo il preventivo." }
+      ]
+    }
+  ],
+  "askai_reserve": [
+    {
+      "name": "Già ritirato - Pulsante",
+      "source_section": "righe 392-400",
+      "reason": "Il nodo SMS non documenta pulsante quick-reply WhatsApp e callback con identità della pratica ordine.",
+      "prompt": "Solo workflow interno draft per il pulsante Già ritirato del reminder al settimo giorno in Arrivato della pipeline Ricambi banco. Configurare pulsante sui nodi SMS predisposti per il provider WhatsApp; il testo segnaposto non è un pulsante funzionante. Non pubblicare."
+    },
+    {
+      "name": "Ho già confermato - Assistenza",
+      "source_section": "righe 135-141",
+      "reason": "Il nodo sms non documenta pulsanti WhatsApp quick-reply né evento del pulsante con identità della pratica; non è una semplice configurazione di mittente.",
+      "prompt": "Solo workflow interno draft relativo al pulsante Ho già confermato dei reminder a sette e quindici giorni in Preventivo in sospeso Assistenza. Attivare realmente il pulsante sui messaggi SMS predisposti per WhatsApp tramite provider, altrimenti segnalare limite. Non pubblicare."
+    },
+    {
+      "name": "Ho già confermato - Vendita",
+      "source_section": "righe 291-297",
+      "reason": "Quick-reply WhatsApp e callback con identità opportunità non sono documentati nei nodi SMS governati.",
+      "prompt": "Solo workflow interno draft per pulsante Ho già confermato nei due reminder a sette e quindici giorni del preventivo Vendita. Implementare vero pulsante tramite provider WhatsApp dei nodi SMS, non un testo che finge interattività. Non pubblicare."
+    },
+    {
+      "name": "Richiesta Rinnovo Inviata No cliente",
+      "source_section": "righe 282-296",
+      "reason": "Manca una forma catturata per la condizione dinamica sulla ricorrenza per mese di calendario; il router documentato non offre qui il confronto temporale richiesto.",
+      "prompt": "Prepara in draft solo la continuazione mensile di Richiesta Rinnovo Inviata No cliente nella Pipeline Rinnovi. Dopo il giorno 30 invia una comunicazione per mese di calendario finché esiste possibilità di rinnovo. I canali richiesti restano email e WhatsApp, senza SMS: scrivi i messaggi WhatsApp come passi sms. Non pubblicare."
+    },
+    {
+      "name": "Modulo di rientro - Pulsante del form",
+      "source_section": "righe 44-51",
+      "reason": "La condizione sul campo del modulo non ha una forma catturata nel compilatore.",
+      "prompt": "Solo workflow interno draft: dopo l'invio del modulo di rientro, se il cliente non ha premuto il pulsante di conferma del form entro due giorni, manda un promemoria SMS e assegna la pratica al referente. Non pubblicare."
+    }
+  ],
+  "manual_checklist": [],
+  "open_questions": []
+}
