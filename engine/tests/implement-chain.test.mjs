@@ -101,14 +101,14 @@ test('una review parziale prosegue verso la consegna, che dira\' partial', { ski
   assert.deepEqual(calls(f).slice(-2),['review','delivery']);
 });
 
-test('la riserva Ask AI parte anche se la review boccia un workflow saltato', { skip: SOLO_LINUX },t=>{
+test('la riserva resta manuale anche se la review boccia un workflow saltato', { skip: SOLO_LINUX },t=>{
   const f=fixture(t,{reserve:true}); f.env.FIXTURE_API_EXIT='3'; f.env.FIXTURE_REVIEW_EXIT='1';
   const r=f.run(['--apply']);
   assert.equal(r.status,1,r.stdout+r.stderr);
   const entries=calls(f);
-  const reserve=entries.findIndex(x=>x.startsWith('reserve:askai '));
-  assert.ok(reserve >= 0, entries.join('\n'));
-  assert.ok(reserve < entries.indexOf('review'), entries.join('\n'));
+  assert.ok(entries.includes('review'));
+  assert.ok(!entries.some(x=>x.startsWith('reserve:')), entries.join('\n'));
+  assert.match(r.stdout+r.stderr,/Ask AI UI is not shipped/);
 });
 
 const argv=f=>readFileSync(join(f.root,'argv.log'),'utf8').trim().split('\n');
@@ -146,20 +146,19 @@ test('implement ripristina il contesto della riserva senza nome prima della disc
  assert.match(result.stdout,/implementazione completa e verificata/);
 });
 
-test('metadata GET advisory non esclude Ask AI e lascia eseguibile la review API', { skip: SOLO_LINUX },t=>{
+test('metadata GET advisory lascia la riserva pendente e la review API eseguibile', { skip: SOLO_LINUX },t=>{
   const f=fixture(t,{reserve:true}),file=join(f.root,'artifacts/fixture/discovery/inventory.json');
   const inv=JSON.parse(readFileSync(file)); inv.location.suspendedInfo={paused:true};
   writeFileSync(file,JSON.stringify(inv));
   const r=f.run(['--apply']);
   assert.equal(r.status,0,r.stdout+r.stderr);
   const entries=calls(f);
-  assert.ok(entries.some(x=>x.startsWith('reserve:askai ')), entries.join('\n'));
-  assert.deepEqual(entries.filter(x=>!x.startsWith('reserve:')),['discovery','identity','setup','api','review','delivery']);
+  assert.deepEqual(entries,['discovery','identity','setup','api','review','delivery']);
   const reserve=JSON.parse(readFileSync(join(f.root,'artifacts/fixture/askai-reserve.run-B4.json')));
-  assert.equal(reserve.status,'attempted');
+  assert.equal(reserve.status,'pending');
   assert.equal(reserve.items.length,1);
-  const report=JSON.parse(readFileSync(join(f.root,'artifacts/fixture/applied.run-B4R.json')));
-  assert.equal(report.riusciti,0,'stub writer non prova una generazione riuscita');
+  assert.ok(existsSync(join(f.root,reserve.promptsPath)));
+  assert.equal(existsSync(join(f.root,'artifacts/fixture/applied.run-B4R.json')),false);
 });
 
 test('un diniego API registrato ferma implement prima di discovery o scritture', { skip: SOLO_LINUX },t=>{

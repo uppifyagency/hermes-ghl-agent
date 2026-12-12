@@ -25,7 +25,7 @@ import { trustedRecoveryBasis, ricordoDiCreazione } from '../src/run/rirun.mjs';
 import { rebindPartialRecoveryApply, refreshRecoveryPrerequisites } from '../src/run/recovery-prerequisites.mjs';
 import { previewSetupInventory } from '../src/run/setup-preview.mjs';
 import { draftSulCrm, leggiRiserva } from '../src/run/riserva-askai.mjs';
-import { decisioneDaRiserva, escludiLive, voceRiprendibile } from '../src/run/ripresa-askai.mjs';
+import { voceRiprendibile } from '../src/run/ripresa-askai.mjs';
 
 const arg = flag => { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : null; };
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
@@ -75,8 +75,7 @@ function voceChiusa(e, live) {
  * hash della review, non lo stato della fase: anche una review `partial` o `failed` sui
  * compilati non dice niente delle voci Ask AI. Con la review `failed` la riserva resta nel
  * piano ma non decide l'azione: un compilato non conforme passa ancora da review e consegna.
- * `letta` e' la lettura di `leggiRiserva` da cui si decide la ripresa, null se la riserva non
- * conta per il piano.
+ * `letta` identifica una riserva verificata e ferma con voci da esaminare.
  */
 export function riservaNonChiusa({ manifest, run, specPath, appliedPath, live }) {
   if (!Array.isArray(live)) throw new Error('riservaNonChiusa: lista live dei workflow obbligatoria');
@@ -92,60 +91,6 @@ export function riservaNonChiusa({ manifest, run, specPath, appliedPath, live })
   return { riserva: letta.esiti.map((e, index) => e.chiusa ? voceChiusa(e, live) : {
     name: e.name, attesa: voceRiprendibile(e, index + 1, riprese) ? 'askai_non_chiusa' : 'askai_da_completare', motivo: e.motivo,
     ...(draftVivo(e.esito, live) ? { id: e.esito.id } : {}) }), letta };
-}
-
-/**
- * La decisione di ripresa della lane, calcolata una volta per piano: dalla riserva letta, poi
- * con le esclusioni lette dal server (un nome occupato da un workflow non nostro, una voce gia'
- * valida sul server, e su un cliente riaperto un draft tentato che la review ha cancellato).
- */
-async function ripresaDelPiano(letta, live, { riaperto }) {
-  const decisione = decisioneDaRiserva(letta, { root: ROOT, client: CLIENT, locationId: LOCATION });
-  if (!decisione?.riprendi) return decisione;
-  const { reserve, referto, esiti } = letta;
-  const { idConosciuti, missingReservePromptNumbers } = await import('../src/run/askai-reserve.mjs');
-  const mancanti = await missingReservePromptNumbers({ reserve, report: referto, promptsText: readFileSync(join(ROOT, reserve.promptsPath), 'utf8'),
-    readWorkflow: wfApi.readBack, artifactsDir: ARTIFACTS });
-  const numeri = esiti.map((_, index) => index + 1);
-  const cancellate = new Map();
-  for (const voce of riaperto ? decisione.voci.filter(v => v.ritenta) : []) {
-    const row = esiti[voce.n - 1].esito;
-    // Un guscio cancellato dalla lane stessa non e' una scelta della review.
-    if (row?.id && !row.guscioCancellato && !live.some(w => w.id === row.id) && await wfApi.workflowCancellato(row.id)) cancellate.set(voce.n, row.id);
-  }
-  return escludiLive(decisione, { layout: reserve.workflowLayout, live, cancellate,
-    idsNostri: n => idConosciuti({ row: esiti[n - 1].esito, artifactsDir: ARTIFACTS, reserveRun: reserve.reserveRun, n }),
-    valide: new Set(numeri.filter(n => !mancanti.includes(n))),
-    continuabili: new Set(numeri.filter(n => esiti[n - 1].esito?.esito === 'incompleto')) });
-}
-
-/**
- * Una voce col nome occupato da un workflow non nostro resta fuori come un workflow protetto: decide la review.
- * Link e conteggio non passano di qui: li decide la lista live in `riservaNonChiusa` (`draftVivo`).
- */
-function conEscluse(riserva, escluse = []) {
-  const perNome = new Map(escluse.map(e => [e.nome, e]));
-  return riserva.map(r => {
-    const e = r.attesa && perNome.get(r.name);
-    if (!e) return r;
-    if (e.causa === 'nome-occupato') return { ...r, attesa: 'protected', motivo: `${r.motivo}; ripresa automatica esclusa: il workflow ${e.id} "${e.nomeLive}" ha il nome della voce e non e' stato creato dalla pipeline` };
-    return { ...r, attesa: 'askai_da_completare', motivo: `${r.motivo}; ripresa automatica esclusa: ${e.causa}` };
-  });
-}
-
-/** Riprende la lane Ask AI sulle voci della decisione del piano, entro la scadenza del worker. La consegna la rifa' il tick. */
-async function riprendiLaneAskAi({ run, ripresa }) {
-  console.log(`RECOVERY_RESUME_ASKAI ${JSON.stringify({ motivo: ripresa.motivo, voci: ripresa.voci.map(v => v.n), escluse: (ripresa.escluse ?? []).map(e => `${e.n}:${e.causa}`) })}`);
-  const { reserveCliEnv, resumeReserve } = await import('../src/run/askai-reserve.mjs');
-  const execute = (label, args) => {
-    console.log(`[recovery] ${label}`);
-    return spawnSync(process.execPath, args, { cwd: ROOT, stdio: 'inherit', env: reserveCliEnv(process.env) }).status ?? 1;
-  };
-  const reserve = await resumeReserve({ root: ROOT, artifactsDir: ARTIFACTS, client: CLIENT, locationId: LOCATION, run,
-    voci: ripresa.voci, escluse: ripresa.escluse ?? [], deadlineAt: process.env.GHL_IMPLEMENTATION_DEADLINE_AT || null },
-  execute, { runDelivery: false });
-  console.log(`[recovery] ${reserve?.reason ?? 'riserva assente'}`);
-  if (!reserve || reserve.status === 'failed') process.exitCode = 1;
 }
 
 export async function recoverClient() {
@@ -207,32 +152,29 @@ export async function recoverClient() {
   // Un cliente gia' consegnato e riaperto per la lane Ask AI non riscrive i compilati: la review puo' averli toccati.
   const turnoFile = join(ARTIFACTS, 'turno.json');
   const riaperto = existsSync(turnoFile) && Boolean(read(turnoFile).handoffRiaperti?.length);
-  const ripresaAskAi = letta ? await ripresaDelPiano(letta, inv.workflowsPublic, { riaperto }) : null;
+  const ripresaAskAi = letta && riserva.some(r => r.attesa)
+    ? { riprendi: false, motivo: 'askai-ui-unavailable', voci: [] } : null;
   const nameOf = w => manifest.workflowLayout ? w.name : legacyFinalName(run,w.name);
   const desiredHashes = Object.fromEntries(compiled.plan.map(w => [nameOf(w), recoveryDesiredHash(w)]));
   // Only test feasibility with planned sibling IDs. Ownership proofs and attempt keys still use live IDs.
   const { workflowsPublic } = previewSetupInventory(spec, inv, { workflowLayout: manifest.workflowLayout }).inventory;
   const applicable = workflowsPublic.length === (inv.workflowsPublic?.length ?? 0)
     ? compiled : compile(spec, { ...inv, workflowsPublic }, compileOptions);
-  const planned = planRecovery({ spec, manifest, semanticExecution, applied: read(appliedPath), riserva: conEscluse(riserva, ripresaAskAi?.escluse), riaperto,
+  const planned = planRecovery({ spec, manifest, semanticExecution, applied: read(appliedPath), riserva, riaperto,
     reviewFallita: manifest.phases?.review?.status === 'failed', live: inv.workflowsPublic,
     budget, policyVersion, accessBlocked, liveSnapshots, trustedWriteNames, createdWriteNames, trustedIncompleteReservations, dependencyIds,
     desiredHashes, applicableNames: new Set(applicable.plan.map(nameOf)) });
-  // `ripiego`: l'azione senza la ripresa, quella che consegna se la ripresa non chiude (attese.mjs).
-  const plan = { ...planned, ripresaAskAi, ripiego: azionePiano(planned), action: azionePiano({ ...planned, ripresaAskAi }) };
+  const action = azionePiano(planned);
+  const plan = { ...planned, ripresaAskAi, ripiego: action, action };
   const planFile = join(ARTIFACTS, `recovery-plan.run-${run}.json`);
-  // Un ripiego parziale si consegna solo da una ricevuta legata al piano corrente (pianoParziale, in the agent).
-  // Se non lo e', il piano resta su disco non consegnabile: deliver_partial lo rende consegnabile dopo la rilegatura.
-  // resume_askai non rilega (azzererebbe la review che tiene la riserva): il ripiego parziale non e' disponibile finche'
-  // un giro non esce deliver_partial e rilega, e se l'attesa scade prima il cliente esce fuori coda.
-  const ricevutaVecchia = plan.ripiego === 'deliver_partial' && !applyCurrent(manifest);
-  const daRilegare = ricevutaVecchia && plan.action === 'deliver_partial';
-  writeArtifactJson(planFile, ricevutaVecchia ? { ...plan, ripiego: 'wait', ...(daRilegare ? { action: 'wait' } : {}),
-    ripiegoSospeso: daRilegare ? 'ricevuta di apply da rilegare al piano corrente' : 'ricevuta di apply non legata al piano corrente: ripiego parziale non disponibile finche\' un giro non esce deliver_partial e rilega' } : plan);
+  // The worker must not deliver until the apply receipt is bound to this plan.
+  const daRilegare = action === 'deliver_partial' && !applyCurrent(manifest);
+  writeArtifactJson(planFile, daRilegare ? { ...plan, action: 'wait', ripiego: 'wait',
+    ripiegoSospeso: 'ricevuta di apply da rilegare al piano corrente' } : plan);
+  if (ripresaAskAi) console.log('RECOVERY_LIMIT askai-ui-unavailable: Ask AI UI is not shipped. Review unresolved items manually.');
   console.log(`RECOVERY_PLAN ${JSON.stringify({ client: CLIENT, run, planId: plan.planId, action: plan.action,
     selected: plan.selected, blocked: plan.blocked.map(b => ({ name: b.name, code: b.errorCode })), riserva: (plan.riserva ?? []).filter(r => r.attesa).map(r => r.name),
-    ripresaAskAi: ripresaAskAi && { motivo: ripresaAskAi.motivo, voci: ripresaAskAi.voci.map(v => v.n) } })}`);
-  if (ricevutaVecchia && !daRilegare) console.log(`RECOVERY_RIPIEGO_SOSPESO ${JSON.stringify({ planId: plan.planId, motivo: 'ricevuta di apply non legata al piano corrente' })}`);
+    ripresaAskAi })}`);
   if (!process.argv.includes('--apply')) return plan;
   assertSpecMatchesLocation(ROOT, LOCATION, spec.client);
   const release = acquireRunLock({ root: ROOT, client: CLIENT, phase: 'recovery' });
@@ -269,8 +211,6 @@ export async function recoverClient() {
       if (reviewed !== 0 && reviewed !== 3) throw new Error('recovery live review failed; delivery cannot complete this run');
       const delivered = exec(process.execPath, ['src/run/deliver.mjs', '--spec', specArg], 'referto corrente');
       if (delivered !== 0) process.exitCode = 1;
-    } else if (plan.action === 'resume_askai') {
-      await riprendiLaneAskAi({ run, ripresa: plan.ripresaAskAi });
     } else if (plan.action === 'deliver_partial') {
       // Nessuna scrittura: la consegna parziale la fa il turno, dal piano su disco.
       if (daRilegare) {
@@ -284,7 +224,7 @@ export async function recoverClient() {
         writeArtifactJson(planFile, plan);
       }
       console.log(`RECOVERY_PARTIAL ${JSON.stringify([...plan.blocked, ...(plan.riserva ?? []).filter(r => r.attesa), ...(plan.sourceResiduals ?? []).map(r => ({ ...r, name: r.text, attesa: 'source_engineering_gap' }))].map(b => ({ name: b.name, attesa: b.attesa })))}`);
-    } else if (plan.blocked.length) {
+    } else if (plan.action === 'wait') {
       if (accessBlocked) console.log(`RECOVERY_WAIT: accesso API bloccato o prova sconosciuta in artifacts/${CLIENT}/recovery-access.json; serve risoluzione verificata`);
       else console.log('RECOVERY_WAIT: servono prove nuove o ownership verificata');
     }

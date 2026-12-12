@@ -126,3 +126,17 @@ Drive, Slack and the model. The worker's locks need Linux, so run the full suite
 (`node:26-bookworm` with `pandoc`, `poppler-utils`, `catdoc`, as a non-root user,
 `--network none`). `agent/tests/e2e-offline.test.mjs` walks one fictional brief from a
 local inbox to the delivery report and the review message on stdout.
+
+## Recovering an unfinished Ask AI reserve
+
+This distribution prepares prompts but has no Ask AI UI writer. Even with
+`laneAskAi: true`, the worker leaves existing drafts and reserve receipts in place.
+It does not reopen an accepted handoff to retry the UI.
+
+For an unresolved reserve, look for `RECOVERY_LIMIT askai-ui-unavailable` and
+`ripresaAskAi.riprendi: false` in the recovery output. Review each outstanding item
+against its draft and recorded evidence before completing it manually. A missing
+draft is not proof of completion. The worker can deliver a partial report when at
+least one compiled workflow matches its recorded write, all remaining blockers
+can be skipped and the apply receipt is bound to the current plan. A `wait` plan
+does not authorize delivery. A zero exit code alone does not prove completion.

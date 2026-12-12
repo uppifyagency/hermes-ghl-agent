@@ -128,3 +128,18 @@ Drive, Slack e il modello. I lock del worker vogliono Linux, quindi la suite com
 Docker (`node:26-bookworm` con `pandoc`, `poppler-utils`, `catdoc`, utente non root,
 `--network none`). `agent/tests/e2e-offline.test.mjs` porta un brief fittizio da una inbox
 locale fino al documento di consegna e al messaggio di revisione su stdout.
+
+## Recupero di una riserva Ask AI incompleta
+
+Questa distribuzione prepara i prompt ma non include la scrittura tramite UI Ask AI.
+Anche con `laneAskAi: true`, il worker conserva i draft e le ricevute della riserva.
+Non riapre una consegna accettata per ritentare la UI.
+
+Per una riserva incompleta, cerca `RECOVERY_LIMIT askai-ui-unavailable` e
+`ripresaAskAi.riprendi: false` nell’output della recovery. Verifica ogni voce
+rimasta aperta sul draft e sulle prove registrate prima di completarla a mano.
+Un draft assente non dimostra che la voce sia chiusa. Il worker può consegnare
+un referto parziale se almeno un workflow compilato corrisponde alla scrittura
+registrata, tutti i blocchi residui sono superabili saltando le singole voci e la
+ricevuta di apply è legata al piano corrente. Un piano `wait` non autorizza la
+consegna. Il solo codice di uscita zero non prova il completamento.

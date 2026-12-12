@@ -796,10 +796,10 @@ test('REC-1: con la ricevuta corrente un lock rifiutato lascia il piano deliver_
   assert.equal(consegnabile(f)?.action, 'deliver_partial', 'il turno consegna dalla ricevuta che vale gia');
 });
 
-test('REC-1: con la ricevuta corrente un lock rifiutato lascia consegnabile il ripiego della ripresa', { skip: SOLO_LINUX }, t => {
+test('REC-1: con la ricevuta corrente un lock rifiutato lascia consegnabile la parziale senza ripresa', { skip: SOLO_LINUX }, t => {
   const f = fixture(t, { laneTempo: {}, applyCorrente: true, lockRefused: true }), result = f.run();
   assert.notEqual(result.status, 0, result.stdout);
-  assert.match(result.stdout, /"action":"resume_askai"/);
+  assert.match(result.stdout, /"action":"deliver_partial"/);
   assert.deepEqual(f.commands(), []);
   assert.equal(consegnabile(f)?.action, 'deliver_partial', 'scaduta l attesa il turno consegna il ripiego');
 });
@@ -811,7 +811,7 @@ for (const [applyCorrente, atteso] of [[true, 'ripiego'], [false, 'ripristinata'
     const f = fixture(t, { laneTempo: { ripreseTempo: [{ at: '2026-10-29T09:00:00.000Z', voci: [2, 3], tentate: [2] }] }, applyCorrente, lockRefused: true, turno });
     const result = f.run();
     assert.notEqual(result.status, 0, result.stdout);
-    assert.match(result.stdout, /"action":"resume_askai"/);
+    assert.match(result.stdout, /"action":"deliver_partial"/);
     const t0 = { ...turno, slug: 'recovery-fixture', run: 'R1' };
     assert.equal(dopoRecovery(t0, { root: f.root, codice: 1, errore: result.stderr, salva: () => {}, at: '2026-10-29T10:00:00.000Z' }), atteso);
   });
@@ -867,6 +867,41 @@ test('B1: un cliente riaperto non riscrive un compilato sparito, aspetta la revi
 const DIALOGO_APERTO = '[R1] R02 Dialogo aperto';
 const riapertura = { handoffRiaperti: [{ at: '2026-10-29T08:00:00.000Z', motivo: 'ripresa Ask AI per tempo' }] };
 const voceDue = f => read(f.artifact('recovery-plan.run-R1.json')).riserva.find(r => r.name === DIALOGO_APERTO);
+
+test('timed-out UI reserve stays manual across inspection and repeated recovery', t => {
+  const f = fixture(t, { applyCorrente: true, laneTempo: { rigaDue: { status: 'draft' },
+    live: [{ id: 'askai-2', name: DIALOGO_APERTO, status: 'draft' }] } });
+  const evidence = ['askai-reserve.run-R1.json', 'applied.run-R1R.json', 'prompts/riserva.md',
+    'run-manifest.run-R1.json', 'review.run-R1.json', 'applied.run-R1.json'];
+  const snapshot = () => evidence.map(file => digest(readFileSync(f.artifact(file))));
+  const before = snapshot();
+  for (const run of [f.inspect, f.run, f.run]) {
+    const result = run();
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+    assert.match(result.stdout, /RECOVERY_LIMIT askai-ui-unavailable/);
+    assert.match(result.stdout, /"riprendi":false/);
+    assert.doesNotMatch(result.stdout + result.stderr, /resume_askai|RECOVERY_RESUME_ASKAI|unknown command/);
+    const plan = consegnabile(f);
+    assert.equal(plan.action, 'deliver_partial');
+    assert.deepEqual(plan.ripresaAskAi, { riprendi: false, motivo: 'askai-ui-unavailable', voci: [] });
+    assert.equal(voceDue(f).id, 'askai-2');
+    assert.ok(voceDue(f).attesa);
+    assert.deepEqual(snapshot(), before);
+    assert.deepEqual(f.commands(), []);
+    assert.equal(existsSync(f.artifact('recovery-budget.run-R1.json')), false);
+  }
+});
+
+test('no reusable workflow means no partial delivery or UI fallback', t => {
+  const f = fixture(t, { laneTempo: {}, mode: 'apply', compilerExcludesLead: true });
+  const result = f.run();
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.match(result.stdout, /RECOVERY_LIMIT askai-ui-unavailable/);
+  assert.match(result.stdout, /RECOVERY_WAIT/);
+  assert.equal(read(f.artifact('recovery-plan.run-R1.json')).action, 'wait');
+  assert.equal(consegnabile(f), null);
+  assert.deepEqual(f.commands(), []);
+});
 
 test('F3: un draft Ask AI pubblicato da una persona dopo la lane non e una scritta spenta; uno ancora draft si', { skip: SOLO_LINUX }, t => {
   for (const [status, atteso] of [['published', false], ['draft', true]]) {

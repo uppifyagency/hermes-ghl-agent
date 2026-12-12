@@ -11,7 +11,6 @@ export const SALTA_WORKFLOW = new Set([
 
 export function azionePiano(plan) {
   if (plan.action !== 'wait') return plan.action;
-  if (plan.ripresaAskAi?.riprendi) return 'resume_askai';
   const saltabili = [...plan.blocked, ...(plan.riserva ?? []).filter(r => r.attesa)].every(d => SALTA_WORKFLOW.has(d.attesa));
   return saltabili && plan.decisions.some(d => d.action === 'reuse') ? 'deliver_partial' : 'wait';
 }

@@ -104,7 +104,7 @@ Il worker non chiede decisioni e ritenta da solo. `prepara` riprende un cliente 
 `recoveryDue` (`src/turno/lifecycle.mjs:133`) dice che il tentativo e' dovuto. L'inizio del
 tentativo lo registra `beginRecovery` (`scripts/turno.mjs:53`), prima del lavoro: l'attesa
 parte da li', qualunque sia l'esito. Un cliente chiuso viene ripreso con `finish` solo se la
-chiusura non regge piu': la prova del manifest e' rotta, `azioneChiusura` (`src/turno/chiuso.mjs:69`), la cartella non e' in 03, `stage !== '03-fatto'` (`scripts/turno.mjs:841`), oppure review o note su Drive non sono piu' quelli
+chiusura non regge piu': la prova del manifest e' rotta, `azioneChiusura` (`src/turno/chiuso.mjs:69`), la cartella non e' in 03, `stage !== '03-fatto'` (`scripts/turno.mjs:840`), oppure review o note su Drive non sono piu' quelli
 provati, o l'originale non si legge piu', `verificaChiuso` (`src/turno/chiuso.mjs:22`). Un originale diverso non la riapre: la
 consegna resta e avvisa con `fonte_dopo_consegna`. L'attesa la calcola `recoveryRetryAt` (`src/turno/lifecycle.mjs:127`):
 
@@ -140,7 +140,7 @@ Il tetto di 6 ore e' `RECOVER_BACKOFF_MAX_MS` (`src/turno/lifecycle.mjs:125`). D
 `row.attempts < 2` (`../engine/src/run/recovery.mjs:34`).
 
 Un tentativo e' dovuto subito, fuori dall'attesa, quando cambia uno dei due valori che
-`improntaRipresa` (`scripts/turno.mjs:1046`) calcola a ogni tick:
+`improntaRipresa` (`scripts/turno.mjs:1045`) calcola a ogni tick:
 
 - L'impronta degli input del cliente, `recoveryFingerprint` (`src/turno/lifecycle.mjs:96`).
   Copre lo spec, la data di `recovery-force` (`src/turno/lifecycle.mjs:101`), la presenza
@@ -167,53 +167,13 @@ provano ripristino dell'account. Dinieghi API/auth, identità assente e record
 sconosciuti o corrotti restano bloccanti; `recovery-force` non li aggira.
 Le riserve UI indisponibili restano pendenti nella consegna parziale.
 
-### Ripresa della lane Ask AI fermata dal tempo (28/10/2026)
+### Riserva Ask AI incompleta
 
-Una lane Ask AI che si ferma per tempo non chiude il cliente in parziale. La decide una
-sola funzione pura, `decidiRipresaAskAi` in `src/run/ripresa-askai.mjs`, dagli esiti della
-riserva letti da `leggiRiserva` (stesso binding di spec, cliente, location e run), dallo stop
-dell'ultima esecuzione normalizzato da `causaFermo` (`../engine/src/run/askai-fermo.mjs`), dalle
-generazioni residue della location e dalle riprese gia' registrate in `ripreseTempo` della
-ricevuta `askai-reserve.run-<RUN>.json`.
-
-- Scatta solo se l'ultima esecuzione della lane si e' fermata per tempo e la location ha
-  `laneAskAi`. Quota giornaliera, rate limit, UI negata ed eccezioni consegnano come prima.
-  Una lane finita con voci fallite resta D1.
-- Riprende le voci mai tentate e le voci fallite con causa non definitiva: `dialogo-aperto`,
-  `salvataggio-ui-*`, `domanda-*`, `risultato-parziale`, `rilettura-difforme` e
-  `tempo-esaurito` hanno due riprese per voce, `setup_required` una. Un dialogo aperto
-  continua lo stesso workflow dal giornale, mai un secondo workflow con lo stesso nome. Un
-  workflow rinominato, spostato o modificato dopo la nostra rilettura resta intatto.
-- Prima di ripartire `recover` legge la lista live: una voce il cui nome (anche senza prefisso,
-  come i riferimenti fra workflow) e' gia' di un workflow non nostro esce come `protected`. Su
-  un cliente riaperto, una voce tentata il cui draft il server dice cancellato l'ha tolta il
-  revisore: esce con causa `cancellato-in-review` e non si ricrea.
-- Si ferma dopo 4 riprese per run, se l'ultima ripresa non ha tentato nessuna voce o se la
-  quota residua non apre una voce. Le voci tentate si misurano dopo la lane, dal campo
-  `iniziato` delle righe del referto. Allora la consegna parziale porta le cause vere.
-
-Il flusso usa la recovery. Dopo implement il turno non consegna: segna `esito.ripresaAskAi`.
-Al tick dopo `recover` calcola la decisione una volta, la scrive in `plan.ripresaAskAi` del
-piano e sceglie `resume_askai` (`ripiego` e' l'azione senza ripresa). Con `--apply` riprende
-la lane sulle voci del piano con la scadenza del worker, senza consegna. Il tick successivo
-rifa' il piano: altra ripresa, consegna completa o parziale. Ogni giro ha 60 minuti e segue
-l'attesa della recovery: se `recovery_retry` scade su un piano `resume_askai`, si consegna il
-ripiego parziale con la causa `attesa-recovery-scaduta`.
-
-Gli agganci nel turno stanno in `src/turno/ripresa-askai.mjs`. Un cliente gia'
-`delivered_partial` con l'ultima lane fermata dal tempo si riapre una volta sola: solo un
-handoff chiuso prima di questa regola, cioe' senza `humanHandoff.ripresaAskAi`, che ogni
-consegna parziale nuova scrive. L'handoff accettato passa in `handoffRiaperti` con le prove 03
-di allora, e il cliente torna alla recovery. Il cliente riaperto non riscrive ne' ricrea un
-compilato (`riaperto_senza_riscrittura`), e si consegna solo con un piano `deliver` o
-`deliver_partial`: un piano che aspetta lo lascia alla recovery. Un errore della recovery
-prima della nuova consegna lo lascia alla recovery se e' transitorio. Altrimenti, se una
-ripresa dopo la riapertura ha gia' tentato voci, consegna il ripiego parziale con la causa
-`recovery-fallita`; se no ripristina la consegna parziale di prima. In tutti e due i casi
-l'errore arriva come avviso all'operatore. Prima di ogni consegna parziale nuova dopo una riapertura o una
-ripresa, `deliver-askai` e `deliver` rigenerano la delivery, cosi' la review racconta le voci
-riprese. La cartella resta in `03-fatto` e la nuova consegna la riusa, con lo Slack che dice
-quale consegna sostituisce. Sui dati del 28/10 solo harbor-cafe risponde a questa condizione.
+La UI Ask AI non è distribuita. Il worker prepara i prompt, conserva draft e ricevute
+e non riapre una consegna accettata per ritentare la UI. La recovery segnala
+`RECOVERY_LIMIT askai-ui-unavailable` e lascia le voci aperte alla verifica manuale.
+La consegna parziale resta soggetta alle prove di rilettura e alla ricevuta di apply
+corrente. Vedi [la guida operativa](../../docs/it/agent.md).
 
 Per leggere lo stato esegui `node scripts/turno.mjs stato`. La tabella mostra per ogni
 cliente stato, ultima fase di lavoro con il suo orario, tentativi, ultimo e prossimo
