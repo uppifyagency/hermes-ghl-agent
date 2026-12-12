@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d">
+  <title id="t">Architecture: Hermes, agent, engine, adapters</title>
+  <desc id="d">Hermes Agent schedules a tick and runs the spec author and reviewer model. The agent takes a brief from a source adapter (Google Drive or a local folder), runs the engine, and sends the review message through a notify adapter (Slack, webhook, stdout or Hermes send). The engine is a CLI and a Node library that writes drafts to GoHighLevel and reads them back. The agent imports only the engine's public entry; the engine never imports the agent. Three ways in: the CLI, the Node library, the autonomous agent.</desc>
+  <style>
+    svg { --bg:#ffffff; --card:#f6f8fa; --line:#d0d7de; --ink:#1f2328; --muted:#59636e; --accent:#4f46e5; --accent-soft:#e0e7ff; --ok:#0f766e; --ok-soft:#ccfbf1; --warn:#b45309; --warn-soft:#fef3c7; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg:#0d1117; --card:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#9198a1; --accent:#a5b4fc; --accent-soft:#272a4a; --ok:#5eead4; --ok-soft:#113a37; --warn:#fbbf24; --warn-soft:#3a2d10; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .bg { fill: var(--bg); stroke: var(--line); }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .core { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+    .ext { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .crm { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+    .k { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: .08em; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 13px; fill: var(--muted); }
+    .code { font-size: 12px; fill: var(--accent); }
+    .lvl { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+    .lvlt { font-size: 11.5px; font-weight: 700; fill: var(--accent); }
+    .wire { fill: none; stroke: var(--line); stroke-width: 2.5; }
+    .flow { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 10; }
+    .flow-ok { fill: none; stroke: var(--ok); stroke-width: 2.5; stroke-dasharray: 6 10; }
+    .arrow { fill: var(--accent); }
+    .arrow-ok { fill: var(--ok); }
+    .wall { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 3 4; }
+    .wallt { font-size: 12px; font-weight: 600; fill: var(--warn); }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow, .flow-ok { animation: dash 1.2s linear infinite; }
+      .rev { animation-direction: reverse; }
+    }
+    @keyframes dash { to { stroke-dashoffset: -16; } }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="958" height="598" rx="18"/>
+  <text class="mono k" x="32" y="40">ARCHITECTURE</text>
+  <text x="32" y="70" style="font-size:21px;font-weight:700">Deterministic engine, autonomous agent, Hermes as the scheduler.</text>
+
+  <!-- Hermes -->
+  <rect class="ext" x="262" y="96" width="436" height="78" rx="12"/>
+  <text class="h" x="282" y="124">Hermes Agent</text>
+  <text class="s" x="412" y="124">by Nous Research · MIT · pinned upstream</text>
+  <text class="s" x="282" y="148">Cron tick every five minutes. Runs the model that</text>
+  <text class="s" x="282" y="165">writes the spec and the one that reviews it.</text>
+
+  <path class="wire" d="M480 174 V204"/><path class="flow" d="M480 174 V204"/><path class="arrow" d="M474 202 L480 212 L486 202 Z"/>
+
+  <!-- agent -->
+  <rect class="card" x="262" y="212" width="436" height="110" rx="12"/>
+  <text class="h" x="282" y="240">agent/</text>
+  <text class="s" x="346" y="240">the autonomous worker</text>
+  <text class="s" x="282" y="264">Queue, locks, recovery · intake · delivery</text>
+  <text class="s" x="282" y="283">One config file: agent/config.yaml</text>
+  <rect class="lvl" x="282" y="294" width="156" height="20" rx="10"/><text class="lvlt" x="292" y="308.5">LEVEL 3 · autonomous</text>
+
+  <!-- boundary -->
+  <line class="wall" x1="262" y1="342" x2="698" y2="342"/>
+  <text class="wallt" x="282" y="336">one-way boundary, tested</text>
+  <text class="wallt" x="496" y="336">agent → engine public entry only</text>
+  <path class="wire" d="M480 322 V354"/><path class="flow" d="M480 322 V354"/><path class="arrow" d="M474 352 L480 362 L486 352 Z"/>
+
+  <!-- engine -->
+  <rect class="core" x="262" y="362" width="436" height="122" rx="12"/>
+  <text class="h" x="282" y="390">engine/</text>
+  <text class="s" x="350" y="390">deterministic, no LLM in the write path</text>
+  <text class="s" x="282" y="414">compile · setup · apply · review · deliver · aftercare</text>
+  <text class="s" x="282" y="433">guards: allowlist, draft only, read-back, re-run gate</text>
+  <rect class="lvl" x="282" y="448" width="118" height="20" rx="10"/><text class="lvlt" x="292" y="462.5">LEVEL 1 · CLI</text>
+  <rect class="lvl" x="408" y="448" width="170" height="20" rx="10"/><text class="lvlt" x="418" y="462.5">LEVEL 2 · Node library</text>
+
+  <!-- GHL -->
+  <path class="wire" d="M440 484 V514"/><path class="flow" d="M440 484 V514"/><path class="arrow" d="M434 512 L440 522 L446 512 Z"/>
+  <path class="wire" d="M520 522 V492"/><path class="flow-ok" d="M520 522 V492"/><path class="arrow-ok" d="M514 494 L520 484 L526 494 Z"/>
+  <text class="mono s" x="352" y="506" style="font-size:12px">drafts</text>
+  <text class="mono s" x="532" y="506" style="font-size:12px;fill:var(--ok)">read back</text>
+  <rect class="crm" x="262" y="522" width="436" height="56" rx="12"/>
+  <text class="h" x="282" y="547">GoHighLevel location</text>
+  <text class="s" x="282" y="566">allowlisted · one writer at a time · drafts only</text>
+
+  <!-- source -->
+  <rect class="card" x="32" y="96" width="200" height="94" rx="12"/>
+  <text class="mono k" x="48" y="120">MEETING</text>
+  <text class="s" x="48" y="142">transcript · notes · chat</text>
+  <text class="mono code" x="48" y="166">meeting-to-brief</text>
+  <text class="s" x="48" y="182" style="font-size:12px">→ strategic brief</text>
+  <path class="wire" d="M132 190 V222"/><path class="flow" d="M132 190 V222"/><path class="arrow" d="M126 220 L132 230 L138 220 Z"/>
+  <rect class="card" x="32" y="230" width="200" height="110" rx="12"/>
+  <text class="mono k" x="48" y="254">SOURCE ADAPTER</text>
+  <text class="s" x="48" y="276">Google Drive (rclone)</text>
+  <text class="s" x="48" y="294">or a local folder</text>
+  <text class="mono s" x="48" y="320" style="font-size:11.5px">inbox → in-progress → done</text>
+  <path class="wire" d="M232 268 H254"/><path class="flow" d="M232 268 H254"/><path class="arrow" d="M252 262 L262 268 L252 274 Z"/>
+
+  <!-- notify -->
+  <path class="wire" d="M698 268 H720"/><path class="flow" d="M698 268 H720"/><path class="arrow" d="M718 262 L728 268 L718 274 Z"/>
+  <rect class="card" x="728" y="212" width="200" height="128" rx="12"/>
+  <text class="mono k" x="744" y="236">NOTIFY ADAPTER</text>
+  <text class="s" x="744" y="258">Slack · webhook · stdout</text>
+  <text class="s" x="744" y="276">Hermes send (alerts)</text>
+  <text class="s" x="744" y="302" style="fill:var(--ink)">review message +</text>
+  <text class="s" x="744" y="320" style="fill:var(--ink)">delivery report</text>
+  <path class="wire" d="M828 340 V380"/>
+  <rect class="card" x="728" y="380" width="200" height="64" rx="12"/>
+  <text class="mono k" x="744" y="404">A PERSON</text>
+  <text class="s" x="744" y="426">reads it, then publishes</text>
+  <path class="arrow" d="M822 372 L828 382 L834 372 Z" style="fill:var(--line)"/>
+</svg>

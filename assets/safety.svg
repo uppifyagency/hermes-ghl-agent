@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="t d">
+  <title id="t">Safety gates every write passes</title>
+  <desc id="d">A write passes eight gates in order. At compile time: required fields, no guessed type strings. At write time: spec bound to its location, allowlist guard, one writer per client, re-run gate, draft only. After the save: read-back proof. The result is a draft in the CRM, verified and reported, waiting for a person.</desc>
+  <style>
+    svg { --bg:#ffffff; --card:#f6f8fa; --line:#d0d7de; --ink:#1f2328; --muted:#59636e; --accent:#4f46e5; --accent-soft:#e0e7ff; --ok:#0f766e; --ok-soft:#ccfbf1; --warn:#b45309; --warn-soft:#fef3c7; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg:#0d1117; --card:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#9198a1; --accent:#a5b4fc; --accent-soft:#272a4a; --ok:#5eead4; --ok-soft:#113a37; --warn:#fbbf24; --warn-soft:#3a2d10; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .bg { fill: var(--bg); stroke: var(--line); }
+    .k { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: .08em; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 13px; fill: var(--muted); }
+    .code { font-size: 12px; fill: var(--accent); }
+    .rail { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+    .node { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+    .tick { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .token { fill: var(--ok); }
+    .res { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+    .rest { fill: var(--ok); font-weight: 700; }
+    .band { fill: var(--card); }
+    @media (prefers-reduced-motion: no-preference) {
+      .token { animation: down 8s linear infinite; }
+      .node { animation: flash 8s ease-out infinite; }
+      .n0 { animation-delay: 0s; }
+      .n1 { animation-delay: 1s; }
+      .n2 { animation-delay: 2s; }
+      .n3 { animation-delay: 3s; }
+      .n4 { animation-delay: 4s; }
+      .n5 { animation-delay: 5s; }
+      .n6 { animation-delay: 6s; }
+      .n7 { animation-delay: 7s; }
+    }
+    @media (prefers-reduced-motion: reduce) { .token { display: none; } }
+    @keyframes down { 0% { transform: translateY(0); opacity: 1; } 87.5% { transform: translateY(420px); opacity: 1; } 95%, 100% { transform: translateY(420px); opacity: 0; } }
+    @keyframes flash { 0% { fill: var(--ok-soft); stroke: var(--ok); } 10% { fill: var(--ok-soft); stroke: var(--ok); } 20%, 100% { fill: var(--card); stroke: var(--accent); } }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="958" height="638" rx="18"/>
+  <text class="mono k" x="32" y="40">SAFETY · code, not prose · each guarantee has a test that fails if it breaks</text>
+  <text x="32" y="70" style="font-size:21px;font-weight:700">Every write passes eight gates. Any gate can stop the run.</text>
+  <rect class="band" x="20" y="92" width="920" height="116" rx="10"/>
+  <text class="mono k" x="36" y="123">COMPILE</text>
+  <rect class="band" x="20" y="212" width="920" height="296" rx="10"/>
+  <text class="mono k" x="36" y="243">WRITE</text>
+  <rect class="band" x="20" y="512" width="920" height="56" rx="10"/>
+  <text class="mono k" x="36" y="543">PROOF</text>
+  <line class="rail" x1="150" y1="118" x2="150" y2="602"/>
+  <g>
+    <circle class="node n0" cx="150" cy="118" r="13"/>
+    <path class="tick" d="M145 118 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="115">Required fields</text>
+    <text class="mono code" x="924" y="115" text-anchor="end">src/compile/buchi.mjs</text>
+    <text class="s" x="182" y="134">A step without the minimum its type needs does not compile. No sender or recipient is invented.</text>
+  </g>
+  <g>
+    <circle class="node n1" cx="150" cy="178" r="13"/>
+    <path class="tick" d="M145 178 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="175">No guessed type strings</text>
+    <text class="mono code" x="924" y="175" text-anchor="end">src/compile/registro.mjs</text>
+    <text class="s" x="182" y="194">A step or trigger type the registry does not know stops compilation. Registered types are backed by receipts.</text>
+  </g>
+  <g>
+    <circle class="node n2" cx="150" cy="238" r="13"/>
+    <path class="tick" d="M145 238 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="235">Spec bound to its location</text>
+    <text class="mono code" x="924" y="235" text-anchor="end">assertSpecMatchesLocation</text>
+    <text class="s" x="182" y="254">A spec written for one client cannot be applied to another location.</text>
+  </g>
+  <g>
+    <circle class="node n3" cx="150" cy="298" r="13"/>
+    <path class="tick" d="M145 298 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="295">Allowlist guard</text>
+    <text class="mono code" x="924" y="295" text-anchor="end">src/ghl/guard.mjs</text>
+    <text class="s" x="182" y="314">Every write checks method, URL, location and company. No allowlist file: no write.</text>
+  </g>
+  <g>
+    <circle class="node n4" cx="150" cy="358" r="13"/>
+    <path class="tick" d="M145 358 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="355">One writer per client</text>
+    <text class="mono code" x="924" y="355" text-anchor="end">src/run/run-lock.mjs</text>
+    <text class="s" x="182" y="374">apply takes the client lock and refuses while maintenance holds it.</text>
+  </g>
+  <g>
+    <circle class="node n5" cx="150" cy="418" r="13"/>
+    <path class="tick" d="M145 418 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="415">Re-run gate</text>
+    <text class="mono code" x="924" y="415" text-anchor="end">src/run/rirun.mjs</text>
+    <text class="s" x="182" y="434">Never rewrites a published workflow, or one this pipeline did not write.</text>
+  </g>
+  <g>
+    <circle class="node n6" cx="150" cy="478" r="13"/>
+    <path class="tick" d="M145 478 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="475">Draft only</text>
+    <text class="mono code" x="924" y="475" text-anchor="end">assertPublishAllowed</text>
+    <text class="s" x="182" y="494">--publish is refused. Publishing needs allowWrite and allowPublish ratified by a person.</text>
+  </g>
+  <g>
+    <circle class="node n7" cx="150" cy="538" r="13"/>
+    <path class="tick" d="M145 538 l3.5 4 l6.5 -8"/>
+    <text class="h" x="182" y="535">Read-back proof</text>
+    <text class="mono code" x="924" y="535" text-anchor="end">src/run/review.mjs</text>
+    <text class="s" x="182" y="554">Each workflow and trigger is read back and compared with the plan. A 200 alone is not proof.</text>
+  </g>
+  <circle class="token" cx="150" cy="118" r="7"/>
+  <rect class="res" x="134" y="584" width="560" height="36" rx="18"/>
+  <text class="rest" x="154" y="607" style="font-size:15px">Draft in the CRM · verified · reported · waiting for a person</text>
+</svg>
