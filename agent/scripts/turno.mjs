@@ -55,7 +55,7 @@ import { turnoCodeVersion } from '../src/turno/code-version.mjs';
 import { ATTESE, BLOCCHI, osservaAttesa, uscitaDovuta, registraUscita, fuoriCoda, ritentoIntake } from '../src/turno/attese.mjs';
 import { recordedAccessBlock } from '@hermes-ghl-agent/engine';
 import { conteggioWorkflowConsegna, leggiRiserva } from '@hermes-ghl-agent/engine';
-import { allaScansione, consegnaDaRigenerare, dopoImplement, dopoRecovery, pianoParziale } from '../src/turno/ripresa-askai.mjs';
+import { consegnaDaRigenerare, dopoRecovery, pianoParziale } from '../src/turno/ripresa-askai.mjs';
 import { applyCurrent, loadManifest, validateManifest, recordPhase, writeArtifactText } from '@hermes-ghl-agent/engine';
 import { AGENT_DIR, config } from '../src/config.mjs';
 import { sourceAdapter } from '../src/adapters/source.mjs';
@@ -780,10 +780,9 @@ async function raccogliRiprese(client, inbox, ritorniInAttesa, guasti) {
         const status = completionStatus(t);
         // Una consegna parziale accettata ma interrotta fra Drive, Slack e 03 si completa da sola.
         ripresaParziale = !promotion.superseded && ['notification_pending', 'awaiting_recipient', 'delivery_pending'].includes(status);
-        const riapertura = !promotion.superseded && status === 'delivered_partial' ? allaScansione(t, { root: ROOT, salva, at: ora() }) : {};
-        if (!riapertura.riaperto && !promotion.superseded && !ripresaParziale) {
+        if (!promotion.superseded && !ripresaParziale) {
           inventory.push({ slug: t.slug, folder: folder.Name, stage, status, reviewFileId: t.reviewFileId ?? null,
-            reason: `consegna parziale accettata, recovery automatica disabilitata; promozione a completa non provata: ${promotion.reason}${riapertura.errore ? `; ${riapertura.errore}` : ''}` });
+            reason: `consegna parziale accettata, recovery automatica disabilitata; promozione a completa non provata: ${promotion.reason}` });
           // Consegnato in parziale l'attesa e' finita; con prove non piu' legate e' human_handoff, che avvisa.
           aggiornaAttesa(t, stage, { cambiato: tornata, fonti });
           continue;
@@ -1300,7 +1299,6 @@ async function prosegui(slug, { reconcileOnly = false, reportOnly = false, parzi
       console.log(`[turno] ${ora()} implement --apply ${slug}`);
       const r = ghl('implement', slug, ['--spec', specRel, '--apply'], join(dir, 'implement.log'));
       fatto(t, 'apply', { exit: r.code });
-      if (dopoImplement(t, { root: ROOT, salva, at: ora() })) return { avvisato };
     } else if (alreadyWritten && t.fasi.apply.exit !== 0 && !reconcileOnly && !reportOnly) {
       for (const [command, args] of [['review', ['--spec', specRel]], ['deliver', ['--spec', specRel]]]) {
         const check = ghl(command, slug, args, join(dir, `resume-${command}.log`));
@@ -1918,7 +1916,7 @@ const COMANDI = {
     }
     const seguito = dopoRecovery(t, { root: ROOT, codice: result.code, errore, salva, at: ora() });
     if (seguito === 'attendi' && !errore) return;
-    const { avvisato } = seguito === 'ripiego' ? await consegnaParziale(t.slug, { motivo: 'recovery-fallita' })
+    const { avvisato } = seguito === 'ripiego' ? await consegnaParziale(t.slug, { motivo: errore ? 'recovery-fallita' : 'askai-ui-unavailable' })
       : seguito ? { avvisato: false }
       : result.code === 0 && pianoParziale(ROOT, t) ? await consegnaParziale(t.slug)
       : await prosegui(t.slug, { reconcileOnly: true, reportOnly: result.code !== 0 });

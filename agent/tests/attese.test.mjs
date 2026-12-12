@@ -272,9 +272,9 @@ test('ogni attesa di workflow con uscita salta_workflow esce al primo piano in u
   }
 });
 
-test('lane da riprendere: il piano riprende la lane invece di consegnare in parziale', () => {
+test('la richiesta storica di ripresa non cambia la consegna parziale', () => {
   const voce = { n: 2, nome: '[R] R02 voce mai tentata', ritenta: false, causa: 'tempo-non-tentato' };
-  assert.equal(azionePiano(pianoLane({ riprendi: true, motivo: 'tempo', voci: [voce] })), 'resume_askai');
+  assert.equal(azionePiano(pianoLane({ riprendi: true, motivo: 'tempo', voci: [voce] })), 'deliver_partial');
   for (const motivo of ['quota', 'fermo-quota', 'fermo-rate-limit', 'fermo-eccezione', 'tetto-riprese', 'escluse-dal-server']) {
     assert.equal(azionePiano(pianoLane({ riprendi: false, motivo, voci: [] })), 'deliver_partial', motivo);
   }

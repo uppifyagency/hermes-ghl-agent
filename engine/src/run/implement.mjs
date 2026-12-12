@@ -1,8 +1,7 @@
 import {loadSemanticExecution} from './semantic-scope.mjs';
 import { loadWorkflowLayout, layoutNames } from './workflow-layout.mjs';
 import { startPhase, recordPhaseTiming } from './phase-timing.mjs';
-import { executeReserve, reserveCliEnv } from './askai-reserve.mjs';
-import { createReserveExecutor } from './askai-process.mjs';
+import { prepareReserve } from './askai-reserve.mjs';
 // Implementazione end-to-end in un comando solo.
 //
 //   npm run implement -- --spec specs/acme-sailing.run-a.json            fino al piano
@@ -346,19 +345,10 @@ async function main() {
   writeArtifactJson(join(ARTIFACTS, `autosave.run-${RUN}.json`), { at: new Date().toISOString(), location: LOCATION, ...autoSave });
   log(`auto save: ${autoSave.esito}${autoSave.motivo ? ` (${autoSave.motivo})` : ''}`);
 
-  // La riserva e' una lane indipendente: un workflow compilato puo' essere
-  // bloccato o saltato senza impedire il tentativo delle voci Ask AI. Va
-  // eseguita prima della review, che puo' correttamente fermarsi sul
-  // sottoinsieme compilato non conforme.
-  const reserveExecutor = createReserveExecutor({ cwd: ROOT, env: reserveCliEnv(process.env) });
-  await executeReserve({ stopWriter: signal => reserveExecutor.stop(signal), root: ROOT, artifactsDir: ARTIFACTS, client: CLIENT, locationId: LOCATION, run: RUN, spec, specPath,
-    ...(workerDeadlineAt ? { deadlineAt: workerDeadlineAt } : {}) },
-    async (label, args) => {
-      const start = startPhase();
-      const result = await reserveExecutor.run(args);
-      recordPhaseTiming({artifactsDir:ARTIFACTS,client:CLIENT,run:RUN,phase:label,start,code:result,manifestId:manifest.manifest.manifestId});
-      return result;
-    });
+  // Selective recovery also enters here. Keep the prompts and existing receipts,
+  // even when an imported allowlist enables the unshipped UI writer.
+  const reserve = prepareReserve({ root: ROOT, artifactsDir: ARTIFACTS, client: CLIENT, locationId: LOCATION, run: RUN, spec, specPath });
+  if (reserve) log('Ask AI UI is not shipped. Review the reserve manually.');
 
   if (!runOk) {
     console.error('\n✗ la run si e\' fermata: leggi gli errori bloccanti sopra.');

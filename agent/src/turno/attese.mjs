@@ -36,9 +36,7 @@ export const ATTESE = {
   budget_exhausted: { livello: 'workflow', uscita: 'salta_workflow', scadenzaMs: 0, decide: 'D1',
     consegna: 'Saltato dopo due scritture correttive fallite con le stesse prove. L\'ultimo errore e\' qui sotto.',
     slack: { it: 'il salvataggio non è riuscito neanche al secondo tentativo.', en: 'saving failed on the second attempt too.' } },
-  // Una voce che una ripresa potrebbe ancora tentare. Una consegna parziale chiude la lane: dopo
-  // l'handoff nessuna ripresa la tocca (allaScansione, recupera in scripts/turno.mjs), quindi vi
-  // entra da completare.
+  // Codice storico: ogni voce aperta passa alla verifica manuale in consegna.
   askai_non_chiusa: { livello: 'workflow', uscita: 'salta_workflow', scadenzaMs: 0, decide: 'D1',
     consegna: 'Voce della riserva Ask AI tentata senza chiudere un workflow riletto con passi. Resta da completare: i compilati si consegnano senza aspettarla.',
     inConsegna: 'askai_da_completare' },
@@ -124,15 +122,12 @@ export const BLOCCHI = {
 };
 
 /**
- * Una lane Ask AI da riprendere (`plan.ripresaAskAi`, src/run/ripresa-askai.mjs) si riprende
- * prima di ogni consegna.
  * D1: un piano fermo i cui residui (workflow bloccati e voci Ask AI non chiuse) hanno tutti
  * un'uscita che li salta, e almeno un workflow riletto uguale alla nostra scrittura, si consegna
  * in parziale invece di aspettare.
  */
 export function azionePiano(plan) {
   if (plan.action !== 'wait') return plan.action;
-  if (plan.ripresaAskAi?.riprendi) return 'resume_askai';
   const saltabili = [...plan.blocked, ...(plan.riserva ?? []).filter(r => r.attesa)].every(d => ATTESE[d.attesa]?.uscita === 'salta_workflow');
   return saltabili && plan.decisions.some(d => d.action === 'reuse') ? 'deliver_partial' : 'wait';
 }

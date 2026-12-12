@@ -2914,18 +2914,15 @@ async function consegnataPrimaDellaRegola(t) {
   return { ...f, consegnato };
 }
 
-test('implement con la lane fermata dal tempo e quota residua non consegna: segna la ripresa per la recovery', { skip: SOLO_LINUX }, async t => {
+test('implement fermata dal tempo non programma una ripresa UI', { skip: SOLO_LINUX }, t => {
   const f = implementDaLanciare(t);
   laneFermata(f, STOP_TEMPO);
   const result = f.run('prosegui', '--client', SLUG);
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const after = json(join(f.dir, 'turno.json'));
-  assert.deepEqual(after.esito.ripresaAskAi, { motivo: 'tempo', voci: [2] }, JSON.stringify(after.esito));
+  assert.equal(after.esito.ripresaAskAi, undefined);
   assert.equal(after.fasi.apply.exit, 1);
-  assert.equal(after.fasi.consegna, undefined);
-  assert.equal(after.humanHandoff, undefined);
-  assert.deepEqual(slackPosts(f), []);
-  assert.deepEqual(caricati(f), []);
+  assert.ok(caricati(f).length);
   assert.deepEqual(f.ghlCommands().filter(c => c === 'implement'), ['implement']);
 });
 
@@ -2939,39 +2936,54 @@ test('implement con la lane fermata dalla quota consegna come prima, senza ripre
   assert.ok(caricati(f).length, 'la review va su Drive come oggi');
 });
 
-test('dopo una recovery che ha ripreso la lane il turno non consegna e non notifica', { skip: SOLO_LINUX }, async t => {
-  const f = await appliedFixture(t);
-  f.state.fasi.apply.exit = 1; f.saveState();
-  // recover e' finto qui: il piano e' quello che recover-client scrive per una lane da riprendere (tests/recovery-cli.test.mjs, Q5).
-  const ripresaAskAi = { riprendi: true, motivo: 'tempo', voci: [{ n: 2, nome: '[AI1] R02 Voce mai tentata', ritenta: false, causa: 'tempo-non-tentato' }] };
-  impostazioni(f, { recoveryPlan: { plan: { action: 'resume_askai', ripiego: 'deliver_partial', ripresaAskAi } } });
-  const result = f.run('recupera', '--client', SLUG, '--foreground');
-  assert.equal(result.status, 0, result.stdout + result.stderr);
-  const after = json(join(f.dir, 'turno.json'));
-  assert.deepEqual(after.esito.ripresaAskAi, { motivo: 'tempo', voci: [2] });
-  assert.equal(after.fasi.consegna, undefined);
-  assert.deepEqual(slackPosts(f), []);
-  assert.deepEqual(caricati(f), []);
-  assert.equal(existsSync(join(f.root, 'alerts-recorded.txt')), false);
+test('legacy UI recovery accepts only an evidenced partial fallback', { skip: SOLO_LINUX }, async t => {
+  for (const ripiego of ['deliver_partial', 'wait']) {
+    const f = await partialHandoffFixture(t);
+    const plan = { ...f.plan, action: 'resume_askai', ripiego, ripresaAskAi: { riprendi: true, motivo: 'tempo', voci: [{ n: 2 }] } };
+    impostazioni(f, { recoveryPlan: { plan } });
+    const result = f.run('recupera', '--client', SLUG, '--foreground');
+    const after = json(join(f.dir, 'turno.json'));
+    assert.equal(after.esito?.ripresaAskAi, undefined);
+    if (ripiego === 'wait') {
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr + result.stdout, /askai-ui-unavailable/);
+      assert.equal(after.humanHandoff, undefined);
+      assert.deepEqual(caricati(f), []);
+    } else {
+      assert.equal(result.status, 0, result.stderr + result.stdout);
+      assert.equal(after.worker.status, 'delivered_partial');
+      assert.equal(after.humanHandoff.ripresaAskAi.motivo, 'askai-ui-unavailable');
+    }
+  }
 });
 
-test('consegnata in parziale prima della regola, con la lane fermata dal tempo: il tick la riapre e la manda alla recovery', { skip: SOLO_LINUX }, async t => {
+test('una parziale storica fermata dal tempo resta chiusa con tutte le prove', { skip: SOLO_LINUX }, async t => {
   const f = await consegnataPrimaDellaRegola(t);
   const tick = f.run('prepara', '--client', SLUG);
   assert.equal(tick.status, 0, tick.stdout + tick.stderr);
-  assert.match(tick.stdout, /^RIPRENDI_CONSEGNA \{.*"action":"recover"/m);
+  assert.doesNotMatch(tick.stdout, /RIPRENDI_CONSEGNA/);
   const after = json(join(f.dir, 'turno.json'));
-  assert.equal(after.humanHandoff, undefined);
-  assert.equal(after.fasi.drive03, undefined);
-  assert.deepEqual(after.esito.ripresaAskAi, { motivo: 'tempo', voci: [2] });
-  assert.equal(after.handoffRiaperti.length, 1);
-  assert.deepEqual(after.handoffRiaperti[0].handoff, f.consegnato.humanHandoff, 'l handoff accettato resta nello storico');
-  assert.equal(f.commands().some(call => call.tool === 'node' && call.args[0] === 'bin/ghl.mjs'), false, 'la scansione non scrive sul CRM');
-  assert.equal(slackPosts(f).length, 2, 'nessuna notifica nuova alla riapertura');
+  for (const key of ['humanHandoff', 'slackDelivery', 'closedProof', 'fasi']) assert.deepEqual(after[key], f.consegnato[key]);
+  assert.equal(after.handoffRiaperti, undefined);
+  assert.equal(slackPosts(f).length, 2);
 });
 
-test('B3 e B10: riaperta una volta, la consegna nuova sostituisce la parziale su Slack e non si riapre piu', { skip: SOLO_LINUX }, async t => {
+// Simulate a checkpoint already reopened by an older worker.
+async function giaRiaperta(t) {
   const f = await consegnataPrimaDellaRegola(t);
+  const state = structuredClone(f.consegnato);
+  const { humanHandoff: handoff, fasi, esito, closedProof, slackDelivery } = state;
+  state.handoffRiaperti = [{ at: new Date().toISOString(), handoff, consegna: fasi.consegna, drive03: fasi.drive03, esito, closedProof, slackDelivery }];
+  for (const key of ['humanHandoff', 'slackDelivery', 'closedProof']) delete state[key];
+  delete fasi.consegna;
+  delete fasi.drive03;
+  state.esito = { ripresaAskAi: { motivo: 'tempo', voci: [2] } };
+  writeFileSync(join(f.dir, 'turno.json'), JSON.stringify(state));
+  return f;
+}
+
+test('B3 e B10: riaperta una volta, la consegna nuova sostituisce la parziale su Slack e non si riapre piu', { skip: SOLO_LINUX }, async t => {
+  const f = await giaRiaperta(t);
   assert.equal(f.run('prepara', '--client', SLUG).status, 0);
   // La recovery dopo la riapertura decide la consegna parziale (es. quota finita): il plan del fixture.
   impostazioni(f, { recoveryPlan: { plan: { ...f.plan, ripresaAskAi: { riprendi: false, motivo: 'quota', voci: [] } } } });
@@ -2993,7 +3005,7 @@ test('B3 e B10: riaperta una volta, la consegna nuova sostituisce la parziale su
 
 for (const caso of ['ricreata', 'mancante', 'ambigua', 'id-non-registrato']) {
   test(`U5: cartella ${caso} dopo la riapertura ferma la riconsegna prima di upload e Slack`, { skip: SOLO_LINUX }, async t => {
-    const f = await consegnataPrimaDellaRegola(t);
+    const f = await giaRiaperta(t);
     assert.equal(f.run('prepara', '--client', SLUG).status, 0);
     const riaperto = json(join(f.dir, 'turno.json'));
     const before = f.commands().length, posts = slackPosts(f).length;
@@ -3017,7 +3029,7 @@ for (const caso of ['ricreata', 'mancante', 'ambigua', 'id-non-registrato']) {
 }
 
 test('U5: cartella ricreata dopo upload ferma Slack e conserva l handoff riaperto', { skip: SOLO_LINUX }, async t => {
-  const f = await consegnataPrimaDellaRegola(t);
+  const f = await giaRiaperta(t);
   assert.equal(f.run('prepara', '--client', SLUG).status, 0);
   const riaperto = json(join(f.dir, 'turno.json'));
   const before = f.commands().length, posts = slackPosts(f).length;
@@ -3035,7 +3047,7 @@ test('U5: cartella ricreata dopo upload ferma Slack e conserva l handoff riapert
 
 test('B5: un errore della recovery dopo la riapertura non carica un BLOCCATO, ripristina la parziale o aspetta', { skip: SOLO_LINUX }, async t => {
   for (const [errore, ripristinata] of [['Error: piano di recovery illeggibile', true], ['Error: fetch failed', false]]) {
-    const f = await consegnataPrimaDellaRegola(t);
+    const f = await giaRiaperta(t);
     assert.equal(f.run('prepara', '--client', SLUG).status, 0);
     const posts = slackPosts(f).length, upload = caricati(f).map(u => u.text);
     impostazioni(f, { recoverExit: 1, recoverOutput: errore });
@@ -3058,7 +3070,7 @@ test('B5: un errore della recovery dopo la riapertura non carica un BLOCCATO, ri
 });
 
 test('L1: dopo la riapertura una recovery che esce 0 senza consegnare non ricarica la consegna vecchia', { skip: SOLO_LINUX }, async t => {
-  const f = await consegnataPrimaDellaRegola(t);
+  const f = await giaRiaperta(t);
   assert.equal(f.run('prepara', '--client', SLUG).status, 0);
   const posts = slackPosts(f).length, upload = caricati(f).map(u => u.text);
   impostazioni(f, { recoveryPlan: { plan: { ...f.plan, action: 'wait' } } });
@@ -3072,7 +3084,7 @@ test('L1: dopo la riapertura una recovery che esce 0 senza consegnare non ricari
 });
 
 test('M1: una ripresa che ha gia tentato voci e poi fallisce consegna il ripiego parziale invece di ripristinare la consegna vecchia', { skip: SOLO_LINUX }, async t => {
-  const f = await consegnataPrimaDellaRegola(t);
+  const f = await giaRiaperta(t);
   assert.equal(f.run('prepara', '--client', SLUG).status, 0);
   const riapertura = json(join(f.dir, 'turno.json')).handoffRiaperti[0].at;
   const ricevuta = json(join(f.dir, 'askai-reserve.run-AI1.json'));
@@ -3094,7 +3106,7 @@ test('M1: una ripresa che ha gia tentato voci e poi fallisce consegna il ripiego
 });
 
 test('L2: dopo la riapertura la consegna parziale nuova parte da una delivery rigenerata, non da quella vecchia', { skip: SOLO_LINUX }, async t => {
-  const f = await consegnataPrimaDellaRegola(t);
+  const f = await giaRiaperta(t);
   assert.equal(f.run('prepara', '--client', SLUG).status, 0);
   const rigenerata = '# Consegna Cliente fixture\n\n## Stato: 1/2, voce Ask AI R02 ripresa e riletta\n';
   impostazioni(f, { deliveryRigenerata: rigenerata, recoveryPlan: { plan: { ...f.plan, ripresaAskAi: { riprendi: false, motivo: 'quota', voci: [] } } } });
@@ -3116,7 +3128,7 @@ test('B8: una ricevuta della riserva illeggibile non ferma la scansione', { skip
   assert.equal(tick.status, 0, tick.stdout + tick.stderr);
   const reason = json(join(f.root, 'artifacts', 'turni', 'queue.json')).clients[0].reason;
   assert.match(reason, /promozione a completa non provata: ricevuta della riserva illeggibile/);
-  assert.match(reason, /ripresa Ask AI non decidibile/);
+  assert.doesNotMatch(tick.stdout, /RIPRENDI_CONSEGNA/);
   assert.equal(json(join(f.dir, 'turno.json')).humanHandoff.status, 'accepted');
 });
 
