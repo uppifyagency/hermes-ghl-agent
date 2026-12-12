@@ -104,7 +104,7 @@ Il worker non chiede decisioni e ritenta da solo. `prepara` riprende un cliente 
 `recoveryDue` (`src/turno/lifecycle.mjs:133`) dice che il tentativo e' dovuto. L'inizio del
 tentativo lo registra `beginRecovery` (`scripts/turno.mjs:53`), prima del lavoro: l'attesa
 parte da li', qualunque sia l'esito. Un cliente chiuso viene ripreso con `finish` solo se la
-chiusura non regge piu': la prova del manifest e' rotta, `azioneChiusura` (`src/turno/chiuso.mjs:69`), la cartella non e' in 03, `stage !== '03-fatto'` (`scripts/turno.mjs:841`), oppure review o note su Drive non sono piu' quelli
+chiusura non regge piu': la prova del manifest e' rotta, `azioneChiusura` (`src/turno/chiuso.mjs:69`), la cartella non e' in 03, `stage !== '03-fatto'` (`scripts/turno.mjs:840`), oppure review o note su Drive non sono piu' quelli
 provati, o l'originale non si legge piu', `verificaChiuso` (`src/turno/chiuso.mjs:22`). Un originale diverso non la riapre: la
 consegna resta e avvisa con `fonte_dopo_consegna`. L'attesa la calcola `recoveryRetryAt` (`src/turno/lifecycle.mjs:127`):
 
@@ -140,7 +140,7 @@ Il tetto di 6 ore e' `RECOVER_BACKOFF_MAX_MS` (`src/turno/lifecycle.mjs:125`). D
 `row.attempts < 2` (`../engine/src/run/recovery.mjs:34`).
 
 Un tentativo e' dovuto subito, fuori dall'attesa, quando cambia uno dei due valori che
-`improntaRipresa` (`scripts/turno.mjs:1046`) calcola a ogni tick:
+`improntaRipresa` (`scripts/turno.mjs:1045`) calcola a ogni tick:
 
 - L'impronta degli input del cliente, `recoveryFingerprint` (`src/turno/lifecycle.mjs:96`).
   Copre lo spec, la data di `recovery-force` (`src/turno/lifecycle.mjs:101`), la presenza
