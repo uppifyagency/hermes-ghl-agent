@@ -70,7 +70,7 @@ dei test usano clienti fittizi.
 
 ### Quanti test ci sono, e chiamano GoHighLevel?
 
-3.144 test offline: 2.031 del motore, 1.097 dell'agente, 16 di meeting-to-brief. Nessuno
+La prima build contava 3.144 test offline: 2.031 del motore, 1.097 dell'agente, 16 di meeting-to-brief. Nessuno
 chiama GoHighLevel, Drive, Slack o un modello; al loro posto ci sono mock e fixture. Numeri
 dal [build log 03](../build-log/03-agent.md) e [02](../build-log/02-meeting-to-brief.md).
 

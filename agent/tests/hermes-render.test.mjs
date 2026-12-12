@@ -1,7 +1,7 @@
 // Hermes integration files: templates render from config, the profile stays restricted.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { AGENT_DIR, parseConfig } from '../src/config.mjs';
@@ -36,4 +36,15 @@ test('UPSTREAM.md pins Hermes by version and commit and carries the MIT notice',
   assert.match(text, /\| Pinned version \| `v\d+\.\d+\.\d+`/);
   assert.match(text, /\| Pinned commit \| `[0-9a-f]{40}`/);
   assert.match(text, /MIT License\n\nCopyright \(c\) 2025 Nous Research/);
+});
+
+test('the rendered profile resolves implementer links from the skill directory', () => {
+  const profile = parse(renderAll(parseConfig({}))['config.yaml']);
+  const dir = join(profile.skills.external_dirs[0], 'ghl-implementer');
+  const skill = readFileSync(join(dir, 'SKILL.md'), 'utf8');
+  const paths = [...skill.matchAll(/\]\(([^)#]+)(?:#[^)]*)?\)/g)].map(m => m[1]);
+  for (const spec of ['spec-workflow.md', 'spec-setup.md']) {
+    assert.ok(paths.some(path => join(dir, path) === join(AGENT_DIR, '../engine/knowledge', spec)), spec);
+  }
+  for (const path of paths) assert.ok(existsSync(join(dir, path)), path);
 });

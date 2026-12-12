@@ -39,7 +39,7 @@ Il token agency è normale. Il claim JWT locations può essere stale e non autor
 Per authoring nativo di soli file, usa il documento completo e il packet fornito dall'orchestratore.
 Scrivi lo spec nel percorso dichiarato dal packet con run, source_doc e source_sha256 esatti.
 source_doc è relativo alla radice del repo; nel percorso mutante punta alla fonte in client-docs/.
-Leggi [lo spec workflow](../../../knowledge/spec-workflow.md) e [lo spec setup](../../../knowledge/spec-setup.md) quando il packet non descrive il campo necessario.
+Leggi [lo spec workflow](../../../../engine/knowledge/spec-workflow.md) e [lo spec setup](../../../../engine/knowledge/spec-setup.md) quando il packet non descrive il campo necessario.
 Non caricare il manuale API intero per scrivere uno spec che usa forme già fornite dal packet.
 Il modello autore non esegue setup, API, browser, login o consegna.
 Segui il protocollo di salvataggio progressivo del packet nel solo file richiesto.
@@ -167,17 +167,17 @@ La consegna afferma solo prove lette e distingue configurazioni pendenti e voci 
 
 ## Consulta la fonte adatta
 
-AGENTS.md e questa entrata definiscono i vincoli correnti.
+Questa skill definisce i vincoli correnti. Risolvi i link rispetto alla cartella di questo SKILL.md, anche quando Hermes usa una directory di lavoro diversa.
 Il codice corrente e le forme provate governano payload e requisiti.
 Usa questi riferimenti quando il lavoro li richiede:
 
-- [Spec workflow](../../../knowledge/spec-workflow.md) e [spec setup](../../../knowledge/spec-setup.md) per authoring.
-- [Registro compilatore](../../../src/compile/registro.mjs), moduli delle famiglie e tests/fixtures/golden-askai/casi per forme governate.
-- [wf.mjs](../../../src/ghl/wf.mjs) per helper, trigger confermati e catene.
-- [Parità Ask AI](../../../knowledge/azioni/parita-askai.md) per governabilità e forme mancanti.
-- [Mappa capacità](../../../knowledge/azioni/capacita.md) e [mappa scrittura CRM](references/mappa-api.md) per capacità e prove.
-- [Salvataggio](../../../knowledge/endpoint/salvataggio.md), [trappole API](../../../knowledge/trappole/api-scrittura.md) e [verdetti corretti](../../../knowledge/trappole/verdetti-sbagliati.md) per diagnosi.
-- [Autenticazione](../../../docs/autenticazione.md) e [pipeline interna](../../../docs/pipeline-interna.md) per sessione e verifica.
+- [Spec workflow](../../../../engine/knowledge/spec-workflow.md) e [spec setup](../../../../engine/knowledge/spec-setup.md) per authoring.
+- [Registro compilatore](../../../../engine/src/compile/registro.mjs), moduli delle famiglie e [casi di prova](../../../../engine/tests/fixtures/golden-askai/casi) per forme governate.
+- [wf.mjs](../../../../engine/src/ghl/wf.mjs) per helper, trigger confermati e catene.
+- [Parità Ask AI](../../../../engine/knowledge/azioni/parita-askai.md) per governabilità e forme mancanti.
+- [Mappa capacità](../../../../engine/knowledge/azioni/capacita.md) e [mappa scrittura CRM](references/mappa-api.md) per capacità e prove.
+- [Salvataggio dei workflow](../../../../engine/src/ghl/wf.mjs), [trappole API](../../../../engine/knowledge/trappole/api-scrittura.md) e [prova per rilettura](../../../../docs/it/concepts.md#prova-per-rilettura) per diagnosi.
+- [Sessione di servizio](../../../../docs/it/faq.md#usa-lapi-ufficiale-di-gohighlevel) e [turno dell’agente](../../../../docs/it/agent.md#un-turno) per il contesto operativo.
 
 Il [dettaglio tecnico](references/implementation-details.md) conserva integralmente la versione precedente.
 Contiene anche note storiche, payload di onboarding umano e istruzioni superate.

@@ -56,7 +56,7 @@ risultato.
 | **Cancello sulla ri-run** | Una seconda run non riscrive mai un workflow pubblicato, o uno che questa pipeline non ha scritto, senza un flag esplicito di una persona (`decidiRiscrittura` in `engine/src/run/rirun.mjs`). |
 | **Allowlist per location** | Nessuna scrittura parte se la location non è ratificata a mano in `locations.allow.json`. |
 | **Controllo post-consegna** | Dopo la consegna, un controllo in sola lettura riporta cosa è cambiato nel CRM. |
-| **Test offline** | 3.144 test che non chiamano mai GoHighLevel: 2.031 del motore, 1.097 dell'agente, 16 di meeting-to-brief ([build log 03](docs/build-log/03-agent.md), [02](docs/build-log/02-meeting-to-brief.md)). |
+| **Test offline** | La prima build contava La prima build contava 3.144 test offline: 2.031 del motore, 1.097 dell'agente, 16 di meeting-to-brief ([build log 03](docs/build-log/03-agent.md), [02](docs/build-log/02-meeting-to-brief.md)). |
 | **Un agente autonomo** | Un worker su [Hermes Agent](https://github.com/NousResearch/hermes-agent) prende i brief da una coda, esegue il motore e manda il messaggio di revisione. |
 
 ## Garanzie di sicurezza
