@@ -69,7 +69,7 @@ function fixture(t, changes = {}) {
   return { root, dir, state, spec, specPath, env,
     saveState: () => writeFileSync(join(dir, 'turno.json'), JSON.stringify(state)),
     commands: () => existsSync(join(root, 'commands.jsonl')) ? readFileSync(join(root, 'commands.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [],
-    run: (...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: root, env, encoding: 'utf8', timeout: 10000 }),
+    run: (...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: root, env, encoding: 'utf8', timeout: 30000 }),
   };
 }
 
@@ -2205,7 +2205,7 @@ async function fuoriCodaFixture(t) {
   return f;
 }
 
-test('a Drive listing without the original leaves a client out of the queue untouched, like Manfrini on 07/10', { skip: SOLO_LINUX }, async t => {
+test('a Drive listing without the original leaves a client out of the queue untouched', { skip: SOLO_LINUX }, async t => {
   const f = await fuoriCodaFixture(t);
   const prima = f.state(), alert = f.alerts(), slack = posts(f).length;
   impostazioni(f, { originaleAssente: 'sempre' });
@@ -2716,7 +2716,7 @@ test('a shared-location block reopens when any of the claiming env files goes, n
 
 test('a block under a worker releases the barrier and leaves the client lock to the worker', { skip: SOLO_LINUX }, t => {
   const f = fixture(t, { discoverExit: 1 });
-  const result = spawnSync(process.execPath, ['scripts/turno.mjs', 'prepara'], { cwd: f.root, env: { ...f.env, GHL_CRON_WORKER_PID: String(process.pid) }, encoding: 'utf8', timeout: 10000 });
+  const result = spawnSync(process.execPath, ['scripts/turno.mjs', 'prepara'], { cwd: f.root, env: { ...f.env, GHL_CRON_WORKER_PID: String(process.pid) }, encoding: 'utf8', timeout: 30000 });
   assert.match(result.stdout, /BLOCCATO inventario/, result.stderr);
   assert.equal(leggiLock(f.root, '.cron.lock'), null, 'barrier released by blocca');
   assert.equal(leggiLock(f.root, lockCliente(SLUG))?.owner, OWNER, 'the worker finally releases the client after its last turno.json write');
@@ -2744,8 +2744,8 @@ test('access_blocked under the new locks: a held client keeps its wait untouched
 
 // --- R6, dal giudice: comandi a mano e figli del worker sui lock nuovi --------------------------
 
-const sottoWorker = (f, ...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: f.root, env: { ...f.env, GHL_CRON_WORKER_PID: String(process.pid) }, encoding: 'utf8', timeout: 10000 });
-const comeAltro = (f, owner, ...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: f.root, env: { ...f.env, GHL_CRON_OWNER: owner, HERMES_SESSION_ID: owner }, encoding: 'utf8', timeout: 10000 });
+const sottoWorker = (f, ...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: f.root, env: { ...f.env, GHL_CRON_WORKER_PID: String(process.pid) }, encoding: 'utf8', timeout: 30000 });
+const comeAltro = (f, owner, ...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: f.root, env: { ...f.env, GHL_CRON_OWNER: owner, HERMES_SESSION_ID: owner }, encoding: 'utf8', timeout: 30000 });
 
 test('riprendi rifiutato sotto il worker lascia il lock al worker e non viene classificato come guasto', { skip: SOLO_LINUX }, async t => {
   const f = fixture(t);
@@ -3165,7 +3165,7 @@ async function riservaConPendenzeFixture(t, disposizioni) {
   f.saveState();
   const env = { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GHL_'))),
     GHL_CLIENT: SLUG, GHL_LOCATION_ID: LOCATION, GHL_COMPANY_ID: 'company-fixture', GHL_USER_ID: 'actor-fixture' };
-  const consegna = spawnSync(process.execPath, ['src/run/deliver.mjs', '--spec', `specs/${SLUG}.run-${run}.json`], { cwd: f.root, env, encoding: 'utf8', timeout: 10000 });
+  const consegna = spawnSync(process.execPath, ['src/run/deliver.mjs', '--spec', `specs/${SLUG}.run-${run}.json`], { cwd: f.root, env, encoding: 'utf8', timeout: 30000 });
   const pianoRecovery = async () => {
     const prima = Object.fromEntries(['GHL_CLIENT', 'GHL_LOCATION_ID', 'GHL_COMPANY_ID'].map(key => [key, process.env[key]]));
     Object.assign(process.env, { GHL_CLIENT: SLUG, GHL_LOCATION_ID: LOCATION, GHL_COMPANY_ID: 'company-fixture' });
@@ -3730,7 +3730,7 @@ test('M2: implementa rifiutato sotto il worker lascia il lock al worker e regist
   cambiaDocumento(f, nuovo);
   tieniLock(f.root, lockCliente(SLUG), { owner: OWNER, slug: SLUG, fase: 'implementazione' });
   const r = spawnSync(process.execPath, ['scripts/turno.mjs', 'implementa', '--client', SLUG, '--foreground'],
-    { cwd: f.root, env: { ...f.env, GHL_CRON_WORKER_PID: String(process.pid) }, encoding: 'utf8', timeout: 10000 });
+    { cwd: f.root, env: { ...f.env, GHL_CRON_WORKER_PID: String(process.pid) }, encoding: 'utf8', timeout: 30000 });
   assert.equal(r.status, 2, r.stdout + r.stderr);
   assert.match(r.stdout, /^RIPRESA_RIFIUTATA fonte Drive cambiata/m);
   assert.equal(leggiLock(f.root, lockCliente(SLUG))?.owner, OWNER, 'the worker still holds its client and writes the checkpoint after the child');

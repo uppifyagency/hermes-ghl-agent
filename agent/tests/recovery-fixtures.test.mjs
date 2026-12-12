@@ -7,7 +7,7 @@ import * as recovery from '../../engine/src/run/recovery.mjs';
 import { recordedAccessBlock } from '../../engine/src/run/access-block.mjs';
 import { recoveryFingerprint } from '../src/turno/lifecycle.mjs';
 
-const FIXTURES = join(import.meta.dirname, 'fixtures', 'recovery');
+const FIXTURES = join(import.meta.dirname, '..', '..', 'engine', 'tests', 'fixtures', 'recovery');
 const read = name => JSON.parse(readFileSync(join(FIXTURES, name), 'utf8'));
 
 test('Solare AI1: i tre workflow mancanti restano apply_selected con le stesse chiavi di budget, gli altri 40 vanno a review e consegna', () => {
@@ -49,13 +49,13 @@ test('Oak Street Bakery: il redirect UI storico non ferma la recovery API', t =>
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const artifacts = join(root, 'artifacts', 'oak-street-bakery'), file = join(artifacts, 'recovery-access.json');
   mkdirSync(artifacts, { recursive: true });
-  const binding = { client: 'oak-street-bakery', locationId: 'AcmeLoc0000000000002' };
+  const binding = { client: 'oak-street-bakery', locationId: 'LOC00000000000000006' };
   const turno = { slug: binding.client, run: 'B7', intake: { locationId: binding.locationId }, drive: { originale: 'doc.docx' } };
   const fingerprint = () => recoveryFingerprint({ root, turno, remoteFiles: [] });
   const free = fingerprint();
   copyFileSync(join(FIXTURES, 'oak-street-bakery.recovery-access.json'), file);
   assert.equal(recordedAccessBlock(artifacts, binding), false);
-  assert.equal(recordedAccessBlock(artifacts, {...binding,surface:'ui'}), true);
+  assert.equal(recordedAccessBlock(artifacts, {...binding,surface:'ui'}), false, 'schema 2 location metadata is advisory for UI too: only an observed UI failure (schema 1) limits UI');
   assert.equal(recordedAccessBlock(artifacts, { ...binding, client: 'altro-cliente' }), false);
   assert.equal(recordedAccessBlock(artifacts, { ...binding, locationId: 'altra-location' }), false);
   assert.equal(fingerprint(), free, 'il vincolo UI non blocca il turno API');

@@ -2,7 +2,7 @@
 
 ⚠ Servono solo per la riserva Ask AI descritta in SKILL.md ("Quando serve ancora un prompt per
 Ask AI"): per il resto del documento la via e' lo spec JSON di `knowledge/spec-workflow.md`, non
-questi prompt. Costruiti da documenti Delera reali e verificati sul Workflow AI Builder. Quando
+questi prompt. Costruiti da documenti reali e verificati sul Workflow AI Builder. Quando
 serve davvero un prompt per quella lane, e un blocco somiglia a uno di questi, parti da qui.
 
 Quello fra `<...>` si sostituisce sempre: i nomi di pipeline, fasi, calendari, form e persone si copiano da `artifacts/<slug>/discovery/inventory.json` (le persone con nome e cognome), o dallo spec di setup per cio' che la location ancora non ha. Ogni prompt chiude con la frase contro le domande: senza, il builder chiede canale o trigger invece di costruire, e da script resta un workflow vuoto.

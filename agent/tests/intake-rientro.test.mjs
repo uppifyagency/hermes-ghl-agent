@@ -14,7 +14,7 @@ const NUOVO = readFileSync(new URL('./fixtures/documents/oak-street-bakery.docx'
 const CORRETTO = readFileSync(new URL('./fixtures/documents/acme-sailing.docx', import.meta.url));
 const VECCHIO_MD = Buffer.from('# Documento operativo consegnato il 24/09\n');
 const VECCHIO_PDF = Buffer.from('%PDF-1.4 documento firmato, mai passato dal turno');
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const SLUG = 'cliente-rientro';
 const digest = value => createHash('sha256').update(value).digest('hex');
 

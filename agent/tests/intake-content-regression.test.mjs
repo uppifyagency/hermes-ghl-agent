@@ -9,7 +9,7 @@ import { cartelle } from '../src/turno/cartelle.mjs';
 import { validateIntakeSource } from '../src/intake/source-path.mjs';
 
 const bytes = readFileSync(new URL('./fixtures/documents/oak-street-bakery.docx', import.meta.url));
-const folder = 'Cliente - AcmeLoc0000000000002';
+const folder = 'Cliente - Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const canonical = convertToMarkdownSync(bytes, 'original.docx').markdown;
 for (const name of ['documento', 'documento.pdf', 'documento.bin', 'documento.txt']) {
   test(`content intake extracts DOCX independently of input name ${name}`, () => {

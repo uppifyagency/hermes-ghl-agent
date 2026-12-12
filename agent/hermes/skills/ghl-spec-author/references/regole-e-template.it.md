@@ -9,7 +9,7 @@
 
 Riepilogo in SKILL.md. Valgono quando scrivi un `workflow` dello spec: dettagli e casi limite:
 
-- **Canali**: nella lane Delera richiesta da Vlad, WhatsApp viene predisposto come passo `sms`.
+- **Canali**: se l'agenzia lo sceglie, WhatsApp viene predisposto come passo `sms`.
   Aggiungi `email` soltanto quando il documento la richiede. Il salvataggio del nodo SMS non
   dimostra l'instradamento WhatsApp del provider. Una task non sostituisce un invio richiesto.
 - **Recuperi**: implementa ogni sequenza di recupero della fonte con i suoi trigger, tempi,

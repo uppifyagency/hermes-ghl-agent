@@ -1,152 +1,8 @@
----
-name: delera-ghl-prompts
-description: Genera lo spec JSON (setup + workflow) da consegnare a `node bin/ghl.mjs implement --client <slug>`, partendo da un documento strategico Delera, nella forma di `knowledge/spec-setup.md` e `knowledge/spec-workflow.md`. Usa SEMPRE questa skill quando l'utente carica o cita un documento strategico, parla di onboarding di un cliente Delera, di pipeline, automazioni o workflow su GHL o HighLevel, o chiede di trasformare un documento in uno spec o in automazioni per il CRM, anche se non dice esplicitamente skill o spec.
----
+# Workflow shapes in the spec (Italian reference, from the earlier skill)
 
-# Delera → Spec GHL
+Detailed shapes and cases behind `SKILL.md`. Authoritative schemas: `knowledge/spec-workflow.md` and `knowledge/spec-setup.md` in the engine.
 
-Trasforma un documento strategico Delera nello **spec JSON** che `node bin/ghl.mjs implement --client <slug>`
-scrive sul CRM: un file solo, con l'inventario di setup (pipeline, campi, calendari, form) e i
-workflow gia' completi, passi compresi. Obiettivo: l'operatore lancia `implement` in dry-run,
-poi `--apply`, e legge la consegna (`artifacts/<slug>/delivery.run-<RUN>.md`); non incolla piu'
-niente a mano in nessun builder.
 
-⚠ **Dal 23/09/2026 questa skill non scrive piu' prompt per il Workflow AI Builder come via
-normale.** Quella lane e' stata dismessa: rispondeva `200` a trigger scritti per nome, e
-`validate-workflows` li respingeva in lettura, su 9 workflow su 10 nell'ultima prova reale. Il
-builder resta una **riserva esplicita**, solo per una voce che il compilatore non sa ancora
-fare: vedi in fondo "Quando serve ancora un prompt per Ask AI".
-
-## Fonti: il documento per cosa fare, la location per come si chiama
-
-- **Quali workflow, quanti, con quali passi: solo il documento** (piu' `NOTE.md`, se c'e').
-  Handoff, log e artifact di run precedenti non sono una fonte: il 22/09 un handoff di una run
-  cancellata ha portato i workflow di ERA da 15 a 18.
-- **Come si chiamano pipeline, fasi, calendari, form e persone: la location**, se c'e'
-  l'inventario (`artifacts/<slug>/discovery/inventory.json`, scritto da
-  `node bin/ghl.mjs discover --client <slug>`). Un oggetto che esiste gia' si scrive col nome
-  dell'inventario, alla lettera, suffisso fra parentesi compreso: il documento serve a
-  riconoscerlo. Solo cio' che manca prende il nome dal documento e va nel blocco `setup` dello
-  spec. Una persona si scrive con nome e cognome come nell'inventario («Lorenza» nel documento,
-  «Lorenza Ilari» sulla location).
-
-## Cosa devi produrre
-
-**Un solo file**: `specs/<slug>.run-<RUN>.json` (`RUN` e' `AI1` per il primo giro di un cliente, `AI-bis`, `AI-bis3` e successivi quando
-il cliente viene rifatto: usa sempre il codice che ti passa il turno), nella forma che leggono `node bin/ghl.mjs setup --client <slug>` e `node bin/ghl.mjs implement --client <slug>`:
-
-- **`setup`**: pipeline (con le fasi), tag, campi personalizzati, lost reason, calendari, form,
-  `user_map`. Forma completa e trappole dei nomi: `knowledge/spec-setup.md`. Serve perche' i
-  workflow richiamano questi oggetti per nome, e il compilatore li risolve in id veri solo se
-  esistono gia' sulla location o stanno in questo blocco.
-- **`workflows`**: un oggetto per workflow, con `trigger` e `steps` GIA' completi: qui non c'e'
-  piu' un placeholder da far generare a un builder, il compilatore scrive esattamente quello che
-  trova. Forma, i `kind` di trigger ammessi, i tipi di passo, le regole sui rami:
-  `knowledge/spec-workflow.md`.
-- In testa: `client` (deve combaciare col nome dell'account su GHL o con uno di `specClients` in
-  `locations.allow.json`: e' `assertSpecMatchesLocation` a fermare `implement` se sbagli), `run`,
-  `source_doc` (il percorso di `client-docs/<slug>/documento-operativo.md`), e, solo quando lo
-  spec e' pronto per `--apply`, `source_sha256`: lo `sha256sum` di quel file, alla lettera (nel
-  turno lo riporta il `binding` del packet, si copia da li').
-
-⚠ Questo file **non e' una checklist per una persona**: lo esegue
-`node bin/ghl.mjs implement --client <slug> --spec specs/<slug>.run-<RUN>.json` (dry-run, poi
-`--apply`). Se il documento parla di **appuntamenti, conferme o reminder**, il calendario va in
-`setup.calendars`, perche' senza un `wait` legato all'appuntamento non ha a cosa agganciarsi. Se
-parla di **moduli o richieste dal sito**, il form va in `setup.forms` coi suoi `fields` (tag
-ammessi: `first_name`, `last_name`, `phone`, `email`, `terms_and_conditions`): senza campi il
-form nasce vuoto. Cosa l'API crea e cosa no sta in `knowledge/api/mappa-scrittura.md`: prima di
-scrivere «da fare a mano» per qualcosa, si guarda li'.
-
-## Com'e' fatto un documento strategico Delera
-
-- Intestazione: cliente, data, account/consulente.
-- *Introduzione* e *Materiali per l'account*: contesto, non generano workflow.
-- Una o piu' **Pipeline** (es. "Pipeline di Vendita"), ciascuna con *Scopo*, *Referente del
-  processo* e *Passaggi chiave* numerati. Ogni fase ha **Azioni** e talvolta **Note tecniche**.
-- **Automazioni standalone** dopo le pipeline: *Recensione*, *Recupero Lead*, *Stagionali*, e a
-  volte *Upsell*, *Referral*, *Scadenza contratto*.
-
-## Mappatura documento → spec
-
-- Ogni **Pipeline** → `setup.pipelines`, con le fasi = i Passaggi chiave. Se le fasi che
-  l'inventario della location ha gia' per quella pipeline non corrispondono a quelle del
-  documento, vedi "Quando l'inventario di una pipeline non torna col documento" sotto: non e'
-  un'ambiguita' da sciogliere da soli.
-- Ogni **fase** → un workflow nel blocco `workflows`, `steps` = le sue Azioni. Il trigger e'
-  l'evento che il documento nomina per l'ingresso in QUELLA fase (form compilato, appuntamento
-  prenotato, firma ricevuta): `pipeline_stage_entered` su quella pipeline e fase e' solo il
-  caso in cui il documento non nomina un evento di ingresso specifico, mai il default
-  automatico. Schema per fase in "Come si scrive un workflow" → "Ingresso di fase".
-- Ogni **automazione standalone** → un workflow con trigger proprio.
-- **Note tecniche** → di solito un passo `update_opportunity`/`update_contact` che valorizza un
-  campo, oppure un `if_else`.
-
-## Quando l'inventario di una pipeline non torna col documento
-
-Un oggetto che l'inventario ha gia' si scrive alla lettera (vedi "Fonti" sopra) — ma solo se e'
-davvero lo stesso oggetto che il documento descrive. Sull'inventario di Northwind Realty la pipeline
-"Agenzie" ha, parola per parola, le stesse fasi di "Acquisizione", mentre il documento ne
-descrive altre per "Agenzie": e' un difetto di setup della location, non una scelta che tocca a
-te.
-
-- **Non scrivere workflow su fasi che il documento non descrive**, e non inventare un contenuto
-  per farle corrispondere alla pipeline sbagliata.
-- **`setup` puo' solo aggiungere fasi mancanti**, mai rinominarle o riordinarle: matcha la
-  pipeline per nome esatto e aggiunge in coda solo le fasi che non trova (`src/setup/setup.mjs`,
-  il blocco che estende una pipeline esistente). Una fase copiata da un'altra pipeline resta li'
-  anche dopo `setup --apply`: non c'e' comando che la corregga da solo.
-- **Segnala la cosa**, non aggirarla: una riga in `open_questions` (campo dello spec, in testa
-  come `client`/`run`: il compilatore lo legge alla lettera in `piano.openQuestions`, e la
-  consegna lo stampa sotto "Da confermare col cliente") che dice quale pipeline ha le fasi
-  sbagliate, quali fasi il documento si aspetta, e che vanno corrette a mano su GHL prima che i
-  workflow di quella pipeline abbiano senso.
-
-## Regole di conversione (sempre valide)
-
-Nascono dal modo reale in cui Delera implementa su GHL: rispettale sempre, anche quando il testo
-del documento dice altro.
-
-1. **Canale richiesto da Vlad per Delera.** Per i messaggi WhatsApp predisponi `sms`.
-   Aggiungi `email` soltanto se la fonte la richiede. GHL dispone anche di azioni WhatsApp
-   native; questa è una scelta della lane, non un limite della piattaforma. Il nodo SMS
-   non prova l'instradamento WhatsApp del provider: segnala la configurazione pendente.
-   Un pulsante o una quick reply WhatsApp non esiste in GHL: il nodo messaggio ha solo il
-   corpo testuale. Va in `manual_checklist` come limite, mai in `askai_reserve` (il preflight
-   respinge la voce).
-2. **Risposta reale.** Conserva le condizioni di mancata risposta e di uscita. Usa le forme
-   governate del registro, goal o controlli prima degli invii; un wait da solo non controlla
-   se il contatto ha risposto. Non sostituire la sequenza con task preparatorie.
-3. **Tempi ancorati alla fonte.** Scadenze dallo stesso evento richiedono wait differenziali;
-   "altri X giorni" richiede un intervallo aggiuntivo. Non imporre una somma universale.
-   Se è incerta solo l'ancora iniziale, mantieni in draft la sequenza risolta con ingresso
-   manuale esplicito e segnala l'assunzione da ratificare.
-4. **Chiusure.** "impostato su lost/won" → `update_opportunity` con lo `status` giusto e, per i
-   lost, la lost reason: scrivi il nome esatto (quello del documento, o quello nuovo dichiarato
-   in `setup.lost_reasons`). Il compilatore la risolve nell'**id restituito dal server**: non
-   scrivere mai un id a mano nello spec, solo il nome umano.
-5. **Avanzamenti di fase.** "il referente sposta manualmente" → NON mettere il passo nel
-   workflow (e' manuale, resta fuori dallo spec). "spostamento automatico" → un passo
-   `update_opportunity` che sposta la fase.
-6. **Creazione opportunità.** Usa `internal_create_opportunity` per la nuova Create Opportunity.
-   La vecchia `create_opportunity` resta disponibile solo per riprodurre spec storici.
-7. **Calendari e reminder.** Riusa il calendario esatto o dichiaralo in `setup.calendars`.
-   Usa `appointment` con calendario e stato richiesti e attese relative all'appuntamento.
-   Nelle attese non scrivere `ifPassed`: il default e' `skip` (se il momento e' gia' passato
-   salta email, SMS e chiamate fino alla prossima attesa). Scrivi `next` o `exit` solo se il
-   documento chiede esplicitamente di mandarli comunque o di uscire.
-   Una checklist non sostituisce calendario, conferma e reminder implementabili.
-
-Dettagli e casi particolari: `references/regole-e-template.md`.
-
-## Nomi dei workflow
-
-Scrivi i nomi dei workflow senza numeri e senza prefisso run. Il codice calcola numeri e cartelle. Per pipeline_stage_entered usa pipeline e stage del trigger; per ogni collegato con trigger diverso dichiara fase:{pipeline,stage}, anche in askai_reserve. Mantieni l ordine del documento. Se una fase contiene entrambe le lane, usa source_order numerico distinto su tutte le voci del gruppo oppure source_section con riga N o righe N-M leggibile. source_order è la posizione nella fonte, mai il numero finale. I riferimenti fra workflow usano il nome logico dello spec. Non cambiare i nomi delle run già applicate.
-
-I workflow di fase ricevono dal codice NN. o NN.1 secondo la posizione reale della fase.
-Le cartelle sono il nome esatto della pipeline oppure Altre automazioni.
-Le fasi senza workflow non fanno scalare le successive. Ogni pipeline riparte da 01.
-La regola completa è in knowledge/spec-workflow.md, sezione Nomi e cartelle delle nuove run.
 
 ## Come si scrive un workflow nello spec
 
@@ -205,7 +61,7 @@ builder: la forma esatta e' tutta in `knowledge/spec-workflow.md`. Per ognuno de
   compilatore scrive questo cablaggio esattamente come lo dichiari, a differenza del builder,
   che lo linearizzava sbagliando.
 - **Stato del trigger `appointment`**: "prenotato"/"confermato" nel documento → `"status":
-  "confirmed"`, l'unico valore con una prova reale (una cattura Ask AI dal vivo su ERA, vedi il
+  "confirmed"`, l'unico valore con una prova reale (una cattura Ask AI dal vivo su Northwind Realty, vedi il
   commento sopra `STATI_APPUNTAMENTO` in `src/compile/trigger/eventi.mjs`). Su un calendario a
   conferma automatica (il default del setup) la prenotazione dal widget nasce `confirmed`, e
   `new` e' un errore del compilatore; `new` solo con `"auto_confirm": false` sul calendario, se
@@ -243,7 +99,7 @@ builder: la forma esatta e' tutta in `knowledge/spec-workflow.md`. Per ognuno de
   servizio e marca il titolo `[[DA CONFERMARE: ...]]`, e una ri-run con `user_map` la sostituisce
   senza bisogno di approvazione.
 - **"Notifica all'assegnatario del task"** (il documento non nomina nessuno: l'assegnatario
-  cambia da task a task, es. "Notifica task in scadenza" di ERA): non c'e' modo di legare la
+  cambia da task a task, es. "Notifica task in scadenza" di Northwind Realty): non c'e' modo di legare la
   notifica dinamicamente a chi e' assegnato quel task (GHL non lo offre nemmeno con un
   trigger dei task, prova del 24/09), e **non usare `"contact_owner"` come
   sostituto**, e' un'altra persona (il proprietario del contatto, non l'assegnatario del task).
@@ -256,7 +112,7 @@ builder: la forma esatta e' tutta in `knowledge/spec-workflow.md`. Per ognuno de
   a ...]]` davanti al titolo o all'oggetto (`marcaDestinatario` in `src/compile/comune.mjs`),
   elencandola fra le «Persone che il CRM non conosce» della consegna. Non scrivere tu quella
   marca a mano nello spec: se scrivi direttamente il nome vero dell'utente di servizio (es.
-  "Automation Delera"), risolve come una persona normale, senza marca, e sembra una scelta
+  "Automation Agenzia"), risolve come una persona normale, senza marca, e sembra una scelta
   confermata invece che provvisoria.
 - **Variabili fra passi**: `{{custom_code.1.output.x}}`, `{{math_operation.1.result}}`. Il
   numero e' lo `stepIndex`, contato per tipo dall'inizio del workflow scendendo nei rami, e deve

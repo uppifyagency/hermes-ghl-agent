@@ -13,7 +13,7 @@ function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'lock-interrotto-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, 'scripts'));
-  copyFileSync(resolve(import.meta.dirname, '../scripts/cron-lock.sh'), join(root, 'scripts/cron-lock.sh'));
+  copyFileSync(resolve(import.meta.dirname, '../../engine/scripts/lock.sh'), join(root, 'scripts', 'lock.sh'));
   return root;
 }
 

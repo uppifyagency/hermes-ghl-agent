@@ -1,4 +1,4 @@
-// I lock delle fixture del turno con lo stesso formato di scripts/cron-lock.sh:
+// I lock delle fixture del turno con lo stesso formato di engine/scripts/lock.sh:
 // `<lock>.d/state` con owner, ora, slug, fase, pid e avvio del worker.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

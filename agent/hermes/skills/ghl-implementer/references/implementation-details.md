@@ -1,7 +1,7 @@
 ---
 name: ghl-implementer
 version: 0.1.0
-description: Implementa workflow GoHighLevel per i clienti Delera partendo dal documento operativo. Contiene i type string di azioni e trigger confermati scrivendo workflow veri su una location reale, il modo di CHIEDERE al server cosa una location sa fare invece di indovinarlo (388 azioni e 208 trigger dichiarati, con i campi di ognuna), la forma della biforcazione se/altrimenti, le trappole dell'API di scrittura che rispondono 200 e rompono a valle, la gerarchia delle fonti attendibili e le regole di sicurezza sulle location. Porta con se' la MAPPA DELL'API (references/mappa-api.md): 21 risorse del CRM provate una per una sull'account di test - tag, campi e valori personalizzati, contatti con note e task, pipeline e fasi, opportunita', prodotti e prezzi, fatture, calendari e appuntamenti, trigger link, template email, form, motivi di perdita, workflow e trigger - ognuna con crea, rilettura, confronto campo per campo, modifica, cancellazione e verifica dell'assenza. Usala SEMPRE prima di leggere, pianificare o scrivere qualsiasi cosa su GHL o HighLevel, anche per una sola azione, e SEMPRE prima di rispondere che qualcosa non si puo' fare da API.
+description: Implementa workflow GoHighLevel per i clienti dell'agenzia partendo dal documento operativo. Contiene i type string di azioni e trigger confermati scrivendo workflow veri su una location reale, il modo di CHIEDERE al server cosa una location sa fare invece di indovinarlo (388 azioni e 208 trigger dichiarati, con i campi di ognuna), la forma della biforcazione se/altrimenti, le trappole dell'API di scrittura che rispondono 200 e rompono a valle, la gerarchia delle fonti attendibili e le regole di sicurezza sulle location. Porta con se' la MAPPA DELL'API (references/mappa-api.md): 21 risorse del CRM provate una per una sull'account di test - tag, campi e valori personalizzati, contatti con note e task, pipeline e fasi, opportunita', prodotti e prezzi, fatture, calendari e appuntamenti, trigger link, template email, form, motivi di perdita, workflow e trigger - ognuna con crea, rilettura, confronto campo per campo, modifica, cancellazione e verifica dell'assenza. Usala SEMPRE prima di leggere, pianificare o scrivere qualsiasi cosa su GHL o HighLevel, anche per una sola azione, e SEMPRE prima di rispondere che qualcosa non si puo' fare da API.
 triggers:
   - "workflow GHL"
   - "GoHighLevel"
@@ -26,15 +26,15 @@ writes_pages: false
 
 ## Consegna su account appena creati
 
-Il risultato richiesto è l'impalcatura draft trasferita dal documento strategico. È normale che mittente, canali, template, persone e integrazioni non siano ancora configurati. Mantieni i nomi e i fatti della fonte, marca i valori da confermare e registra nella consegna ciò che una persona deve completare. Una configurazione assente non è un errore di accesso o una capability assente. Non inventare asset live. Nella lane Delera richiesta da Vlad predisponi WhatsApp con il nodo SMS, senza aggiungere email non richiesta. Il nodo non prova l'instradamento WhatsApp del provider. Non dichiarare automatizzato un requisito presidiato solo da task. Identità, membership e registro della location restano obbligatori prima delle scritture. La pipeline non pubblica.
+Il risultato richiesto è l'impalcatura draft trasferita dal documento strategico. È normale che mittente, canali, template, persone e integrazioni non siano ancora configurati. Mantieni i nomi e i fatti della fonte, marca i valori da confermare e registra nella consegna ciò che una persona deve completare. Una configurazione assente non è un errore di accesso o una capability assente. Non inventare asset live. Nella lane l'agenzia richiesta da l'operatore predisponi WhatsApp con il nodo SMS, senza aggiungere email non richiesta. Il nodo non prova l'instradamento WhatsApp del provider. Non dichiarare automatizzato un requisito presidiato solo da task. Identità, membership e registro della location restano obbligatori prima delle scritture. La pipeline non pubblica.
 
 Il compilatore è la prima lane. Per una singola capability non governata usa `askai_reserve` con `name`, `source_section`, `reason` e `prompt`, come descritto in `knowledge/spec-workflow.md`. L'orchestratore produce una riserva legata allo spec, usa una run distinta e raccoglie le forme per l'apprendista. Non inviare alla riserva un dato che manca soltanto perché il cliente deve ancora configurarlo. La lane Ask AI richiede la sua ratifica; un esito di generazione non equivale a rilettura e review del compilatore.
 
 > ## ⚠ LANE ATTIVA: API deterministica; Ask AI solo riserva.
 >
-> Dal 23/09/2026 il percorso cliente standard e' `node bin/ghl.mjs implement --client … --spec …`: prima dry-run, poi `--apply`, con setup, workflow in draft, read-back, validazione, review e delivery. La procedura operativa e' `docs/cron-prompt.md` (orchestrata da `scripts/turno.mjs`); la matrice di parita' e' `knowledge/azioni/parita-askai.md` e il collaudo ERA e' in `docs/archivio/handoff-2026-09-24.md`.
+> Dal 23/09/2026 il percorso cliente standard e' `node bin/ghl.mjs implement --client … --spec …`: prima dry-run, poi `--apply`, con setup, workflow in draft, read-back, validazione, review e delivery. La procedura operativa e' `docs/cron-prompt.md` (orchestrata da `scripts/turno.mjs`); la matrice di parita' e' `knowledge/azioni/parita-askai.md` e il collaudo Northwind Realty e' in `docs/archivio/handoff-2026-09-24.md`.
 >
-> Ask AI non e' l'autore dell'intero documento: resta una riserva per una singola voce che knowledge e golden confermano non gestita dal compilatore. Il comando `askai` esiste, ma `scripts/askai-run.mjs` pilota la UI con Playwright e osserva le richieste/SSE: non e' un client HTTP/SSE diretto. Quindi non dichiarare raggiunta la via diretta HTTP/SSE richiesta da Delera finche' non e' implementata e verificata; non lanciare la lane Ask AI sull'intero cliente.
+> Ask AI non e' l'autore dell'intero documento: resta una riserva per una singola voce che knowledge e golden confermano non gestita dal compilatore. Il comando `askai` esiste, ma `scripts/askai-run.mjs` pilota la UI con Playwright e osserva le richieste/SSE: non e' un client HTTP/SSE diretto. Quindi non dichiarare raggiunta la via diretta HTTP/SSE richiesta da l'agenzia finche' non e' implementata e verificata; non lanciare la lane Ask AI sull'intero cliente.
 >
 > `deliver-askai` appartiene alla vecchia lane completa; la consegna standard viene da `implement` e `delivery.run-<RUN>.md`. `plan` / `apply` / `review` restano disponibili per debug, ma il normale entrypoint e' `implement`.
 >
@@ -52,8 +52,8 @@ lavorano insieme solo su clienti diversi, ognuno col lock del suo cliente
 questi passi. Il job cron e' `no_agent`: nessun modello legge il suo prompt.
 
 L'API **pubblica** di GHL (token PIT) resta principalmente read-only per i workflow; per
-il lavoro Delera il canale di scrittura è l'API interna tramite la sessione dell'account
-admin/service Delera già aggiunto manualmente alle location cliente. Un token agency è
+il lavoro dell'agenzia il canale di scrittura è l'API interna tramite la sessione dell'account
+admin/service l'agenzia già aggiunto manualmente alle location cliente. Un token agency è
 normale e non è un errore.
 
 Quindi esistono **due canali distinti**, e vanno usati per quello che sanno fare:
@@ -73,7 +73,7 @@ il verdetto che ha fermato la prima run su un cliente vero. `POST /opportunities
 `DELETE` → 200. Lo fa `setup.mjs`: **non scrivere pipeline o fasi nella checklist manuale.**
 
 Creare le pipeline che il documento del cliente prevede **non e' una domanda da girare a
-Vlad**: e' il lavoro. Non si cancella e non si rinomina niente di preesistente, e
+l'operatore**: e' il lavoro. Non si cancella e non si rinomina niente di preesistente, e
 `setup --apply` registra cosa ha creato in `artifacts/<slug>/setup.run-<RUN>.json`, che
 `deliver` trasforma nella sezione «Creato da noi sul CRM». Il reviewer legge li' chi ha
 fatto cosa. I nomi sul CRM restano puliti: un prefisso `[A]` davanti a una pipeline del
@@ -117,11 +117,11 @@ quello ci si ferma sull'errore reale, senza aggirarlo (`docs/autenticazione.md`)
 
 **Non attendibili, e non e' un'opinione:**
 
-- I **template dei trigger** in `tools/ghl-automation-builder/templates/triggers/`: sono
+- I **template di trigger di un repository esterno** (non incluso qui): sono
   **45 stub sintetizzati da un modello** il 20/04/2026 (`verified: false`,
   `source: "stub"`, schema vuoto, zero salvataggi riusciti). Non usarli. Il registro
   buono dei trigger e' `knowledge/trigger/registro.json`.
-- **`tools/ghl-automation-builder/verified/confirmed-type-strings.md`** — era la fonte
+- **un elenco esterno di type string (non usato)** — era la fonte
   numero 2 di questa skill, ed e' stata retrocessa: marca
   `internal_update_opportunity` come respinto (**falso**, funziona) e da' per confermato
   `pipeline_stage_changed` (**non esiste**). I probe sotto quel documento sono buoni; il
@@ -204,7 +204,7 @@ scritto a mano nel compilatore.
   `send_whatsapp_flow`, `whatsapp_interactive_messages`. Le abbiamo scritte e le ha
   rifiutate per un motivo diverso: **su questa location manca il numero e mancano i
   template**. Quindi dove il documento dice WhatsApp la risposta non e' piu' «non si
-  puo'»: e' «serve il numero collegato sull'account del cliente» — una domanda a Vlad,
+  puo'»: e' «serve il numero collegato sull'account del cliente» — una domanda all'operatore,
   non un ripiego automatico su `sms` + `email`.
 
 ## La biforcazione: come si scrive un «se... altrimenti»
@@ -675,9 +675,9 @@ silenzioso piu' a valle.
 | `Next is invalid` su uno step | L'ultimo step della catena **omette** `next`, non lo mette a `null`. Usa `chain()` |
 | `action has a corrupted type` | Manca `workflowsActionType: 'INTERNAL'` sullo step, fuori da `attributes`. Il messaggio sembra dire "type inesistente" e non lo dice: e' il difetto che ha fatto dichiarare `internal_update_opportunity` inutilizzabile per due mesi |
 
-## Account admin/service Delera già presente
+## Account admin/service dell'agenzia già presente
 
-L'account admin/service Delera viene aggiunto manualmente a ogni location cliente. Per
+L'account admin/service dell'agenzia viene aggiunto manualmente a ogni location cliente. Per
 questo un token agency è normale e non va sostituito con un PIT per-location. L'agent non
 crea utenti e non modifica membership: prima di ogni mutazione verifica actor corrente,
 email, ruolo admin, company, `roles.locationIds` e location/company restituiti dal

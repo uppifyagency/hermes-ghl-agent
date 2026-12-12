@@ -1,7 +1,7 @@
 ---
 name: ghl-implementer
 version: 0.2.0
-description: Trasferisci documenti strategici Delera in setup e workflow GoHighLevel in draft, con compilatore deterministico, riserva Ask AI e review umana. Usa prima di authoring, implementazione o verifica GHL. Le procedure API dettagliate si aprono quando servono.
+description: Trasferisci documenti strategici in setup e workflow GoHighLevel in draft, con compilatore deterministico, riserva Ask AI e review umana. Usa prima di authoring, implementazione o verifica GHL. Le procedure API dettagliate si aprono quando servono.
 triggers:
   - "workflow GHL"
   - "GoHighLevel"
@@ -25,7 +25,7 @@ Costruisci l'impalcatura descritta dal documento strategico per un account nuovo
 Mittente, canali, template, persone e integrazioni possono essere ancora assenti.
 Conserva i requisiti e registra le configurazioni umane pendenti nella consegna.
 Non inventare indirizzi, persone, ID o asset live.
-Nella lane Delera Vlad ha richiesto il nodo SMS per i messaggi WhatsApp: usa `type: "sms"`,
+Se l'agenzia lo sceglie, i messaggi WhatsApp usano il nodo SMS: usa `type: "sms"`,
 senza aggiungere email se la fonte non la richiede. Il nodo non prova l'instradamento WhatsApp
 del provider: conserva quella configurazione in checklist. Non sostituire l'invio con una task.
 Non dichiarare automatizzato un requisito coperto soltanto da un task.

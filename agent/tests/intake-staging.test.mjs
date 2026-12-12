@@ -10,7 +10,7 @@ import { readInboxAuthorization } from '../src/intake/authorize-location.mjs';
 import { cartelle } from '../src/turno/cartelle.mjs';
 import { convertToMarkdownSync, assertSameDocument, DOCUMENT_LIMITS } from '../src/intake/document-identity.mjs';
 import { doc, odt, pdf } from './helpers/intake-documents.mjs';
-const id = 'AcmeLoc0000000000002', folderName = `Cliente - ${id}`;
+const id = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc', folderName = `Cliente - ${id}`;
 const sha = value => createHash('sha256').update(value).digest('hex');
 const docx = readFileSync(new URL('./fixtures/documents/oak-street-bakery.docx', import.meta.url));
 function fixture(t) {

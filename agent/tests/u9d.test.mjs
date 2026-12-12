@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runTurnoWorker } from '../scripts/turno-worker.mjs';
+import { ENGINE } from './helpers/workspace.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'ghl-u9d-'));
@@ -14,7 +15,7 @@ function fixture(t) {
 
 test('R1 worker attraversa ghl del turno e launcher vero fino a implement', async t => {
   const root = fixture(t);
-  for (const dir of ['bin', 'src', 'knowledge']) cpSync(dir, join(root, dir), { recursive: true });
+  for (const dir of ['bin', 'src', 'knowledge']) cpSync(join(ENGINE, dir), join(root, dir), { recursive: true });
   mkdirSync(join(root, 'scripts'));
   mkdirSync(join(root, 'clients'));
   mkdirSync(join(root, 'specs'));
@@ -36,7 +37,8 @@ test('R1 worker attraversa ghl del turno e launcher vero fino a implement', asyn
   `);
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GHL_') && !k.startsWith('HERMES_')));
   env.AGENT_IDENTITY_FILE = join(root, 'no-identity.env');
-  const result = await runTurnoWorker({ root, owner, env, lock: () => ({ code: 0 }), releaseOwned() {}, beat() {}, author: async () => {} });
+  const result = await runTurnoWorker({ root, owner, env, lock: () => ({ code: 0 }), releaseOwned() {}, beat() {}, author: async () => {}, turnoScript: join(root, 'scripts/turno.mjs') });
+  assert.ok(existsSync(join(root, 'artifacts/customer/turno.log')), JSON.stringify(result));
   const output = readFileSync(join(root, 'artifacts/customer/turno.log'), 'utf8');
   assert.match(output, /manca --spec/, 'implement reale raggiunto, fermo prima di qualunque servizio');
   assert.doesNotMatch(output, /non dichiarata/);

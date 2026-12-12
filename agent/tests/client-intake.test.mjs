@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveIntakeIdentity, assertLocationId, assertResolvedIdentity } from '../src/intake/client-intake.mjs';
 
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const OTHER = 'TESTLOC0000000000001';
 const input = (extra = {}) => ({ folderName: 'oak-street-bakery', fileName: 'documento.docx', documentText: 'Cliente Oak Street Bakery', ...extra });
 
@@ -16,7 +16,7 @@ test('AI-bis Drive suffix preserves the location and original slug through later
 
 for (const [label, extra, source] of [
   ['cartella', { folderName: `Oak Street Bakery - ${ID}` }, 'folder'],
-  ['cartella segnalata dall'operatore', { folderName: `oak street bakery-${ID}` }, 'folder'],
+  ['cartella segnalata dall\'operatore', { folderName: `oak street bakery-${ID}` }, 'folder'],
   ['file', { fileName: `DocTecnico - Oak Street Bakery - ${ID}.docx` }, 'file'],
   ['documento etichettato', { documentText: `Cliente Oak Street Bakery\nLocation ID: ${ID}` }, 'document'],
   ['URL location', { documentText: `Account: https://app.gohighlevel.com/v2/location/${ID}/dashboard` }, 'document'],

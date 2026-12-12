@@ -30,8 +30,8 @@ export function writerArgs({ queryFile, cwd, maxTurns = 12, seconds = 720, autho
 
 const AUTHORING_FRAGMENTS = join(AGENT_DIR, 'scripts/authoring-fragments.py');
 const FILE_WRITER = join(AGENT_DIR, 'scripts/hermes-file-writer.py');
-// The agent's own author skill, on top of the engine's references (the packet lists those).
-export const AGENT_AUTHOR_SKILLS = [join(AGENT_DIR, 'hermes/skills/ghl-spec-author/SKILL.md')];
+// The agent's own author skill and the API map it cites, on top of the engine's references (the packet lists those).
+export const AGENT_AUTHOR_SKILLS = ['hermes/skills/ghl-spec-author/SKILL.md', 'hermes/skills/ghl-implementer/references/mappa-api.md'].map(path => join(AGENT_DIR, path));
 // scripts/hermes-file-writer.py AGENT_NOT_STARTED: l agente non e' stato costruito, nessuna richiesta al modello.
 const WRITER_AGENT_NOT_STARTED = 3;
 // Solo l avvio: il writer passa da se' all interprete gestito da Hermes (ensure_installed_runtime),

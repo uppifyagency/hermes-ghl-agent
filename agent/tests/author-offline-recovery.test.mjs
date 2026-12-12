@@ -9,7 +9,7 @@ import { authorAndReview } from '../src/turno/runtime.mjs';
 import { authorBudget } from '../src/turno/author-recovery.mjs';
 import { requirement, reviewV3, structuredSpec } from './helpers/spec-strutturato.mjs';
 
-const inventory = JSON.parse(readFileSync(new URL('./fixtures/inventory.json', import.meta.url)));
+const inventory = JSON.parse(readFileSync(new URL('../../engine/tests/fixtures/inventory.json', import.meta.url)));
 process.env.GHL_LOCATION_ID = inventory.location.id;
 process.env.GHL_CLIENT = 'fixture';
 const { preflightSpec } = await import('../../engine/src/compile/compile.mjs');

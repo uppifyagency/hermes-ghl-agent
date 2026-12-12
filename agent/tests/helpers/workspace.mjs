@@ -58,12 +58,14 @@ export function slackServer(root, t) {
 }
 
 /**
- * The engine's code copied into root (src/run, src/ghl, bin/, knowledge/, docs/) for tests that run
+ * The engine's code copied into root (src/, bin/, scripts/, knowledge/, docs/) for tests that run
  * real engine steps there: the engine's data root is the directory it is installed in, so a copy
  * in the scratch workspace writes its artifacts there and nowhere else.
  */
 export function stageEngine(root) {
   for (const dir of ['src', 'bin', 'knowledge', 'docs']) cpSync(join(ENGINE, dir), join(root, dir), { recursive: true });
+  // Engine scripts (authoring, recover-client, lock.sh) never replace an agent script staged first.
+  cpSync(join(ENGINE, 'scripts'), join(root, 'scripts'), { recursive: true, force: false });
   // package.json and index.mjs too: the staged agent's `@hermes-ghl-agent/engine` import then
   // resolves to this copy by package self-reference, so agent and engine share one data root.
   for (const file of ['package.json', 'index.mjs']) cpSync(join(ENGINE, file), join(root, file));

@@ -1,98 +1,90 @@
-# Turno di implementazione Delera
+# The implementation turn (Hermes cron job)
 
-Il job `8cff881a4abb` gira ogni cinque minuti in modalita `--no-agent`.
-Lo script `ghl-implementation-tick.sh` avvia il runner deterministico versionato
-`scripts/turno-tick.mjs`; non apre una conversazione per controllare una cartella vuota.
+The Hermes job `ghl-agent-tick` (`agent/hermes/cron/jobs.json.tmpl`) runs every five minutes
+in `--no-agent` mode. Its script `ghl-agent-tick.sh` starts the deterministic runner
+`agent/scripts/turno-tick.mjs`. No model conversation is opened to look at an empty queue.
 
-Il worker separato prende uno dei due slot ed esegue `node scripts/turno.mjs prepara`:
-barriera di selezione, raccolta Drive, intake, identita e membership live, autorizzazione
-automatica del draft, onboarding e inventario. Il lock del cliente resta al worker fino alla
-fine della run: due clienti diversi lavorano insieme, lo stesso cliente mai.
-Barriera viva, due slot occupati o una cartella non pronta terminano senza chiamare il modello.
-Il runner alterna intake in 01 e riprese eleggibili in 02. Controlla anche le
-consegne pregresse in 03 rimaste senza ricevute. I checkpoint e le prove correnti
-decidono la ripresa, non la sola fine del processo.
+The worker takes one of two slots and runs `node agent/scripts/turno.mjs prepara`: selection
+barrier, source scan (Google Drive or a local folder, see `source` in `agent/config.example.yaml`),
+intake, live identity and membership check, draft authorization, onboarding and inventory.
+The worker holds the client lock until the end of the run: two different clients can work at
+the same time, the same client never. A live barrier, two busy slots or a folder that is not
+ready end the tick without calling a model. The runner alternates new intakes from the
+to-do stage with eligible resumptions in the in-progress stage, and checks past deliveries in
+the done stage that still lack receipts. Checkpoints and current proofs decide a resumption,
+not the end of a process.
 
-Il packet contiene la fonte completa, NOTE, inventario, schema ed esempi verificati.
-L'autore usa soltanto strumenti file delimitati all'output assegnato, nessun codice,
-login, CRM, Drive o Slack. Modello `gpt-6.1-sol`, reasoning `low`, quaranta turni predefiniti (configurabili fra 12 e 40),
-budget predefinito 1200 secondi. Non carica manuali o contesto di altri clienti.
+## Author and reviewer
 
-Il preflight locale lega fonte, cliente, location e spec. Un revisore separato
-confronta fonte e spec, con quattro turni e budget predefinito 720 secondi. Una review malformata,
-non legata allo spec o con un problema bloccante non consente apply.
-L'autore parte con due tentativi persistiti. Se entrambi salvano checkpoint parziali
-legati alla stessa fonte, con crescita verificata di workflow unici, puo continuare
-per due tentativi aggiuntivi, massimo quattro totali. Rilegge fonte, catalogo e prove
-di accesso, conserva lo storico e non applica mai uno spec ancora parziale. Nessuna
-crescita, fonte cambiata o apply gia richiesto fermano la continuazione.
-Dopo un timeout del revisore, il tentativo successivo riprende la review dello spec
-gia scritto. Il checkpoint lega fonte, NOTE, packet, riferimenti tecnici e spec tramite
-hash. Ripete le prove di lettura e il preflight offline. Dati cambiati o review
-malformata o bloccante richiedono una nuova scrittura. La ripresa della sola review non concede tentativi extra.
-Il contratto breve e la fonte restano nel packet; il catalogo completo e disponibile
-per caso con hash e intervalli di lettura. La riserva Ask AI ha una run distinta e
-un referto esplicito, senza sostituire le prove della lane deterministica.
+The packet holds the full source brief, NOTE, inventory, schema and verified examples. The
+author uses only file tools confined to its assigned output: no code, login, CRM, Drive or
+Slack. Provider, model and reasoning come from `author` in the agent config; the turn limit is
+40 by default (12 to 40 with `ENGINE_AUTHOR_MAX_TURNS`), the budget `author.author_seconds`.
+The author never loads other clients' context.
 
-La location puo essere appena creata. Mittente, canali e integrazioni ancora da
-configurare restano accortezze per la review umana successiva alla consegna draft.
-Il flusso dal documento alla consegna non chiede decisioni umane. Un workflow pubblicato,
-modificato dopo la nostra scrittura o non creato dalla pipeline resta intatto e va nel referto.
-Il compilatore conserva requisiti e segnaposto espliciti. Non inventa asset reali e
-non aggira identita, membership o allowlist.
+The local preflight binds source, client, location and spec. A separate reviewer compares
+source and spec (budget `author.review_seconds`). A malformed review, a review not bound to the
+current spec, or a blocking issue prevents apply. The author starts with two persisted
+attempts; two more are granted only when both saved partial checkpoints bound to the same
+source with verified growth of unique workflows, four at most. A partial spec is never
+applied. After a reviewer timeout the next attempt resumes the review of the spec already
+written; it grants no extra attempts.
 
-Solo dopo questi controlli il worker esegue `node scripts/turno.mjs implementa --client <slug>`
-in foreground: una implementazione in draft, setup e workflow, rilettura, review API
-campo per campo, riserva Ask AI per le singole voci e documento di consegna. Nessuna
-verifica visuale del canvas. Identita, membership e allowlist continuano
-a essere rilette a ogni mutazione; nessuna autorizzazione viene messa in cache.
+The location may be brand new. Sender, channels and integrations still to configure are
+notes for the human review after the draft delivery. The flow from brief to delivery asks no
+human decision. A workflow that is published, changed after our write, or not created by the
+pipeline stays untouched and goes into the report. The compiler keeps requirements and
+explicit placeholders; it invents no real assets and never bypasses identity, membership or
+the allowlist.
 
-La ripresa automatica con apply gia richiesto usa `recover` sullo stesso spec.
-Il planner rilegge ID, stato draft, versione e impronta prima di riusare le prove.
-Seleziona soltanto workflow mancanti o parziali con ownership dimostrata e conserva
-gli ID dei nodi gia scritti. Un POST incerto senza ID, un draft estraneo, drift o
-pubblicazione restano protetti. Il runner operativo esegue la recovery, mai una
-worktree candidata. Nessun `--adopt` o `--publish` automatico.
-Una recovery fallita si ritenta da sola per la stessa impronta: 15 minuti, raddoppiati
-fino a 6 ore. Un input cambiato (codice, spec, fonte, NOTE, blocco d'accesso) riparte subito.
-Dopo 24 ore o 8 tentativi la recovery esce da sola: consegna parziale dei residui se il
-piano la consente, altrimenti fuori coda con un Telegram.
-`touch artifacts/<slug>/recovery-force` anticipa il tentativo. `node scripts/turno.mjs stato`
-mostra stato, ultima fase, tentativi, prossimo tentativo e blocco di ogni cliente.
-Ogni operazione correttiva ha due tentativi per workflow, errore, payload risolto
-e policy. Report, timestamp e modifiche cosmetiche non azzerano il budget.
-Un difetto reale del workflow richiede una correzione dello spec revisionata.
-Un difetto della review richiede diagnosi. `wait_external` conserva il blocco,
-il responsabile e la condizione di sblocco. I segnali di stato della location
-(`activeStatusDetails.isActive === false` o `suspendedInfo.paused === true`) si registrano
-in `artifacts/<slug>/recovery-access.json`: i metadata GET schema2/3 riconosciuti sono
-advisory, non provano un diniego UI e non escludono Ask AI ne' API. Il formato storico
-schema3 conserva `surface: ui` e `state: blocked` per compatibilita', non come prova
-di accesso negato. Solo schema1 con fallimento UI osservato limita UI/Ask AI. Le prove restano identiche. Apply e review API autorizzati proseguono; le voci
-Ask AI indisponibili restano pendenti nella consegna parziale. Dinieghi API/auth,
-identità mancante e record sconosciuti o corrotti continuano a bloccare. Non togliere
-il file per aggirare il controllo e non dichiarare ripristinato l'account.
-Dopo 72 ore di blocco API il cliente esce dalla coda con un Telegram, senza Slack ai revisori.
-I cicli di ID non provano firing o sicurezza del rientro. Non inventare attese
-o rimuovere condizioni per far passare un ciclo di esecuzione.
-Per promuovere in 03 servono tutte le
-prove attuali del manifest, il file Drive riletto e le ricevute del canale e del DM.
-La notifica finale passa dal connettore Slack, con checkpoint e riconciliazione dei
-messaggi incerti. Destinatario: il tecnico esplicito nel documento o in NOTE,
-oppure il consulente strategico se manca il tecnico, con corrispondenza Slack univoca.
-Se manca o il DM non e autorizzato, la limitazione compare nella review e nel canale
-revisori. Nessun referto Telegram per una consegna normale. Gli errori restano segnalati,
-una volta ogni 24 ore per cliente, run, stato e causa.
+## Implementation
 
-Verdetti interni: `SILENZIO`, `BLOCCATO`, `GUASTO`, `RIPRESA_RIFIUTATA`, `SCRIVI_SPEC`,
-`SPEC_ERRATO`, `AVVIATO`, `RIPRENDI_CONSEGNA`. `RIPRESA_RIFIUTATA` è un rifiuto previsto:
-non è un guasto e non manda un Telegram. Li interpreta il runner, non un modello che recita comandi.
+Only after these checks does the worker run `node agent/scripts/turno.mjs implementa --client <slug>`
+in the foreground: one draft implementation (setup and workflows), read-back, field-by-field
+API review and the delivery document. Identity, membership and allowlist are re-read before
+every mutation; no authorization is cached.
 
-Il dettaglio operativo e gli stati di blocco sono in `docs/coda-e2e.md`.
+An automatic resumption after an apply was already requested uses `recover` on the same spec.
+The planner re-reads ID, draft status, version and fingerprint before it reuses proofs, and
+selects only missing or partial workflows with proven ownership. An uncertain POST without ID,
+a foreign draft, drift or publication stay protected. Never an automatic `--adopt` or
+`--publish`. A failed recovery retries by itself for the same fingerprint: 15 minutes, doubled
+up to 6 hours. A changed input (code, spec, source, NOTE, access block) restarts it at once.
+After 24 hours or 8 attempts the recovery stops: partial delivery of what is left if the plan
+allows it, otherwise the client leaves the queue with one alert to the operator.
+`touch artifacts/<slug>/recovery-force` brings the attempt forward.
+`node agent/scripts/turno.mjs stato` shows state, last phase, attempts, next attempt and block
+of every client.
 
-Inserire il cliente in `01-da-implementare` autorizza il lavoro in draft.
-Il turno verifica live ID, company, service actor e membership, poi registra il binding
-in `locations.allow.json` e crea l’env se manca. Nessuna ratifica manuale per cliente.
-Il registro resta il confine riletto dalle mutazioni. Non autorizza pubblicazione, probe
-o copia fra location. Mai `--publish` o modifiche automatiche a membership.
-La rimozione dell'utente assegnato dopo una settimana resta compito di un operatore.
+Location status signals (`activeStatusDetails.isActive === false` or
+`suspendedInfo.paused === true`) are recorded in `artifacts/<slug>/recovery-access.json`.
+API or auth denials, a missing identity and unknown or corrupt records keep blocking. After
+72 hours of API block the client leaves the queue with one alert and no review message.
+
+## Delivery and notifications
+
+Promotion to the done stage needs every current proof of the manifest, the re-read source file
+and the receipts of the review notifier (channel and direct message). The review message goes
+through `notify.review` (Slack Web API, a webhook or stdout), with checkpoints and
+reconciliation of uncertain messages. Recipient: the technical owner named in the brief or in
+NOTE, otherwise the strategic consultant, with a unique match among the Slack people. If the
+recipient is missing or cannot be reached directly, the limitation shows in the review and in
+the channel. A normal delivery sends no operator alert. Errors are alerted through
+`notify.alerts`, once every 24 hours per client, run, state and cause.
+
+## Verdicts
+
+The runner reads these verdicts of `turno.mjs`; no model recites commands:
+`SILENZIO` (nothing to do), `BLOCCATO` (blocked, report written), `GUASTO` (code or system
+fault), `RIPRESA_RIFIUTATA` (an expected refusal of a resumption: not a fault, no alert),
+`SCRIVI_SPEC` (packet ready for the author), `SPEC_ERRATO` (the authored spec failed the
+preflight), `AVVIATO` (implementation started), `RIPRENDI_CONSEGNA` (a delivery to resume).
+
+## Authorization
+
+Putting a client folder in the to-do stage authorizes draft work. The turn verifies live ID,
+company, service account and membership, then records the binding in `locations.allow.json`
+and creates the client env if missing. The registry stays the boundary every mutation
+re-reads. It does not authorize publication, probes or copies between locations. Never
+`--publish` or automatic membership changes. Removing the assigned user after delivery is an
+operator task.

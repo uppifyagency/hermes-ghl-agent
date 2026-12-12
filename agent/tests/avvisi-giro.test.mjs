@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runTurnoWorker } from '../scripts/turno-worker.mjs';
 import { writeJsonAtomic } from '../../engine/src/runtime/state.mjs';
+import { fixtureConfig, stageAgent, workspace } from './helpers/workspace.mjs';
 
 const OWNER = 'tick-test-avvisi';
 const PROJECT = join(import.meta.dirname, '..');
@@ -48,7 +49,7 @@ test('un GUASTO il cui avviso non e\' partito non conta come avviso: il worker a
   assert.equal(avvisi.length, 1);
 });
 
-test('un implement fallito che ha gia\' l'avviso nell\'esito non ne riceve un secondo dal worker', async (t) => {
+test('un implement fallito che ha gia\' l\'avviso nell\'esito non ne riceve un secondo dal worker', async (t) => {
   const root = radice(t), avvisi = [];
   mkdirSync(join(root, 'artifacts/test-client'), { recursive: true });
   mkdirSync(join(root, 'specs'));
@@ -120,14 +121,15 @@ test('un implement uscito con GUASTO scrive il referto nel suo log: il worker lo
 });
 
 test('il worker lanciato da riga di comando avvisa un giro fallito con avvisaGiro', { skip: SOLO_LINUX }, (t) => {
-  // Il worker ricava la radice dalla propria posizione: si copia, non si importa.
+  // Una copia dell'agente con la sua configurazione: lo scratch e' insieme radice dell'agente e workspace.
   const root = radice(t), chiamate = join(root, 'hermes.calls'), bin = join(root, 'hermes');
-  for (const p of ['src', 'scripts/turno-worker.mjs', 'scripts/cron-lock.sh', 'package.json', '.node-version']) cpSync(join(PROJECT, p), join(root, p), { recursive: true });
+  stageAgent(root, ['turno-worker.mjs']);
+  const agentEnv = workspace(root, fixtureConfig({ notify: { review: { kind: 'stdout' }, alerts: { kind: 'hermes', hermes: { bin, target: 'fixture' } } } }));
   writeFileSync(join(root, 'scripts/turno.mjs'), 'process.exit(1);\n');
   writeFileSync(bin, `#!/bin/sh\necho "$@" >> "${chiamate}"\n`);
   chmodSync(bin, 0o755);
   const run = spawnSync(process.execPath, ['scripts/turno-worker.mjs', '--owner', 'test-owner'], { cwd: root, encoding: 'utf8',
-    env: { ...process.env, GHL_HERMES_BIN: bin } });
+    env: { ...process.env, ...agentEnv } });
   assert.equal(run.status, 1, run.stderr);
   const result = JSON.parse(run.stdout.trim().split('\n').at(-1));
   assert.equal(result.status, 'failed');

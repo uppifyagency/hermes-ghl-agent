@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { validateIntakeSource } from '../src/intake/source-path.mjs';
 import { transitionIntakeDrive } from '../src/intake/drive-transition.mjs';
 import { convertToMarkdownSync } from '../src/intake/document-identity.mjs';
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const fileName = `documento-${ID}.docx`;
 const folderName = `oak street bakery-${ID}`;
 const bytes = readFileSync(resolve(import.meta.dirname, 'fixtures', 'documents', 'oak-street-bakery.docx'));
@@ -62,11 +62,11 @@ function redoDrive({ finalCollision = false, wrongId = false, interrupt = false 
   const calls = [];
   const run = args => {
     calls.push(args);
-    if (args[0] === 'lsjson') return JSON.stringify(dirs[args[1].slice(7).split('/')[0]]);
+    if (args[0] === 'lsjson') return JSON.stringify(dirs[args[1].slice('fonte:'.length).split('/')[0]]);
     if (args[0] === 'cat') return bytes;
     if (args[0] === 'move') {
-      const source = args[1].slice(7).split('/')[0], dest = args[2].slice(7).split('/')[0];
-      const moved = dirs[source].pop(); moved.Name = args[2].slice(7).split('/')[1]; dirs[dest].push(moved);
+      const source = args[1].slice('fonte:'.length).split('/')[0], dest = args[2].slice('fonte:'.length).split('/')[0];
+      const moved = dirs[source].pop(); moved.Name = args[2].slice('fonte:'.length).split('/')[1]; dirs[dest].push(moved);
       if (interrupt) { interrupt = false; throw new Error('interrupted after renamed move'); }
       return '';
     }

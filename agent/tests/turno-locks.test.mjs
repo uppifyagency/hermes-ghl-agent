@@ -5,20 +5,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { stageAgent, workspace } from './helpers/workspace.mjs';
 import { BARRIERA, cronLock, leggiLock, lockFermi, prendiBarriera } from '../src/turno/locks.mjs';
 
 const PROJECT = fileURLToPath(new URL('../', import.meta.url));
 function radice(t) {
   const root = mkdtempSync(join(tmpdir(), 'turno-locks-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  mkdirSync(join(root, 'scripts'));
-  cpSync(join(PROJECT, 'scripts/cron-lock.sh'), join(root, 'scripts/cron-lock.sh'));
-  cpSync(join(PROJECT, 'scripts/turno-lock.mjs'), join(root, 'scripts/turno-lock.mjs'));
-  mkdirSync(join(root, 'src'));
-  cpSync(join(PROJECT, 'src'), join(root, 'src'), { recursive: true });
+  stageAgent(root, ['turno-lock.mjs']);
+  workspace(root);
   return root;
 }
-const turnoLock = (root, ...args) => spawnSync(process.execPath, [join(root, 'scripts/turno-lock.mjs'), ...args], { encoding: 'utf8' });
+const turnoLock = (root, ...args) => spawnSync(process.execPath, [join(root, 'scripts/turno-lock.mjs'), ...args], { encoding: 'utf8',
+  env: { ...process.env, ...workspace(root) } });
 
 test('turno-lock prendi: the apprendista merge waits for no worker, and leaves the barrier when one is at work', { skip: process.platform !== 'linux' }, (t) => {
   const root = radice(t);

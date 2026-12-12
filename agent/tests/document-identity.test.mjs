@@ -12,7 +12,7 @@ import { validateIntakeSource } from '../src/intake/source-path.mjs';
 import { verificaChiuso } from '../src/turno/chiuso.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const SOURCE = readFileSync(join(ROOT, 'tests', 'fixtures', 'documents', 'oak-street-bakery.docx'));
 const SOURCE_DIFFERENT = readFileSync(join(ROOT, 'tests', 'fixtures', 'documents', 'acme-sailing.docx'));
 const sha = value => createHash('sha256').update(value).digest('hex');

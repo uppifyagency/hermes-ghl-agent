@@ -11,9 +11,9 @@ const adesso = new Date(ORA - 1000).toISOString();
 const f = (Path, ModTime = fermo, Size = 1) => ({ Path, ModTime, Size, IsDir: false });
 
 test('cartelle: spazi, maiuscole e ID nel nome non sono un ostacolo', () => {
-  const [c] = cartelle([f('Oak Street Bakery - AcmeLoc0000000000002/DocTecnico - Oak Street Bakery.docx')], ORA);
+  const [c] = cartelle([f('Oak Street Bakery - Fk3Qm8Zt2Lp9Wx4Rv7Nc/DocTecnico - Oak Street Bakery.docx')], ORA);
   assert.equal(c.stato, 'pronta');
-  assert.equal(c.nome, 'Oak Street Bakery - AcmeLoc0000000000002');
+  assert.equal(c.nome, 'Oak Street Bakery - Fk3Qm8Zt2Lp9Wx4Rv7Nc');
 });
 
 test('cartelle: candidati multipli richiedono ispezione byte, i temporanei Word non contano', () => {

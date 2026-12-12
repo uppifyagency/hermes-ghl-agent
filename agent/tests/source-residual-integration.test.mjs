@@ -4,15 +4,16 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } f
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
+import { ENGINE, stageAgent, stageEngine } from './helpers/workspace.mjs';
 
 // Replay the real delivery fixture in a separate repository. No client data or network.
 test('source-bound engineering gap survives delivery, recovery, handoff, closure and crashes', () => {
- const repo = new URL('../', import.meta.url);
  const root = mkdtempSync(join(process.env.TMPDIR || tmpdir(), 'source-residual-integration-'));
  try {
-  cpSync(new URL('src', repo), join(root, 'src'), { recursive: true });
+  // Engine and agent side by side in one root, as one checkout: the replayed test imports both by ../src/.
+  stageEngine(root); stageAgent(root, []);
   mkdirSync(join(root, 'tests'));
-  let code = readFileSync(new URL('tests/delivery-gate.test.mjs', repo), 'utf8').split('after(() =>')[0];
+  let code = readFileSync(join(ENGINE, 'tests', 'delivery-gate.test.mjs'), 'utf8').split('after(() =>')[0];
   code = code.replace("const specPath = join(ARTIFACTS, `spec-${run}.json`);", "mkdirSync(join(ROOT, 'specs'), {recursive:true}); const specPath = join(ROOT, 'specs', `manifest-fixture.run-${run}.json`);");
   code = code.replace('  writeFileSync(specPath, JSON.stringify(spec));', `
   spec.source_doc = 'client-docs/manifest-fixture/documento-operativo.md';
@@ -27,12 +28,12 @@ test('source-bound engineering gap survives delivery, recovery, handoff, closure
   code += `
 const {createHash} = await import('node:crypto');
 const hash = value => createHash('sha256').update(value).digest('hex');
-const {completedRunErrors} = await import('../../engine/src/run/manifest.mjs');
-const {planRecovery} = await import('../../engine/src/run/recovery.mjs');
+const {completedRunErrors} = await import('../src/run/manifest.mjs');
+const {planRecovery} = await import('../src/run/recovery.mjs');
 const {approvazioneParziale,prepareHumanHandoff,supersedeHumanHandoff} = await import('../src/turno/human-handoff.mjs');
 const {corpoSlack} = await import('../src/turno/messaggio-slack.mjs');
 const {completionStatus} = await import('../src/turno/lifecycle.mjs');
-const {authorProgressErrors} = await import('../../engine/src/author/author-progress.mjs');
+const {authorProgressErrors} = await import('../src/author/author-progress.mjs');
 globalThis.fetch = () => {throw new Error('network forbidden');};
 const f=fixture('GAP');
 assert.deepEqual(authorProgressErrors({spec:f.spec,source:'Correla le pratiche',policy:'source-ledger-v1'}),[]);

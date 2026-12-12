@@ -7,7 +7,7 @@ import { pianoParziale } from '../src/turno/ripresa-askai.mjs';
 import { rigaRiepilogo } from '../../engine/src/run/askai-esito.mjs';
 
 process.env.GHL_CLIENT = 'ripresa-fixture';
-process.env.GHL_LOCATION_ID = 'AcmeLoc0000000000003';
+process.env.GHL_LOCATION_ID = 'Hj5Tb2Yx9Qm4Lz7Pd3Vw';
 const { motivoVuoto } = await import('../../engine/src/run/deliver-askai.mjs');
 
 function conPiano(t, plan) {

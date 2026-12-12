@@ -11,7 +11,7 @@ const UPDATED = readFileSync(new URL('./fixtures/documents/acme-sailing.docx', i
 const THIRD = readFileSync(new URL('./fixtures/documents/test-location.docx', import.meta.url));
 const digest = value => createHash('sha256').update(value).digest('hex');
 
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const receipt = { slug: 'oak-street-bakery', locationId: ID, remoteFolder: `oak street bakery-${ID}`, originalFile: `docTecnico-Oak Street Bakery-${ID}.docx`, sourceSha256: 'fixture', markdownSha256: 'fixture' };
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'ghl-intake-test-'));

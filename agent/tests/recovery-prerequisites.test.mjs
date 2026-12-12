@@ -210,11 +210,11 @@ for (const [name, change] of [
 });
 
 const evidenceDir = resolve(PROJECT, '../recovery-evidence-20261003');
-const danceDir = join(evidenceDir, 'dance-source');
-test('cached Dance producer artifacts refresh all 32 workflows without replacing applied evidence or IDs', {
-  skip: !existsSync(join(danceDir, 'applied.run-B7.json')),
+const producerDir = join(evidenceDir, 'producer-source');
+test('cached producer artifacts refresh all 32 workflows without replacing applied evidence or IDs', {
+  skip: !existsSync(join(producerDir, 'applied.run-B7.json')),
 }, t => {
-  const root = mkdtempSync(join(PROJECT, 'artifacts', '_recovery-prerequisites-dance-'));
+  const root = mkdtempSync(join(PROJECT, 'artifacts', '_recovery-prerequisites-producer-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const manifest = read(join(evidenceDir, 'oak-street-bakery.manifest-blocked.json'));
   const resolution = read(join(evidenceDir, 'oak-street-bakery.resolution-blocked.json'));
@@ -222,22 +222,22 @@ test('cached Dance producer artifacts refresh all 32 workflows without replacing
   mkdirSync(artifactsDir, { recursive: true });
   const copy = (source, destination) => { mkdirSync(dirname(destination), { recursive: true }); cpSync(source, destination); };
   const specPath = join(root, manifest.specPath);
-  copy(join(danceDir, 'oak-street-bakery.run-B7.json'), specPath);
-  copy(join(danceDir, 'documento-operativo.md'), join(root, manifest.sourceDoc));
-  copy(join(danceDir, 'plan.run-B7.json'), join(artifactsDir, 'plan.run-B7.json'));
-  copy(join(danceDir, 'applied.run-B7.json'), join(artifactsDir, 'applied.run-B7.json'));
+  copy(join(producerDir, 'oak-street-bakery.run-B7.json'), specPath);
+  copy(join(producerDir, 'documento-operativo.md'), join(root, manifest.sourceDoc));
+  copy(join(producerDir, 'plan.run-B7.json'), join(artifactsDir, 'plan.run-B7.json'));
+  copy(join(producerDir, 'applied.run-B7.json'), join(artifactsDir, 'applied.run-B7.json'));
   copy(join(evidenceDir, 'oak-street-bakery.resolution-blocked.json'), join(artifactsDir, 'recipient-resolution.run-B7.json'));
   copy(join(evidenceDir, 'oak-street-bakery.manifest-blocked.json'), join(artifactsDir, 'run-manifest.run-B7.json'));
   const originalPlan = read(join(artifactsDir, 'plan.run-B7.json'));
   const appliedHash = sha256File(join(artifactsDir, 'applied.run-B7.json'));
   const result = refreshRecoveryPrerequisites({ root, artifactsDir, client: manifest.client, locationId: manifest.locationId,
-    companyId: manifest.companyId, specPath, inventory: read(join(danceDir, 'inventory.json')), policy: resolution.policy });
+    companyId: manifest.companyId, specPath, inventory: read(join(producerDir, 'inventory.json')), policy: resolution.policy });
   assert.equal(result.refreshed, true);
   assert.equal(originalPlan.plan.length, 32);
   assert.deepEqual(read(join(artifactsDir, 'plan.run-B7.json')).plan, originalPlan.plan);
   assert.equal(sha256File(join(artifactsDir, 'applied.run-B7.json')), appliedHash);
   const refreshed = read(join(artifactsDir, 'recipient-resolution.run-B7.json'));
-  assert.equal(refreshed.inventorySha256, inventoryFingerprint(read(join(danceDir, 'inventory.json'))));
+  assert.equal(refreshed.inventorySha256, inventoryFingerprint(read(join(producerDir, 'inventory.json'))));
 });
 
 

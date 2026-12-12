@@ -33,7 +33,7 @@ test('review: legacy retained local text stays readable to the authorization gat
   mkdirSync(directory, { recursive: true }); mkdirSync(artifacts, { recursive: true });
   writeFileSync(join(directory, 'documento-operativo.txt'), bytes);
   writeFileSync(join(directory, 'documento-operativo.md'), bytes);
-  const id = 'AcmeLoc0000000000002';
+  const id = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
   const receipt = { slug: 'cliente', locationId: id, sourceStage: '01-da-implementare', remoteFolder: `Cliente - ${id}`,
     originalFile: 'originale.txt', sourceSha256: sha(bytes), markdownSha256: sha(bytes) };
   writeFileSync(join(artifacts, 'intake.json'), JSON.stringify(receipt));
@@ -42,7 +42,7 @@ test('review: legacy retained local text stays readable to the authorization gat
 test('review: preserving a legacy rendering across a renamed DOCX keeps a verifiable receipt', async t => {
   const root = mkdtempSync(join(tmpdir(), 'intake-legacy-upgrade-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const raw = Buffer.from('<html><body><p>Documento operativo\n'), id = 'AcmeLoc0000000000002';
+  const raw = Buffer.from('<html><body><p>Documento operativo\n'), id = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
   const directory = join(root, 'client-docs', 'cliente'), artifacts = join(root, 'artifacts', 'cliente');
   mkdirSync(directory, { recursive: true }); mkdirSync(artifacts, { recursive: true });
   writeFileSync(join(directory, 'documento-operativo.txt'), raw); writeFileSync(join(directory, 'documento-operativo.md'), raw);

@@ -182,6 +182,6 @@ test('un residuo con un attesa senza frase Slack ferma il messaggio invece di in
 test('ogni attesa che salta un workflow dice a Slack perche, da se o col codice con cui entra nella consegna', () => {
   const salta = Object.entries(ATTESE).filter(([, a]) => a.uscita === 'salta_workflow');
   assert.ok(salta.length >= 8);
-  for (const [codice, a] of salta) assert.equal(typeof ATTESE[a.inConsegna ?? codice].slack, 'string', `${codice}: frase Slack`);
+  for (const [codice, a] of salta) assert.deepEqual(Object.keys(ATTESE[a.inConsegna ?? codice].slack ?? {}).sort(), ['en', 'it'], `${codice}: frase Slack`);
   assert.deepEqual(Object.keys(ATTESE).filter(codice => ATTESE[codice].inConsegna), ['askai_non_chiusa']);
 });

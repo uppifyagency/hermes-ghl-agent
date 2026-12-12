@@ -478,7 +478,7 @@ for (const completes of [true, false]) {
 function conCronLock(t) {
   const f = fixture(t);
   mkdirSync(join(f.root, 'scripts'));
-  cpSync(join(PROJECT, 'scripts/cron-lock.sh'), join(f.root, 'scripts/cron-lock.sh'));
+  cpSync(join(PROJECT, '..', 'engine', 'scripts', 'lock.sh'), join(f.root, 'scripts', 'lock.sh'));
   return f;
 }
 const tieni = (root, file, owner, pid = process.pid) => assert.equal(cronLock(root, file, owner, ['take', '-', 'worker'], envLock(file, pid)).code, 0);

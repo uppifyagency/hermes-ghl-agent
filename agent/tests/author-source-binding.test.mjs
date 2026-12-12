@@ -11,7 +11,7 @@ const hash=x=>createHash('sha256').update(x).digest('hex');
 for(const explicitPolicy of [true,false])test('fonte alternativa e review per requisito, policy esplicita='+explicitPolicy,async t=>{
  const root=mkdtempSync(join(tmpdir(),'author-source-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
  for(const dir of ['artifacts/fixture','specs','client-docs/fixture'])mkdirSync(join(root,dir),{recursive:true});
- for(const ref of AUTHOR_REFERENCE_FILES){mkdirSync(dirname(join(root,ref.path)),{recursive:true});cpSync(new URL('../'+ref.path,import.meta.url),join(root,ref.path));}
+ for(const ref of AUTHOR_REFERENCE_FILES){mkdirSync(dirname(join(root,ref.path)),{recursive:true});cpSync(new URL('../../engine/'+ref.path,import.meta.url),join(root,ref.path));}
  const source='Fonte realmente assegnata.\nAggiungi una nota.';
  writeFileSync(join(root,'client-docs/fixture/strategia.md'),source);
  writeFileSync(join(root,'client-docs/fixture/documento-operativo.md'),'Fonte storica diversa.');

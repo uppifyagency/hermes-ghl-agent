@@ -16,4 +16,7 @@ notify:
   review:
     kind: stdout
   alerts:
-    kind: stdout
+    # Through Hermes with no bin: tests point GHL_HERMES_BIN at a shim that records the call.
+    kind: hermes
+    hermes:
+      target: fixture

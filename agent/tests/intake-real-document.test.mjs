@@ -21,7 +21,7 @@ test('unchanged optional real source: discovery, staging, CLI, receipt, local an
   const root = mkdtempSync(join(tmpdir(), 'intake-real-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const stage = join(root, 'stage'); mkdirSync(stage);
-  const locationId = process.env.INTAKE_REAL_LOCATION_ID || 'AcmeLoc0000000000002';
+  const locationId = process.env.INTAKE_REAL_LOCATION_ID || 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
   const remoteFolder = process.env.INTAKE_REAL_FOLDER || `Fixture - ${locationId}`;
   const [c] = cartelle([{ Path: `${remoteFolder}/${originalFile}`, Size: bytes.length, ModTime: '2026-01-01T00:00:00Z' }]);
   assert.equal(c.stato, 'pronta');

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveIntakeIdentity, assertIntakeSourceNames } from '../src/intake/client-intake.mjs';
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 for (const version of ['v2', 'V12', '2026v2', 'rev3', 'version4']) {
   test(`intake: metadato versione ${version} non è un ID malformato`, () => {
     const result = resolveIntakeIdentity({ folderName: `oak street bakery-${ID}`, fileName: `Documento-${version}-${ID}.docx`, documentText: `Location ID: ${ID}` });

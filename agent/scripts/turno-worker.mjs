@@ -68,7 +68,7 @@ function assertPacketBinding(root, turno, packet) {
 export async function runTurnoWorker({ root = config().workspace, owner = process.env.GHL_CRON_OWNER,
   resumeClient = null, recoverClient = null, retryAuthor = false,
   reviewCorrection = false, correctionBy = null, correctionReason = null,
-  pid = process.pid, env = process.env, lock, releaseOwned, beat, execute, author, correct, notify, notifyLogin, heartbeatMs = 60_000, applyTimeoutMs = IMPLEMENTATION_TIMEOUT_MS } = {}) {
+  pid = process.pid, env = process.env, lock, releaseOwned, beat, execute, author, correct, notify, notifyLogin, heartbeatMs = 60_000, applyTimeoutMs = IMPLEMENTATION_TIMEOUT_MS, turnoScript = TURNO } = {}) {
   try { assertNodeRuntime(); } catch (error) {
     return { status: 'blocked', block: 'node-runtime', code: 1, error: error.message };
   }
@@ -106,7 +106,7 @@ export async function runTurnoWorker({ root = config().workspace, owner = proces
     heartbeat = setInterval(beat, heartbeatMs);
     heartbeat.unref();
     if (!execute || !author || (reviewCorrection && !correct)) {
-      const runtime = await import(pathToFileURL(join(root, 'src/turno/runtime.mjs')).href);
+      const runtime = await import('../src/turno/runtime.mjs');
       execute ??= runtime.runBounded;
       author ??= runtime.authorAndReview;
       correct ??= runtime.reviewHumanSpecCorrection;
@@ -152,8 +152,8 @@ export async function runTurnoWorker({ root = config().workspace, owner = proces
       if (prior?.slug !== recoverClient || !implementazioneGiaRichiesta(prior)) throw new Error('recovery mirata richiede un turno esistente con implementazione già richiesta');
     }
     const entrypoint = resumeClient
-      ? [TURNO, 'riprendi', '--client', resumeClient, '--retry-author']
-      : [TURNO, 'prepara', ...(recoverClient ? ['--client', recoverClient] : [])];
+      ? [turnoScript, 'riprendi', '--client', resumeClient, '--retry-author']
+      : [turnoScript, 'prepara', ...(recoverClient ? ['--client', recoverClient] : [])];
     const prepared = await bounded(process.execPath, entrypoint, { cwd: root, timeoutMs: 5 * 60_000 });
     if (resumeClient && /^RIPRESA_RIFIUTATA\b/m.test(prepared.output ?? '')) return { status: 'rejected', slug: resumeClient, code: 0 };
     if (prepared.timedOut) throw new Error('prepara scaduto dopo 5 minuti');
@@ -171,11 +171,11 @@ export async function runTurnoWorker({ root = config().workspace, owner = proces
       current.worker = { ...current.worker, pid, owner, status: 'finishing' };
       writeJsonAtomic(statePath, current);
       if (!(recoverClient ? ['finish', 'report', 'setup_retry', 'recover', 'partial'] : ['finish', 'report', 'implement', 'setup_retry', 'recover', 'partial']).includes(handoff.action ?? 'report')) throw new Error('azione di ripresa non valida');
-      const args = handoff.action === 'implement' ? [TURNO, 'implementa', '--client', handoff.slug, '--foreground']
-        : handoff.action === 'setup_retry' ? [TURNO, 'riprendi', '--client', handoff.slug, '--retry-setup-failure', '--foreground']
-        : handoff.action === 'recover' ? [TURNO, 'recupera', '--client', handoff.slug, '--foreground']
-        : handoff.action === 'partial' ? [TURNO, 'consegna-parziale', '--client', handoff.slug]
-        : [TURNO, 'riconcilia', '--client', handoff.slug, '--foreground'];
+      const args = handoff.action === 'implement' ? [turnoScript, 'implementa', '--client', handoff.slug, '--foreground']
+        : handoff.action === 'setup_retry' ? [turnoScript, 'riprendi', '--client', handoff.slug, '--retry-setup-failure', '--foreground']
+        : handoff.action === 'recover' ? [turnoScript, 'recupera', '--client', handoff.slug, '--foreground']
+        : handoff.action === 'partial' ? [turnoScript, 'consegna-parziale', '--client', handoff.slug]
+        : [turnoScript, 'riconcilia', '--client', handoff.slug, '--foreground'];
       const finished = await bounded(process.execPath, args,
         { cwd: root, log: join(root, 'artifacts', handoff.slug, 'reconcile.log'), timeoutMs: applyTimeoutMs });
       if (finished.timedOut) throw new Error('riconciliazione scaduta');
@@ -200,7 +200,7 @@ export async function runTurnoWorker({ root = config().workspace, owner = proces
     turno.worker = { ...turno.worker, status: 'implementing', implementationRequested: true,
       implementationStartedAt: implementationStartedAt.toISOString(), implementationDeadlineAt };
     writeJsonAtomic(statePath, turno);
-    const implemented = await bounded(process.execPath, [TURNO, 'implementa', '--client', turno.slug, '--foreground'], {
+    const implemented = await bounded(process.execPath, [turnoScript, 'implementa', '--client', turno.slug, '--foreground'], {
       cwd: root, log: join(root, 'artifacts', turno.slug, 'turno.log'), timeoutMs: applyTimeoutMs,
       startedAt: implementationStartedAt.getTime(),
     });

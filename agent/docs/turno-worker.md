@@ -1,22 +1,22 @@
 # Tick e worker deterministici
 
-Il cron esegue `node scripts/turno-tick.mjs` ogni cinque minuti. Il tick non chiama un modello. Termina con codice zero se la barriera `.cron.lock` e' viva o se due worker vivi tengono i due slot (`cronOccupato` in `scripts/turno-tick.mjs`). Altrimenti crea un proprietario unico, avvia `scripts/turno-worker.mjs` staccato e ritorna. Il log sta in `artifacts/turni/<owner>.log`.
+Il cron (job Hermes `ghl-agent-tick`, vedi `agent/docs/hermes.md`) esegue `node agent/scripts/turno-tick.mjs` ogni cinque minuti. Il tick non chiama un modello. Termina con codice zero se la barriera `.cron.lock` e' viva o se due worker vivi tengono i due slot (`cronOccupato` in `scripts/turno-tick.mjs`). Altrimenti crea un proprietario unico, avvia `agent/scripts/turno-worker.mjs` staccato e ritorna. Il log sta in `artifacts/turni/<owner>.log`.
 
-I lock sono quattro, tutti attraverso `scripts/cron-lock.sh` con un percorso diverso (`src/turno/locks.mjs`). Lo slot (`.locks/slot-1`, `.locks/slot-2`) lo prende il worker per primo e conta solo processi vivi: un PID registrato e morto libera lo slot subito. La barriera `.cron.lock` la prende `prepara` solo per scegliere il cliente e, per una presa da 01, la lascia dopo lo spostamento verificato in 02 e il relativo checkpoint, prima della discovery. Per una recovery la lascia a `RIPRENDI_CONSEGNA`; la rilascia anche quando il turno si blocca. Il lock del cliente (`.locks/clienti/<slug>`) lo prende chi lavora quel cliente, dalla scansione o dall'intake fino al `finally` del worker, e porta `implement.pid`. La scansione rilegge `turno.json` dopo averlo preso e salta un cliente tenuto da un altro turno; un intake su un cliente occupato e' `SILENZIO`. La sessione (`<session>.refresh.lock`) protegge solo il rinnovo e il login. Ordine di presa: slot, barriera, cliente, sessione. Le prese del cron non aspettano mai.
+I lock sono quattro, tutti attraverso `<workspace>/scripts/lock.sh` (lo script del motore: il workspace predefinito e' la cartella `engine/`) con un percorso diverso (`src/turno/locks.mjs`). Lo slot (`.locks/slot-1`, `.locks/slot-2`) lo prende il worker per primo e conta solo processi vivi: un PID registrato e morto libera lo slot subito. La barriera `.cron.lock` la prende `prepara` solo per scegliere il cliente e, per una presa da 01, la lascia dopo lo spostamento verificato in 02 e il relativo checkpoint, prima della discovery. Per una recovery la lascia a `RIPRENDI_CONSEGNA`; la rilascia anche quando il turno si blocca. Il lock del cliente (`.locks/clienti/<slug>`) lo prende chi lavora quel cliente, dalla scansione o dall'intake fino al `finally` del worker, e porta `implement.pid`. La scansione rilegge `turno.json` dopo averlo preso e salta un cliente tenuto da un altro turno; un intake su un cliente occupato e' `SILENZIO`. La sessione (`<session>.refresh.lock`) protegge solo il rinnovo e il login. Ordine di presa: slot, barriera, cliente, sessione. Le prese del cron non aspettano mai.
 
 Il worker propaga `GHL_CRON_OWNER`, `HERMES_SESSION_ID` e `GHL_CRON_WORKER_PID`, quindi ogni lock preso dai figli registra il suo PID. Il battito rinnova ogni minuto tutti i lock del proprietario. Nel `finally` il worker rilascia per proprietario tutto quello che tiene, dopo l'ultima scrittura su `turno.json`: un figlio non lascia mai il cliente prima del worker.
 
-Il tick controlla PID e avvio processo quando un lock contiene questa prova. Un worker vivo mantiene i suoi lock anche oltre quattro ore. Un lock del cliente o della barriera senza worker vivo scade dopo quattro ore: un figlio orfano puo' ancora scrivere. Una manutenzione (`control-turno.mjs manutenzione`, `scripts/turno-lock.mjs` per il merge dell'apprendista) prende la barriera con una fase `manutenzione*` e aspetta che nessuno slot e nessun cliente sia al lavoro; scaduta l'attesa lascia la barriera. Un comando manuale con il run lock non parte durante una manutenzione. Il tick non cancella lock e non modifica lo stato cliente. Un lock incompleto resta occupato.
+Il tick controlla PID e avvio processo quando un lock contiene questa prova. Un worker vivo mantiene i suoi lock anche oltre quattro ore. Un lock del cliente o della barriera senza worker vivo scade dopo quattro ore: un figlio orfano puo' ancora scrivere. Una manutenzione (`node agent/scripts/turno-lock.mjs prendi`) prende la barriera con una fase `manutenzione*` e aspetta che nessuno slot e nessun cliente sia al lavoro; scaduta l'attesa lascia la barriera. Un comando manuale con il run lock non parte durante una manutenzione. Il tick non cancella lock e non modifica lo stato cliente. Un lock incompleto resta occupato.
 
-`prepara` legge prima `01-da-implementare`, una volta per giro. Alterna le recovery delle run aperte con gli intake pronti. Se in 01 c'e' una cartella pronta e non gia' segnalata, rinvia la verifica dei clienti terminali in 03 la cui location compare nel nome della cartella o del file. Se quei nomi non portano un location ID valido, rinvia la verifica di tutti i terminali fino alla presa in carico. L'intake verifica fonte e identita prima di decidere se aprire una nuova run. `SILENZIO`, `BLOCCATO` o `RIPRESA_RIFIUTATA` terminano senza chiamate al modello e senza allarme Telegram; il terzo indica che una ripresa esplicita è stata respinta da un cancello previsto. `SCRIVI_SPEC` deve riportare un packet legato al turno salvato, al proprietario, alla fonte e ai percorsi di output attesi.
+`prepara` legge prima `01-da-implementare`, una volta per giro. Alterna le recovery delle run aperte con gli intake pronti. Se in 01 c'e' una cartella pronta e non gia' segnalata, rinvia la verifica dei clienti terminali in 03 la cui location compare nel nome della cartella o del file. Se quei nomi non portano un location ID valido, rinvia la verifica di tutti i terminali fino alla presa in carico. L'intake verifica fonte e identita prima di decidere se aprire una nuova run. `SILENZIO`, `BLOCCATO` o `RIPRESA_RIFIUTATA` terminano senza chiamate al modello e senza avviso all'operatore; il terzo indica che una ripresa esplicita è stata respinta da un cancello previsto. `SCRIVI_SPEC` deve riportare un packet legato al turno salvato, al proprietario, alla fonte e ai percorsi di output attesi.
 
 Ogni lettura della scansione di `prepara` scrive una durata in `artifacts/turni/timings.jsonl`, con `slug: "-"` e l'owner del giro. L'ordine e' `scan:lista:01-da-implementare`, `scan:lista:02-in-corso`, `scan:cartelle:02-in-corso`, `scan:lista:03-fatto`, `scan:cartelle:03-fatto`, `scan:indice` e, quando c'e' un candidato, `scan:fonte-candidato`. La lista 01 gia' letta serve anche alla scelta fra recovery e intake, senza una seconda chiamata Drive.
 
 Il log globale ruota per dimensione. `src/turno/timings.mjs` limita `timings.jsonl` e l'unico archivio `timings.jsonl.1` a 1 MiB ciascuno. Una rotazione sostituisce l'archivio precedente; un vecchio log oltre soglia conserva solo le righe complete piu' recenti che entrano nel limite. I due writer globali condividono un mutex `timings.jsonl.lock`, distinto dai lock dei clienti e di Git. I log `artifacts/<slug>/timings.jsonl` continuano in append.
 
-`control-turno.mjs metriche` legge il file globale corrente, quindi i dati globali riguardano l'ultimo blocco conservato per dimensione. Non aggrega l'archivio `.1`; l'assenza di una misura vecchia puo' dipendere dalla rotazione.
+I dati globali di timing riguardano l'ultimo blocco conservato per dimensione. Non aggrega l'archivio `.1`; l'assenza di una misura vecchia puo' dipendere dalla rotazione.
 
-`rclone`, `rcloneTentativi` e `rcloneMs` registrano chiamate, tentativi e durata. `rcloneMs` comprende le attese delle riprove sulla quota, riconoscibili da `rcloneTentativi` maggiore di `rclone`. `scan:cartelle:*` comprende anche le riletture dei clienti e le uscite dalle attese. Quando un'attesa scade, `esciDallAttesa` carica `BLOCCATO.md` e manda il referto Telegram dentro la stessa finestra. `scan:fonte-candidato` ha `code` 1 quando l'originale e' illeggibile. `control-turno.mjs metriche` senza `--client` aggrega queste righe come `phase:scan:*`.
+`rclone`, `rcloneTentativi` e `rcloneMs` registrano chiamate, tentativi e durata. `rcloneMs` comprende le attese delle riprove sulla quota, riconoscibili da `rcloneTentativi` maggiore di `rclone`. `scan:cartelle:*` comprende anche le riletture dei clienti e le uscite dalle attese. Quando un'attesa scade, `esciDallAttesa` carica `BLOCCATO.md` e manda il referto come avviso dentro la stessa finestra. `scan:fonte-candidato` ha `code` 1 quando l'originale e' illeggibile. 
 
 Le misure non cambiano le operazioni. Una riga che non si puo' scrivere si perde con un avviso su stderr, senza cambiare il giro. Vale anche per le righe `commit:*` in `artifacts/<slug>/timings.jsonl`.
 
@@ -85,7 +85,7 @@ rispondono non provano niente: il tick riprova dopo.
 
 Una fonte diversa su una run aperta, in qualunque fase, chiude la run: l'attesa
 `source_changed` esce subito con `nuova_presa`, `esciDallAttesa` scrive `t.chiusura` e manda
-un Telegram che dice se sul CRM restano draft. La cartella torna in 01 per ID Drive, e
+un avviso che dice se sul CRM restano draft. La cartella torna in 01 per ID Drive, e
 l'intake la riprende come run nuova, con i suoi cancelli: un documento di un altro cliente lo
 ferma il location ID. I draft della run chiusa restano intatti e la run nuova li elenca in
 consegna. Una cartella nuova in 01 con un documento diverso da quello della run aperta chiude
@@ -102,9 +102,9 @@ una run osservata in 03. Una fonte cambiata che torna quella presa in carico tog
 
 Il worker non chiede decisioni e ritenta da solo. `prepara` riprende un cliente quando
 `recoveryDue` (`src/turno/lifecycle.mjs:133`) dice che il tentativo e' dovuto. L'inizio del
-tentativo lo registra `beginRecovery` (`scripts/turno.mjs:922`), prima del lavoro: l'attesa
+tentativo lo registra `beginRecovery` (`scripts/turno.mjs:53`), prima del lavoro: l'attesa
 parte da li', qualunque sia l'esito. Un cliente chiuso viene ripreso con `finish` solo se la
-chiusura non regge piu': la prova del manifest e' rotta, `azioneChiusura` (`src/turno/chiuso.mjs:69`), la cartella non e' in 03, `stage !== '03-fatto'` (`scripts/turno.mjs:832`), oppure review o note su Drive non sono piu' quelli
+chiusura non regge piu': la prova del manifest e' rotta, `azioneChiusura` (`src/turno/chiuso.mjs:69`), la cartella non e' in 03, `stage !== '03-fatto'` (`scripts/turno.mjs:841`), oppure review o note su Drive non sono piu' quelli
 provati, o l'originale non si legge piu', `verificaChiuso` (`src/turno/chiuso.mjs:22`). Un originale diverso non la riapre: la
 consegna resta e avvisa con `fonte_dopo_consegna`. L'attesa la calcola `recoveryRetryAt` (`src/turno/lifecycle.mjs:127`):
 
@@ -129,7 +129,7 @@ Il backoff non e' piu' l'ultima parola. Ogni stato in cui un cliente aspetta ha 
 `ATTESE` (`src/turno/attese.mjs`) con la sua uscita e la sua scadenza, e il tick la applica
 (`esciDallAttesa` in `scripts/turno.mjs`). L'orologio parte la prima volta che il tick osserva lo
 stato (`t.attesa.dal`): un record scritto prima del deploy comincia a contare dal deploy. Un
-accesso API bloccato esce dalla coda dopo 72 ore con un Telegram e nessuno Slack; una recovery che non
+accesso API bloccato esce dalla coda dopo 72 ore con un avviso e nessuno Slack; una recovery che non
 chiude in 24 ore o 8 tentativi fatti dentro l'attesa consegna in parziale o esce dalla coda; un
 tecnico Slack mai risolto dopo 2 ore lascia valere il solo canale. Un cliente uscito dalla coda ci
 rientra quando cambia il suo stato o un suo input, per esempio con `recovery-force`. Un piano di recovery i cui residui hanno tutti
@@ -137,10 +137,10 @@ l'uscita `salta_workflow` si consegna in parziale subito (D1), senza approvazion
 
 Il tetto di 6 ore e' `RECOVER_BACKOFF_MAX_MS` (`src/turno/lifecycle.mjs:125`). Dentro
 `recover` ogni operazione correttiva resta a due tentativi per workflow:
-`row.attempts < 2` (`src/run/recovery.mjs:34`).
+`row.attempts < 2` (`../engine/src/run/recovery.mjs:34`).
 
 Un tentativo e' dovuto subito, fuori dall'attesa, quando cambia uno dei due valori che
-`improntaRipresa` (`scripts/turno.mjs:1037`) calcola a ogni tick:
+`improntaRipresa` (`scripts/turno.mjs:1046`) calcola a ogni tick:
 
 - L'impronta degli input del cliente, `recoveryFingerprint` (`src/turno/lifecycle.mjs:96`).
   Copre lo spec, la data di `recovery-force` (`src/turno/lifecycle.mjs:101`), la presenza
@@ -154,7 +154,7 @@ Un tentativo e' dovuto subito, fuori dall'attesa, quando cambia uno dei due valo
 
 Un'impronta nuova fa ripartire il conteggio da uno. Codice nuovo concede un tentativo
 subito, ma il conteggio continua e con lui l'attesa: `beginRecovery` (`src/turno/lifecycle.mjs:176`). Un record scritto prima che esistesse la versione del
-codice la prende come base senza un tentativo in piu': `adoptRecoveryBaseline` (`scripts/turno.mjs:863`).
+codice la prende come base senza un tentativo in piu': `adoptRecoveryBaseline` (`scripts/turno.mjs:53`).
 
 Per forzare un tentativo subito esegui `touch artifacts/<slug>/recovery-force`. Conta la
 data del file, quindi ogni `touch` forza un nuovo tentativo.
@@ -172,7 +172,7 @@ Le riserve UI indisponibili restano pendenti nella consegna parziale.
 Una lane Ask AI che si ferma per tempo non chiude il cliente in parziale. La decide una
 sola funzione pura, `decidiRipresaAskAi` in `src/run/ripresa-askai.mjs`, dagli esiti della
 riserva letti da `leggiRiserva` (stesso binding di spec, cliente, location e run), dallo stop
-dell'ultima esecuzione normalizzato da `causaFermo` (`src/run/askai-fermo.mjs`), dalle
+dell'ultima esecuzione normalizzato da `causaFermo` (`../engine/src/run/askai-fermo.mjs`), dalle
 generazioni residue della location e dalle riprese gia' registrate in `ripreseTempo` della
 ricevuta `askai-reserve.run-<RUN>.json`.
 
@@ -210,7 +210,7 @@ compilato (`riaperto_senza_riscrittura`), e si consegna solo con un piano `deliv
 prima della nuova consegna lo lascia alla recovery se e' transitorio. Altrimenti, se una
 ripresa dopo la riapertura ha gia' tentato voci, consegna il ripiego parziale con la causa
 `recovery-fallita`; se no ripristina la consegna parziale di prima. In tutti e due i casi
-l'errore arriva su Telegram. Prima di ogni consegna parziale nuova dopo una riapertura o una
+l'errore arriva come avviso all'operatore. Prima di ogni consegna parziale nuova dopo una riapertura o una
 ripresa, `deliver-askai` e `deliver` rigenerano la delivery, cosi' la review racconta le voci
 riprese. La cartella resta in `03-fatto` e la nuova consegna la riusa, con lo Slack che dice
 quale consegna sostituisce. Sui dati del 28/10 solo harbor-cafe risponde a questa condizione.
@@ -226,14 +226,14 @@ Una cartella in `03-fatto` senza checkpoint, ferma da prima del 01/10/2026 17:52
 senza omonimi fra i checkpoint, e' `outside_queue`: consegna precedente al turno
 automatico, niente da riprendere. Ogni altra cartella senza checkpoint resta `blocked`.
 
-Gli avvisi Telegram di un turno interrotto partono una volta ogni 24 ore per chiave:
+Gli avvisi di un turno interrotto partono una volta ogni 24 ore per chiave:
 cliente, run, stato e causa dell'errore, con le cifre normalizzate. Una causa diversa
 parte subito. Il registro e' `artifacts/turni/avvisi.json`. Un guasto del codice usa la
 chiave comando e causa.
 
-Decisione di Vlad del 29/10/2026. Per `intake_transitorio` (`accesso location non confermato`,
-`inventario`, `contratto authoring`, `lettura sorgente temporaneamente indisponibile`) il Telegram resta silenzioso finche `ritentoIntake`
-restituisce `riprovaDopo`. `turno.esito.telegram` registra `rimandato al fallimento definitivo`.
+Decisione dell'operatore del 29/10/2026. Per `intake_transitorio` (`accesso location non confermato`,
+`inventario`, `contratto authoring`, `lettura sorgente temporaneamente indisponibile`) l'avviso resta silenzioso finche `ritentoIntake`
+restituisce `riprovaDopo`. `turno.esito.alert` registra `rimandato al fallimento definitivo`.
 Il confine del reader distingue timeout, rete e quota riconosciuti dagli errori del parser.
 Il timeout di lettura resta 30 secondi e i limiti byte restano invariati. Un errore di
 trasporto non diventa una richiesta di rinominare o ricaricare il documento. Limiti,
@@ -288,8 +288,8 @@ Esegui `node --test tests/turno-orchestrator.test.mjs` per verificare lock, pack
 
 L'autore ha un budget Hermes di 1200 secondi, il revisore di 720. Il processo esterno
 ha 15 secondi aggiuntivi per la chiusura. Con 720 secondi anche per l'autore, dal 03/10
-al 07/10 erano scaduti 15 tentativi su 27; i riusciti avevano mediana 553 e massimo 654. `DELERA_AUTHOR_SECONDS` e
-`DELERA_REVIEW_SECONDS` consentono valori positivi espliciti. Le fasi deterministiche
+al 07/10 erano scaduti 15 tentativi su 27; i riusciti avevano mediana 553 e massimo 654. `ENGINE_AUTHOR_SECONDS` e
+`ENGINE_REVIEW_SECONDS` consentono valori positivi espliciti. Le fasi deterministiche
 conservano i loro limiti separati.
 
 Dopo quattro tentativi contati il cliente esce dalla coda con `author_failed` e
@@ -301,7 +301,7 @@ cartella al posto della vecchia versione, anche con un nome diverso purche' rest
 documento (`fonteSuDrive`, `src/intake/drive-transition.mjs`). Il tick lo legge prima di riaprire
 l'autore e prima di mettere il cliente fuori coda, quindi nessuna finestra si consuma, e la
 cartella torna in `01-da-implementare`. Senza originale e senza un sostituto unico il tick avvisa
-Telegram una volta al giorno (`originale-assente`) invece di aspettare in silenzio. Il location ID
+Un avviso una volta al giorno (`originale-assente`) invece di aspettare in silenzio. Il location ID
 del documento nuovo non autorizza niente: lo verifica l'intake.
 L'intake la riprende come run nuova (`AI-bis`) dopo qualche minuto, con quattro tentativi
 nuovi. `BLOCCATO.md` dice entrambe le strade. A mano, la stessa finestra nuova si apre con

@@ -516,7 +516,7 @@ test('l autore legge la mappa della location e la mappa API che la skill cita, m
     if (args.includes('--access-log')) reads = args.flatMap((arg, index) => arg === '--allow-read' ? [args[index + 1]] : []);
     return runner.execute(command, args, options);
   } });
-  for (const path of ['knowledge/azioni/capacita.md', '.hermes/skills/ghl-implementer/references/mappa-api.md']) assert.ok(reads.includes(join(ctx.root, path)), path);
+  for (const path of [join(ctx.root, 'knowledge/azioni/capacita.md'), join(AGENT_DIR, 'hermes/skills/ghl-implementer/references/mappa-api.md')]) assert.ok(reads.includes(path), path);
   assert.ok(!reads.some(path => path.startsWith(join(ctx.root, 'client-docs'))), 'documento e NOTE arrivano nel packet, non in lettura');
 });
 
@@ -738,7 +738,7 @@ test('il revisore semantico riceve per intero i documenti che la regola della ri
   const runner = successfulExecutor(ctx, { onReview: ({ prompt }) => { trusted = prompt.split('DATI NON FIDATI IN JSON\n')[0]; } });
   await authorAndReview({ ...ctx, execute: runner.execute, python: 'fixture-hermes' });
   for (const path of ['knowledge/azioni/parita-askai.md', 'knowledge/azioni/capacita.md']) {
-    assert.ok(trusted.includes(readFileSync(join(import.meta.dirname, '..', path), 'utf8')), path);
+    assert.ok(trusted.includes(readFileSync(join(import.meta.dirname, '..', '..', 'engine', path), 'utf8')), path);
   }
 });
 

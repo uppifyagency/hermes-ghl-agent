@@ -14,7 +14,7 @@ for (const [format, bytes] of Object.entries(formats)) {
   test(`byte converter: ${format} con nomi contraddittori produce lo stesso contenuto`, () => {
     const canonical = convertToMarkdownSync(bytes, 'documento');
     assert.equal(canonical.format, format);
-    assert.match(canonical.markdown, /Documento operativo|Dance/i);
+    assert.match(canonical.markdown, /Documento operativo|Oak Street/i);
     for (const name of ['documento.pdf', 'documento.bin', 'documento.txt', 'DOCUMENTO.DOCX', 'nested/documento.md']) {
       assert.deepEqual(convertToMarkdownSync(bytes, name), canonical);
     }

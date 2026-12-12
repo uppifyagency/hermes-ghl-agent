@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SCRIPT = join(ROOT, 'scripts/resolve-client.mjs');
-const ID = 'AcmeLoc0000000000002';
+const ID = 'Fk3Qm8Zt2Lp9Wx4Rv7Nc';
 const OTHER = 'TESTLOC0000000000001';
 const EMAIL = 'agent@example.com';
 const NAME = 'Oak Street Bakery';
@@ -163,7 +163,7 @@ for (const [label, allow, pattern] of [
 test('CLI: check ID-first accetta maiuscole/spazi del nome senza scrivere', (t) => {
   const f = fixture(t);
   const before = f.snapshot();
-  const result = f.run(['--location-id', ID, '--slug', 'oak-street-bakery', '--name', '  DANCE   LIFE  ', '--check']);
+  const result = f.run(['--location-id', ID, '--slug', 'oak-street-bakery', '--name', '  OAK STREET   BAKERY  ', '--check']);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /confermat|verificat/i);
   assert.match(result.stdout, new RegExp(ID));
@@ -250,7 +250,7 @@ test('CLI: onboarding legacy per nome mantiene ricerca e creazione env isolate',
     [SEARCH]: { locations: [{ _id: ID, name: NAME }, { _id: OTHER, name: 'Oak Street Bakery Nord' }] },
   } });
   const before = f.snapshot();
-  const result = f.run(['--name', '  DANCE   LIFE  ', '--slug', 'oak-street-bakery', '--from-name', 'Scelto', '--from-email', 'sender@example.invalid']);
+  const result = f.run(['--name', '  OAK STREET   BAKERY  ', '--slug', 'oak-street-bakery', '--from-name', 'Scelto', '--from-email', 'sender@example.invalid']);
   assert.equal(result.status, 0, result.stderr);
   const written = readFileSync(f.envFile, 'utf8');
   assert.match(written, new RegExp(`GHL_LOCATION_ID=${ID}`));

@@ -60,7 +60,7 @@ test('ogni ramo di attesa del piano di recovery produce un codice con una riga i
 });
 
 test('un ramo di attesa nuovo nel piano senza fixture qui fa fallire il test', () => {
-  const codici = [...source('src/run/recovery.mjs').matchAll(/action = '(\w+)'; errorCode = '(\w+)'/g)]
+  const codici = [...source('../engine/src/run/recovery.mjs').matchAll(/action = '(\w+)'; errorCode = '(\w+)'/g)]
     .filter(([, action]) => RECOVERY_WAIT_ACTIONS.includes(action)).map(([, , code]) => code);
   assert.ok(codici.length >= 5, 'la scansione di recovery.mjs non trova piu i rami: aggiorna la regex');
   for (const code of codici) assert.ok(PIANI[code], `ramo ${code} di recovery.mjs senza fixture in PIANI`);

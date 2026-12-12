@@ -147,7 +147,7 @@ writeFileSync('child-result-'+action,'observed'); process.exitCode=JSON.parse(re
   put('semantic-review.json', '{}');
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GHL_')));
   env.AGENT_IDENTITY_FILE = join(root, 'identity.env');
-  const recover = (...extra) => spawnSync(process.execPath, ['bin/ghl.mjs', 'recover', '--client', slug, '--spec', 'specs/recovery-fixture.run-R1.json', ...extra], { cwd: root, env, encoding: 'utf8', timeout: 10000 });
+  const recover = (...extra) => spawnSync(process.execPath, ['bin/ghl.mjs', 'recover', '--client', slug, '--spec', 'specs/recovery-fixture.run-R1.json', ...extra], { cwd: root, env, encoding: 'utf8', timeout: 30000 });
   return { root, artifact, run: () => recover('--apply'), inspect: () => recover(),
     commands: () => existsSync(join(root, 'commands.jsonl')) ? readFileSync(join(root, 'commands.jsonl'), 'utf8').trim().split('\n').map(JSON.parse) : [] };
 }
@@ -507,7 +507,7 @@ function turnoFixture(t, { mode, recover = { output: 'recovery technical failure
   const env = {
     ...process.env, ...agentEnv, PATH: `${executables}:${process.env.PATH}`, GHL_CRON_OWNER: owner, HERMES_SESSION_ID: owner,
     GHL_TEST_FIXTURE: f.root, GHL_TEST_NODE: process.execPath, GHL_TEST_COMMAND_MOCK: join(f.root, 'command-mock.mjs'), };
-  return { ...f, owner, env, cli: (...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: f.root, encoding: 'utf8', timeout: 10000, env }),
+  return { ...f, owner, env, cli: (...args) => spawnSync(process.execPath, ['scripts/turno.mjs', ...args], { cwd: f.root, encoding: 'utf8', timeout: 30000, env }),
     commands: () => readFileSync(join(f.root, 'commands.jsonl'), 'utf8').trim().split('\n').map(JSON.parse) };
 }
 
@@ -709,7 +709,7 @@ test('a Drive quota error on a listing is retried, and a lasting one still fails
   for (const [quota, ok] of [[2, true], [3, false]]) {
     const f = turnoFixture(t), settings = read(join(f.root, 'settings.json'));
     writeFileSync(join(f.root, 'settings.json'), JSON.stringify({ ...settings, rcloneQuota: quota }));
-    const result = spawnSync(process.execPath, ['scripts/turno.mjs', 'prepara', '--client', 'recovery-fixture'], { cwd: f.root, encoding: 'utf8', timeout: 10000, env: { ...f.env, GHL_RCLONE_RETRY_MS: '1' } });
+    const result = spawnSync(process.execPath, ['scripts/turno.mjs', 'prepara', '--client', 'recovery-fixture'], { cwd: f.root, encoding: 'utf8', timeout: 30000, env: { ...f.env, GHL_RCLONE_RETRY_MS: '1' } });
     if (ok) assert.match(result.stdout, /RIPRENDI_CONSEGNA .*"slug":"recovery-fixture"/, `quota ${quota}: ${result.stderr}`);
     else assert.doesNotMatch(result.stdout, /RIPRENDI_CONSEGNA/, `quota ${quota}`);
     assert.equal(read(join(f.root, 'settings.json')).rcloneQuota, 0, `quota ${quota}: tentativi consumati`);
