@@ -8,6 +8,7 @@
     "ghl": "bin/ghl.mjs"
   },
   "exports": {
+    ".": "./index.mjs",
     "./compile": "./src/compile/compile.mjs",
     "./author": "./src/author/authoring.mjs",
     "./run/locks": "./src/run/locks.mjs",
@@ -25,5 +26,6 @@
   },
   "dependencies": {
     "playwright": "^1.64.0"
-  }
+  },
+  "main": "./index.mjs"
 }

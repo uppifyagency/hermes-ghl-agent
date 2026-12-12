@@ -45,6 +45,8 @@ export const COMMANDS = {
   'workflow-leggi': { script: 'scripts/workflow-leggi.mjs', descr: 'print one workflow of the location, read-only (--condizioni for branch conditions)' },
   'author-packet': { script: 'scripts/authoring.mjs', extra: ['packet'], descr: 'write the local packet a spec author needs (offline)' },
   'author-check': { script: 'scripts/authoring.mjs', extra: ['check'], descr: 'offline preflight of an authored spec (no CRM requests)' },
+  recover:   { script: 'scripts/recover-client.mjs', descr: 'diagnose a run and re-write only missing or partial drafts with proven ownership' },
+  'deliver-askai': { script: 'src/run/deliver-askai.mjs', descr: 'delivery and reviewer to-do list for the Ask AI lane' },
 };
 
 // The learning report is collected even when the child phase fails. A dry plan writes no

@@ -1,0 +1,12 @@
+{
+  "client": "Acme Dental",
+  "run": "AI1",
+  "setup": { "tags": ["nuovo paziente"] },
+  "workflows": [
+    {
+      "name": "New patient",
+      "trigger": { "kind": "tag_added", "tag": "nuovo paziente" },
+      "steps": [{ "type": "add_notes", "name": "First contact", "body": "Call back for the first visit" }]
+    }
+  ]
+}

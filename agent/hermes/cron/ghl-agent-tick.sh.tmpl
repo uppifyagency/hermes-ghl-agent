@@ -1,0 +1,8 @@
+#!/bin/sh
+# Hermes cron script (no_agent): the whole job is this script, no model is called.
+# Installed into $HERMES_HOME/scripts/ by agent/scripts/hermes-render.mjs. The tick never
+# waits: it exits 0 when the barrier is held or both worker slots are busy, otherwise it
+# starts one detached worker and returns.
+set -eu
+cd "{{repo_root}}"
+{{config_export}}{{display_export}}exec "{{node}}" agent/scripts/turno-tick.mjs

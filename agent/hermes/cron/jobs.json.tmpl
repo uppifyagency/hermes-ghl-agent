@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {
+      "id": "ghl-agent-tick",
+      "name": "GHL agent tick",
+      "schedule": "*/5 * * * *",
+      "timezone": "{{timezone}}",
+      "grace_minutes": 0,
+      "no_agent": true,
+      "script": "ghl-agent-tick.sh",
+      "enabled": true
+    }
+  ]
+}

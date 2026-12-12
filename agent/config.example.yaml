@@ -1,0 +1,106 @@
+# hermes-ghl-agent: agent configuration.
+#
+# Copy to agent/config.yaml (git-ignored) or point AGENT_CONFIG at your copy. Every key is
+# optional; the value shown is the default unless the comment says otherwise. Secrets never
+# go in this file: a key ending in `_env` names the environment variable that holds them.
+# tests/config.test.mjs fails if a key exists in code and not here, or the other way round.
+
+# Data root shared with the engine: clients/, specs/, artifacts/, client-docs/,
+# locations.allow.json. Empty = the engine directory (the engine's data root is fixed to its
+# own directory for now). Relative paths are relative to this file.
+workspace:
+
+# Language of messages people read (Slack/webhook delivery, review notes, operator alerts):
+# en or it. Documents the worker writes for the CRM keep the language of the brief.
+language: en
+
+# IANA time zone for dates in messages and for the cron schedule.
+timezone: UTC
+
+# GoHighLevel app host, without scheme. White-label agencies put their own domain here:
+# workflow links in deliveries use it, and new clients/<slug>.env get it as GHL_APP_ORIGIN.
+app_origin: app.gohighlevel.com
+
+service_account:
+  # The GoHighLevel user the agent logs in as. Intake refuses a location whose live
+  # identity check does not show this user as admin member. Required for intake (default: none).
+  email:
+
+queue:
+  # Folders in the done stage untouched since before this ISO date-time and without a
+  # checkpoint count as delivered by hand (outside the queue). Empty: every such folder is
+  # reported as blocked. Only useful when the agent takes over an existing shared drive.
+  started_at:
+
+host:
+  # X display for a headful browser login on a VM (Xvfb or VNC), for example ":99".
+  # Empty on a desktop or when the login runs headless. See agent/docs/hermes.md.
+  display:
+
+source:
+  # Where client folders arrive: local (a plain directory) or drive (any rclone remote,
+  # usually Google Drive). A client folder moves todo -> doing -> done.
+  kind: local
+  # Folder names of the three stages. Defaults: local inbox / in-progress / done;
+  # drive 01-todo / 02-in-progress / 03-done.
+  stages:
+    todo:
+    doing:
+    done:
+  drive:
+    # rclone remote name (configure it with `rclone config`) and the base folder on it.
+    remote: gdrive
+    root: ""
+  local:
+    # Directory that holds the three stage folders. Relative to the workspace.
+    path: queue
+
+notify:
+  # Who checks a delivery. kind: slack | webhook | stdout
+  review:
+    kind: stdout
+    slack:
+      # Channel id (C..., G... or D...) of the reviewers channel.
+      channel:
+      # Bot token variable. Scopes: chat:write, users:read, im:write, channels:history.
+      token_env: SLACK_BOT_TOKEN
+      api_base: https://slack.com/api
+      # Also send a direct message to the reviewer the brief names (technical reviewer, or
+      # strategic consultant when no reviewer is named).
+      dm: true
+    webhook:
+      # Variable holding the URL. The body is JSON: {"kind": "review", "text": "..."}.
+      url_env: AGENT_REVIEW_WEBHOOK_URL
+  # The operator: a stuck run, a failed tick, an expired login. kind: slack | webhook | stdout | hermes
+  alerts:
+    kind: stdout
+    slack:
+      channel:
+      token_env: SLACK_BOT_TOKEN
+      api_base: https://slack.com/api
+    webhook:
+      # The body is JSON: {"kind": "alert", "text": "..."}.
+      url_env: AGENT_ALERT_WEBHOOK_URL
+    hermes:
+      # `hermes -p <profile> send --to <target> --file <alert>`: any platform the Hermes
+      # gateway is connected to, for example <platform>:<chat-id>. Required with kind: hermes.
+      bin:
+      profile: default
+      target:
+
+author:
+  # The LLM that writes the spec from the brief, and the independent reviewer, run through
+  # Hermes. Credentials are Hermes's (hermes auth / provider env), never here.
+  # Default: the model the original deployment ran. reasoning: none | minimal | low |
+  # medium | high | xhigh | max
+  provider: openai-codex
+  model: gpt-6.1-terra
+  reasoning: max
+  # Hermes profile and its home (the rendered agent/hermes/profile).
+  hermes_profile: ghl
+  hermes_home: ~/.hermes/profiles/ghl
+  # Python that runs agent/scripts/hermes-file-writer.py (it switches to the Hermes runtime).
+  python: /usr/bin/python3
+  # Time budgets in seconds. ENGINE_AUTHOR_SECONDS / ENGINE_REVIEW_SECONDS override them.
+  author_seconds: 1200
+  review_seconds: 720
