@@ -109,11 +109,15 @@ to Slack, a webhook or stdout. See [docs/agent.md](docs/agent.md).
 
 ## Quickstart
 
+On Ubuntu 24.04, as the user that will run the agent:
+
 ```sh
-hermes-ghl-agent init
+git clone https://github.com/uppifyagency/hermes-ghl-agent.git ~/hermes-ghl-agent
+~/hermes-ghl-agent/install/hermes-ghl-agent init     # later runs: hermes-ghl-agent init
+~/.local/bin/hermes-ghl-agent doctor
 ```
 
-Requirements, `doctor`, and the full setup are in **[docs/install.md](docs/install.md)**.
+Requirements, the manual steps after `init`, and `doctor` are in **[docs/install.md](docs/install.md)**.
 
 ## Limits
 

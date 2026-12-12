@@ -6,7 +6,7 @@ Se sei nuovo, comincia da **Concetti**. Quando vuoi installare, vai a **Installa
 
 | Pagina | Leggila per |
 |---|---|
-| [Installazione](../install.md) (EN) | installare con `hermes-ghl-agent init` e controllare l'host con `doctor` |
+| [Installazione](install.md) | installare con `hermes-ghl-agent init` e controllare l'host con `doctor` |
 | [Concetti](concepts.md) | capire brief, spec, solo bozze, prova per rilettura e cancello sulla ri-run |
 | [Riferimento dello spec](../spec-reference.md) (EN) | scrivere o rivedere uno spec: oggetti di setup, trigger, passi, rami |
 | [Agente](agent.md) | far girare il worker autonomo: coda, adapter, ogni chiave di configurazione |

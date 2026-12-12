@@ -160,6 +160,22 @@ async function main() {
   const conf = COMMANDS[command];
   if (!conf) { console.error(`unknown command: ${command}`); help(); process.exit(2); }
 
+  // The shared session precedes the first client binding. Only the session
+  // command may use this path. It creates no client or allowlist entry.
+  if (command === 'session' && argv.includes('--location-id')) {
+    const [, flag, id, hostFlag, host] = argv;
+    if (argv.length !== 5 || flag !== '--location-id' || !/^[a-zA-Z0-9]{20}$/.test(id)
+        || hostFlag !== '--host' || !/^[a-z0-9.-]+$/i.test(host)) {
+      throw new Error('expected session --location-id <20 alphanumeric characters> --host <host>');
+    }
+    if (Object.keys(process.env).some(k => k.startsWith('GHL_'))) throw new Error('unset GHL_* shell variables before first login');
+    loadIdentity();
+    const r = spawnSync(process.execPath, [join(ROOT, conf.script)], {
+      cwd: ROOT, stdio: 'inherit', env: { ...process.env, GHL_LOCATION_ID: id, GHL_APP_ORIGIN: 'https://' + host },
+    });
+    process.exit(r.status ?? 1);
+  }
+
   const slug = resolveClient(argv);
   const envFile = join(CLIENTS_DIR, `${slug}.env`);
   if (!existsSync(envFile)) {

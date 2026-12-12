@@ -6,12 +6,15 @@ URL and license: `agent/hermes/UPSTREAM.md`.
 
 ## Prerequisites
 
+`install/hermes-ghl-agent init` does all of this on Ubuntu 24.04 (see `docs/install.md`); the
+steps below are what it does, for a manual setup.
+
 - Node at the version in `engine/.node-version`, and `npm ci` in `engine/` and `agent/`.
 - Hermes Agent at the pinned commit, with a model provider logged in for the profile
   (`author.provider` in the config; no key is stored in this repository).
-- For the Drive source: `rclone` with a remote named as `source.drive.remote`.
-- Document converters the intake shells out to: `pandoc`, `pdfinfo`/`pdftotext` (poppler),
-  `catdoc`. `flock` and `prlimit` (util-linux): the locks are Linux-only.
+- For the Drive source: an rclone remote named as `source.drive.remote`.
+- The system packages in `install/system-deps.txt` (document converters, `flock`, `prlimit`,
+  rclone, ...). The locks are Linux-only.
 
 ## Setup
 
@@ -29,6 +32,9 @@ URL and license: `agent/hermes/UPSTREAM.md`.
    `scripts/ghl-agent-tick.sh`.
 3. If the profile already has a job store, add the job with the Hermes CLI using the fields of
    `agent/hermes/cron/jobs.json.tmpl`: a `no_agent` script job every five minutes.
+   `init` does not use the Hermes job: it renders with `--no-cron-job` and runs the same tick
+   script from the systemd timer `hermes-ghl-tick.timer` (or crontab without systemd), so the
+   tick does not depend on the gateway being up. Use one scheduler, not both.
 4. Run one tick by hand, `sh ~/.hermes/profiles/ghl/scripts/ghl-agent-tick.sh`, and read the
    worker log under `<workspace>/artifacts/turni/`.
 

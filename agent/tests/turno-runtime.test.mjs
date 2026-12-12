@@ -186,11 +186,23 @@ test('il writer parte da un interprete che esiste fuori dall installazione di He
   }
 });
 
+// A killed process whose parent is gone is reparented to PID 1, which reaps it. In a container
+// whose PID 1 never reaps (`docker run ... sleep`), it stays a zombie: dead, but kill(pid, 0)
+// still succeeds. Alive means: the signal reaches it and, on Linux, /proc does not say Z.
+function alive(pid) {
+  try { process.kill(pid, 0); } catch (error) { if (error.code === 'ESRCH') return false; throw error; }
+  if (process.platform !== 'linux') return true;
+  try {
+    const stat = readFileSync(`/proc/${pid}/stat`, 'utf8');
+    return stat.slice(stat.lastIndexOf(')') + 2, stat.lastIndexOf(')') + 3) !== 'Z';
+  } catch (error) { if (error.code === 'ENOENT') return false; throw error; }
+}
+
 test('runBounded termina un singolo processo che resta bloccato', async () => {
   const result = await runBounded(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { timeoutMs: 100 });
   assert.equal(result.timedOut, true, JSON.stringify(result));
   assert.ok(result.elapsedMs < 3500);
-  assert.throws(() => process.kill(result.pid, 0), { code: 'ESRCH' });
+  assert.equal(alive(result.pid), false);
 });
 
 test('runBounded termina anche il gruppo quando padre e figlio ignorano SIGTERM', { skip: process.platform === 'win32' }, async () => {
@@ -201,9 +213,9 @@ test('runBounded termina anche il gruppo quando padre e figlio ignorano SIGTERM'
   assert.equal(result.signal, 'SIGKILL');
   assert.ok(result.elapsedMs >= 2000 && result.elapsedMs < 4500);
   assert.ok(Number(result.output) > 0);
-  assert.throws(() => process.kill(result.pid, 0), { code: 'ESRCH' });
+  assert.equal(alive(result.pid), false);
   await new Promise((resolve) => setTimeout(resolve, 150));
-  assert.throws(() => process.kill(Number(result.output), 0), { code: 'ESRCH' });
+  assert.equal(alive(Number(result.output)), false);
 });
 
 test('autore e revisore indipendente producono stato approvato e timing senza apply', async (t) => {

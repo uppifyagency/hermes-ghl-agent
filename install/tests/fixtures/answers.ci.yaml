@@ -1,0 +1,16 @@
+# Fictional answers for `init --non-interactive --config` (install/tests/docker-ubuntu.sh).
+# Same keys as agent/config.example.yaml. No secret values: *_env keys name variables.
+language: en
+timezone: Europe/Rome
+app_origin: app.gohighlevel.com
+service_account:
+  email: agent@northwind-tours.example
+source:
+  kind: local
+  local:
+    path: ~/hermes-ghl-agent-queue
+notify:
+  review:
+    kind: stdout
+  alerts:
+    kind: stdout

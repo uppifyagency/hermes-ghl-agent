@@ -20,7 +20,11 @@ test('config.example.yaml parses and holds no secret value, only variable names'
   const c = parseConfig(example, { baseDir: AGENT_DIR });
   assert.equal(c.source.kind, 'local');
   for (const key of leaves(example).filter(k => /token|secret|password|key|url/i.test(k) && !k.endsWith('_env'))) assert.fail(`secret-looking key ${key}`);
-  for (const key of leaves(example).filter(k => k.endsWith('_env'))) assert.match(key.split('.').reduce((o, k) => o[k], example), /^[A-Z][A-Z0-9_]*$/);
+  // An empty *_env key is allowed (author.key_env: the provider login can live in Hermes instead).
+  for (const key of leaves(example).filter(k => k.endsWith('_env'))) {
+    const value = key.split('.').reduce((o, k) => o[k], example);
+    if (value !== null) assert.match(value, /^[A-Z][A-Z0-9_]*$/, key);
+  }
 });
 
 test('defaults: the workspace is the engine root, English, UTC, local queue, stdout notifications', () => {
@@ -45,7 +49,7 @@ test('invalid values fail at load with the key that is wrong', () => {
     [{ language: 'fr' }, 'language'], [{ timezone: 'Mars/Base' }, 'timezone'], [{ source: { kind: 'ftp' } }, 'source.kind'],
     [{ source: { stages: { todo: 'a', doing: 'a', done: 'b' } } }, 'source.stages'], [{ source: { stages: { todo: 'a/b' } } }, 'source.stages.todo'],
     [{ notify: { review: { kind: 'slack' } } }, 'notify.review.slack.channel'], [{ notify: { alerts: { kind: 'hermes' } } }, 'notify.alerts.hermes.target'],
-    [{ author: { reasoning: 'extreme' } }, 'author.reasoning'], [{ author: { review_seconds: 0 } }, 'author.review_seconds'],
+    [{ author: { reasoning: 'extreme' } }, 'author.reasoning'], [{ author: { key_env: 'sk-live' } }, 'author.key_env'], [{ author: { review_seconds: 0 } }, 'author.review_seconds'],
     [{ service_account: { email: 'nobody' } }, 'service_account.email'], [{ app_origin: 'https://x' }, 'app_origin'],
     [{ host: { display: '99' } }, 'host.display'], [{ queue: { started_at: 'yesterday' } }, 'queue.started_at'],
   ]) assert.throws(() => parseConfig(raw), new RegExp(`agent config: ${key.replaceAll('.', '\\.')} `), key);

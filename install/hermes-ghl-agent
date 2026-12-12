@@ -1,0 +1,131 @@
+#!/bin/sh
+# hermes-ghl-agent: install and check the agent on Ubuntu 24.04.
+#
+#   install/hermes-ghl-agent init [--non-interactive --config <file>] [--skip-hermes] [--skip-browser] [--no-systemd]
+#   install/hermes-ghl-agent doctor
+#   install/hermes-ghl-agent login --location-id <id>
+#   install/hermes-ghl-agent authorize --slug <slug> --location-id <id>
+#
+# This shell part does only what must happen before Node exists: check the OS, install the
+# packages of install/system-deps.txt, install Node at the version of engine/.node-version, and
+# run `npm ci` in engine/ and agent/. Everything else is install/lib/main.mjs. Every step checks
+# first and changes nothing when it is already done, so `init` can run again at any time.
+set -eu
+
+SELF=$(readlink -f "$0" 2>/dev/null || echo "$0")
+REPO=$(CDPATH= cd -- "$(dirname -- "$SELF")/.." && pwd -P)
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}/hermes-ghl-agent
+NODE_VERSION=$(tr -d ' \n' < "$REPO/engine/.node-version")
+
+say() { printf '%s\n' "$*"; }
+step() { printf '\n== %s\n' "$*"; }
+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+
+node_dir() {
+  case $(uname -m) in
+    x86_64 | amd64) arch=x64 ;;
+    aarch64 | arm64) arch=arm64 ;;
+    *) die "unsupported CPU architecture: $(uname -m) (x86_64 or arm64)" ;;
+  esac
+  echo "$DATA/node-v$NODE_VERSION-linux-$arch"
+}
+
+NON_INTERACTIVE=false
+for arg in "$@"; do [ "$arg" = --non-interactive ] && NON_INTERACTIVE=true; done
+
+as_root() {
+  if [ "$(id -u)" -eq 0 ]; then "$@"
+  elif ! command -v sudo >/dev/null 2>&1; then die "need root for: $* (install sudo or run as root)"
+  elif $NON_INTERACTIVE; then sudo -n "$@" || die "sudo needs a password; run once interactively or allow: $*"
+  else sudo "$@"
+  fi
+}
+
+check_os() {
+  step "Operating system"
+  [ "$(uname -s)" = Linux ] || die "Linux only (Ubuntu 24.04). The worker locks need flock and /proc."
+  [ -r /etc/os-release ] || die "/etc/os-release is missing: cannot tell the distribution"
+  os=$(. /etc/os-release && echo "${ID:-?} ${VERSION_ID:-?}")
+  case "$os" in
+    "ubuntu 24.04") say "ok: Ubuntu 24.04" ;;
+    *)
+      [ "${HERMES_GHL_ALLOW_OS:-}" = 1 ] || die "found $os; supported: ubuntu 24.04. Set HERMES_GHL_ALLOW_OS=1 to try anyway (untested)."
+      say "warning: $os is not tested (HERMES_GHL_ALLOW_OS=1)" ;;
+  esac
+  command -v apt-get >/dev/null 2>&1 || die "apt-get not found: the installer supports Debian-family systems only"
+}
+
+system_packages() { awk '!/^#/ && NF {print $1}' "$REPO/install/system-deps.txt"; }
+
+install_system_deps() {
+  step "System packages (install/system-deps.txt)"
+  missing=""
+  for p in $(system_packages); do
+    [ "$(dpkg-query -W -f='${db:Status-Abbrev}' "$p" 2>/dev/null)" = "ii " ] || missing="$missing $p"
+  done
+  if [ -z "$missing" ]; then say "ok: all installed"; return; fi
+  say "installing:$missing"
+  as_root env DEBIAN_FRONTEND=noninteractive apt-get update -qq
+  # shellcheck disable=SC2086
+  as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $missing
+}
+
+install_node() {
+  step "Node $NODE_VERSION (engine/.node-version)"
+  dir=$(node_dir)
+  if [ "$("$dir/bin/node" --version 2>/dev/null || true)" = "v$NODE_VERSION" ]; then say "ok: $dir"; return; fi
+  name=$(basename "$dir")
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  url=https://nodejs.org/dist/v$NODE_VERSION
+  curl -fsSL "$url/$name.tar.xz" -o "$tmp/$name.tar.xz"
+  curl -fsSL "$url/SHASUMS256.txt" -o "$tmp/SHASUMS256.txt"
+  (cd "$tmp" && grep " $name.tar.xz\$" SHASUMS256.txt | sha256sum -c --quiet -) || die "checksum mismatch for $name.tar.xz"
+  mkdir -p "$DATA"
+  tar -xJf "$tmp/$name.tar.xz" -C "$tmp"
+  rm -rf "$dir"
+  mv "$tmp/$name" "$dir"
+  rm -rf "$tmp"
+  trap - EXIT
+  say "installed: $dir"
+}
+
+# npm ci wipes node_modules; it runs only when package-lock.json changed since the last run.
+install_npm_deps() {
+  step "Node packages (engine/, agent/)"
+  PATH="$(node_dir)/bin:$PATH"
+  export PATH
+  for d in engine agent; do
+    stamp="$REPO/$d/node_modules/.hermes-ghl-agent-lock.sha256"
+    sum=$(sha256sum "$REPO/$d/package-lock.json" | cut -d' ' -f1)
+    if [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$sum" ]; then say "ok: $d"; continue; fi
+    (cd "$REPO/$d" && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund --loglevel=error)
+    echo "$sum" > "$stamp"
+    say "installed: $d"
+  done
+}
+
+run_node() {
+  node=$(node_dir)/bin/node
+  [ -x "$node" ] || die "Node $NODE_VERSION is not installed: run 'install/hermes-ghl-agent init' first"
+  [ -d "$REPO/agent/node_modules" ] || die "agent/node_modules is missing: run 'install/hermes-ghl-agent init' first"
+  PATH="$(node_dir)/bin:$PATH" exec "$node" "$REPO/install/lib/main.mjs" "$@"
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  init)
+    [ "$(id -u)" -ne 0 ] || [ "${HERMES_GHL_ALLOW_ROOT:-}" = 1 ] || die "run init as the user that will run the agent, not root (sudo is used where needed)"
+    check_os
+    install_system_deps
+    install_node
+    install_npm_deps
+    # Later runs by name: ~/.local/bin is on PATH in Ubuntu's default ~/.profile once it exists.
+    mkdir -p "$HOME/.local/bin"
+    ln -sfn "$SELF" "$HOME/.local/bin/hermes-ghl-agent"
+    run_node init "$@" ;;
+  doctor | login | authorize) run_node "$cmd" "$@" ;;
+  help | -h | --help) sed -n '2,8p' "$SELF" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command: $cmd (init, doctor, authorize, help)" ;;
+esac

@@ -12,3 +12,5 @@ agent/config.yaml
 agent/queue/
 # worker locks in the workspace
 .locks/
+/queue/
+/engine/queue/
