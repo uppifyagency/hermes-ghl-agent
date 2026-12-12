@@ -7,3 +7,6 @@ artifacts/
 clients/
 .DS_Store
 tmp/
+# agent: the operator's own config, and the local source queue
+agent/config.yaml
+agent/queue/

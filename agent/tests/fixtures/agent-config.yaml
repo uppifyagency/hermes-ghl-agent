@@ -1,0 +1,19 @@
+# Agent config for the offline suite (scripts/test.sh sets AGENT_CONFIG to this file).
+# Fictional values only. Tests that run the worker as a subprocess write their own copy.
+language: it
+timezone: Europe/Rome
+service_account:
+  email: agent@example.com
+source:
+  kind: drive
+  drive:
+    remote: drive
+  stages:
+    todo: 01-da-implementare
+    doing: 02-in-corso
+    done: 03-fatto
+notify:
+  review:
+    kind: stdout
+  alerts:
+    kind: stdout

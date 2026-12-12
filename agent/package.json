@@ -1,0 +1,25 @@
+{
+  "name": "@hermes-ghl-agent/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous worker on Hermes Agent: queue, locks, recovery, intake, spec author and notifications around the GHL engine.",
+  "bin": {
+    "hermes-ghl-turno": "scripts/turno.mjs",
+    "hermes-ghl-tick": "scripts/turno-tick.mjs"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "tick": "node scripts/turno-tick.mjs",
+    "turno": "node scripts/turno.mjs",
+    "test": "sh scripts/test.sh"
+  },
+  "dependencies": {
+    "@hermes-ghl-agent/engine": "file:../engine",
+    "mammoth": "1.12.2",
+    "pdf-lib": "1.17.1",
+    "yaml": "2.8.1"
+  }
+}

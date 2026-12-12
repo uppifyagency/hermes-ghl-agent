@@ -1,0 +1,80 @@
+# Hermes profile for the GHL agent. Rendered by `node agent/scripts/hermes-render.mjs`
+# into $HERMES_HOME (default ~/.hermes/profiles/ghl/config.yaml). Double-brace keys come from
+# agent config; nothing else is per-install. Pinned Hermes version: see ../UPSTREAM.md.
+#
+# Why this profile is small: it does one job (client brief -> GoHighLevel drafts) on a
+# third party's CRM. Every extra tool is one more way to do it wrong, and every skill in the
+# index is paid on every turn. The spec author itself runs with `--toolsets file` only
+# (agent/src/turno/runtime.mjs, writerArgs); this profile is what a person talks to.
+model:
+  default: {{author.model}}
+  provider: {{author.provider}}
+agent:
+  max_turns: 600
+  reasoning_effort: low
+  verbose: false
+  # Subtracted after every other rule: Hermes re-enables toolsets it considers new, and this
+  # list is the final word (hermes_cli/tools_config.py "runs LAST").
+  disabled_toolsets:
+    - a2a
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - delegation
+    - discord
+    - discord_admin
+    - homeassistant
+    - image_gen
+    - kanban
+    - spotify
+    - stt
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+terminal:
+  backend: local
+  cwd: {{repo_root}}
+  timeout: 600
+tool_loop_guardrails:
+  warnings_enabled: true
+  non_interactive_hard_stop_enabled: true
+compression:
+  enabled: true
+  # true makes sessions die with a generic error; a session dying mid-write leaves half workflows.
+  checkpoint_required: false
+skills:
+  # The agent's skills live in the repo, never copied into the profile: a copy would drift
+  # from the repo at the first commit.
+  external_dirs:
+    - {{repo_root}}/agent/hermes/skills
+  project_discovery: false
+timezone: {{timezone}}
+security:
+  redact_secrets: true
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+updates:
+  # Upgrades are deliberate: the file writer depends on Hermes internals (run_agent.AIAgent).
+  check: false
+# The seven toolsets the profile needs. `hermes -p ghl tools list | grep enabled` must show 7
+# after every `hermes update`: a toolset with a new name is in neither list and would be on.
+platform_toolsets:
+  cli:
+    - file
+    - terminal
+    - skills
+    - memory
+    - session_search
+    - todo
+    - cronjob
+# No MCP servers. Notifications go through agent/src/adapters/notify.mjs (Slack Web API,
+# webhook or stdout), not through a model.
+mcp_servers: {}
+cron:
+  max_parallel_jobs: 1
