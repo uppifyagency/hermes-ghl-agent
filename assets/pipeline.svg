@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+  <title id="t">The seven engine stages, with the save and read-back loop</title>
+  <desc id="d">Row one: 1 discover, 2 author, 3 setup, 4 plan. Row two: 5 apply, where each workflow is saved with PUT, auto-save and commit, then read back and compared with the plan; 6 review, plan against server field by field; 7 deliver, a report a person reads. After delivery, aftercare reads what changed in the CRM, read only.</desc>
+  <style>
+    svg { --bg:#ffffff; --card:#f6f8fa; --line:#d0d7de; --ink:#1f2328; --muted:#59636e; --accent:#4f46e5; --accent-soft:#e0e7ff; --ok:#0f766e; --ok-soft:#ccfbf1; --warn:#b45309; --warn-soft:#fef3c7; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg:#0d1117; --card:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#9198a1; --accent:#a5b4fc; --accent-soft:#272a4a; --ok:#5eead4; --ok-soft:#113a37; --warn:#fbbf24; --warn-soft:#3a2d10; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .bg { fill: var(--bg); stroke: var(--line); }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .num { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+    .numt { font-size: 13px; font-weight: 700; fill: var(--accent); }
+    .h { font-size: 17px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 600; fill: var(--muted); letter-spacing: .08em; }
+    .s { font-size: 13px; fill: var(--muted); }
+    .cmd { font-size: 12px; fill: var(--accent); }
+    .wire { fill: none; stroke: var(--line); stroke-width: 2.5; }
+    .flow { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 10; }
+    .arrow { fill: var(--accent); }
+    .loop { fill: none; stroke: var(--ok); stroke-width: 2.5; }
+    .lpill { fill: var(--bg); stroke: var(--ok); stroke-width: 1.5; }
+    .lt { font-size: 12.5px; font-weight: 700; fill: var(--ok); }
+    .stop { fill: var(--warn-soft); stroke: var(--warn); }
+    .stopt { font-size: 12px; font-weight: 700; fill: var(--warn); }
+    .dot { fill: var(--ok); }
+    .after { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    @media (prefers-reduced-motion: no-preference) {
+      .flow { animation: dash 1.2s linear infinite; }
+      .hl { animation: hl 7s ease-in-out infinite; }
+      .h2 { animation-delay: 1s; } .h3 { animation-delay: 2s; } .h4 { animation-delay: 3s; } .h5 { animation-delay: 4s; } .h6 { animation-delay: 5s; } .h7 { animation-delay: 6s; }
+    }
+    @media (prefers-reduced-motion: reduce) { .dot { display: none; } }
+    @keyframes dash { to { stroke-dashoffset: -16; } }
+    @keyframes hl { 0%, 100% { stroke: var(--line); } 3%, 14% { stroke: var(--accent); } 20% { stroke: var(--line); } }
+  </style>
+
+  <rect class="bg" x="1" y="1" width="958" height="538" rx="18"/>
+  <text class="mono k" x="32" y="40">ENGINE · ghl &lt;command&gt; --client &lt;slug&gt;</text>
+  <text x="32" y="68" style="font-size:21px;font-weight:700">Seven stages. Each one is a gate: if it fails, the chain stops.</text>
+
+  <!-- row 1 -->
+  <path class="wire" d="M240 145 H254"/><path class="arrow" d="M252 139 L262 145 L252 151 Z"/>
+  <path class="wire" d="M466 145 H480"/><path class="arrow" d="M478 139 L488 145 L478 151 Z"/>
+  <path class="wire" d="M692 145 H706"/><path class="arrow" d="M704 139 L714 145 L704 151 Z"/>
+
+  <g>
+    <rect class="card hl" x="32" y="92" width="208" height="110" rx="12"/>
+    <circle class="num" cx="56" cy="118" r="13"/><text class="numt" x="51.5" y="122.5">1</text>
+    <text class="h" x="78" y="124">Discover</text>
+    <text class="s" x="48" y="150">Read the location: pipelines,</text>
+    <text class="s" x="48" y="168">users, fields, trigger shapes.</text>
+    <text class="mono cmd" x="48" y="190">discover</text>
+  </g>
+  <g>
+    <rect class="card hl h2" x="258" y="92" width="208" height="110" rx="12"/>
+    <circle class="num" cx="282" cy="118" r="13"/><text class="numt" x="277.5" y="122.5">2</text>
+    <text class="h" x="304" y="124">Author</text>
+    <text class="s" x="274" y="150">Brief → spec JSON, bound to</text>
+    <text class="s" x="274" y="168">its location, checked offline.</text>
+    <text class="mono cmd" x="274" y="190">author-check</text>
+  </g>
+  <g>
+    <rect class="card hl h3" x="484" y="92" width="208" height="110" rx="12"/>
+    <circle class="num" cx="508" cy="118" r="13"/><text class="numt" x="503.5" y="122.5">3</text>
+    <text class="h" x="530" y="124">Setup</text>
+    <text class="s" x="500" y="150">Pipelines, tags, fields,</text>
+    <text class="s" x="500" y="168">calendars, forms. Dry run first.</text>
+    <text class="mono cmd" x="500" y="190">setup [--apply]</text>
+  </g>
+  <g>
+    <rect class="card hl h4" x="710" y="92" width="218" height="110" rx="12"/>
+    <circle class="num" cx="734" cy="118" r="13"/><text class="numt" x="729.5" y="122.5">4</text>
+    <text class="h" x="756" y="124">Plan</text>
+    <text class="s" x="726" y="150">Compile. An unknown type or a</text>
+    <text class="s" x="726" y="168">missing required field stops it.</text>
+    <text class="mono cmd" x="726" y="190">plan</text>
+  </g>
+
+  <!-- row1 -> row2 -->
+  <path class="wire" d="M819 202 V222 Q819 230 811 230 H64 Q56 230 56 238 V250"/>
+  <path class="flow" d="M819 202 V222 Q819 230 811 230 H64 Q56 230 56 238 V250"/>
+  <path class="arrow" d="M50 248 L56 258 L62 248 Z"/>
+
+  <!-- 5 apply with loop -->
+  <g>
+    <rect class="card hl h5" x="32" y="260" width="430" height="200" rx="12"/>
+    <circle class="num" cx="56" cy="286" r="13"/><text class="numt" x="51.5" y="290.5">5</text>
+    <text class="h" x="78" y="292">Apply</text>
+    <text class="s" x="140" y="292">drafts only · one writer per client</text>
+
+    <path id="lp" class="loop" d="M120 330 H360 Q380 330 380 350 V400 Q380 420 360 420 H120 Q100 420 100 400 V350 Q100 330 120 330 Z"/>
+    <path class="arrow" d="M300 324 L310 330 L300 336 Z" style="fill:var(--ok)"/>
+    <path class="arrow" d="M180 426 L170 420 L180 414 Z" style="fill:var(--ok)"/>
+    <circle class="dot" r="5"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>
+
+    <rect class="lpill" x="74" y="317" width="72" height="26" rx="13"/><text class="mono lt" x="97" y="334.5">PUT</text>
+    <rect class="lpill" x="196" y="317" width="96" height="26" rx="13"/><text class="mono lt" x="208" y="334.5">auto-save</text>
+    <rect class="lpill" x="326" y="362" width="96" height="26" rx="13"/><text class="mono lt" x="347" y="379.5">commit</text>
+    <rect class="lpill" x="190" y="407" width="110" height="26" rx="13"/><text class="mono lt" x="203" y="424.5">read back</text>
+    <text class="s" x="152" y="372" style="font-size:12.5px">compare with the plan,</text>
+    <text class="s" x="152" y="389" style="font-size:12.5px">type by type, field by field</text>
+
+    <text class="stopt" x="74" y="452">A 200 is not proof: a mismatch is reported, not verified.</text>
+  </g>
+
+  <path class="wire" d="M462 360 H476"/><path class="arrow" d="M474 354 L484 360 L474 366 Z"/>
+  <path class="wire" d="M694 360 H708"/><path class="arrow" d="M706 354 L716 360 L706 366 Z"/>
+
+  <g>
+    <rect class="card hl h6" x="486" y="300" width="208" height="120" rx="12"/>
+    <circle class="num" cx="510" cy="326" r="13"/><text class="numt" x="505.5" y="330.5">6</text>
+    <text class="h" x="532" y="332">Review</text>
+    <text class="s" x="502" y="358">Plan against the server,</text>
+    <text class="s" x="502" y="376">field by field.</text>
+    <text class="mono cmd" x="502" y="404">review</text>
+  </g>
+  <g>
+    <rect class="card hl h7" x="718" y="300" width="210" height="120" rx="12"/>
+    <circle class="num" cx="742" cy="326" r="13"/><text class="numt" x="737.5" y="330.5">7</text>
+    <text class="h" x="764" y="332">Deliver</text>
+    <text class="s" x="734" y="358">A report a person reads</text>
+    <text class="s" x="734" y="376">before anyone publishes.</text>
+    <text class="mono cmd" x="734" y="404">deliver</text>
+  </g>
+
+  <!-- aftercare -->
+  <path class="after" d="M823 420 V466"/>
+  <rect class="card" x="486" y="466" width="442" height="58" rx="10" style="stroke-dasharray:5 5"/>
+  <text class="h" x="502" y="490" style="font-size:15px">Aftercare</text>
+  <text class="s" x="584" y="490">what changed in the CRM after delivery</text>
+  <text class="mono cmd" x="502" y="512">controlla-consegna</text><text class="s" x="640" y="512" style="font-size:12px">read only: every call is a GET</text>
+  <text class="mono cmd" x="32" y="505" style="fill:var(--muted)">implement: stages 3 → 7 in one command</text>
+</svg>

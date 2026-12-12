@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes GHL Agent</title>
+<meta name="description" content="From a client's requirements meeting to a configured GoHighLevel CRM: written as drafts, proven by read-back, reviewed by a person. For GoHighLevel partner agencies.">
+<style>
+  :root {
+    --bg:#ffffff; --card:#f6f8fa; --line:#d0d7de; --ink:#1f2328; --muted:#59636e;
+    --accent:#4f46e5; --accent-soft:#e0e7ff; --ok:#0f766e; --ok-soft:#ccfbf1; --warn:#b45309; --warn-soft:#fef3c7;
+    --code-bg:#f6f8fa;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --ink:#e6edf3; --muted:#9198a1;
+      --accent:#a5b4fc; --accent-soft:#272a4a; --ok:#5eead4; --ok-soft:#113a37; --warn:#fbbf24; --warn-soft:#3a2d10; --code-bg:#161b22; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: var(--accent); }
+  html[data-lang="en"] .it, html[data-lang="it"] .en { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
+  .brand { font-weight: 700; letter-spacing: .02em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  .brand span { color: var(--accent); }
+  nav.links { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+  nav.links a { color: var(--muted); text-decoration: none; }
+  nav.links a:hover { color: var(--ink); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: 600 12px/1 inherit; padding: 7px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+  @media (max-width: 760px) { nav.links { display: none; } .lang { margin-left: auto; } }
+
+  .hero { padding: 64px 0 28px; }
+  .eyebrow { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.1; margin: 14px 0 16px; letter-spacing: -.02em; }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 760px; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tag { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 7px 10px; border-radius: 999px; border: 1px solid; }
+  .tag.draft { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok); }
+  .tag.acc { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+
+  figure { margin: 28px 0 0; }
+  .fig { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 18px; }
+  .fig img { display: block; width: 100%; min-width: 680px; height: auto; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  @media (min-width: 700px) { .scroll-hint { display: none; } }
+
+  section { padding: 56px 0 8px; scroll-margin-top: 64px; }
+  h2 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); max-width: 760px; margin: 0 0 20px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 56px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font: 700 13px/1 inherit; color: var(--accent); background: var(--accent-soft); border: 1.5px solid var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .src { display: block; margin-top: 10px; font-size: 12px; color: var(--accent); word-break: break-all; }
+  .stat { font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 24px; }
+  .level .num { font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); letter-spacing: .08em; }
+  pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 12px 0 0; }
+  .level pre { background: var(--bg); font-size: 12px; }
+
+  .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 18px; }
+  .quick pre { margin: 0; font-size: 16px; flex: 1 1 280px; background: var(--bg); }
+
+  ul.limits { padding: 0; list-style: none; display: grid; gap: 10px; margin: 18px 0 0; }
+  ul.limits li { padding: 14px 16px; border-left: 3px solid var(--warn); background: var(--card); border-radius: 0 10px 10px 0; }
+  ul.limits b { display: block; }
+  ul.limits span.d { color: var(--muted); font-size: 15px; }
+
+  .final { margin: 56px 0 0; padding: 36px 24px; text-align: center; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 18px; }
+  .final h2 { margin-bottom: 8px; }
+  .final p { color: var(--muted); margin: 0 auto 20px; max-width: 620px; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Hermes <span>GHL</span> Agent</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how"><span class="en">How it works</span><span class="it">Come funziona</span></a>
+      <a href="#safety"><span class="en">Safety</span><span class="it">Sicurezza</span></a>
+      <a href="#levels"><span class="en">Integration</span><span class="it">Integrazione</span></a>
+      <a href="#limits"><span class="en">Limits</span><span class="it">Limiti</span></a>
+      <a href="../docs/README.md"><span class="en">Docs</span><span class="it">Documentazione</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><span class="en">For GoHighLevel partner agencies</span><span class="it">Per le agenzie partner di GoHighLevel</span></div>
+    <h1>
+      <span class="en">From a requirements meeting to a configured GoHighLevel CRM.</span>
+      <span class="it">Dalla riunione dei requisiti al CRM GoHighLevel configurato.</span>
+    </h1>
+    <p class="lede">
+      <span class="en">Pipelines, tags, custom fields, calendars, forms and workflows, written as drafts, read back from the server type by type, reviewed field by field, and delivered with a report a person reads before anything is published.</span>
+      <span class="it">Pipeline, tag, campi custom, calendari, form e workflow, scritti in bozza, riletti dal server tipo per tipo, revisionati campo per campo e consegnati con un documento che una persona legge prima di pubblicare qualunque cosa.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:partners@example.com?subject=Hermes%20GHL%20Agent%20partner%20access"><span class="en">Request partner access</span><span class="it">Richiedi l'accesso partner</span></a>
+      <a class="btn" href="../docs/README.md"><span class="en">Read the docs</span><span class="it">Leggi la documentazione</span></a>
+    </div>
+    <div class="tags">
+      <span class="tag draft">DRAFT ONLY</span>
+      <span class="tag ok">READ-BACK PROOF</span>
+      <span class="tag acc"><span class="en">3,144 OFFLINE TESTS</span><span class="it">3.144 TEST OFFLINE</span></span>
+    </div>
+    <figure>
+      <div class="fig"><img src="../assets/hero.svg" alt="A meeting becomes a brief, the brief a compiled spec, the spec a GoHighLevel CRM written as drafts and read back." width="960" height="356"></div>
+    </figure>
+  </div>
+
+  <section id="how">
+    <h2><span class="en">How it works</span><span class="it">Come funziona</span></h2>
+    <p class="sub">
+      <span class="en">A model writes the spec. A deterministic compiler sits between the model and your CRM, and refuses any step it cannot prove.</span>
+      <span class="it">Lo spec lo scrive un modello. Fra il modello e il CRM c'è un compilatore deterministico, che rifiuta ogni passo che non sa provare.</span>
+    </p>
+    <figure>
+      <div class="fig"><img src="../assets/pipeline.svg" alt="Seven engine stages: discover, author, setup, plan, apply with the PUT, auto-save, commit and read-back loop, review, deliver; then aftercare." width="960" height="540" loading="lazy"></div>
+      <figcaption class="scroll-hint"><span class="en">Scroll the diagram sideways.</span><span class="it">Scorri il diagramma di lato.</span></figcaption>
+    </figure>
+    <ol class="steps">
+      <li><b><span class="en">Meeting to brief.</span><span class="it">Dalla riunione al brief.</span></b>
+        <span class="en">Every action carries the timestamp where the client said it. Every missing fact becomes a question in “To confirm”.</span>
+        <span class="it">Ogni azione porta il minuto in cui il cliente l'ha detta. Ogni fatto mancante diventa una domanda in “Da confermare”.</span></li>
+      <li><b><span class="en">Brief to spec.</span><span class="it">Dal brief allo spec.</span></b>
+        <span class="en">A model writes the spec JSON; <code>ghl author-check</code> validates it offline against the location's inventory.</span>
+        <span class="it">Un modello scrive lo spec JSON; <code>ghl author-check</code> lo valida offline sull'inventario della location.</span></li>
+      <li><b><span class="en">Spec to CRM.</span><span class="it">Dallo spec al CRM.</span></b>
+        <span class="en">Setup, plan, apply, review, deliver. Each workflow is saved with PUT → auto-save → commit, then read back. A 200 is not proof.</span>
+        <span class="it">Setup, plan, apply, review, deliver. Ogni workflow si salva con PUT → auto-save → commit e poi si rilegge. Un 200 non è una prova.</span></li>
+      <li><b><span class="en">Delivery.</span><span class="it">Consegna.</span></b>
+        <span class="en">What was written, what was verified, what needs a person, what could not be verified.</span>
+        <span class="it">Cosa è stato scritto, cosa è verificato, cosa resta a una persona, cosa non si è potuto verificare.</span></li>
+      <li><b><span class="en">Aftercare.</span><span class="it">Dopo la consegna.</span></b>
+        <span class="en">A read-only check reports what changed in the CRM after delivery.</span>
+        <span class="it">Un controllo in sola lettura riporta cosa è cambiato nel CRM dopo la consegna.</span></li>
+    </ol>
+  </section>
+
+  <section id="different">
+    <h2><span class="en">What makes it different</span><span class="it">Cosa lo distingue</span></h2>
+    <p class="sub">
+      <span class="en">Not a snapshot, not a template, not type strings guessed from the browser.</span>
+      <span class="it">Non uno snapshot, non un template, non type string indovinate dal browser.</span>
+    </p>
+    <div class="grid">
+      <div class="card"><h3><span class="en">A compiler with gates</span><span class="it">Un compilatore con cancelli</span></h3>
+        <p><span class="en">Each stage is a gate. If it fails, the chain stops and says what to do.</span><span class="it">Ogni fase è un cancello. Se non passa, la catena si ferma e dice cosa fare.</span></p></div>
+      <div class="card"><h3><span class="en">No guessed type strings</span><span class="it">Nessuna type string indovinata</span></h3>
+        <p><span class="en">73 action and 23 trigger types in the registry, backed by write receipts. An unknown type stops compilation.</span><span class="it">73 tipi di azione e 23 di trigger nel registro, con ricevute di scrittura. Un tipo sconosciuto ferma la compilazione.</span></p>
+        <span class="src mono">docs/build-log/01-engine.md</span></div>
+      <div class="card"><h3><span class="en">Required-field checks</span><span class="it">Campi obbligatori</span></h3>
+        <p><span class="en">A step without the minimum its type needs does not compile. No sender or recipient is invented.</span><span class="it">Un passo senza il minimo richiesto dal suo tipo non compila. Nessun mittente o destinatario inventato.</span></p></div>
+      <div class="card"><h3><span class="en">Read-back proof</span><span class="it">Prova per rilettura</span></h3>
+        <p><span class="en">Every workflow and trigger is read back and compared with the plan, field by field.</span><span class="it">Ogni workflow e trigger viene riletto e confrontato col piano, campo per campo.</span></p></div>
+      <div class="card"><h3><span class="en">Re-run gate</span><span class="it">Cancello sulla ri-run</span></h3>
+        <p><span class="en">A second run never rewrites a published workflow, or one this pipeline did not write.</span><span class="it">Una seconda run non riscrive mai un workflow pubblicato, o uno che la pipeline non ha scritto.</span></p></div>
+      <div class="card"><h3><span class="en">Allowlist per location</span><span class="it">Allowlist per location</span></h3>
+        <p><span class="en">No write leaves the engine unless the location is ratified by hand.</span><span class="it">Nessuna scrittura parte se la location non è ratificata a mano.</span></p></div>
+      <div class="card"><h3><span class="en">Aftercare</span><span class="it">Controllo post-consegna</span></h3>
+        <p><span class="en">After delivery, a GET-only check shows edited or deleted workflows and fields that drifted.</span><span class="it">Dopo la consegna, un controllo solo GET mostra workflow modificati o cancellati e campi cambiati.</span></p></div>
+      <div class="card"><div class="stat">3,144</div>
+        <p><span class="en">offline tests: 2,031 engine, 1,097 agent, 16 meeting-to-brief. None calls GoHighLevel.</span><span class="it">test offline: 2.031 motore, 1.097 agente, 16 meeting-to-brief. Nessuno chiama GoHighLevel.</span></p>
+        <span class="src mono">docs/build-log/02, 03</span></div>
+      <div class="card"><h3><span class="en">An autonomous agent</span><span class="it">Un agente autonomo</span></h3>
+        <p><span class="en">A worker on Hermes Agent takes briefs from a queue, runs the engine and posts the review message.</span><span class="it">Un worker su Hermes Agent prende i brief da una coda, esegue il motore e manda il messaggio di revisione.</span></p></div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2><span class="en">Safety guarantees, as code</span><span class="it">Garanzie di sicurezza, come codice</span></h2>
+    <p class="sub">
+      <span class="en">Each guarantee is code, and each has a test that fails if it breaks.</span>
+      <span class="it">Ogni garanzia è codice, e ognuna ha un test che fallisce se si rompe.</span>
+    </p>
+    <figure>
+      <div class="fig"><img src="../assets/safety.svg" alt="Eight gates: required fields, no guessed type strings, spec bound to its location, allowlist guard, one writer per client, re-run gate, draft only, read-back proof." width="960" height="640" loading="lazy"></div>
+    </figure>
+  </section>
+
+  <section id="levels">
+    <h2><span class="en">Three ways to use it</span><span class="it">Tre modi di usarlo</span></h2>
+    <p class="sub">
+      <span class="en">Start by hand. Embed the compiler. Or let the agent run the queue.</span>
+      <span class="it">Comincia a mano. Integra il compilatore. Oppure lascia la coda all'agente.</span>
+    </p>
+    <figure>
+      <div class="fig"><img src="../assets/architecture.svg" alt="Hermes schedules the agent; the agent takes briefs from Drive or a local folder, runs the engine and notifies; the engine writes drafts to GoHighLevel and reads them back." width="960" height="600" loading="lazy"></div>
+    </figure>
+    <div class="levels">
+      <div class="card level"><div class="num">LEVEL 1 · CLI</div>
+        <p><span class="en">Run each stage by hand and read every artifact.</span><span class="it">Ogni fase a mano, leggendo ogni artifact.</span></p>
+<pre>ghl author-check --client acme-dental
+ghl implement --client acme-dental \
+  --spec specs/acme-dental.run-A.json --apply</pre></div>
+      <div class="card level"><div class="num">LEVEL 2 · NODE</div>
+        <p><span class="en">Embed the compiler in your own tools.</span><span class="it">Il compilatore dentro i tuoi strumenti.</span></p>
+<pre>import { preflightSpec, compile }
+  from '@hermes-ghl-agent/engine/compile';
+const { plan, errors } = compile(spec, inventory);</pre></div>
+      <div class="card level"><div class="num">LEVEL 3 · AGENT</div>
+        <p><span class="en">Drop a brief in Google Drive or a local inbox. Hermes runs the worker every five minutes; the review message goes to Slack, a webhook or stdout.</span><span class="it">Metti un brief in Google Drive o in una inbox locale. Hermes lancia il worker ogni cinque minuti; il messaggio di revisione va su Slack, webhook o stdout.</span></p></div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <h2><span class="en">Quickstart</span><span class="it">Avvio rapido</span></h2>
+    <div class="quick">
+      <pre>hermes-ghl-agent init</pre>
+      <a class="btn" href="../docs/install.md"><span class="en">Install guide →</span><span class="it">Guida all'installazione →</span></a>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2><span class="en">Limits</span><span class="it">Limiti</span></h2>
+    <p class="sub"><span class="en">Read these before you promise anything to a client.</span><span class="it">Da leggere prima di promettere qualcosa a un cliente.</span></p>
+    <ul class="limits">
+      <li><b><span class="en">Internal API, not the public API</span><span class="it">API interna, non quella pubblica</span></b>
+        <span class="d"><span class="en">It uses GoHighLevel's internal web-app API with a service user's admin session. A change in the web app can break a stage until the engine is updated.</span><span class="it">Usa l'API interna della web app di GoHighLevel con la sessione admin di un utente di servizio. Un cambio nella web app può rompere una fase finché il motore non viene aggiornato.</span></span></li>
+      <li><b><span class="en">Linux only for writes</span><span class="it">Scritture solo su Linux</span></b>
+        <span class="d"><span class="en">The client lock needs flock(1) and /proc. macOS runs plan, author-check and the offline tests.</span><span class="it">Il lock del cliente usa flock(1) e /proc. Su macOS girano plan, author-check e i test offline.</span></span></li>
+      <li><b><span class="en">Never publishes</span><span class="it">Non pubblica mai</span></b>
+        <span class="d"><span class="en">Drafts and a report. A person publishes.</span><span class="it">Bozze e un documento. Pubblica una persona.</span></span></li>
+      <li><b><span class="en">Ask AI lane not shipped</span><span class="it">Lane Ask AI non inclusa</span></b>
+        <span class="d"><span class="en">The GoHighLevel Ask AI UI lane was left out of the engine.</span><span class="it">La lane UI di Ask AI di GoHighLevel è rimasta fuori dal motore.</span></span></li>
+      <li><b><span class="en">meeting-to-brief not measured on real meetings</span><span class="it">meeting-to-brief non misurata su riunioni vere</span></b>
+        <span class="d"><span class="en">Fictional fixtures prove the format and the checker, not the quality of the brief.</span><span class="it">Le fixture fittizie provano formato e controllo, non la qualità del brief.</span></span></li>
+    </ul>
+    <p class="sub" style="margin-top:14px"><a href="../README.md#limits"><span class="en">Full list in the README →</span><span class="it">Elenco completo nel README →</span></a></p>
+  </section>
+
+  <div class="final">
+    <h2><span class="en">For partner agencies only</span><span class="it">Solo per le agenzie partner</span></h2>
+    <p><span class="en">The repository is private and the license is proprietary. Access is granted under a written partner agreement.</span><span class="it">Il repository è privato e la licenza è proprietaria. L'accesso si concede con un accordo scritto di partnership.</span></p>
+    <a class="btn primary" href="mailto:partners@example.com?subject=Hermes%20GHL%20Agent%20partner%20access"><span class="en">Request partner access</span><span class="it">Richiedi l'accesso partner</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026. <span class="en">Proprietary license, partners only.</span><span class="it">Licenza proprietaria, solo per i partner.</span></p>
+    <p><span class="en">Runs on</span><span class="it">Gira su</span> <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> <span class="en">by Nous Research (MIT), installed from upstream. Nous Research does not endorse and is not affiliated with this project.</span><span class="it">di Nous Research (MIT), installato da upstream. Nous Research non sostiene questo progetto e non vi è affiliata.</span></p>
+    <p><span class="en">GoHighLevel and HighLevel are trademarks of their owner. Not affiliated with or endorsed by HighLevel.</span><span class="it">GoHighLevel e HighLevel sono marchi dei rispettivi titolari. Progetto non affiliato né sostenuto da HighLevel.</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function set(lang) {
+    if (lang !== 'en' && lang !== 'it') return;
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
+    });
+  }
+  var start = new URLSearchParams(location.search).get('lang');
+  if (!start) { try { start = localStorage.getItem('lang'); } catch (e) {} }
+  if (!start && /^it\b/i.test(navigator.language || '')) start = 'it';
+  set(start || 'en');
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-set-lang');
+      set(lang);
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
