@@ -7,8 +7,8 @@
 Fino al 22/09 questi sette erano gli unici trigger che questo progetto aveva scritto e riletto; dal 23/09
 se ne aggiungono quattordici, in fondo (§ 8). Dove la loro forma
 differisce dal bundle JavaScript del builder o dall'help center, **vince questa pagina**: e' l'unica delle tre
-fonti pagata con una scrittura riuscita e una rilettura. Tutti gli altri 50 type stanno in
-[`registro.md`](registro.md) con stato `dal bundle`.
+fonti pagata con una scrittura riuscita e una rilettura. Per i costruttori disponibili consulta
+[wf.mjs](../../src/ghl/wf.mjs). La presenza di un tipo nel bundle da sola non prova che funzioni.
 
 ## Regole che valgono per tutti e sette
 

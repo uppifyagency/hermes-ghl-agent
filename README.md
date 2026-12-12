@@ -56,7 +56,7 @@ the result.
 | **Re-run gate** | A second run never rewrites a published workflow, or one this pipeline did not write, unless a person passes an explicit flag (`decidiRiscrittura` in `engine/src/run/rirun.mjs`). |
 | **Allowlist per location** | No write leaves the engine unless the location is ratified by hand in `locations.allow.json`. |
 | **Aftercare** | After delivery, a read-only check reports what changed in the CRM. |
-| **Offline test suite** | 3,144 tests that never call GoHighLevel: 2,031 engine, 1,097 agent, 16 meeting-to-brief ([build log 03](docs/build-log/03-agent.md), [02](docs/build-log/02-meeting-to-brief.md)). |
+| **Offline test suite** | The initial build recorded The initial build recorded 3,144 offline tests: 2,031 engine, 1,097 agent, 16 meeting-to-brief ([build log 03](docs/build-log/03-agent.md), [02](docs/build-log/02-meeting-to-brief.md)). |
 | **An autonomous agent** | A worker on [Hermes Agent](https://github.com/NousResearch/hermes-agent) takes briefs from a queue, runs the engine and posts the review message. |
 
 ## Safety guarantees

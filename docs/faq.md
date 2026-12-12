@@ -69,7 +69,7 @@ use fictional clients.
 
 ### How many tests are there, and do they call GoHighLevel?
 
-3,144 offline tests: 2,031 engine, 1,097 agent, 16 meeting-to-brief. None calls
+The initial build recorded 3,144 offline tests: 2,031 engine, 1,097 agent, 16 meeting-to-brief. None calls
 GoHighLevel, Drive, Slack or a model; mocks and fixtures stand in for them. Counts from
 [build log 03](build-log/03-agent.md) and [02](build-log/02-meeting-to-brief.md).
 
