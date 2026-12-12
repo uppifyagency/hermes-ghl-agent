@@ -96,6 +96,10 @@ author:
   provider: openai-codex
   model: gpt-6.1-terra
   reasoning: max
+  # Variable holding the provider's API key, for providers that use one (for example
+  # OPENROUTER_API_KEY). Empty: the provider login lives in the Hermes profile (`hermes auth`).
+  # `hermes-ghl-agent init` lists it in ~/.config/hermes-ghl-agent/secrets.env and doctor checks it.
+  key_env:
   # Hermes profile and its home (the rendered agent/hermes/profile).
   hermes_profile: ghl
   hermes_home: ~/.hermes/profiles/ghl

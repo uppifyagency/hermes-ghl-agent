@@ -1,0 +1,13 @@
+{
+  "name": "hermes-ghl-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "From a client's requirements document to a GoHighLevel CRM in draft, verified by read-back.",
+  "license": "UNLICENSED",
+  "bin": {
+    "hermes-ghl-agent": "install/hermes-ghl-agent"
+  },
+  "scripts": {
+    "test": "sh scripts/test.sh"
+  }
+}

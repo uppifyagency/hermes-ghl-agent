@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Renders the Hermes profile, the cron job and its tick script from agent config.
 //
-//   node agent/scripts/hermes-render.mjs --out <HERMES_HOME of the profile> [--dry-run]
+//   node agent/scripts/hermes-render.mjs --out <HERMES_HOME of the profile> [--dry-run] [--no-cron-job]
 //
 // Writes config.yaml, SOUL.md, scripts/ghl-agent-tick.sh, and cron/jobs.json only when the
 // profile has no job store yet (the scheduler owns that file once it exists).
+// --no-cron-job leaves cron/jobs.json out: `hermes-ghl-agent init` schedules the same tick
+// script with a systemd timer (or crontab), and one scheduler is enough.
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -46,10 +48,11 @@ export function renderAll(c = config(), { node } = {}) {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const { values } = parseArgs({ options: { out: { type: 'string' }, 'dry-run': { type: 'boolean' } } });
-  if (!values.out) { console.error('usage: node agent/scripts/hermes-render.mjs --out <profile HERMES_HOME> [--dry-run]'); process.exit(64); }
+  const { values } = parseArgs({ options: { out: { type: 'string' }, 'dry-run': { type: 'boolean' }, 'no-cron-job': { type: 'boolean' } } });
+  if (!values.out) { console.error('usage: node agent/scripts/hermes-render.mjs --out <profile HERMES_HOME> [--dry-run] [--no-cron-job]'); process.exit(64); }
   for (const [rel, text] of Object.entries(renderAll())) {
     const file = join(resolve(values.out), rel);
+    if (rel === 'cron/jobs.json' && values['no-cron-job']) continue;
     if (rel === 'cron/jobs.json' && existsSync(file)) { console.log(`kept ${file} (the scheduler owns it: add the job with hermes cron add)`); continue; }
     if (values['dry-run']) { console.log(`--- ${file}\n${text}`); continue; }
     mkdirSync(dirname(file), { recursive: true });

@@ -1,0 +1,17 @@
+# System packages the agent needs on Ubuntu 24.04 / Debian 12. The one list: the Dockerfile,
+# `hermes-ghl-agent init` and `doctor` read it, docs/install.md points at it, and
+# install/tests/system-deps.test.mjs fails when code spawns a program that no line provides.
+#
+# package        commands it provides (checked by doctor)   used by
+ca-certificates  -                                          HTTPS downloads (Node, Hermes, Slack, Drive)
+curl             curl                                       init: Node tarball, Hermes installer
+xz-utils         xz                                         init: unpack the Node tarball
+libatomic1       -                                          Node binaries (ours and the one Hermes installs) link it
+git              git                                        worker commits and locks; Hermes installer
+bash             bash                                       engine/scripts/lock.sh
+util-linux       flock,prlimit                              worker and client locks; converter limits
+python3          python3                                    agent/scripts/hermes-file-writer.py, authoring-fragments.py
+pandoc           pandoc                                     intake: rtf, odt, html -> Markdown
+poppler-utils    pdfinfo,pdftotext                          intake: PDF -> text
+catdoc           catdoc                                     intake: .doc -> text
+rclone           rclone                                     source.kind: drive (Google Drive through rclone)

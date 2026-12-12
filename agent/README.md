@@ -44,7 +44,8 @@ cd agent && npm ci && npm test
 
 The suite is offline: fixtures, PATH shims and local mock servers stand in for GoHighLevel,
 Drive, Slack and the model. The worker locks use `flock` and `/proc`, so the CLI tests skip
-on macOS; run the full suite in Docker (`node:26-bookworm`, with `pandoc`,
-`poppler-utils` and `catdoc`, as a non-root user, `--network none`).
+on macOS; run the full suite in the repository's Docker image (system packages from
+`install/system-deps.txt`, non-root user): `docker build -t hermes-ghl-agent . && docker run
+--rm --network none hermes-ghl-agent`.
 `tests/e2e-offline.test.mjs` walks one fictional brief from a local inbox to the delivery and
 the stdout review message.

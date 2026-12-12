@@ -31,7 +31,7 @@ export const DEFAULTS = Object.freeze({
     alerts: { kind: 'stdout', slack: { channel: null, token_env: 'SLACK_BOT_TOKEN', api_base: 'https://slack.com/api' }, webhook: { url_env: 'AGENT_ALERT_WEBHOOK_URL' }, hermes: { bin: null, profile: 'default', target: null } },
   },
   author: {
-    provider: 'openai-codex', model: 'gpt-6.1-terra', reasoning: 'max',
+    provider: 'openai-codex', model: 'gpt-6.1-terra', reasoning: 'max', key_env: null,
     hermes_profile: 'ghl', hermes_home: '~/.hermes/profiles/ghl', python: '/usr/bin/python3',
     author_seconds: 1200, review_seconds: 720,
   },
@@ -80,6 +80,7 @@ export function parseConfig(raw = {}, { baseDir = AGENT_DIR } = {}) {
   if (c.notify.alerts.kind === 'hermes' && !c.notify.alerts.hermes.target) fail('notify.alerts.hermes.target', 'is required (for example <platform>:<chat-id>)');
   if (!REASONING.has(c.author.reasoning)) fail('author.reasoning', `must be one of ${[...REASONING].join(', ')}`);
   for (const k of ['provider', 'model', 'hermes_profile']) if (!/^[A-Za-z0-9._:/-]+$/.test(c.author[k] ?? '')) fail(`author.${k}`, 'is required');
+  if (c.author.key_env !== null && !/^[A-Z][A-Z0-9_]*$/.test(c.author.key_env)) fail('author.key_env', 'must be an environment variable name');
   for (const k of ['author_seconds', 'review_seconds']) if (!(Number.isInteger(c.author[k]) && c.author[k] > 0)) fail(`author.${k}`, 'must be a positive integer');
   const at = (p) => (isAbsolute(home(p)) ? home(p) : resolve(baseDir, p));
   const workspace = c.workspace ? at(c.workspace) : ENGINE_ROOT;
