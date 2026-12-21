@@ -179,3 +179,37 @@ test('author-check: un trigger senza un campo obbligatorio arriva una volta sola
   assert.match(known.join('\n'), /^workflows\[0\]: trigger opportunity_decay: senza "days"/);
   assert.deepEqual(await inventoryErrors({ root, turno, spec: s, known }), []);
 });
+
+test('anteprima UTM segnala omonimia fra opportunità esistente e contatto da creare', () => {
+  const s = spec('[[CAMPO: UTM Source]]');
+  const live = { ...nuovo, customFields: [
+    { id: 'opp', name: 'UTM Source', model: 'opportunity', fieldKey: 'opportunity.utm_source', dataType: 'TEXT' },
+  ] };
+  const { inventory } = previewSetupInventory(s, live);
+  assert.match(compila(s, inventory).errors.join(' '), /campo "UTM Source" ambiguo/);
+});
+
+test('anteprima UTM riusa la chiave contatto rinominata senza simulare un nuovo nome', () => {
+  const s = spec('[[CAMPO: Origine]]', { custom_fields: [{ name: 'UTM Source', dataType: 'TEXT' }] });
+  const live = { ...nuovo, customFields: [
+    { id: 'src', name: 'Origine', model: 'contact', fieldKey: 'contact.utm_source', dataType: 'TEXT' },
+  ] };
+  const { inventory, plannedResources } = previewSetupInventory(s, live);
+  assert.ok(!plannedResources.some(r => r.name === 'UTM Source'));
+  assert.ok(!inventory.customFields.some(f => f.name === 'UTM Source'));
+  assert.ok(corpo(compila(s, inventory)).includes('{{contact.utm_source}}'));
+});
+
+test('anteprima UTM include il campo opportunità anche quando il contatto ha già lo stesso nome', () => {
+  const s = spec('[[CAMPO: UTM Content]]', { custom_fields: [
+    { name: 'UTM Content', model: 'opportunity', dataType: 'TEXT' },
+  ] });
+  const live = { ...nuovo, customFields: [
+    { id: 'cont', name: 'UTM Content', model: 'contact', fieldKey: 'contact.utm_content', dataType: 'TEXT' },
+  ] };
+  const { inventory, plannedResources } = previewSetupInventory(s, live);
+  assert.deepEqual(plannedResources.filter(r => r.name === 'UTM Content').map(r => r.parent), ['opportunity']);
+  assert.match(compila(s, inventory).errors.join(' '), /campo "UTM Content" ambiguo/);
+  const entrambe = previewSetupInventory(s, { ...live, customFields: [] }).plannedResources.filter(r => r.name === 'UTM Content');
+  assert.equal(new Set(entrambe.map(r => r.id)).size, 2);
+});

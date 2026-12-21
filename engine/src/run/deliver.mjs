@@ -424,6 +424,23 @@ export function deliver({ specPath } = {}) {
   const opportunitaFile = join(ARTIFACTS, `opportunita.run-${RUN}.json`);
   const rigaOpportunita = existsSync(opportunitaFile) ? rigaManualeOpportunita(JSON.parse(readFileSync(opportunitaFile, 'utf8'))) : null;
   if (rigaOpportunita) manual.push(rigaOpportunita);
+  const dashboardFile = join(ARTIFACTS, `dashboard.run-${RUN}.json`);
+  if (hasAppliedFile && existsSync(dashboardFile)) {
+    const d = leggi(dashboardFile);
+    if (d.location === LOCATION && d.manifestId === manifest.manifestId && d.specSha256 === sha256File(safeSpecPath)) {
+      p('## Vendite e acquisizione');
+      p();
+      const titolo = d.id ? `[Dashboard](${ORIGIN}/v2/location/${LOCATION}/dashboard/${d.id})` : 'Dashboard';
+      p(`- ${titolo} · ${d.esito} · ${d.verificati?.length || 0}/${d.attesi.length} widget verificati.`);
+      if (d.verificati?.length) p('- ' + d.verificati.join(', '));
+      p('- Le fasi mostrano la posizione attuale delle opportunità create nel periodo. Gli UTM della tabella usano la prima attribuzione di GHL.');
+      p('- Campi UTM contatto trovati in inventario · ' + (d.utm.presenti.join(', ') || 'nessuno'));
+      p();
+      if (d.motivo) manual.push('Dashboard vendite — ' + d.motivo);
+      manual.push(...d.note, ...d.utm.note, ...d.utm.aggiungi.map(f => 'Campo contatto da verificare — ' + f.name));
+      manual.push('Verificare con un lead di prova la mappatura dei parametri UTM da form e integrazioni ai campi contatto e all’attribuzione GHL.');
+    } else manual.push('Dashboard e UTM — ricevuta non riferibile a questa implementazione.');
+  }
   p('## Come leggere questa consegna');
   p();
   p('Il documento del cliente non dava tutte le informazioni, e la run non le ha aspettate:');

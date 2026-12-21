@@ -52,6 +52,9 @@ Il cron esegue scripts/turno-tick.mjs, che avvia scripts/turno-worker.mjs e poi 
 Il modello scrive lo spec. Lo stato di ogni cliente si legge con node scripts/turno.mjs stato.
 Il percorso cliente è node bin/ghl.mjs implement con --client e --spec espliciti.
 Esegui prima la dry-run, poi --apply. Non pubblicare.
+Il motore prepara sempre i cinque campi UTM sul contatto e la [dashboard vendite](../../../../engine/knowledge/api/dashboard.md), anche se il documento non li cita.
+Non inventare fasi o regole di attribuzione per completare la dashboard.
+Segnala in consegna le integrazioni che devono ancora popolare i campi.
 Le fasi plan, apply, review e deliver separate servono al debug.
 Per comandi lunghi sulla VM, leggi la skill ghl-vm-operations. Non usare pkill -f.
 

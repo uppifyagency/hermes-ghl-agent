@@ -51,6 +51,7 @@ import { inventory } from '../ghl/discover.mjs';
 import { buildRecipientPolicy, preflightRecipients } from '../run/recipient-preflight.mjs';
 import { validateRecipientProposal } from '../proposal/proposal.mjs';
 import { erroriValori, pianificaValori, creaValori, leggiValori } from './valori.mjs';
+import { campiUtm, nomeUtm } from './utm.mjs';
 import { redactBrowserBody } from '../redact.mjs';
 
 const log = (...a) => console.log('[setup]', ...a);
@@ -325,7 +326,7 @@ async function waitForCollection(path, key, predicate, attempts = 8, pause = 150
   return last;
 }
 
-export async function setup(spec, { apply = false, inventario = null } = {}) {
+export async function setup(spec, { apply = false, inventario = null, standardVendite = false } = {}) {
   try {
     assertSpecMatchesLocation(ROOT, LOCATION, spec?.client);
   } catch (error) {
@@ -417,9 +418,21 @@ export async function setup(spec, { apply = false, inventario = null } = {}) {
   for (const t of tags.missing) log(`  + ${t}`);
 
   // --- CAMPI PERSONALIZZATI ---
-  const existingFields = (inv.customFields || []).map((f) => f.name);
-  const fields = diff(want.custom_fields || [], existingFields);
-  log(`campi: ${(want.custom_fields || []).length} richiesti, ${fields.missing.length} da creare`);
+  const fields = { missing: [], reused: [] };
+  for (const f of want.custom_fields || []) {
+    const modello = f.model || 'contact';
+    if (standardVendite && nomeUtm(f)) continue;
+    const nomi = (inv.customFields || []).filter(e => (e.model || 'contact') === modello).map(e => e.name);
+    const confronto = diff([f], nomi);
+    fields.missing.push(...confronto.missing);
+    fields.reused.push(...confronto.reused);
+  }
+  const utm = standardVendite ? campiUtm(want.custom_fields || [], inv.customFields || []) : null;
+  if (utm) {
+    fields.missing.push(...utm.daCreare);
+    log(`UTM standard contatto: ${utm.aggiungi.length} aggiuntivi, ${utm.presenti.length} già presenti`);
+  }
+  log(`campi: ${(want.custom_fields || []).length + (utm?.aggiungi.length || 0)} richiesti, ${fields.missing.length} da creare`);
   for (const r of fields.reused) log(`  ↺ "${r.wanted}" → riuso "${r.existing}"`);
   for (const f of fields.missing) log(`  + ${f.name} (${f.dataType}, ${f.model || 'contact'})`);
 
@@ -507,7 +520,7 @@ export async function setup(spec, { apply = false, inventario = null } = {}) {
   //
   // Il confronto e' sul nome normalizzato, la stessa `norm` del compilatore: cosi' una
   // pipeline che c'e' con maiuscole diverse viene riusata, non duplicata.
-  const manual = [...calendarDiagnostics];
+  const manual = [...calendarDiagnostics, ...(utm?.note || [])];
   for (const d of customValues.diversi) {
     manual.push(`custom value "${d.name}" esiste gia' con valore ${JSON.stringify(d.attuale)}, lo spec chiede ${JSON.stringify(d.voluto)}: non sovrascritto, decidere a mano quale tenere.`);
   }
@@ -785,11 +798,11 @@ export async function setup(spec, { apply = false, inventario = null } = {}) {
       const presenti = await waitForCollection(
         `/locations/${LOCATION}/customFields?model=all`,
         'customFields',
-        (list) => fields.missing.every((wanted) => list.some((item) => norm(item?.name) === norm(wanted.name))),
+        (list) => fields.missing.every((wanted) => list.some((item) => norm(item?.name) === norm(wanted.name) && item.model === (wanted.model || 'contact'))),
       );
       for (const wanted of fields.missing) {
-        const hit = presenti.find((item) => norm(item?.name) === norm(wanted.name));
         const expectedModel = wanted.model || 'contact';
+        const hit = presenti.find((item) => norm(item?.name) === norm(wanted.name) && item.model === expectedModel);
         if (!hit) {
           created.failed.push({ kind: 'field-readback', name: wanted.name, error: 'POST accettato ma campo non riletto dalla lista' });
           log(`✗ campo "${wanted.name}": non riletto dopo il POST`);
@@ -1059,7 +1072,7 @@ export function setupPrecedenteDellaStessaRun(file, { client, locationId, run, m
  * blocco `isMain` qui sotto usa sempre, cosi' che lanciare `setup.mjs` a mano resti
  * sempre sulla lane Ask AI, qualunque flag gli si scriva davanti.
  */
-export async function runSetupCli(spec, specPath, { apply = false, prefix, lane = 'askai', inventario = null } = {}) {
+export async function runSetupCli(spec, specPath, { apply = false, prefix, lane = 'askai', inventario = null, standardVendite = false } = {}) {
   const prefissoEffettivo = prefix ?? `[${spec.run || 'A'}] `;
   if (!/^\[[A-Za-z0-9_-]{1,32}\] $/.test(prefissoEffettivo)) {
     console.error('\n✗ prefisso run non valido: usa una label non vuota come "[A] ".\n');
@@ -1126,7 +1139,7 @@ export async function runSetupCli(spec, specPath, { apply = false, prefix, lane 
   const releaseOnExit = () => { try { release?.(); } catch { /* best effort durante l'uscita */ } };
   if (release) process.on('exit', releaseOnExit);
   try {
-    res = await setup(spec, { apply, inventario });
+    res = await setup(spec, { apply, inventario, standardVendite });
 
   /*
    * Cosa abbiamo creato sul CRM del cliente, scritto su disco.

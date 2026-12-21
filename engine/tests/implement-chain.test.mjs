@@ -36,6 +36,7 @@ function fixture(t, { reserve = false } = {}) {
     "if(fileURLToPath(import.meta.url)===process.argv[1]||process.argv[1].endsWith('src/ghl/discover.mjs')){log('discovery');appendFileSync(new URL('../../argv.log',import.meta.url),'discovery '+process.argv.slice(2).join(' ')+'\\n');}"+
     "export async function inventory(){log('inventario-riletto');return JSON.parse(readFileSync(new URL('../../artifacts/fixture/discovery/inventory.json',import.meta.url),'utf8'));}");
   writeFileSync(join(root,'src/setup/setup.mjs'),prefix+ "export async function runSetupCli(_spec,_path,opzioni={}){"+mark('setup')+
+    "if(opzioni.standardVendite!==true)throw Error('Manca lo standard vendite');"+
     "writeFileSync(join(ROOT,'setup-inventario.json'),JSON.stringify(opzioni.inventario??null));"+
     "const file=join(ARTIFACTS,'setup.run-B4.json');writeFileSync(file,'{}');recordPhase({root:ROOT,manifestFilePath:join(ARTIFACTS,'run-manifest.run-B4.json'),phase:'setup',artifactFile:file,status:'passed'});"+
     "return {created:process.env.FIXTURE_SETUP_CREA?{pipelines:[],stages:[],tags:['nuovo'],fields:[],lostReasons:[],calendars:[],forms:[],customValues:[],failed:[]}:null};}");
@@ -58,6 +59,10 @@ test('implement --apply: dopo la review viene la consegna, senza visita UI', { s
   const f=fixture(t),r=f.run(['--apply']);
   assert.equal(r.status,0,r.stdout+r.stderr);
   assert.match(r.stdout,/implementazione completa e verificata/);
+  const dashboard=JSON.parse(readFileSync(join(f.root,'artifacts/fixture/dashboard.run-B4.json')));
+  assert.equal(dashboard.location,f.env.GHL_LOCATION_ID);
+  assert.equal(dashboard.esito,'fallito');
+  assert.ok(dashboard.attesi.some(titolo=>titolo.includes('UTM')));
   assert.deepEqual(calls(f),['discovery','identity','setup','api','review','delivery']);
   assert.equal(existsSync(join(f.root,'.locks/clienti/fixture.d/implement.pid')),false);
 });

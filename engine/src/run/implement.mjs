@@ -27,6 +27,8 @@ import { initializeManifest, recordPhase, sha256File, manifestFile } from './man
 import { acquireRunLock } from './run-lock.mjs';
 import { buildRecipientPolicy, preflightRecipients } from './recipient-preflight.mjs';
 import { validateRecipientProposal } from '../proposal/proposal.mjs';
+import { dashboardVendite, pianoVendite } from '../setup/dashboard.mjs';
+import { campiUtm } from '../setup/utm.mjs';
 import { runSetupCli } from '../setup/setup.mjs';
 import { reviseSpecManifest } from './spec-revision.mjs';
 import { recordAccountSuspension, recordedAccessBlock } from './access-block.mjs';
@@ -278,7 +280,7 @@ async function main() {
   const setupStart = startPhase();
   let setupSucceeded = false;
   try {
-    const { created } = await runSetupCli(spec, specPath, { apply: APPLY, prefix, lane: 'api', inventario: inv });
+    const { created } = await runSetupCli(spec, specPath, { apply: APPLY, prefix, lane: 'api', inventario: inv, standardVendite: true });
     // Il piano legge inventory.json: se il setup ha creato qualcosa, una rilettura lo aggiorna.
     if (created && Object.entries(created).some(([kind, items]) => kind !== 'failed' && items.length)) {
       log('setup ha scritto: rileggo l\'inventario una volta per il piano');
@@ -326,6 +328,8 @@ async function main() {
   const runOk = sh(APPLY ? 'piano e scrittura' : 'piano (dry-run)', process.execPath, node('run/run.mjs', runArgs), { allowPartial: true });
 
   if (!APPLY) {
+    const anteprima = pianoVendite(inv.pipelines || [], spec.setup?.pipelines);
+    log(`dashboard vendite prevista dopo il setup. Inventario attuale · ${anteprima.widgets.map(w => w.title).join(', ')}`);
     log(`preview in artifacts/${CLIENT}/preview.run-${RUN}.md; consegne precedenti conservate.`);
     return;
   }
@@ -336,6 +340,16 @@ async function main() {
   if (recordAccountSuspension(ARTIFACTS, { client: CLIENT, locationId: LOCATION, location })) {
     throw new Error(`accesso API bloccato o prova sconosciuta in artifacts/${CLIENT}/recovery-access.json`);
   }
+
+  const aggiornato = JSON.parse(readFileSync(inventoryFile, 'utf8'));
+  const utm = campiUtm([], aggiornato.customFields || []);
+  const dashboard = await dashboardVendite({ ghl, location: LOCATION, pipelines: aggiornato.pipelines,
+    richieste: spec.setup?.pipelines, apply: true });
+  writeArtifactJson(join(ARTIFACTS, `dashboard.run-${RUN}.json`), {
+    at: new Date().toISOString(), location: LOCATION, manifestId: manifest.manifest.manifestId,
+    specSha256: sha256File(specPath), utm, ...dashboard,
+  });
+  log(`dashboard vendite: ${dashboard.esito}, ${dashboard.verificati?.length || 0}/${dashboard.attesi.length} widget`);
 
   // Auto save dei workflow: la lane Ask AI salva il candidato da sola solo se e' attivo.
   // Mai bloccante: un esito `fallito` diventa una riga «Da fare a mano» della consegna
