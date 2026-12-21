@@ -199,3 +199,17 @@ test('anteprima UTM riusa la chiave contatto rinominata senza simulare un nuovo 
   assert.ok(!inventory.customFields.some(f => f.name === 'UTM Source'));
   assert.ok(corpo(compila(s, inventory)).includes('{{contact.utm_source}}'));
 });
+
+test('anteprima UTM include il campo opportunità anche quando il contatto ha già lo stesso nome', () => {
+  const s = spec('[[CAMPO: UTM Content]]', { custom_fields: [
+    { name: 'UTM Content', model: 'opportunity', dataType: 'TEXT' },
+  ] });
+  const live = { ...nuovo, customFields: [
+    { id: 'cont', name: 'UTM Content', model: 'contact', fieldKey: 'contact.utm_content', dataType: 'TEXT' },
+  ] };
+  const { inventory, plannedResources } = previewSetupInventory(s, live);
+  assert.deepEqual(plannedResources.filter(r => r.name === 'UTM Content').map(r => r.parent), ['opportunity']);
+  assert.match(compila(s, inventory).errors.join(' '), /campo "UTM Content" ambiguo/);
+  const entrambe = previewSetupInventory(s, { ...live, customFields: [] }).plannedResources.filter(r => r.name === 'UTM Content');
+  assert.equal(new Set(entrambe.map(r => r.id)).size, 2);
+});

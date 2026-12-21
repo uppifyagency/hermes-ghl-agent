@@ -18,9 +18,10 @@ export function previewSetupInventory(spec, live, { workflowLayout = null } = {}
     for (const value of wanted || []) {
       const name = nameOf(value);
       if (!name) continue;
-      if (inventory[key].some((row) => norm(row.name) === norm(name))) continue;
+      const model = key === 'customFields' ? value.model : '';
+      if (inventory[key].some(row => norm(row.name) === norm(name) && (!model || (row.model || 'contact') === model))) continue;
       inventory[key].push({ ...(typeof value === 'object' ? value : {}), name,
-        id: plannedId(kind, name), previewOnly: true });
+        id: plannedId(kind, name, model), previewOnly: true });
     }
   };
   const setup = spec.setup || {};
