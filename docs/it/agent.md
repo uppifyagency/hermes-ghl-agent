@@ -32,6 +32,14 @@ vuota. Quando c'è uno slot libero, il worker:
    fase "fatto" e manda il messaggio di revisione al revisore tecnico nominato nel brief (o al
    consulente strategico).
 
+Anche quando il brief tace sul tracciamento, `implement --apply` prepara i campi
+UTM Source, Medium, Campaign, Term e Content sul contatto. Crea anche la
+[dashboard Vendite e acquisizione](../../engine/knowledge/api/dashboard.md) per
+gli amministratori della location. La dashboard usa la prima attribuzione di HighLevel.
+Verifica che i moduli e le integrazioni popolino i campi. La consegna segnala le
+fasi mancanti e i permessi inattesi. I conteggi per fase mostrano la posizione
+attuale delle opportunità create nel periodo selezionato.
+
 Se una run si ferma dopo l'inizio di apply, il turno successivo la riprende con
 `ghl recover` sullo stesso spec. La recovery rilegge ID, stato di bozza, versione e impronta,
 e riscrive solo i workflow mancanti o parziali che questa pipeline possiede in modo provato.

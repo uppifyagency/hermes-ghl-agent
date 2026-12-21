@@ -30,6 +30,13 @@ queue. When a slot is free, the worker:
    done stage, and sends the review message to the technical reviewer named in the brief
    (or the strategic consultant).
 
+Even when the brief omits tracking, `implement --apply` prepares five contact fields
+for UTM Source, Medium, Campaign, Term, and Content. It also creates the **Vendite e
+acquisizione** dashboard for location administrators. The dashboard uses HighLevel's
+first attribution. Check that forms and integrations populate the contact fields.
+The report flags missing sales stages and unexpected permissions. Stage counts show
+current positions for opportunities created in the selected period.
+
 If a run stops after apply started, the next turn resumes it with `ghl recover` on the same
 spec. Recovery re-reads ID, draft status, version and fingerprint, and rewrites only missing
 or partial workflows that this pipeline provably owns. It never adopts or publishes. It

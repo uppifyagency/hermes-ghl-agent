@@ -489,6 +489,7 @@ export async function ghl(method, path, { body, raw = false, beforeWrite, permes
   if (method !== 'GET' && method !== 'HEAD') beforeWrite?.();
   const r = await fetchRetry(method, url, {
     ...BASE_HEADERS,
+    ...(new URL(url).pathname.startsWith('/reporting/dashboards') ? { version: '2021-04-15', 'x-reporting-api-version': '3' } : {}),
     'token-id': s['token-id'],
     ...(s.authorization ? { authorization: s.authorization } : {}),
   }, body);

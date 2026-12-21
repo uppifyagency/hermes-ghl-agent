@@ -30,7 +30,7 @@ function fixture(t, { mode = 'reuse', compilerExcludesLead = false, missingInter
   const slug = 'recovery-fixture', run = 'R1', name = '[R1] Lead', id = 'workflow-fixture';
   const artifact = file => join(root, 'artifacts', slug, file);
   // Only these engine files are real; the fixture stubs the rest of the engine below.
-  for (const file of ['src/run/setup-preview.mjs', 'bin/ghl.mjs', 'scripts/recover-client.mjs', 'src/paths.mjs', 'src/run/recovery.mjs', 'src/run/recovery-action.mjs', 'src/run/source-residuals.mjs', 'src/run/semantic-scope.mjs', 'src/run/workflow-layout.mjs', 'src/run/riserva-askai.mjs', 'src/run/askai-fermo.mjs', 'src/run/askai-cause.mjs', 'src/run/ripresa-askai.mjs', 'src/askai/budget.mjs', 'src/run/access-block.mjs', 'src/run/rirun.mjs', 'src/run/spec-revision.mjs', 'src/compile/workflow-dependencies.mjs']) {
+  for (const file of ['src/run/setup-preview.mjs', 'src/setup/utm.mjs', 'bin/ghl.mjs', 'scripts/recover-client.mjs', 'src/paths.mjs', 'src/run/recovery.mjs', 'src/run/recovery-action.mjs', 'src/run/source-residuals.mjs', 'src/run/semantic-scope.mjs', 'src/run/workflow-layout.mjs', 'src/run/riserva-askai.mjs', 'src/run/askai-fermo.mjs', 'src/run/askai-cause.mjs', 'src/run/ripresa-askai.mjs', 'src/askai/budget.mjs', 'src/run/access-block.mjs', 'src/run/rirun.mjs', 'src/run/spec-revision.mjs', 'src/compile/workflow-dependencies.mjs']) {
     mkdirSync(dirname(join(root, file)), { recursive: true }); cpSync(join(ENGINE, file), join(root, file));
   }
   put('clients/recovery-fixture.env', 'GHL_LOCATION_ID=location-fixture\nGHL_COMPANY_ID=company-fixture\nGHL_FROM_NAME=Fixture\nGHL_FROM_EMAIL=fixture@example.test\n');

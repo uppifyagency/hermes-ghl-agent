@@ -1,3 +1,4 @@
+import { campiUtm, nomeUtm } from '../setup/utm.mjs';
 import { layoutEntry, legacyFinalName } from './workflow-layout.mjs';
 import { createHash } from 'node:crypto';
 
@@ -41,7 +42,13 @@ export function previewSetupInventory(spec, live, { workflowLayout = null } = {}
     inventory.tags.push(name);
     plannedId('tag', name);
   }
-  add('customFields', 'custom_field', (setup.custom_fields || []).map((f) => ({ model: 'contact', ...f })));
+  const dichiarati = setup.custom_fields || [];
+  const utm = campiUtm(dichiarati, inventory.customFields || []);
+  add('customFields', 'custom_field', dichiarati.filter(f => !nomeUtm(f)).map(f => ({ model: 'contact', ...f })));
+  for (const field of utm.daCreare) {
+    inventory.customFields.push({ ...field, model: 'contact', previewOnly: true,
+      id: plannedId('custom_field', field.name, 'contact') });
+  }
   add('lostReasons', 'lost_reason', setup.lost_reasons);
   add('calendars', 'calendar', setup.calendars);
   add('forms', 'form', setup.forms);

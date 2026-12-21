@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { previewSetupInventory } from '../src/run/setup-preview.mjs';
 
-test('preview setup riusa asset live e proietta solo risorse dichiarate senza modificare inventory', () => {
+test('preview setup riusa asset live e proietta risorse dichiarate e UTM senza modificare inventory', () => {
   const live = { pipelines: [{ id: 'live-pipeline', name: 'Vendite', stages: [{ id: 'live-stage', name: 'Nuovo' }] }],
     tags: ['Lead'], users: [{ id: 'real-user', name: 'Utente' }], calendars: [] };
   const before = structuredClone(live);
@@ -19,6 +19,6 @@ test('preview setup riusa asset live e proietta solo risorse dichiarate senza mo
   assert.equal(preview.inventory.customFields[0].model, 'contact');
   assert.deepEqual(preview.inventory.users, [{ id: 'real-user', name: 'Utente' }]);
   assert.deepEqual(preview.plannedResources.map((r) => r.kind),
-    ['stage', 'tag', 'custom_field', 'lost_reason', 'calendar', 'form', 'custom_value']);
+    ['stage', 'tag', ...Array(6).fill('custom_field'), 'lost_reason', 'calendar', 'form', 'custom_value']);
   assert.deepEqual(previewSetupInventory(spec, live), preview);
 });
