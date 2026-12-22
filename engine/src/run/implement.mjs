@@ -28,6 +28,8 @@ import { acquireRunLock } from './run-lock.mjs';
 import { buildRecipientPolicy, preflightRecipients } from './recipient-preflight.mjs';
 import { validateRecipientProposal } from '../proposal/proposal.mjs';
 import { dashboardVendite, pianoVendite } from '../setup/dashboard.mjs';
+import { kpiVendite } from '../setup/kpi.mjs';
+import { campiKpi, norm, pipelineVendita } from '../setup/vendite.mjs';
 import { campiUtm } from '../setup/utm.mjs';
 import { runSetupCli } from '../setup/setup.mjs';
 import { reviseSpecManifest } from './spec-revision.mjs';
@@ -328,8 +330,14 @@ async function main() {
   const runOk = sh(APPLY ? 'piano e scrittura' : 'piano (dry-run)', process.execPath, node('run/run.mjs', runArgs), { allowPartial: true });
 
   if (!APPLY) {
-    const anteprima = pianoVendite(inv.pipelines || [], spec.setup?.pipelines);
-    log(`dashboard vendite prevista dopo il setup. Inventario attuale · ${anteprima.widgets.map(w => w.title).join(', ')}`);
+    // Le pipeline dello spec che la location non ha ancora: l'anteprima le conta come create.
+    const presenti = inv.pipelines || [];
+    const pipelines = [...presenti, ...(spec.setup?.pipelines || []).filter(p => !presenti.some(v => norm(v.name) === norm(p.name)))
+      .map(p => ({ id: p.name, name: p.name, stages: (p.stages || []).map(s => ({ id: s.name ?? s, name: s.name ?? s })) }))];
+    const vendita = pipelineVendita(pipelines, spec.setup?.pipelines);
+    const anteprima = pianoVendite(pipelines, spec.setup?.pipelines,
+      vendita ? Object.fromEntries(campiKpi(vendita).map(c => [c.name, c.name])) : {});
+    log(`dashboard vendite prevista dopo il setup · ${anteprima.widgets.map(w => w.title).join(', ')}`);
     log(`preview in artifacts/${CLIENT}/preview.run-${RUN}.md; consegne precedenti conservate.`);
     return;
   }
@@ -343,11 +351,20 @@ async function main() {
 
   const aggiornato = JSON.parse(readFileSync(inventoryFile, 'utf8'));
   const utm = campiUtm([], aggiornato.customFields || []);
-  const dashboard = await dashboardVendite({ ghl, location: LOCATION, pipelines: aggiornato.pipelines,
-    richieste: spec.setup?.pipelines, apply: true });
+  const ricevuta = { at: new Date().toISOString(), location: LOCATION, manifestId: manifest.manifest.manifestId, specSha256: sha256File(specPath) };
+  log('KPI di vendita: campi e workflow in draft');
+  const kpiStart = startPhase();
+  const kpi = await kpiVendite({ inventario: aggiornato, richieste: spec.setup?.pipelines, client: spec.client });
+  recordPhaseTiming({ artifactsDir: ARTIFACTS, client: CLIENT, run: RUN, phase: 'kpi', start: kpiStart, code: kpi.esito === 'fallito' ? 1 : 0, manifestId: manifest.manifest.manifestId });
+  writeArtifactJson(join(ARTIFACTS, `kpi.run-${RUN}.json`), { ...ricevuta, ...kpi });
+  log(`KPI di vendita: ${kpi.esito}${kpi.motivo ? ` (${kpi.motivo})` : ''}, ${kpi.workflow.filter(w => ['creato', 'esistente'].includes(w.esito)).length}/${kpi.workflow.length} workflow`);
+  // Una dashboard senza KPI non si completerebbe piu': quella omonima si controlla soltanto.
+  const dashboard = kpi.esito === 'fallito'
+    ? { esito: 'non creata', attesi: [], note: [], motivo: 'aspetta i campi dei KPI, che non sono pronti.' }
+    : await dashboardVendite({ ghl, location: LOCATION, pipelines: aggiornato.pipelines,
+      richieste: spec.setup?.pipelines, campi: kpi.campi, apply: true });
   writeArtifactJson(join(ARTIFACTS, `dashboard.run-${RUN}.json`), {
-    at: new Date().toISOString(), location: LOCATION, manifestId: manifest.manifest.manifestId,
-    specSha256: sha256File(specPath), utm, ...dashboard,
+    ...ricevuta, utm, ...dashboard,
   });
   log(`dashboard vendite: ${dashboard.esito}, ${dashboard.verificati?.length || 0}/${dashboard.attesi.length} widget`);
 

@@ -37,6 +37,14 @@ first attribution. Check that forms and integrations populate the contact fields
 The report flags missing sales stages and unexpected permissions. Stage counts show
 current positions for opportunities created in the selected period.
 
+The same run creates the sales KPIs: conversion, no-answer rate, leads without UTM, and
+results per source and campaign. They come from `KPI` custom fields that five or six
+`[KPI]` workflows fill in. The workflows are written as drafts, so the KPI charts stay
+empty until a person publishes them, and they count only leads that arrive afterwards.
+When more than one pipeline could be the sales pipeline, the engine writes no KPI and the
+delivery report says so. Details are in
+[dashboard.md](../engine/knowledge/api/dashboard.md) (Italian).
+
 If a run stops after apply started, the next turn resumes it with `ghl recover` on the same
 spec. Recovery re-reads ID, draft status, version and fingerprint, and rewrites only missing
 or partial workflows that this pipeline provably owns. It never adopts or publishes. It

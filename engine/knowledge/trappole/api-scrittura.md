@@ -18,6 +18,7 @@ piu' a valle:
 | Il nome **spariva** dopo il salvataggio | Il `PUT` e' un *replace*, non una patch: omettere `name` lo cancella. Senza nome `findWorkflow` non trova nulla, l'idempotenza salta e la run seguente duplica tutto. |
 | Trigger creato ma **orfano** (lettura vuota) | Il campo che lega il trigger al workflow e' **`workflowId`** camelCase. Con `workflow_id`, che e' come appare in **lettura**, il `POST` risponde `200` e il trigger non scattera' mai. |
 | `ASSET_USER_NOT_FOUND` su un utente esistente | `internal-add-opportunity-owner` vuole l'**id** utente. Il workflow catturato dalla UI conteneva il nome, ma era `active: false`: dato mai validato dal server. |
+| Un campo dell'opportunita' **torna vuoto** dopo due azioni di fila | Due `internal_update_opportunity` ravvicinate sulla stessa scheda possono annullarsi. Visto il 22/12/2026 su test-location: con tre azioni in fila la campagna c'era e il mezzo, scritto prima, no (2 campi persi su 6 schede). Scrivere tutti i campi in una sola azione: `update_opportunity_field` con `fields: [{field, value}]`. |
 | `create_opportunity` rifiutato | Servono anche `opportunity_source` (non `source`), `monetary_value` e `fields: []`. |
 | `custom_code` rifiutato | Serve `language`. |
 | `add_notes` rifiutato | L'attributo e' `html`, non `body`. |

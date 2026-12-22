@@ -40,6 +40,13 @@ Verifica che i moduli e le integrazioni popolino i campi. La consegna segnala le
 fasi mancanti e i permessi inattesi. I conteggi per fase mostrano la posizione
 attuale delle opportunità create nel periodo selezionato.
 
+La stessa esecuzione crea i KPI di vendita: conversione, tasso di mancata risposta, lead
+senza UTM e risultati per fonte e campagna. Li riempiono cinque o sei workflow `[KPI]`,
+scritti in bozza: i grafici restano vuoti finché una persona non li pubblica e contano solo
+i lead arrivati dopo. Con più pipeline di vendita possibili il motore non crea i KPI e la
+consegna lo segnala. I dettagli stanno in
+[dashboard.md](../../engine/knowledge/api/dashboard.md).
+
 Se una run si ferma dopo l'inizio di apply, il turno successivo la riprende con
 `ghl recover` sullo stesso spec. La recovery rilegge ID, stato di bozza, versione e impronta,
 e riscrive solo i workflow mancanti o parziali che questa pipeline possiede in modo provato.

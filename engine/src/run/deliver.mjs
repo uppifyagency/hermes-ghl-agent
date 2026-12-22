@@ -25,6 +25,7 @@ import { reserveChecklist } from '../compile/askai-reserve.mjs';
 import { rigaManualeWallet } from '../setup/wallet.mjs';
 import { rigaManualeAutoSave } from '../setup/autosave.mjs';
 import { rigaManualeOpportunita } from '../setup/opportunita.mjs';
+import { righeManualiKpi } from '../setup/vendite.mjs';
 import { conteggioWorkflowConsegna, draftSulCrm, leggiRiserva } from './riserva-askai.mjs';
 import { loadManifest, validateManifest, manifestFile, sha256File, recordPhase, writeArtifactText } from './manifest.mjs';
 import { RECIPIENT_RESOLVER_VERSION, candidateLabels, isAmbiguousPersonCode } from '../compile/recipient-resolver.mjs';
@@ -316,7 +317,14 @@ export function deliver({ specPath } = {}) {
     const k = statoLetto(a) === undefined ? 'sconosciuto' : (a.status ?? 'mai pubblicato');
     stati.set(k, (stati.get(k) || 0) + 1);
   }
-  const pubblicati = (applied || []).filter((a) => a.status === 'published');
+  // Un'altra run o un altro spec possono aver lasciato una ricevuta con lo stesso nome.
+  const ricevutaVendite = (nome) => {
+    const file = join(ARTIFACTS, `${nome}.run-${RUN}.json`);
+    const d = existsSync(file) ? leggi(file) : null;
+    return d?.location === LOCATION && d.manifestId === manifest.manifestId && d.specSha256 === sha256File(safeSpecPath) ? d : null;
+  };
+  const [dashboard, kpi] = ['dashboard', 'kpi'].map(ricevutaVendite);
+  const pubblicati = [...(applied || []), ...(kpi?.workflow ?? []).map((w) => ({ ...w, status: w.stato }))].filter((a) => a.status === 'published');
 
   const md = [];
   const p = (s = '') => md.push(s);
@@ -424,22 +432,30 @@ export function deliver({ specPath } = {}) {
   const opportunitaFile = join(ARTIFACTS, `opportunita.run-${RUN}.json`);
   const rigaOpportunita = existsSync(opportunitaFile) ? rigaManualeOpportunita(JSON.parse(readFileSync(opportunitaFile, 'utf8'))) : null;
   if (rigaOpportunita) manual.push(rigaOpportunita);
-  const dashboardFile = join(ARTIFACTS, `dashboard.run-${RUN}.json`);
-  if (hasAppliedFile && existsSync(dashboardFile)) {
-    const d = leggi(dashboardFile);
-    if (d.location === LOCATION && d.manifestId === manifest.manifestId && d.specSha256 === sha256File(safeSpecPath)) {
-      p('## Vendite e acquisizione');
-      p();
-      const titolo = d.id ? `[Dashboard](${ORIGIN}/v2/location/${LOCATION}/dashboard/${d.id})` : 'Dashboard';
-      p(`- ${titolo} · ${d.esito} · ${d.verificati?.length || 0}/${d.attesi.length} widget verificati.`);
-      if (d.verificati?.length) p('- ' + d.verificati.join(', '));
+  if (hasAppliedFile) {
+    p('## Vendite e acquisizione');
+    p();
+    if (!dashboard || !kpi) p(`- ⚠ ${[!kpi && 'KPI', !dashboard && 'Dashboard'].filter(Boolean).join(' e ')}: nessuna ricevuta di questa implementazione. Controllare sul CRM cosa esiste e completarlo a mano.`);
+    if (dashboard) {
+      const titolo = dashboard.id ? `[Dashboard](${ORIGIN}/v2/location/${LOCATION}/dashboard/${dashboard.id})` : 'Dashboard';
+      p(`- ${titolo} · ${dashboard.esito} · ${dashboard.verificati?.length || 0}/${dashboard.attesi.length} widget verificati.`);
+      if (dashboard.verificati?.length) p('- ' + dashboard.verificati.join(', '));
       p('- Le fasi mostrano la posizione attuale delle opportunità create nel periodo. Gli UTM della tabella usano la prima attribuzione di GHL.');
-      p('- Campi UTM contatto trovati in inventario · ' + (d.utm.presenti.join(', ') || 'nessuno'));
-      p();
-      if (d.motivo) manual.push('Dashboard vendite — ' + d.motivo);
-      manual.push(...d.note, ...d.utm.note, ...d.utm.aggiungi.map(f => 'Campo contatto da verificare — ' + f.name));
+    }
+    if (kpi?.pipeline) {
+      p(`- KPI sulla pipeline «${kpi.pipeline}», ${kpi.esito}: ${kpi.workflow.map((w) => `${w.id ? `[${escQuadre(w.name)}](${linkWorkflow(w.id)})` : w.name} (${w.esito})`).join(', ') || 'nessun workflow'}.`);
+      if (kpi.fasiMute?.length) p(`- Contano come non risposto le fasi: ${kpi.fasiMute.join(', ')}.`);
+      p('- Il periodo scelto in alto filtra le opportunità per data di creazione, anche nelle vinte e nel valore vinto.');
+    }
+    if (dashboard) p('- Campi UTM contatto trovati in inventario · ' + (dashboard.utm.presenti.join(', ') || 'nessuno'));
+    p();
+    if (dashboard) {
+      if (dashboard.motivo) manual.push('Dashboard vendite: ' + dashboard.motivo);
+      manual.push(...dashboard.note, ...dashboard.utm.note, ...dashboard.utm.aggiungi.map(f => 'Campo contatto da verificare: ' + f.name));
       manual.push('Verificare con un lead di prova la mappatura dei parametri UTM da form e integrazioni ai campi contatto e all’attribuzione GHL.');
-    } else manual.push('Dashboard e UTM — ricevuta non riferibile a questa implementazione.');
+    }
+    if (kpi) manual.push(...righeManualiKpi(kpi, spec.workflows
+      .filter((w) => [w.triggers ?? w.trigger].flat().some((t) => t?.kind === 'opportunity_changed')).map((w) => w.name)));
   }
   p('## Come leggere questa consegna');
   p();
