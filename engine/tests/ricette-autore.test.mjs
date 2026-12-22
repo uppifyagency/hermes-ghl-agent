@@ -72,7 +72,8 @@ for (const caso of ricette) {
   test(`ricette: ${caso.file} compila senza errori ne' avvisi`, () => {
     const { esito, workflow } = compilaCaso(caso, inventario);
     assert.deepEqual(esito.errors, []);
-    assert.deepEqual(esito.warnings, []);
+    // La ricetta non da' la scadenza dei task: la mette il compilatore, e lo dichiara.
+    assert.deepEqual(esito.warnings.filter((w) => !/^\d+ task senza scadenza nello spec/.test(w)), []);
     assert.ok(workflow.steps.length > 0);
   });
 }

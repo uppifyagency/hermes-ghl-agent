@@ -205,10 +205,9 @@ export const A = {
    *
    * `dueDate` e' **minuti, come stringa**: `'1440'` passa, `1440` (numero) e ogni
    * forma a oggetto (`{type:'days',value:1}`, `{days:1}`, …) prendono
-   * "Due Date is invalid". La definizione lo marca `required`, ma e' un obbligo
-   * della UI, non del server: senza il campo il salvataggio passa e il task nasce
-   * senza scadenza — che e' come stanno i 60 task gia' in produzione. Quindi si
-   * manda solo se lo spec lo chiede.
+   * "Due Date is invalid". Senza il campo il server salva e valida, ma l'editor
+   * rifiuta di pubblicare il workflow (test-location, 22/12/2026: knowledge/azioni/capacita.md).
+   * Se lo spec non la da', il compilatore mette un giorno (compile/azioni/comunicazione.mjs).
    *
    * `type: 'task_notification'` (con l'UNDERSCORE) dentro `attributes` e' cio' che
    * la UI scrive di suo (lo mette il `dataTransformer` della definizione). Il

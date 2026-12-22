@@ -68,6 +68,7 @@ class Resolver {
     // con la chiave grezza resta compilabile.
     this.campiSoloPerNome = campiSoloPerNome;
     this.mergeTagNonVerificati = new Set();
+    this.taskSenzaScadenza = [];
     // `setup.user_map` dello spec, normalizzato una volta sola: "nome nel documento" →
     // "nome esatto dell'utente su questa location".
     this.userMap = Object.fromEntries(Object.entries(userMap).map(([k, v]) => [norm(k), v]));
@@ -1124,6 +1125,7 @@ export function compile(spec, inventory, {
   }
   const manual = [...(spec.manual_checklist || []), ...reserveChecklist(spec)];
   const plan = [];
+  const compilati = new Set();
   const workflowResults = [];
   const unverified = new Set();
 
@@ -1207,6 +1209,7 @@ export function compile(spec, inventory, {
     };
     workflowResults.push(workflowResult);
     if (complete) {
+      compilati.add(wf.name);
       plan.push({
         name: workflowLayout ? layoutEntry(workflowLayout,wf.name).finalName : wf.name,
         ...(workflowLayout && layoutEntry(workflowLayout,wf.name).folderName ? {folderName:layoutEntry(workflowLayout,wf.name).folderName} : {}),
@@ -1223,6 +1226,11 @@ export function compile(spec, inventory, {
 
   // Dopo il ciclo: un avviso sullo spec intero non cambia l'esito di un singolo workflow.
   for (const warning of tagUsageWarnings(spec, { source })) r.warn(warning);
+  const senzaScadenza = r.taskSenzaScadenza.filter((t) => compilati.has(t.workflow)).map((t) => `${t.workflow} / ${t.passo}`);
+  if (senzaScadenza.length) {
+    r.warn(`${senzaScadenza.length} task senza scadenza nello spec: messa a 1 giorno, scelta nostra e non del documento, ` +
+      `perche' un task senza scadenza impedisce all'editor di pubblicare il workflow. Da controllare: ${senzaScadenza.join('; ')}.`);
+  }
   if (r.mergeTagNonVerificati.size) {
     r.warn(`merge tag non verificati: l'inventario non porta fieldKey e standardFields per confrontarli ` +
       `(inventario di prima della discovery con le chiavi, o campi che il setup di questa run deve ancora creare): ` +

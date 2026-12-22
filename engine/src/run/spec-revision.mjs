@@ -130,6 +130,9 @@ export function normalizedCompiledWorkflow(value) {
       if(typeof v==='string' && ids.has(v))return `<generated:${ids.get(v)}>`;
       if(typeof v==='string' && transitionIds.has(v) && transitionPath.test(path))return {generatedTransition:transitionIds.get(v)};
       if(Array.isArray(v))return v.map((x,i)=>replace(x,`${path}[${i}]`));
+      // I piani archiviati prima del 22/12/2026 hanno task senza scadenza; oggi il compilatore mette
+      // un giorno. Senza, uno spec vecchio ricompilato risulterebbe cambiato.
+      if(v?.type==='task-notification' && v.attributes && v.attributes.dueDate===undefined)v={...v,attributes:{...v.attributes,dueDate:'1440'}};
       if(v && typeof v==='object')return Object.fromEntries(Object.keys(v).map(k=>[key(k,path),replace(v[k],`${path}.${k}`)]).sort(([a],[b])=>a<b?-1:a>b?1:0));
       return v;
     };
