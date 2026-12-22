@@ -330,7 +330,17 @@ const requisitiUpdate = (s) =>
       ? null
       : 'update_opportunity senza "status" ne\' "pipeline"/"stage": non sposta e non chiude niente.';
 
+/*
+ * `fields: [{ field, value }]` scrive piu' campi in una sola azione. Due azioni di fila sulla
+ * stessa opportunita' possono annullarsi: su test-location il 22/12/2026 la terza scrittura ha
+ * cancellato la seconda (knowledge/trappole/api-scrittura.md).
+ */
 function requisitiAggiornaCampoOpportunita(s) {
+  if (s.fields !== undefined) {
+    if (!lista(s.fields)) return 'update_opportunity_field: "fields" deve essere una lista non vuota.';
+    if (s.field !== undefined || s.value !== undefined) return 'update_opportunity_field: "fields" e "field"/"value" sono alternativi.';
+    return s.fields.map((f) => requisitiAggiornaCampoOpportunita({ field: f?.field, value: f?.value })).find(Boolean) ?? null;
+  }
   if (!testo(s.field)) return 'update_opportunity_field senza "field": nomina il custom field dell\'opportunita\'.';
   if (s.value === undefined || s.value === null || s.value === '') return 'update_opportunity_field senza "value": il nuovo valore e\' obbligatorio.';
   return null;
@@ -536,11 +546,12 @@ export const azioni = [
     ghl: ['internal_update_opportunity'],
     requisiti: requisitiAggiornaCampoOpportunita,
     compila(s, { r }) {
-      const field = r.opportunityCustomField(s.field);
-      if (!field) return null;
-      const value = valoreCampoOpportunita(field, s.value, r);
-      if (!value) return null;
-      return A.updateOpportunity({ name: s.name, customFields: [{ id: field.id, dataType: field.dataType, ...value }] });
+      const customFields = (s.fields ?? [s]).map((f) => {
+        const field = r.opportunityCustomField(f.field);
+        const value = field && valoreCampoOpportunita(field, f.value, r);
+        return value ? { id: field.id, dataType: field.dataType, ...value } : null;
+      });
+      return customFields.every(Boolean) ? A.updateOpportunity({ name: s.name, customFields }) : null;
     },
   },
   {

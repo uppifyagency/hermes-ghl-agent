@@ -22,3 +22,42 @@ Il motore cerca una pipeline commerciale univoca fra quelle dello spec o, se ass
 Il motore concede agli amministratori della location la lettura della nuova dashboard. Mantiene i permessi delle dashboard precedenti. Il file `dashboard.run-<RUN>.json` registra i widget attesi, quelli verificati e le anomalie. La consegna usa la ricevuta della stessa esecuzione e dello stesso spec.
 
 Il client usa gli header `version: 2021-04-15` e `x-reporting-api-version: 3` per il servizio dashboard. Il secondo header evita il conflitto di versione osservato nell'ambiente di prova. Il motore legge il catalogo dei widget prima della creazione. Dopo il salvataggio e il commit della versione, rilegge dalla location widget, collegamenti, filtri, colonne e permessi. La verifica riguarda la configurazione. Il valore degli importi dipende dai dati che il cliente registra nel CRM.
+
+## KPI di vendita
+
+La dashboard non calcola rapporti fra due conteggi. Le percentuali sono campi numerici che
+valgono 0 o 100, letti con la media (`avg`, anche raggruppata). Un campo vuoto non entra nella
+media, quindi 0 si scrive. `src/setup/kpi.mjs` crea campi e workflow in draft, uno
+omonimo si controlla e resta com'e'. Ricevuta: `kpi.run-<RUN>.json`.
+
+| Campo | Modello | Chi lo scrive |
+|---|---|---|
+| KPI Fonte, KPI Mezzo, KPI Campagna | opportunità | `[KPI] Opportunità creata`: copia gli UTM del contatto dopo un minuto, "senza UTM" se mancano |
+| KPI Vinta % | opportunità | `[KPI] Valori iniziali` dopo due minuti, poi 100 con `[KPI] Vinta` e 0 con `[KPI] Non più vinta` (open, lost) |
+| KPI Non risposto % | opportunità | `[KPI] Valori iniziali` dopo due minuti, poi 100 all'ingresso in una fase di mancata risposta. Non torna a 0: misura chi non ha risposto almeno una volta |
+| KPI Senza UTM % | contatto | `[KPI] Contatto creato`, dopo un minuto |
+
+- Ogni workflow scrive sulla scheda una volta sola: due azioni di fila possono annullarsi
+  (`knowledge/trappole/api-scrittura.md`).
+- I passaggi scrivono solo sul valore di partenza. Una scheda nata prima della pubblicazione non
+  ha valore e resta fuori dalla media, altrimenti la prima vinta da sola darebbe il 100%.
+- Pipeline e fasi si riconoscono dal nome (`src/setup/vendite.mjs`). Con piu' candidate non si
+  scrive niente e la consegna lo dice. Senza fase di mancata risposta spariscono i suoi widget.
+- I workflow restano in draft: finche' una persona non li pubblica i grafici sono vuoti, e
+  contano solo i lead arrivati dopo.
+- ⚠ Ogni scrittura dei KPI fa scattare `opportunity_changed`: due volte dopo la creazione, una a ogni
+  passaggio. La consegna elenca i workflow del cliente su quel trigger, da controllare prima di pubblicare.
+- Se `implement` muore fra il `POST` e il `PUT` del nome resta un workflow senza nome, che ferma
+  inventario e Ask AI. Si cancella a mano dalla lista.
+- Il periodo della dashboard filtra per data di creazione, anche vinte e valore vinto. «Nuovi lead»
+  conta le opportunità, «Lead senza UTM %» i contatti.
+- Un widget senza filtri manda `null` e il report risponde 422 "Invalid filters format".
+- Nel catalogo i campi personalizzati sono una voce sola, `custom_fields`, con gli operatori divisi
+  per tipo. L'aggregazione e' `custom_fields.<id>`, il gruppo di un testo `custom_fields.<id>.raw`.
+- `pipeline_stage_id` ammette `in` con piu' fasi. `dateRangeOverride: till_date` ignora il periodo.
+- Si cancella con `DELETE /reporting/dashboards/{id}` e corpo `{locationId, version: __v}`.
+
+Provato il 22/12 su test-location con i workflow pubblicati e poi riportati in draft: dieci schede finte
+(nate aperte, vinte o senza risposta, spostate prima e dopo le attese, una nata prima dei KPI) con tutti
+i valori attesi, report dell'interfaccia senza errori. Non provati:
+UTM in arrivo da un form o da Meta, stato "abandoned", una location cliente.

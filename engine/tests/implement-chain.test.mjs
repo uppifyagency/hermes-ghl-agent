@@ -61,8 +61,8 @@ test('implement --apply: dopo la review viene la consegna, senza visita UI', { s
   assert.match(r.stdout,/implementazione completa e verificata/);
   const dashboard=JSON.parse(readFileSync(join(f.root,'artifacts/fixture/dashboard.run-B4.json')));
   assert.equal(dashboard.location,f.env.GHL_LOCATION_ID);
-  assert.equal(dashboard.esito,'fallito');
-  assert.ok(dashboard.attesi.some(titolo=>titolo.includes('UTM')));
+  const kpi=JSON.parse(readFileSync(join(f.root,'artifacts/fixture/kpi.run-B4.json')));
+  assert.deepEqual([kpi.esito,dashboard.esito],['fallito','non creata']); // rete vietata nella fixture, nessuna falsa conferma
   assert.deepEqual(calls(f),['discovery','identity','setup','api','review','delivery']);
   assert.equal(existsSync(join(f.root,'.locks/clienti/fixture.d/implement.pid')),false);
 });
