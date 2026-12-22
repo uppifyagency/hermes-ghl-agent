@@ -142,7 +142,7 @@ test('delivery KPI di vendita: ricevuta assente o altrui dichiarata, workflow pu
   assert.match(consegna(), /KPI e Dashboard: nessuna ricevuta di questa implementazione/);
   const ricevuta = { location: process.env.GHL_LOCATION_ID, manifestId: f.manifest.manifest.manifestId, specSha256: f.manifest.manifest.specSha256,
     pipeline: 'Vendita', fasiMute: ['No risposta 1'], esito: 'pronti', note: [],
-    workflow: [{ name: '[KPI] Vinta', id: 'wf-kpi', stato: 'published', esito: 'esistente' }, { name: '[KPI] Contatto creato', id: 'wf-kpi2', stato: 'draft', esito: 'creato' }] };
+    workflow: [{ name: '[KPI] Vinta', id: 'wf-kpi', stato: 'published', esito: 'esistente' }, { name: '[KPI] Opportunità creata', id: 'wf-kpi2', stato: 'draft', esito: 'creato' }] };
   const scrivi = (dati) => writeArtifactJson(join(ARTIFACTS, 'kpi.run-KP.json'), dati);
   scrivi({ ...ricevuta, manifestId: 'altro' });
   assert.match(consegna(), /KPI e Dashboard: nessuna ricevuta/);
@@ -151,7 +151,7 @@ test('delivery KPI di vendita: ricevuta assente o altrui dichiarata, workflow pu
   assert.match(testo, /⚠ Dashboard: nessuna ricevuta/);
   assert.match(testo, /KPI sulla pipeline «Vendita», pronti/);
   assert.match(testo, /non risposto le fasi: No risposta 1/);
-  assert.match(testo, /pubblicare i workflow dei KPI \(\[KPI\] Contatto creato\)/);
+  assert.match(testo, /pubblicare i workflow dei KPI \(\[KPI\] Opportunità creata\)/);
   assert.match(testo, /1 workflow risultano pubblicati/);
   assert.doesNotMatch(testo, /Tutto in draft/);
 });

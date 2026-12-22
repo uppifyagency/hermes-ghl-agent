@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { campiKpi, fasiNonRisposta, pipelineVendita, righeManualiKpi, workflowKpi } from '../src/setup/vendite.mjs';
+import { campiKpi, fasiNonRisposta, pipelineVendita, righeManualiKpi, UTM_KPI, workflowKpi } from '../src/setup/vendite.mjs';
 import { creaWidget, pianoVendite } from '../src/setup/dashboard.mjs';
 
 process.env.GHL_LOCATION_ID = 'loc_fixture';
@@ -10,11 +10,12 @@ const { compilaKpi } = await import('../src/setup/kpi.mjs');
 const { chain } = await import('../src/ghl/wf.mjs');
 
 const pipe = (name, ...fasi) => ({ id: 'p-' + name, name, stages: fasi.map((n, i) => ({ id: `${name}-${i}`, name: n })) });
-const UTM = ['UTM Source', 'UTM Medium', 'UTM Campaign'];
+// Gli id che `inventario` assegna: gli stessi tre nomi, prima sul contatto e poi sull'opportunità.
+const UTM = { contact: ['campo0', 'campo1', 'campo2'], opportunity: ['campo3', 'campo4', 'campo5'] };
 const vendita = pipe('Vendita', 'Nuovo lead', 'No risposta 1', 'No risposta 2', 'Preventivo inviato');
 const inventario = (pipeline) => ({
   ...JSON.parse(readFileSync(new URL('./fixtures/inventory.json', import.meta.url))), pipelines: [pipeline],
-  customFields: [...UTM.map(name => ({ name, dataType: 'TEXT', model: 'contact' })), ...campiKpi(pipeline)]
+  customFields: [...['contact', 'opportunity'].flatMap(model => UTM_KPI.map(name => ({ name, dataType: 'TEXT', model }))), ...campiKpi(pipeline)]
     .map((f, i) => ({ ...f, id: 'campo' + i, fieldKey: `${f.model}.campo_${i}` })),
 });
 
@@ -40,13 +41,13 @@ test('fasi di mancata risposta: varianti vere sì, sosia no', () => {
 
 test('i workflow dei KPI compilano, con un trigger per fase e per stato', () => {
   const piano = compilaKpi(workflowKpi(vendita, UTM), inventario(vendita), 'Fixture');
-  assert.deepEqual(piano.map(w => [w.name, w.triggers.length]), [['[KPI] Contatto creato', 1], ['[KPI] Opportunità creata', 1],
+  assert.deepEqual(piano.map(w => [w.name, w.triggers.length]), [['[KPI] Opportunità creata', 1],
     ['[KPI] Valori iniziali', 1], ['[KPI] Non risposto', 2], ['[KPI] Vinta', 1], ['[KPI] Non più vinta', 2]]);
-  const [prima, seconda] = piano[3].triggers.map(t => t.conditions.find(c => c.field === 'opportunity.pipelineStageId').value);
+  const [prima, seconda] = piano[2].triggers.map(t => t.conditions.find(c => c.field === 'opportunity.pipelineStageId').value);
   assert.deepEqual([prima, seconda], ['Vendita-1', 'Vendita-2']);
-  assert.deepEqual(piano[5].triggers.map(t => t.conditions[0].value), ['open', 'lost']);
+  assert.deepEqual(piano[4].triggers.map(t => t.conditions[0].value), ['open', 'lost']);
   const senzaFase = pipe('Vendita', 'Nuovo lead', 'Preventivo inviato');
-  assert.equal(compilaKpi(workflowKpi(senzaFase, UTM), inventario(senzaFase), 'Fixture').length, 5);
+  assert.equal(compilaKpi(workflowKpi(senzaFase, UTM), inventario(senzaFase), 'Fixture').length, 4);
 });
 
 test('ogni ramo scrive sulla scheda una volta sola, con tutti i suoi campi', () => {
@@ -55,13 +56,38 @@ test('ogni ramo scrive sulla scheda una volta sola, con tutti i suoi campi', () 
     if (s.branches) s.branches.forEach(b => visita(b.steps, sopra));
     else if (s.type === 'update_opportunity_field') scritture.push(s.fields.map(f => f.field).join(','));
   });
-  const [, creata, iniziali] = workflowKpi(vendita, UTM);
+  const [creata, iniziali] = workflowKpi(vendita, UTM);
   visita(creata.steps); visita(iniziali.steps);
-  assert.deepEqual([...new Set(scritture)], ['KPI Fonte,KPI Mezzo,KPI Campagna', 'KPI Vinta %,KPI Non risposto %']);
-  assert.equal(scritture.length, 8 + 4);
+  assert.deepEqual([...new Set(scritture)], ['KPI Fonte,KPI Mezzo,KPI Campagna,KPI Senza UTM %', 'KPI Vinta %,KPI Non risposto %']);
+  assert.equal(scritture.length, 16 + 4);
   const passi = compilaKpi([creata], inventario(vendita), 'Fixture')[0];
   const azioni = chain(passi.steps).filter(s => s.type === 'internal_update_opportunity');
-  assert.deepEqual(azioni.map(s => s.attributes.__customInputFields__.length), Array(8).fill(3));
+  assert.deepEqual(azioni.map(s => s.attributes.__customInputFields__.length), Array(16).fill(4));
+});
+
+test('gli UTM dell\'opportunità vincono, quelli del contatto valgono solo se lì non ce n\'è nessuno', () => {
+  const [creata] = workflowKpi(vendita, UTM);
+  // Esegue i rami con i valori che la scheda ha dopo l'attesa.
+  const esegui = (valori) => {
+    let steps = creata.steps.slice(1);
+    for (;;) {
+      const [passo] = steps;
+      if (!passo.branches) return Object.fromEntries(passo.fields.map(f => [f.field, f.value]));
+      const veri = passo.branches.filter(b => b.conditions[b.match === 'any' ? 'some' : 'every'](c =>
+        !!valori[c.opportunityField ?? c.contactField] === (c.operator === 'has_value')));
+      assert.equal(veri.length, 1, passo.name);
+      steps = veri[0].steps;
+    }
+  };
+  const esito = (valori) => Object.values(esegui(valori));
+  const campo = id => `[[CAMPO: ${id}]]`, no = 'senza UTM';
+  assert.deepEqual(esito({ campo0: 'google', campo1: 'cpc', campo2: 'estate' }), [campo('campo0'), campo('campo1'), campo('campo2'), 0]);
+  assert.deepEqual(esito({ campo3: 'meta', campo4: 'paid', campo5: 'inverno' }), [campo('campo3'), campo('campo4'), campo('campo5'), 0]);
+  assert.deepEqual(esito({ campo0: 'google', campo1: 'cpc', campo2: 'estate', campo3: 'meta' }), [campo('campo3'), no, no, 0]);
+  assert.deepEqual(esito({ campo5: 'inverno' }), [no, no, campo('campo5'), 100]);
+  assert.deepEqual(esito({}), [no, no, no, 100]);
+  const testo = JSON.stringify(compilaKpi([creata], inventario(vendita), 'Fixture')[0].steps);
+  assert.ok(testo.includes('{{contact.campo_0}}') && testo.includes('{{opportunity.campo_3}}'));
 });
 
 test('un campo KPI mancante ferma la compilazione invece di scrivere un piano parziale', () => {
@@ -92,7 +118,7 @@ test('impaginazione senza sovrapposizioni, media presa dal catalogo o errore', (
     catalogo.groups[m] = { fields: ['pipeline_stage_id', 'lost_reason_id', 'assigned_to', ...Object.values(c).map(i => `custom_fields.${i}.raw`)].map(value => ({ value })) };
     catalogo.filters[m] = { fields: ['pipeline_id', 'pipeline_stage_id', 'status', 'attributions.is_first']
       .map(field => ({ field, operators: ['eq', 'in', 'gte'].map(value => ({ value })) }))
-      .concat({ field: 'custom_fields', operators: { NUMERICAL: [{ value: 'gte' }] } }) };
+ };
     catalogo.aggregations[m] = Object.values(c).map(i => ({ operator: 'avg', field: 'custom_fields.' + i }));
     catalogo.tableColumns[m] = { columns: ['name', 'pipelineName', 'stage', 'status', 'monetaryValue', 'source', 'utmSource', 'utmMedium', 'utmCampaign', 'utmKeyword', 'utmContent'].map(key => ({ key })) };
   }
@@ -132,7 +158,7 @@ function conCrmFinto(corpo) {
     const wf = await import(${u('ghl/wf.mjs')} + '?vero');
     const client = await import(${u('ghl/client.mjs')} + '?vero');
     const vendita = ${JSON.stringify(vendita)};
-    const inventario = ${JSON.stringify({ ...inventario(vendita), customFields: inventario(vendita).customFields.slice(0, 3) })};
+    const inventario = ${JSON.stringify({ ...inventario(vendita), customFields: inventario(vendita).customFields.slice(0, 6) })};
     const crm = { campi: [...inventario.customFields], motivi: [], wf: new Map(), scritture: [], rompi: null };
     let n = 0;
     mock.module(${u('ghl/client.mjs')}, { namedExports: { ...client, LOCATION: 'loc_fixture', pitOk: async (metodo, path, { body } = {}) => {
@@ -161,11 +187,11 @@ function conCrmFinto(corpo) {
 test('kpiVendite crea tutto una volta, il secondo giro non scrive niente', () => conCrmFinto(`
   const primo = await gira();
   assert.equal(primo.esito, 'pronti', JSON.stringify(primo));
-  assert.deepEqual(primo.workflow.map(w => w.esito), Array(6).fill('creato'));
+  assert.deepEqual(primo.workflow.map(w => w.esito), Array(5).fill('creato'));
   assert.equal(primo.motivoPerdita, 'Non risponde');
   crm.scritture.length = 0;
   const secondo = await gira();
-  assert.deepEqual([secondo.esito, ...secondo.workflow.map(w => w.esito)], ['pronti', ...Array(6).fill('esistente')]);
+  assert.deepEqual([secondo.esito, ...secondo.workflow.map(w => w.esito)], ['pronti', ...Array(5).fill('esistente')]);
   assert.deepEqual(crm.scritture, []);
 `));
 
@@ -189,7 +215,7 @@ test('gli stessi workflow puntati su un\'altra pipeline sono diversi, non pronti
   inventario.pipelines = [{ ...vendita, id: 'p-nuova', name: 'Vendita nuova', stages: vendita.stages.map(s => ({ ...s, id: 'n-' + s.id })) }];
   const secondo = await gira();
   assert.equal(secondo.esito, 'parziale');
-  assert.deepEqual(secondo.workflow.map(w => w.esito), ['esistente', ...Array(5).fill('diverso')]);
+  assert.deepEqual(secondo.workflow.map(w => w.esito), Array(5).fill('diverso'));
 `));
 
 test('pipeline di vendita ambigua: nessuna scrittura', () => conCrmFinto(`

@@ -180,13 +180,17 @@ test('author-check: un trigger senza un campo obbligatorio arriva una volta sola
   assert.deepEqual(await inventoryErrors({ root, turno, spec: s, known }), []);
 });
 
-test('anteprima UTM segnala omonimia fra opportunità esistente e contatto da creare', () => {
+test('un UTM citato per nome e quello del contatto, anche se l\'opportunità ha lo stesso campo', () => {
   const s = spec('[[CAMPO: UTM Source]]');
   const live = { ...nuovo, customFields: [
     { id: 'opp', name: 'UTM Source', model: 'opportunity', fieldKey: 'opportunity.utm_source', dataType: 'TEXT' },
   ] };
   const { inventory } = previewSetupInventory(s, live);
-  assert.match(compila(s, inventory).errors.join(' '), /campo "UTM Source" ambiguo/);
+  assert.deepEqual(compila(s, inventory).errors, []);
+  const dopo = { ...live, customFields: [...live.customFields,
+    { id: 'con', name: 'UTM Source', model: 'contact', fieldKey: 'contact.utm_source', dataType: 'TEXT' }] };
+  assert.ok(corpo(compila(s, dopo)).includes('{{contact.utm_source}}'));
+  assert.ok(corpo(compila(spec('[[CAMPO: opp]]'), dopo)).includes('{{opportunity.utm_source}}'));
 });
 
 test('anteprima UTM riusa la chiave contatto rinominata senza simulare un nuovo nome', () => {
@@ -195,8 +199,8 @@ test('anteprima UTM riusa la chiave contatto rinominata senza simulare un nuovo 
     { id: 'src', name: 'Origine', model: 'contact', fieldKey: 'contact.utm_source', dataType: 'TEXT' },
   ] };
   const { inventory, plannedResources } = previewSetupInventory(s, live);
-  assert.ok(!plannedResources.some(r => r.name === 'UTM Source'));
-  assert.ok(!inventory.customFields.some(f => f.name === 'UTM Source'));
+  assert.deepEqual(plannedResources.filter(r => r.name === 'UTM Source').map(r => r.parent), ['opportunity']);
+  assert.ok(!inventory.customFields.some(f => f.name === 'UTM Source' && f.model === 'contact'));
   assert.ok(corpo(compila(s, inventory)).includes('{{contact.utm_source}}'));
 });
 
@@ -209,7 +213,7 @@ test('anteprima UTM include il campo opportunità anche quando il contatto ha gi
   ] };
   const { inventory, plannedResources } = previewSetupInventory(s, live);
   assert.deepEqual(plannedResources.filter(r => r.name === 'UTM Content').map(r => r.parent), ['opportunity']);
-  assert.match(compila(s, inventory).errors.join(' '), /campo "UTM Content" ambiguo/);
+  assert.ok(corpo(compila(s, inventory)).includes('{{contact.utm_content}}'));
   const entrambe = previewSetupInventory(s, { ...live, customFields: [] }).plannedResources.filter(r => r.name === 'UTM Content');
   assert.equal(new Set(entrambe.map(r => r.id)).size, 2);
 });

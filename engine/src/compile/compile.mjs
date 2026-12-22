@@ -38,6 +38,7 @@ import {
   inserisciFindPrimaDegliUpdate,
   triggerPortaOpportunita,
 } from './trigger/contesto-opportunita.mjs';
+import { nomeUtm } from '../setup/utm.mjs';
 
 export { STEP_DROPPED };
 
@@ -430,7 +431,13 @@ class Resolver {
    */
   campoCitato(nome, dove) {
     const fields = this.inv.customFields || [];
-    const hits = fields.filter((x) => norm(x.id) === norm(nome) || norm(x.name) === norm(nome));
+    let hits = fields.filter((x) => norm(x.id) === norm(nome) || norm(x.name) === norm(nome));
+    // Gli UTM standard esistono su contatto e opportunità con lo stesso nome (setup/utm.mjs):
+    // il nome vuol dire il contatto, quello dell'opportunità si cita per id.
+    if (hits.length === 2 && nomeUtm({ name: nome }) && hits.some((x) => x.model === 'opportunity')) {
+      const contatto = hits.filter((x) => (x.model || 'contact') === 'contact');
+      if (contatto.length === 1) hits = contatto;
+    }
     if (hits.length > 1) {
       return this.fail(`${dove}: campo "${nome}" ambiguo, piu' campi custom corrispondono: ${hits.map(candidatoCampo).join(', ')}. `
         + 'Cita per id quello giusto: [[CAMPO: <id>]].');

@@ -47,8 +47,8 @@ export function previewSetupInventory(spec, live, { workflowLayout = null } = {}
   const utm = campiUtm(dichiarati, inventory.customFields || []);
   add('customFields', 'custom_field', dichiarati.filter(f => !nomeUtm(f)).map(f => ({ model: 'contact', ...f })));
   for (const field of utm.daCreare) {
-    inventory.customFields.push({ ...field, model: 'contact', previewOnly: true,
-      id: plannedId('custom_field', field.name, 'contact') });
+    const model = field.model || 'contact';
+    inventory.customFields.push({ ...field, model, previewOnly: true, id: plannedId('custom_field', field.name, model) });
   }
   add('lostReasons', 'lost_reason', setup.lost_reasons);
   add('calendars', 'calendar', setup.calendars);

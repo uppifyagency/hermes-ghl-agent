@@ -7,7 +7,7 @@ import { pitOk, LOCATION } from '../ghl/client.mjs';
 import { compile } from '../compile/compile.mjs';
 import { chain, getTriggers, getWorkflow, listWorkflows, scriviWorkflow } from '../ghl/wf.mjs';
 import { campoUtm } from './utm.mjs';
-import { campiKpi, fasiNonRisposta, norm, pipelineVendita, workflowKpi } from './vendite.mjs';
+import { campiKpi, fasiNonRisposta, norm, pipelineVendita, UTM_KPI, workflowKpi } from './vendite.mjs';
 
 const MOTIVO = 'Non risponde';
 const EQUIVALENTI = /^(?:non (?:ha (?:mai )?)?(?:rispond[eo](?:no)?|risposto)|(?:no|nessuna|mancata) risposta|irraggiungibile|non raggiungibile)(?: (?:al telefono|alle chiamate|pi|piu|mai))*$/;
@@ -107,11 +107,11 @@ export async function kpiVendite({ inventario, richieste, client }) {
     }
     risultato.pipeline = pipeline.name;
     risultato.fasiMute = fasiNonRisposta(pipeline).map(s => s.name);
-    const utm = ['UTM Source', 'UTM Medium', 'UTM Campaign'].map(nome => {
-      const campo = campoUtm(inventario.customFields ?? [], nome);
-      if (!campo) throw Error(`campo contatto ${nome} assente o ambiguo`);
-      return campo.name;
-    });
+    const utm = Object.fromEntries(['opportunity', 'contact'].map(model => [model, UTM_KPI.map(nome => {
+      const campo = campoUtm(inventario.customFields ?? [], nome, model);
+      if (!campo) throw Error(`campo ${model === 'contact' ? 'contatto' : 'opportunità'} ${nome} assente o ambiguo`);
+      return campo.id;
+    })]));
     const { campi, id } = await assicuraCampi(campiKpi(pipeline));
     risultato.campi = id;
     if (!risultato.fasiMute.length) risultato.note.push(`KPI Non risposto: nessuna fase di mancata risposta in "${pipeline.name}".`);

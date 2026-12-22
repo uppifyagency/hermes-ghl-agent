@@ -447,12 +447,12 @@ export function deliver({ specPath } = {}) {
       if (kpi.fasiMute?.length) p(`- Contano come non risposto le fasi: ${kpi.fasiMute.join(', ')}.`);
       p('- Il periodo scelto in alto filtra le opportunità per data di creazione, anche nelle vinte e nel valore vinto.');
     }
-    if (dashboard) p('- Campi UTM contatto trovati in inventario · ' + (dashboard.utm.presenti.join(', ') || 'nessuno'));
+    if (dashboard) p('- Campi UTM trovati in inventario · ' + (dashboard.utm.presenti.join(', ') || 'nessuno'));
     p();
     if (dashboard) {
       if (dashboard.motivo) manual.push('Dashboard vendite: ' + dashboard.motivo);
-      manual.push(...dashboard.note, ...dashboard.utm.note, ...dashboard.utm.aggiungi.map(f => 'Campo contatto da verificare: ' + f.name));
-      manual.push('Verificare con un lead di prova la mappatura dei parametri UTM da form e integrazioni ai campi contatto e all’attribuzione GHL.');
+      manual.push(...dashboard.note, ...dashboard.utm.note, ...dashboard.utm.aggiungi.map(f => `Campo ${f.model === 'opportunity' ? 'opportunità' : 'contatto'} da verificare: ${f.name}`));
+      manual.push('Verificare con un lead di prova la mappatura dei parametri UTM da form e integrazioni ai campi del contatto o dell’opportunità e all’attribuzione GHL.');
     }
     if (kpi) manual.push(...righeManualiKpi(kpi, spec.workflows
       .filter((w) => [w.triggers ?? w.trigger].flat().some((t) => t?.kind === 'opportunity_changed')).map((w) => w.name)));

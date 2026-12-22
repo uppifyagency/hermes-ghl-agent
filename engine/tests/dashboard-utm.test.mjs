@@ -6,16 +6,16 @@ import { pianoVendite, dashboardVendite } from '../src/setup/dashboard.mjs';
 const pipeline = { name: 'Vendite', id: 'p', stages: ['Non risposto', 'Preventivo fatto', 'Contratto inviato',
   'Contratto firmato', 'Contratto da inviare'].map((name, i) => ({ id: 'fase' + i, name })) };
 
-test('UTM sempre sul contatto, riuso per chiave o nome, nessuna modifica allo spec', () => {
+test('UTM su contatto e opportunità, riuso per chiave o nome, nessuna modifica allo spec', () => {
   const campi = campiUtm([], []).aggiungi;
-  assert.deepEqual(campi.map(f => f.name), ['UTM Source','UTM Medium','UTM Campaign','UTM Term','UTM Content']);
-  assert.ok(campi.every(f => f.dataType === 'TEXT' && f.model === 'contact'));
+  assert.deepEqual(campi.map(f => f.name), Array(2).fill(['UTM Source','UTM Medium','UTM Campaign','UTM Term','UTM Content']).flat());
+  assert.ok(campi.every((f, i) => f.dataType === 'TEXT' && f.model === (i < 5 ? 'contact' : 'opportunity')));
   const input = Object.freeze([{ name: 'utm_source', dataType: 'TEXT' }]);
   const r = campiUtm(input, [
-    { name: 'UTM Term', model: 'opportunity' }, { name: 'Campagna', fieldKey: 'contact.utm_campaign', dataType: 'TEXT' },
+    { name: 'UTM Term', model: 'opportunity', dataType: 'TEXT' }, { name: 'Campagna', fieldKey: 'contact.utm_campaign', dataType: 'TEXT' },
     { name: 'UTM-Medium', dataType: 'TEXT' }, { name: 'UTM Content', dataType: 'DATE' },
   ]);
-  assert.deepEqual(r.aggiungi.map(f => f.name), ['UTM Term']);
+  assert.deepEqual(r.aggiungi.map(f => f.model + ' ' + f.name), ['contact UTM Term', ...['Source', 'Medium', 'Campaign', 'Content'].map(n => 'opportunity UTM ' + n)]);
   assert.equal(r.note.length, 1);
   assert.deepEqual(campiUtm([], campi).aggiungi, []);
 });
@@ -23,7 +23,7 @@ test('UTM sempre sul contatto, riuso per chiave o nome, nessuna modifica allo sp
 test('un campo con nome e chiave UTM discordanti non conferma due parametri', () => {
   const r = campiUtm([], [{ name: 'UTM Source', fieldKey: 'contact.utm_medium', dataType: 'TEXT' }]);
   assert.deepEqual(r.presenti, []);
-  assert.deepEqual(r.aggiungi.map(f => f.name), ['UTM Campaign', 'UTM Term', 'UTM Content']);
+  assert.deepEqual(r.aggiungi.filter(f => f.model === 'contact').map(f => f.name), ['UTM Campaign', 'UTM Term', 'UTM Content']);
   assert.equal(r.note.length, 2);
 });
 
@@ -160,23 +160,23 @@ test('setup di Hermes senza campi dichiarati, con una ri-run senza POST', async 
     const {setup} = await import('./src/setup/setup.mjs');
     const spec = {client:'offline', run:'A', workflows:[]};
     const run = apply => setup(spec,{apply,standardVendite:true});
-    assert.equal((await run(false)).fields.missing.length,5);
+    assert.equal((await run(false)).fields.missing.length,10);
     assert.equal(customFields.length,0);
     const primo = await run(true);
     assert.deepEqual(primo.created.failed, []);
-    assert.equal(primo.created.fields.length, 5);
+    assert.equal(primo.created.fields.length, 10);
     assert.equal((await run(true)).created.fields.length,0);
-    assert.equal(customFields.length,5);
+    assert.equal(customFields.length,10);
     assert.equal(spec.setup,undefined);
     customFields[0].name = 'Origine';
     customFields[0].fieldKey = 'contact.utm_source';
     spec.setup = { custom_fields: [{ name: 'UTM Source', dataType: 'TEXT' }] };
     assert.equal((await run(true)).created.fields.length, 0);
-    customFields[1].model = 'opportunity';
+    customFields.splice(1, 1);
     const contatto = await run(true);
     assert.deepEqual(contatto.created.failed, []);
     assert.deepEqual(contatto.created.fields, ['UTM Medium']);
-    assert.equal(customFields.length, 6);
+    assert.equal(customFields.length, 10);
     assert.equal(customFields.at(-1).model, 'contact');
   `], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr + r.stdout);
