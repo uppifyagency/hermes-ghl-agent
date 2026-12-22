@@ -69,3 +69,9 @@ test('explicit revision archives exact old proofs and starts a fresh unverified 
     assert.deepEqual(validateManifest(old,{root:archive,client:'client',location:'LOCATION',run:'C01',requiredPhases:['identity','plan']}),[]);
   }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('un task archiviato senza scadenza equivale a quello che oggi il compilatore mette a 1 giorno, non a un altro', () => {
+  const wf=(dueDate)=>({name:'W',triggers:[],steps:[{type:'task-notification',attributes:{title:'T',...(dueDate?{dueDate}:{})}}]});
+  assert.equal(sameCompiledWorkflow(wf(),wf('1440')),true);
+  assert.equal(sameCompiledWorkflow(wf(),wf('60')),false);
+});

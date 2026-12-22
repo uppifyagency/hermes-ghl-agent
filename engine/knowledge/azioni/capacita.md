@@ -120,9 +120,15 @@ detto "successful". Le date sono del 10/09/2026.
   } }
 ```
 
-`dueDate` la definizione lo marca `required`, ma e' un obbligo della **UI**: senza il
-campo il server salva e il task nasce senza scadenza (e' come stanno i 60 task gia' in
-produzione). `assignedTo` invece il server lo **valida**: un id inventato viene
+⚠ **Senza `dueDate` il workflow non si pubblica dall'editor.** Il server salva e
+`validate-workflows` risponde `valid: true`, ma l'interruttore Publish si ferma con «Workflow can't
+be published yet, 1 issue needs to be resolved» e lo stato resta `draft`. Provato su `test-location` il
+22/12/2026 con due workflow uguali tranne la scadenza: quello con `dueDate: "1440"` si e'
+pubblicato. Non e' provato cosa succede pubblicando in blocco dalla lista o via API.
+Se lo spec non da' `dueDateMinuti`, il compilatore mette 1440 e la consegna lo elenca fra gli avvisi.
+Vale solo per il compilatore: un task creato da Ask AI puo' restare senza scadenza, e oggi nessuno lo segnala.
+
+`assignedTo` invece il server lo **valida**: un id inventato viene
 rifiutato. Quindi un task assegnato male non passa; un task **non assegnato** passa, e
 non compare a nessuno — ed e' quello che e' successo a 36 task consegnati (30 Acme Sailing,
 6 Bluebird-movers), perche' gli spec portavano `assignTo` e `A.task` buttava il campo.

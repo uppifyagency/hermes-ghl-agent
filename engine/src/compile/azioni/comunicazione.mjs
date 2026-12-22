@@ -30,6 +30,17 @@ const TASK_ASSIGNATO_PROPRIETARIO_CONTATTO = 'contact.assigned_user';
  */
 const formaNuovaDestinatari = (s) => !hasNewRecipientFields(s) && (Array.isArray(s.assignTo) || haDestinatarioDinamico(s.assignTo));
 
+/**
+ * Senza scadenza l'editor rifiuta di pubblicare il workflow (knowledge/azioni/capacita.md), quindi
+ * un giorno di default. La consegna lo dice: compile.mjs lo riassume in un avviso.
+ */
+const SCADENZA_TASK_MINUTI = 1440;
+function scadenzaTask(s, r, ctx) {
+  if (s.dueDateMinuti !== undefined) return s.dueDateMinuti;
+  r.taskSenzaScadenza.push({ workflow: ctx.workflowName, passo: s.name || s.title });
+  return SCADENZA_TASK_MINUTI;
+}
+
 /** I due difetti del task che nessun livello di prova vede. Vedi la voce in REQUISITI. */
 const REQUISITI_TASK = (s) =>
   !testo(s.title) ? 'task senza "title": nella lista dei task appare una riga senza nome.'
@@ -277,14 +288,14 @@ export const azioni = [
         });
         if (!destinatari) return null;
         if (destinatari.dinamico) {
-          return A.task({ name: s.name, title: s.title, body: s.body, assignedTo: TASK_ASSIGNATO_PROPRIETARIO_CONTATTO, dueDateMinuti: s.dueDateMinuti });
+          return A.task({ name: s.name, title: s.title, body: s.body, assignedTo: TASK_ASSIGNATO_PROPRIETARIO_CONTATTO, dueDateMinuti: scadenzaTask(s, r, ctx) });
         }
         const path0 = path ? `${path}/assignTo/0` : path;
         const assegnatario = r.resolveUser(destinatari.nominati[0], { path: path0, field: 'assignTo', onUnresolved: 'service' });
         if (!assegnatario?.id) return null;
         if (assegnatario.serviceFallback) notaRipiego(ctx, s, assegnatario.serviceFallback);
         const title = assegnatario.serviceFallback ? marcaDestinatario(assegnatario.serviceFallback, s.title) : s.title;
-        return A.task({ name: s.name, title, body: s.body, assignedTo: assegnatario.id, dueDateMinuti: s.dueDateMinuti });
+        return A.task({ name: s.name, title, body: s.body, assignedTo: assegnatario.id, dueDateMinuti: scadenzaTask(s, r, ctx) });
       }
       // `r.user()` restituisce l'id o null; null vuol dire che ha gia' registrato
       // l'errore. Proseguire scriverebbe il task senza assegnatario, che e'
@@ -293,7 +304,7 @@ export const azioni = [
       if (!assegnatario?.id) return null;
       if (assegnatario.serviceFallback) notaRipiego(ctx, s, assegnatario.serviceFallback);
       const title = assegnatario.serviceFallback ? marcaDestinatario(assegnatario.serviceFallback, s.title) : s.title;
-      return A.task({ name: s.name, title, body: s.body, assignedTo: assegnatario.id, dueDateMinuti: s.dueDateMinuti });
+      return A.task({ name: s.name, title, body: s.body, assignedTo: assegnatario.id, dueDateMinuti: scadenzaTask(s, r, ctx) });
     },
     rilettura: (mandato, riletto) => stessiValori('assignedTo')(mandato, riletto),
   },
