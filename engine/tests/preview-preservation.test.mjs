@@ -57,7 +57,8 @@ test('preview CLI conserva byte per byte gli artifact canonici di una apply prec
   assert.equal(preview.client, 'fixture');
   assert.equal(preview.locationId, inv.location.id);
   assert.equal(preview.plan[0].name, '[B] Nuovo draft');
-  assert.deepEqual(preview.plannedResources.map(row => ({ kind: row.kind, name: row.name })), [{ kind: 'tag', name: 'Tag futuro' }]);
+  assert.deepEqual(preview.plannedResources.map(row => ({ kind: row.kind, name: row.name })), [{ kind: 'tag', name: 'Tag futuro' },
+    ...['Source', 'Medium', 'Campaign', 'Term', 'Content'].map(n => ({ kind: 'custom_field', name: 'UTM ' + n }))]);
   assert.match(readFileSync(join(dir, 'preview.run-B.md'), 'utf8'), /Workflow pianificati: 1/);
   const implemented = node('src/run/implement.mjs', '--spec', 'specs/preview.json');
   assert.equal(implemented.status, 0, implemented.stdout + implemented.stderr);

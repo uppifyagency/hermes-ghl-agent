@@ -213,7 +213,8 @@ merge tag con il `fieldKey` letto dalla location: `[[CAMPO: Indirizzo di partenz
 gli accenti senza traslitterare. Un campo creato dal setup della stessa run ha la chiave solo
 dopo il POST: in dry-run il riferimento resta com'e' e la preview lo elenca in «Campi risolti
 all'apply». In apply il compilatore lo risolve contro l'inventario riletto. Un riferimento
-rimasto aperto non arriva mai a un PUT. Un nome che non esiste e' un errore, che propone i
+rimasto aperto non arriva mai a un PUT. I cinque UTM standard esistono su contatto e opportunità
+con lo stesso nome: citati per nome sono quelli del contatto, per id quelli dell'opportunità. Un nome che non esiste e' un errore, che propone i
 nomi vicini.
 - I merge tag standard restano scritti come merge tag: `{{contact.first_name}}`,
   `{{contact.phone}}`, `{{contact.email}}`, `{{contact.name}}`, `{{opportunity.monetary_value}}`.

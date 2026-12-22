@@ -32,7 +32,7 @@ export function pipelineVendita(pipelines, richieste = []) {
 
 // Il prefisso "KPI" evita la collisione con la checkbox "Non risposto" di molti clienti.
 export const campiKpi = pipeline => [
-  { name: 'KPI Senza UTM %', dataType: 'NUMERICAL', model: 'contact' },
+  { name: 'KPI Senza UTM %', dataType: 'NUMERICAL', model: 'opportunity' },
   { name: 'KPI Fonte', dataType: 'TEXT', model: 'opportunity' },
   { name: 'KPI Mezzo', dataType: 'TEXT', model: 'opportunity' },
   { name: 'KPI Campagna', dataType: 'TEXT', model: 'opportunity' },
@@ -45,15 +45,26 @@ const scrivi = (name, valori) => ({ type: 'update_opportunity_field', name,
   fields: Object.entries(valori).map(([field, value]) => ({ field, value })) });
 const attesa = (value, name) => ({ type: 'wait', name, value, unit: 'minutes' });
 
+export const UTM_KPI = ['UTM Source', 'UTM Medium', 'UTM Campaign'];
+const CAMPI_UTM = ['KPI Fonte', 'KPI Mezzo', 'KPI Campagna'];
+const chiaveCampo = { opportunity: 'opportunityField', contact: 'contactField' };
+
 // Un ramo chiude la catena: si guarda un parametro per livello e si scrive nell'ultimo ramo.
-const copia = ([primo, ...resto], valori = {}) => (primo ? [{
-  type: 'if_else', name: `${primo.utm} presente?`, branches: [
-    { name: 'Presente', conditions: [{ contactField: primo.utm, operator: 'has_value' }],
-      steps: copia(resto, { ...valori, [primo.kpi]: `[[CAMPO: ${primo.utm}]]` }) },
-    { name: 'Assente', conditions: [{ contactField: primo.utm, operator: 'has_no_value' }],
-      steps: copia(resto, { ...valori, [primo.kpi]: 'senza UTM' }) },
+const copia = (model, ids, i = 0, valori = {}) => (i < ids.length ? [{
+  type: 'if_else', name: `${UTM_KPI[i]} presente?`, branches: [
+    { name: 'Presente', conditions: [{ [chiaveCampo[model]]: ids[i], operator: 'has_value' }],
+      steps: copia(model, ids, i + 1, { ...valori, [CAMPI_UTM[i]]: `[[CAMPO: ${ids[i]}]]` }) },
+    { name: 'Assente', conditions: [{ [chiaveCampo[model]]: ids[i], operator: 'has_no_value' }],
+      steps: copia(model, ids, i + 1, { ...valori, [CAMPI_UTM[i]]: 'senza UTM' }) },
   ],
-}] : [scrivi('Scrivi fonte, mezzo e campagna', valori)]);
+}] : [scrivi('Scrivi fonte, mezzo e campagna', { ...valori, 'KPI Senza UTM %': valori['KPI Fonte'] === 'senza UTM' ? 100 : 0 })]);
+
+// Gli UTM vengono tutti dalla stessa scheda: mescolarli darebbe la fonte di un arrivo con la
+// campagna di un altro. Vince l'opportunità, se il team ce ne ha scritto almeno uno.
+const copiaUtm = ({ opportunity, contact }) => [{ type: 'if_else', name: 'UTM sull\'opportunità?', branches: [
+  { name: 'Dall\'opportunità', match: 'any', conditions: opportunity.map(id => ({ opportunityField: id, operator: 'has_value' })), steps: copia('opportunity', opportunity) },
+  { name: 'Dal contatto', conditions: opportunity.map(id => ({ opportunityField: id, operator: 'has_no_value' })), steps: copia('contact', contact) },
+] }];
 
 // Si scrive solo sul valore di partenza: una scheda nata prima dei KPI non ha valore e deve
 // restare fuori dalla media (altrimenti la prima vinta da sola darebbe il 100%), e ogni
@@ -67,14 +78,13 @@ const passaDa = (field, prima, dopo) => [{
 
 /**
  * I workflow dei KPI nella lingua dello spec, uno per nome con uno o piu' trigger.
- * `utm`: i nomi veri dei campi contatto di fonte, mezzo e campagna.
+ * `utm`: gli id dei campi di fonte, mezzo e campagna, per modello (il nome e' lo stesso sui due).
  */
-export function workflowKpi(pipeline, [fonte, mezzo, campagna]) {
+export function workflowKpi(pipeline, utm) {
   const p = pipeline.name;
   const mute = fasiNonRisposta(pipeline).map(s => s.name);
   const stato = status => ({ kind: 'opportunity_status_changed', pipeline: p, status });
   const creata = [{ kind: 'opportunity_created', pipeline: p }];
-  const senzaUtm = value => [{ type: 'update_contact_field', name: `KPI Senza UTM %: ${value}`, field: 'KPI Senza UTM %', value }];
   // I valori di partenza guardano dov'e' la scheda dopo due minuti, a mosse automatiche finite.
   // Fino ad allora il campo e' vuoto e i workflow di passaggio non scrivono.
   const vintaIniziale = altri => [{ type: 'if_else', name: 'È vinta?', branches: [
@@ -82,13 +92,9 @@ export function workflowKpi(pipeline, [fonte, mezzo, campagna]) {
     { name: 'Non vinta', conditions: [{ opportunityStatus: 'won', operator: '!=' }], steps: [scrivi('Valori iniziali', { 'KPI Vinta %': 0, ...altri })] },
   ] }];
   return [
-    { name: '[KPI] Contatto creato', triggers: [{ kind: 'contact_created' }], steps: [attesa(1, 'Attendi gli UTM'), {
-      type: 'if_else', name: 'Ha la fonte?', branches: [
-        { name: 'Con UTM', conditions: [{ contactField: fonte, operator: 'has_value' }], steps: senzaUtm(0) },
-        { name: 'Senza UTM', conditions: [{ contactField: fonte, operator: 'has_no_value' }], steps: senzaUtm(100) },
-      ] }] },
-    { name: '[KPI] Opportunità creata', triggers: creata, steps: [attesa(1, 'Attendi gli UTM'),
-      ...copia([{ utm: fonte, kpi: 'KPI Fonte' }, { utm: mezzo, kpi: 'KPI Mezzo' }, { utm: campagna, kpi: 'KPI Campagna' }])] },
+    // Cinque minuti: l'automazione del team scrive gli UTM sulla scheda appena nata, e due
+    // scritture ravvicinate sulla stessa scheda possono annullarsi (anche con i Valori iniziali).
+    { name: '[KPI] Opportunità creata', triggers: creata, steps: [attesa(5, 'Attendi gli UTM'), ...copiaUtm(utm)] },
     { name: '[KPI] Valori iniziali', triggers: creata, steps: [attesa(2, 'Attendi le mosse automatiche'), ...(mute.length ? [{
       type: 'if_else', name: 'È senza risposta?', branches: [
         { name: 'Non risposto', ...(mute.length > 1 ? { match: 'any' } : {}),

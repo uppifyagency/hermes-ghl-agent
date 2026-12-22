@@ -19,6 +19,6 @@ test('preview setup riusa asset live e proietta risorse dichiarate e UTM senza m
   assert.equal(preview.inventory.customFields[0].model, 'contact');
   assert.deepEqual(preview.inventory.users, [{ id: 'real-user', name: 'Utente' }]);
   assert.deepEqual(preview.plannedResources.map((r) => r.kind),
-    ['stage', 'tag', ...Array(6).fill('custom_field'), 'lost_reason', 'calendar', 'form', 'custom_value']);
+    ['stage', 'tag', ...Array(11).fill('custom_field'), 'lost_reason', 'calendar', 'form', 'custom_value']);
   assert.deepEqual(previewSetupInventory(spec, live), preview);
 });

@@ -2,9 +2,9 @@
 
 Il comando `implement --apply` prepara i campi UTM e la dashboard anche quando il documento strategico non li richiede. La simulazione mostra il piano e lascia invariata la location. Una nuova esecuzione controlla la dashboard omonima senza sovrascriverla. La pagina iniziale degli utenti resta invariata.
 
-## Campi del contatto
+## Campi UTM
 
-Il setup crea cinque campi di testo sul contatto, UTM Source, UTM Medium, UTM Campaign, UTM Term e UTM Content. Riusa i campi compatibili che trova già nella location. Un campo dell'opportunità con lo stesso nome rimane separato.
+Il setup crea cinque campi di testo sul contatto e altri cinque sull'opportunità, con gli stessi nomi: UTM Source, UTM Medium, UTM Campaign, UTM Term e UTM Content. Riusa i campi compatibili che trova già nella location. In un testo, `[[CAMPO: UTM Source]]` indica quello del contatto. Quello dell'opportunità si cita per id.
 
 La creazione dei campi lascia ai moduli e alle integrazioni il compito di popolarli. Prima del rilascio, verifica con un lead di prova sia i campi personalizzati sia l'attribuzione nativa di HighLevel.
 
@@ -32,10 +32,10 @@ omonimo si controlla e resta com'e'. Ricevuta: `kpi.run-<RUN>.json`.
 
 | Campo | Modello | Chi lo scrive |
 |---|---|---|
-| KPI Fonte, KPI Mezzo, KPI Campagna | opportunità | `[KPI] Opportunità creata`: copia gli UTM del contatto dopo un minuto, "senza UTM" se mancano |
+| KPI Fonte, KPI Mezzo, KPI Campagna | opportunità | `[KPI] Opportunità creata`: dopo cinque minuti copia gli UTM dell'opportunità se ce n'e' almeno uno, altrimenti quelli del contatto, "senza UTM" se mancano |
 | KPI Vinta % | opportunità | `[KPI] Valori iniziali` dopo due minuti, poi 100 con `[KPI] Vinta` e 0 con `[KPI] Non più vinta` (open, lost) |
 | KPI Non risposto % | opportunità | `[KPI] Valori iniziali` dopo due minuti, poi 100 all'ingresso in una fase di mancata risposta. Non torna a 0: misura chi non ha risposto almeno una volta |
-| KPI Senza UTM % | contatto | `[KPI] Contatto creato`, dopo un minuto |
+| KPI Senza UTM % | opportunità | `[KPI] Opportunità creata`, 100 se manca la fonte, nella stessa scrittura |
 
 - Ogni workflow scrive sulla scheda una volta sola: due azioni di fila possono annullarsi
   (`knowledge/trappole/api-scrittura.md`).
@@ -50,7 +50,8 @@ omonimo si controlla e resta com'e'. Ricevuta: `kpi.run-<RUN>.json`.
 - Se `implement` muore fra il `POST` e il `PUT` del nome resta un workflow senza nome, che ferma
   inventario e Ask AI. Si cancella a mano dalla lista.
 - Il periodo della dashboard filtra per data di creazione, anche vinte e valore vinto. «Nuovi lead»
-  conta le opportunità, «Lead senza UTM %» i contatti.
+  e «Lead senza UTM %» contano le opportunità.
+- Gli UTM si leggono una volta sola: se arrivano sulla scheda dopo i cinque minuti il KPI resta com'era.
 - Un widget senza filtri manda `null` e il report risponde 422 "Invalid filters format".
 - Nel catalogo i campi personalizzati sono una voce sola, `custom_fields`, con gli operatori divisi
   per tipo. L'aggregazione e' `custom_fields.<id>`, il gruppo di un testo `custom_fields.<id>.raw`.
@@ -61,3 +62,7 @@ Provato il 22/12 su test-location con i workflow pubblicati e poi riportati in d
 (nate aperte, vinte o senza risposta, spostate prima e dopo le attese, una nata prima dei KPI) con tutti
 i valori attesi, report dell'interfaccia senza errori. Non provati:
 UTM in arrivo da un form o da Meta, stato "abandoned", una location cliente.
+
+Provato lo stesso giorno, con i workflow pubblicati e poi riportati in draft, il ripiego degli UTM:
+quattro schede (UTM solo sul contatto, solo sull'opportunità scritti 5 secondi dopo la nascita, su
+entrambi con valori diversi, su nessuno), fonte, mezzo, campagna e «senza UTM» come attesi.

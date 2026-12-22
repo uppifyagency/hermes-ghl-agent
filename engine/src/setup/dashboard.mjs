@@ -31,16 +31,16 @@ function widgetKpi(pipeline, campi) {
   const stato = s => condizione('status', s, s);
   const mute = 'KPI Non risposto %' in campi ? fasiNonRisposta(pipeline) : [];
   const [fonte, mezzo, campagna] = ['KPI Fonte', 'KPI Mezzo', 'KPI Campagna'].map(testo);
-  const w = (title, chartType, { valore, media, gruppo, filtri = [], oggi = false, modulo = opportunita } = {}) => ({
-    title, chartType, modulo, identifier: modulo + (valore ? '-total-value' : '-counts'), media: media && cf(media), gruppo, oggi,
-    filters: [...(modulo === opportunita ? [condizione('pipeline_id', pipeline.id, pipeline.name)] : []), ...filtri] });
+  const w = (title, chartType, { valore, media, gruppo, filtri = [], oggi = false } = {}) => ({
+    title, chartType, modulo: opportunita, identifier: opportunita + (valore ? '-total-value' : '-counts'), media: media && cf(media), gruppo, oggi,
+    filters: [condizione('pipeline_id', pipeline.id, pipeline.name), ...filtri] });
   return {
     numeri: [
       w('Nuovi lead', 'numeric'),
       w('Valore pipeline aperta', 'numeric', { valore: true, filtri: [stato('open')], oggi: true }),
       w('Valore vinto', 'numeric', { valore: true, filtri: [stato('won')] }),
       w('Tasso di conversione %', 'numeric', { media: 'KPI Vinta %' }),
-      w('Lead senza UTM %', 'numeric', { media: 'KPI Senza UTM %', modulo: contatti, filtri: [condizione(cf('KPI Senza UTM %'), 0, '0', 'gte')] }),
+      w('Lead senza UTM %', 'numeric', { media: 'KPI Senza UTM %' }),
       ...(mute.length ? [w('Ora in Non risposto', 'numeric', { oggi: true, filtri: [stato('open'), mute.length === 1
         ? condizione('pipeline_stage_id', mute[0].id, mute[0].name)
         : condizione('pipeline_stage_id', mute.map(s => s.id), mute.map(s => s.name), 'in')] })] : []),
@@ -100,11 +100,7 @@ export function pianoVendite(pipelines, richieste = [], campi = {}) {
   return { widgets, note, pipeline: pipeline?.name };
 }
 
-// I campi personalizzati stanno nel catalogo in una voce sola, con gli operatori divisi per tipo.
-// L'unico filtro nostro di quel genere e' su un campo numerico.
-const filtroNoto = (voci, f) => (f.field.startsWith('custom_fields.')
-  ? voci.find(c => c.field === 'custom_fields')?.operators.NUMERICAL
-  : voci.find(c => c.field === f.field)?.operators)?.some(o => o.value === f.operator);
+const filtroNoto = (voci, f) => voci.find(c => c.field === f.field)?.operators.some(o => o.value === f.operator);
 
 export function creaWidget(piano, catalogo, location) {
   let x = 0, y = 0, riga = 0;

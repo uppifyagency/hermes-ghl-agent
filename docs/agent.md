@@ -30,17 +30,19 @@ queue. When a slot is free, the worker:
    done stage, and sends the review message to the technical reviewer named in the brief
    (or the strategic consultant).
 
-Even when the brief omits tracking, `implement --apply` prepares five contact fields
-for UTM Source, Medium, Campaign, Term, and Content. It also creates the **Vendite e
+Even when the brief omits tracking, `implement --apply` prepares five fields for
+UTM Source, Medium, Campaign, Term, and Content on both the contact and the opportunity. It also creates the **Vendite e
 acquisizione** dashboard for location administrators. The dashboard uses HighLevel's
-first attribution. Check that forms and integrations populate the contact fields.
+first attribution. Check that forms and integrations populate those fields.
 The report flags missing sales stages and unexpected permissions. Stage counts show
 current positions for opportunities created in the selected period.
 
 The same run creates the sales KPIs: conversion, no-answer rate, leads without UTM, and
-results per source and campaign. They come from `KPI` custom fields that five or six
+results per source and campaign. They come from `KPI` custom fields that four or five
 `[KPI]` workflows fill in. The workflows are written as drafts, so the KPI charts stay
 empty until a person publishes them, and they count only leads that arrive afterwards.
+Five minutes after an opportunity is created, its UTM values are read once: from the
+opportunity if it has any, otherwise from the contact.
 When more than one pipeline could be the sales pipeline, the engine writes no KPI and the
 delivery report says so. Details are in
 [dashboard.md](../engine/knowledge/api/dashboard.md) (Italian).

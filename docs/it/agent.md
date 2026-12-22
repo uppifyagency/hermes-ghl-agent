@@ -33,7 +33,7 @@ vuota. Quando c'è uno slot libero, il worker:
    consulente strategico).
 
 Anche quando il brief tace sul tracciamento, `implement --apply` prepara i campi
-UTM Source, Medium, Campaign, Term e Content sul contatto. Crea anche la
+UTM Source, Medium, Campaign, Term e Content sul contatto e sull'opportunità. Crea anche la
 [dashboard Vendite e acquisizione](../../engine/knowledge/api/dashboard.md) per
 gli amministratori della location. La dashboard usa la prima attribuzione di HighLevel.
 Verifica che i moduli e le integrazioni popolino i campi. La consegna segnala le
@@ -41,9 +41,10 @@ fasi mancanti e i permessi inattesi. I conteggi per fase mostrano la posizione
 attuale delle opportunità create nel periodo selezionato.
 
 La stessa esecuzione crea i KPI di vendita: conversione, tasso di mancata risposta, lead
-senza UTM e risultati per fonte e campagna. Li riempiono cinque o sei workflow `[KPI]`,
+senza UTM e risultati per fonte e campagna. Li riempiono quattro o cinque workflow `[KPI]`,
 scritti in bozza: i grafici restano vuoti finché una persona non li pubblica e contano solo
-i lead arrivati dopo. Con più pipeline di vendita possibili il motore non crea i KPI e la
+i lead arrivati dopo. Cinque minuti dopo la nascita dell'opportunità gli UTM si leggono una
+volta sola: dall'opportunità se ne ha almeno uno, altrimenti dal contatto. Con più pipeline di vendita possibili il motore non crea i KPI e la
 consegna lo segnala. I dettagli stanno in
 [dashboard.md](../../engine/knowledge/api/dashboard.md).
 

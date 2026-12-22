@@ -430,7 +430,7 @@ export async function setup(spec, { apply = false, inventario = null, standardVe
   const utm = standardVendite ? campiUtm(want.custom_fields || [], inv.customFields || []) : null;
   if (utm) {
     fields.missing.push(...utm.daCreare);
-    log(`UTM standard contatto: ${utm.aggiungi.length} aggiuntivi, ${utm.presenti.length} già presenti`);
+    log(`UTM standard contatto e opportunità: ${utm.aggiungi.length} aggiuntivi, ${utm.presenti.length} già presenti`);
   }
   log(`campi: ${(want.custom_fields || []).length + (utm?.aggiungi.length || 0)} richiesti, ${fields.missing.length} da creare`);
   for (const r of fields.reused) log(`  ↺ "${r.wanted}" → riuso "${r.existing}"`);

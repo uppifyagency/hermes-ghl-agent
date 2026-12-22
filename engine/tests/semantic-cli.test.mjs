@@ -73,6 +73,8 @@ function fixture(t,{dependent=false,coupled=false,wrongBinding=false,reserve=fal
  put('artifacts/fixture/semantic-review.fixture.json',JSON.stringify(review));
  put('artifacts/fixture/turno.json',JSON.stringify({slug:'fixture',run:spec.run,intake:{locationId:'FIXTURELOCATION0001',markdownSha256:spec.source_sha256},authoringPacket:{semanticPolicy:'groups-v2'},author:{status:'approved',specSha256:review.specSha256,reviewPath,semanticPolicy:'groups-v2',semanticReviewSha256:hash(JSON.stringify(review))}}));
  const inv=JSON.parse(readFileSync(new URL('tests/fixtures/inventory.json',project)));inv.location.name='Fixture';inv.location.companyId='company';inv.tags=[];inv.workflowsPublic=[];
+ // Il client finto non crea campi: la location ha già gli UTM standard anche sull'opportunità.
+ inv.customFields.push(...['Source','Medium','Campaign','Term','Content'].map(n=>({id:'opp-utm-'+n,name:'UTM '+n,dataType:'TEXT',model:'opportunity'})));
  put('artifacts/fixture/discovery/inventory.json',JSON.stringify(inv));
  put('server.json',JSON.stringify({seq:0,tags:[],workflows:[],triggers:{}}));
  put('locations.allow.json',JSON.stringify({'FIXTURELOCATION0001':{client:'Fixture',allowWrite:true,laneAskAi:true}}));
