@@ -145,9 +145,9 @@ test('writer args isolano file, contesto, modello, reasoning, turni e budget', (
   const value = (flag) => args[args.indexOf(flag) + 1];
   assert.equal(value('--toolsets'), 'file');
   assert.ok(args.includes('--ignore-rules'));
-  assert.equal(value('--model'), 'gpt-6.1-terra');
+  assert.equal(value('--model'), 'gpt-6.3-astra');
   assert.equal(value('--provider'), 'openai-codex');
-  assert.equal(value('--reasoning'), 'max');
+  assert.equal(value('--reasoning'), 'medium');
   assert.equal(value('--max-turns'), '12');
   assert.equal(value('--run-budget'), '240');
   assert.equal(value('--query-file'), '/packet.md');

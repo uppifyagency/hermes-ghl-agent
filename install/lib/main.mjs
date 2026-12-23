@@ -53,7 +53,7 @@ const QUESTIONS = [
   { key: 'app_origin', ask: 'GoHighLevel app host (your white-label domain, or app.gohighlevel.com)', def: 'app.gohighlevel.com' },
   { key: 'service_account.email', ask: 'Email of the GoHighLevel service user the agent logs in as', required: true },
   { key: 'author.provider', ask: 'LLM provider for the spec author, as Hermes names it', def: 'openai-codex' },
-  { key: 'author.model', ask: 'LLM model', def: 'gpt-6.1-terra' },
+  { key: 'author.model', ask: 'LLM model', def: 'gpt-6.3-astra' },
   { key: 'author.key_env', ask: 'Variable that holds the provider API key (empty: log in with Hermes instead)', def: '' },
   { key: 'source.kind', ask: 'Where briefs arrive: local (a folder on this machine) or drive (Google Drive via rclone)', def: 'local' },
   { key: 'source.local.path', ask: 'Local queue folder (inbox/, in-progress/, done/ are created in it)', def: '~/hermes-ghl-agent-queue', when: (a) => get(a, 'source.kind') === 'local' },

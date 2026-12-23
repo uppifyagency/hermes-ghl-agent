@@ -107,7 +107,7 @@ other way round.
 | `notify.alerts.slack.*` | as for review | channel, token variable, API base |
 | `notify.alerts.webhook.url_env` | `AGENT_ALERT_WEBHOOK_URL` | variable that holds the webhook URL |
 | `notify.alerts.hermes.bin` / `.profile` / `.target` | empty / `default` / required | `hermes -p <profile> send --to <target>` |
-| `author.provider` / `.model` / `.reasoning` | `openai-codex` / `gpt-6.1-terra` / `max` | the model that writes and reviews the spec, run through Hermes. Credentials stay in Hermes |
+| `author.provider` / `.model` / `.reasoning` | `openai-codex` / `gpt-6.3-astra` / `medium` | the model that writes and reviews the spec, run through Hermes. Credentials stay in Hermes |
 | `author.hermes_profile` / `.hermes_home` | `ghl` / `~/.hermes/profiles/ghl` | Hermes profile and its home |
 | `author.python` | `/usr/bin/python3` | Python that runs `agent/scripts/hermes-file-writer.py` |
 | `author.author_seconds` / `.review_seconds` | `1200` / `720` | time budgets. `ENGINE_AUTHOR_SECONDS` and `ENGINE_REVIEW_SECONDS` override them |
