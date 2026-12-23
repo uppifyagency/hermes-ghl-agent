@@ -188,7 +188,7 @@ export const A = {
   }),
 
   /**
-   * type: 'task-notification' col TRATTINO. `add_task` non esiste.
+   * type: 'task-notification' col TRATTINO. `add_task` e' un'altra azione (bacheche).
    *
    * ⚠ Il commento precedente diceva: «solo `title` e `body`, nessun `assignTo` —
    * l'assegnazione la porta lo step precedente». Era falso, e per 36 task

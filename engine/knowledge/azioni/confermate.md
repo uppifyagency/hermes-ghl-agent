@@ -1,8 +1,8 @@
 # Azioni e trigger confermati scrivendoli davvero
 
 Il sottoinsieme **collegato**: quello che il compilatore sa emettere e che e' stato
-scritto, riletto e ritrovato sul server. La mappa completa delle 388 forme dichiarate sta
-in `capacita.md`, il referto della campagna in `provate-live.json`, i sette trigger con la
+scritto, riletto e ritrovato sul server. La mappa completa delle forme dichiarate sta
+in `capacita.md`, il referto della campagna in `provate-live.json`, i trigger provati con la
 loro forma in `../trigger/confermati.md`.
 
 Stava in `AGENTS.md` fino al 12/09/2026.
@@ -21,7 +21,7 @@ Stava in `AGENTS.md` fino al 12/09/2026.
 |---|---|
 | `pipeline_stage_changed` | **`pipeline_stage_updated`** |
 | `form_submitted` | **`form_submission`** |
-| `add_task` | **`task-notification`**, col trattino |
+| `add_task` | **`task-notification`**, col trattino. Dal 22/12/2026 `add_task` esiste sul server, ma e' l'azione delle bacheche (`workplace`, `list`, `status`), nascosta dietro Labs |
 | `add_note` | **`add_notes`**, plurale |
 | `update_opportunity`, `find_opportunity` | **`internal_update_opportunity`** — e il `PUT` accetta i primi due e li rilegge intatti |
 
