@@ -18,7 +18,7 @@ piano, tipo per tipo e campo per campo. Una persona legge il documento di conseg
 pubblica. Fra il modello e il CRM c'è un compilatore deterministico: il modello scrive uno
 spec, il compilatore rifiuta ogni passo che non sa provare.
 
-Per le agenzie partner di GoHighLevel. Repository privato, solo per i partner.
+Per le agenzie partner di GoHighLevel. Il codice è pubblico e si può leggere. L'uso è riservato ai partner, con un accordo scritto ([LICENSE](LICENSE)).
 
 ## Come funziona
 
