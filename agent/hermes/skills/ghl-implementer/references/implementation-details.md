@@ -1,7 +1,7 @@
 ---
 name: ghl-implementer
 version: 0.1.0
-description: Implementa workflow GoHighLevel per i clienti dell'agenzia partendo dal documento operativo. Contiene i type string di azioni e trigger confermati scrivendo workflow veri su una location reale, il modo di CHIEDERE al server cosa una location sa fare invece di indovinarlo (388 azioni e 208 trigger dichiarati, con i campi di ognuna), la forma della biforcazione se/altrimenti, le trappole dell'API di scrittura che rispondono 200 e rompono a valle, la gerarchia delle fonti attendibili e le regole di sicurezza sulle location. Porta con se' la MAPPA DELL'API (references/mappa-api.md): 21 risorse del CRM provate una per una sull'account di test - tag, campi e valori personalizzati, contatti con note e task, pipeline e fasi, opportunita', prodotti e prezzi, fatture, calendari e appuntamenti, trigger link, template email, form, motivi di perdita, workflow e trigger - ognuna con crea, rilettura, confronto campo per campo, modifica, cancellazione e verifica dell'assenza. Usala SEMPRE prima di leggere, pianificare o scrivere qualsiasi cosa su GHL o HighLevel, anche per una sola azione, e SEMPRE prima di rispondere che qualcosa non si puo' fare da API.
+description: Implementa workflow GoHighLevel per i clienti dell'agenzia partendo dal documento operativo. Contiene i type string di azioni e trigger confermati scrivendo workflow veri su una location reale, il modo di CHIEDERE al server cosa una location sa fare invece di indovinarlo (447 azioni e 269 trigger dichiarati al 22/12/2026, con i campi di ognuna), la forma della biforcazione se/altrimenti, le trappole dell'API di scrittura che rispondono 200 e rompono a valle, la gerarchia delle fonti attendibili e le regole di sicurezza sulle location. Porta con se' la MAPPA DELL'API (references/mappa-api.md): 25 risorse del CRM provate una per una sull'account di test - tag, campi e valori personalizzati, contatti con note e task, pipeline e fasi, opportunita', prodotti e prezzi, fatture, calendari e appuntamenti, trigger link, template email, form, motivi di perdita, workflow e trigger - ognuna con crea, rilettura, confronto campo per campo, modifica, cancellazione e verifica dell'assenza. Usala SEMPRE prima di leggere, pianificare o scrivere qualsiasi cosa su GHL o HighLevel, anche per una sola azione, e SEMPRE prima di rispondere che qualcosa non si puo' fare da API.
 triggers:
   - "workflow GHL"
   - "GoHighLevel"
@@ -149,7 +149,7 @@ questa location, con i campi di ogni azione:
 
 ```
 GET /workflows-marketplace/assets/smartlist/{actions|triggers}?locationId=…
-    l'elenco: 388 azioni e 208 trigger, label UI + valore API (il type string).
+    l'elenco (447 azioni e 269 trigger il 22/12/2026), label UI + valore API (il type string).
 
 GET /workflows-marketplace/{actions|triggers}/published/{type}?locationId=…
     la definizione: `inputs` con `required` e `mappedTo` (che risorsa risolvere in
@@ -348,8 +348,8 @@ lo vede. Il difetto del ragionamento vecchio: la lista era **vuota** su questa l
 e "non ce ne sono" e' stato letto come "non si leggono", fermandosi a *non posso leggere
 l'id* senza arrivare a *posso generarlo io*.
 
-Nomi sbagliati che sembrano giusti: **`add_task` non esiste**, e' `task-notification`
-col trattino. **`add_note` non esiste**, e' `add_notes` al plurale.
+Nomi sbagliati che sembrano giusti: il task sul contatto e' `task-notification` col
+trattino, **non `add_task`**, che e' l'azione delle bacheche. **`add_note` non esiste**, e' `add_notes` al plurale.
 `update_opportunity` non esiste: il vero type e' `internal_update_opportunity`.
 `find_opportunity` invece esiste, e' un'azione `INTERNAL` con rami trovato/non trovato;
 la sua forma va presa da `capacita-location.json` e dal probe live, non dedotta dal nome.
@@ -469,7 +469,7 @@ lost reason, calendari e form**: sono blocchi dello spec (`setup.calendars`, `se
 `setup.tags`, ...), non voci di una checklist da girare al revisore. Il resto della mappa
 serve a sapere cosa si puo' aggiungere quando un documento lo chiede.
 
-La mappa dell'API non e' un elenco di endpoint: e' l'esito **eseguito** su 21 risorse, ognuna
+La mappa dell'API non e' un elenco di endpoint: e' l'esito **eseguito** su 25 risorse, ognuna
 passata per la stessa procedura in sei gradini (crea → rilegge → confronta campo per campo →
 modifica → cancella → verifica l'assenza). Si rigenera con
 `node bin/ghl.mjs mappa-api --client test-location`, e il grezzo di ogni richiesta e risposta
@@ -595,8 +595,8 @@ distinzione che conta non e' "documentato o no" ma **forma nota** contro **prova
 |---|---|
 | `knowledge/INDEX.md` | la mappa, i livelli di fiducia, e da dove partire |
 | `knowledge/trigger/registro.json` `.md` | **57 trigger** con type API, validatore e condizioni, estratti dal bundle del builder |
-| `knowledge/trigger/confermati.md` | i **7** di cui conosciamo la forma vera, catturata dalla UI |
-| `knowledge/azioni/capacita.md` | **la mappa**: 388 azioni e 208 trigger dichiarati dal server, i cinque verdetti, le forme provate |
+| `knowledge/trigger/confermati.md` | i **21** di cui conosciamo la forma vera: 7 catturati dalla UI, 14 scritti e riletti |
+| `knowledge/azioni/capacita.md` | **la mappa**: azioni e trigger dichiarati dal server, i cinque verdetti, le forme provate |
 | `knowledge/azioni/capacita-location.json` | l'elenco con i campi di ognuna: `required`, `mappedTo`, involucro, rami |
 | `knowledge/azioni/provate-live.json` | il referto della campagna di scrittura: payload finale, differenze, causa del rifiuto |
 | `knowledge/azioni/condizioni-bundle.json` | gli **operatori ammessi** per tipo di valore, e i 143 tipi di condizione |
@@ -604,14 +604,14 @@ distinzione che conta non e' "documentato o no" ma **forma nota** contro **prova
 | `knowledge/azioni/provate.json` `.md` | **storico** (aprile 2026): payload con valori segnaposto su un'altra location |
 | `knowledge/azioni/da-collegare.md` | il piano: cosa e' provato e non ancora nel compilatore |
 | `knowledge/azioni/enum-condizioni.md` | i **valori ammessi** dei campi delle condizioni |
-| `knowledge/azioni/attesa-a-data.md` | l'attesa a data di campo, che oggi non sappiamo scrivere |
+| `knowledge/azioni/attesa-a-data.md` | l'attesa a data: collegata per la chiusura prevista dell'opportunita', non per i campi data personalizzati |
 | `knowledge/endpoint/catalogo.md` | ogni endpoint con lo stato di prova |
 | `knowledge/endpoint/salvataggio.md` | il ciclo di salvataggio con `PUT` → `auto-save` → `commit-auto-save` → `validate`, fail-closed e read-back obbligatorio |
 | `knowledge/trappole/verdetti-sbagliati.md` | i verdetti di questo progetto rivelatisi falsi, e la regola |
 | `knowledge/strumenti/` | `mine-bundle.mjs` e `cattura-ui.mjs`, per allargare la mappa |
 
-**Il fatto più utile che sta là dentro:** la location dichiara **388 azioni**, ne sono state
-provate **371 forme**, **85 piene** e **20 famiglie** sono collegate al compilatore. Il
+**Il fatto più utile che sta là dentro:** la location dichiara **447 azioni** (22/12/2026); a
+settembre, su 388, ne sono state provate **371 forme**, **85 piene** e **20 famiglie** sono collegate al compilatore. Il
 collo di bottiglia non è la conoscenza, è il collegamento: ogni adapter deve avere
 requisiti, read-back, validator e golden.
 

@@ -1,4 +1,12 @@
-# L'attesa a data specifica, e perche' oggi la perdiamo
+# L'attesa a data specifica
+
+> **Stato al 22/12/2026.** Il problema descritto sotto e' risolto **solo in parte**. Il compilatore
+> scrive l'attesa «N giorni prima» o «il giorno stesso» della **chiusura prevista** dell'opportunita'
+> (`opportunityDate`, dal 05/11, `src/compile/azioni/tempo.mjs`), e fa partire un workflow N giorni
+> prima di un campo data del **contatto** (`custom_date_reminder`). Forme in `../spec-workflow.md`.
+> Restano fuori i campi data **personalizzati** dell'opportunita' e l'attesa su un campo del contatto
+> (`until`): il compilatore li rifiuta, quindi non producono piu' il segno sbagliato in silenzio.
+> Il resto della pagina e' l'analisi di settembre, conservata per la forma e le domande aperte.
 
 > **Livello di fiducia.** La forma qui sotto e' **osservata dal backend dell'AI Builder
 > di GHL**, che l'ha generata lui in 5 workflow su 26. Non e' passata dal ciclo che

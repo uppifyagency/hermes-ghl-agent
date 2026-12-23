@@ -1,4 +1,8 @@
-# Le capacita' della location, mappate — 11/09/2026
+# Le capacita' della location, mappate l'11/09/2026
+
+> **Catalogo riletto il 22/12/2026: 447 azioni e 269 trigger**, nessun type tolto. Le voci entrate
+> dopo l'11/09 stanno in `capacita-location.json` e sono riassunte in `../novita-ghl.md` §2. Verdetti
+> e prove di questa pagina sono quelli di settembre: le voci nuove non sono state provate.
 
 Cosa GHL sa fare su una location, con quale forma, e cosa di quella forma e' **provato
 scrivendolo**. La mappa e' sull'account di test `test-location`; il referto completo
@@ -8,10 +12,10 @@ sta in `provate-live.json` e `governate-2026-09-11.md`.
 
 | | quante | dove sta |
 |---|---|---|
-| azioni che il server dichiara su questa location | **388** | `capacita-location.json` |
+| azioni che il server dichiarava l'11/09 su questa location | **388** | `capacita-location.json` |
 | di cui con definizione ufficiale del server (IATF) | 320 | `artifacts/test-location/capacita/actions/<type>.json` |
 | di cui native, con forma dal bundle della UI | 68 | `registro-bundle.json`, `attributi-bundle.json` |
-| trigger che il server dichiara | **208** | `capacita-location.json` |
+| trigger che il server dichiarava l'11/09 | **208** | `capacita-location.json` |
 | di cui con definizione ufficiale | 158 | `artifacts/test-location/capacita/triggers/<type>.json` |
 | azioni usabili **senza** un account OAuth di terzi | 151 | forme native/internal senza OAuth |
 | forme visibili provate nella campagna 11/09 | **371** | `artifacts/test-location/azioni/referto.json` |
@@ -43,7 +47,7 @@ si riconoscono da `additionalConfig.appId` nella definizione.
 
 ```
 GET /workflows-marketplace/assets/smartlist/{actions|triggers}?locationId=…
-    l'elenco autoritativo per questa location: label UI + valore API (388 / 208).
+    l'elenco autoritativo per questa location: label UI + valore API (447 / 269 il 22/12/2026).
 
 GET /workflows-marketplace/{actions|triggers}/published/{type}?locationId=…
     la definizione: `inputs` (campo, `fieldType`, `required`, `mappedTo`, `options`),
@@ -312,8 +316,8 @@ tutto — e' scritta.
    `remove_opportunity`, `find_opportunity`, `dnd_contact`: forme provate, costo basso.
 3. `review_request` e le altre 9 della causa `forma-del-valore`: serve una cattura
    dalla UI o un giro di prove sull'insieme chiuso dei loro enum.
-4. I trigger: 208 dichiarati, 7 provati. E' la meta' del problema che nessuno ha
-   ancora guardato — un'azione senza il suo trigger serve a meta'.
+4. I trigger: 269 dichiarati, 21 provati al 22/12/2026 (`../trigger/confermati.md`). E' la meta'
+   del problema meno coperta — un'azione senza il suo trigger serve a meta'.
 
 ## La tabella completa
 

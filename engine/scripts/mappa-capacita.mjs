@@ -3,11 +3,11 @@
 //
 // Perche' esiste, e perche' cambia il conto. Il progetto contava "75 azioni" dal
 // registro della sidebar (`knowledge/azioni/registro-bundle.json`, estratto dal
-// bundle). Il server, interrogato su questa location, ne elenca **388** — le 75
+// bundle). Il server, interrogato su questa location, ne elencava **388** l'11/09/2026 — le 75
 // native piu' le azioni IATF/marketplace, fra cui stanno proprio quelle che questo
 // progetto usa piu' di tutte (`task-notification`, `internal_update_opportunity`,
 // `internal-add-opportunity-owner`) e che nel catalogo dei 65 dell'AI builder non
-// c'erano. I trigger sono 208, non 45 ne' 57.
+// c'erano. I trigger erano 208, non 45 ne' 57.
 //
 // Le tre fonti, e cosa vale ognuna:
 //
