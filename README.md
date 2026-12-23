@@ -18,7 +18,7 @@ with the plan, type by type and field by field. A person reads the delivery repo
 publishes. A deterministic compiler sits between the model and your CRM: the model writes a
 spec, and the compiler refuses any step it cannot prove.
 
-Built for GoHighLevel partner agencies. Private repository, partners only.
+Built for GoHighLevel partner agencies. The source is public to read. Use is reserved to partners under a written agreement ([LICENSE](LICENSE)).
 
 ## How it works
 

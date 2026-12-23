@@ -82,5 +82,5 @@ endorse and is not affiliated with this project.
 
 ### How do I get access?
 
-The repository is private, for GoHighLevel partner agencies under a written agreement.
+The source is public to read. Use is reserved to GoHighLevel partner agencies under a written agreement.
 Write to the address on the [landing page](../site/index.html).
