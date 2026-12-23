@@ -31,7 +31,7 @@ export const DEFAULTS = Object.freeze({
     alerts: { kind: 'stdout', slack: { channel: null, token_env: 'SLACK_BOT_TOKEN', api_base: 'https://slack.com/api' }, webhook: { url_env: 'AGENT_ALERT_WEBHOOK_URL' }, hermes: { bin: null, profile: 'default', target: null } },
   },
   author: {
-    provider: 'openai-codex', model: 'gpt-6.1-terra', reasoning: 'max', key_env: null,
+    provider: 'openai-codex', model: 'gpt-6.3-astra', reasoning: 'medium', key_env: null,
     hermes_profile: 'ghl', hermes_home: '~/.hermes/profiles/ghl', python: '/usr/bin/python3',
     author_seconds: 1200, review_seconds: 720,
   },
