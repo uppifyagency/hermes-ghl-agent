@@ -97,7 +97,7 @@ test('form_submission: il requisito del modulo sta nel registro, non in compila'
 
 // Trigger con requisiti il cui filtro non e' un solo field: la rilettura si accontenta di una condizione piena.
 const SENZA_FIELD_DEL_FILTRO = {
-  contact_changed: 'il field e\' il campo del contatto scelto, e la condizione has-changed ha valore vuoto',
+  contact_changed: 'il field e\' il campo del contatto scelto; has-changed e\' completa senza valore',
   opportunity_changed: 'field, pipeline o stage: il filtro dipende da cosa nomina lo spec',
   task_added: '"any": true e\' la sola forma catturata, nessun filtro',
   customer_reply: '"any": true e\' la sola forma catturata, nessun filtro',

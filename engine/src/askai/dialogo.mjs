@@ -190,7 +190,7 @@ function card(question, lettura) {
  * Il verdetto, solo da cose lette: rilettura del server e ultima finalizzazione del builder.
  * Non legge il testo del rispondente. `chiusa-con-pendenze` tiene i residui verbatim.
  */
-export function chiusura({ lettura, finalizzazione, conforme = false, voce, sostanza = null }) {
+export function chiusura({ lettura, finalizzazione, conforme = false, voce, sostanza = null, erroriSalvataggio = [] }) {
   if (!lettura || lettura.azioni === 0) return { stato: 'vuota', pendenze: [], perche: 'nessun passo sul server' };
   const incompleta = perche => ({ stato: 'incompleta', pendenze: finalizzazione?.pendenze ?? [], perche });
   if (lettura.status && lettura.status !== 'draft') return incompleta(`status ${lettura.status}, non draft`);
@@ -204,7 +204,8 @@ export function chiusura({ lettura, finalizzazione, conforme = false, voce, sost
     presenti.splice(i, 1);
   }
   if (!conforme) return incompleta(sostanza ? sostanza.perdite : 'rilettura diversa dal candidato (pre-sostanza)');
-  const pendenze = [...finalizzazione.pendenze, ...pendenzeDa(sostanza?.daScegliere ?? [])];
+  const pendenze = [...finalizzazione.pendenze, ...pendenzeDa(sostanza?.daScegliere ?? []),
+    ...erroriSalvataggio.map(e => ({ id: null, testo: `passo ${e.stepType} "${e.stepName}"`, disposizione: 'setup_required', motivo: e.message }))];
   if (!pendenze.length) {
     if (finalizzazione.outcome === 'complete') return { stato: 'chiusa', pendenze: [], perche: null };
     return incompleta(`outcome ${finalizzazione.outcome}`);
@@ -378,7 +379,10 @@ export function esitoDialogo(dialogo) {
     ...(conFinal?.sostanza ?? {}),
     perdite: conFinal?.sostanza?.esito === 'perdita' ? conFinal.sostanza.perdite : 'candidato, richiesta o ultima rilettura completa non disponibili',
   };
-  const verdetto = chiusura({ lettura, finalizzazione: conFinal?.finalizzazione ?? null, conforme, voce: dialogo.voce, sostanza });
+  // Solo una generazione riscrive il workflow: una risposta a parole, una riapertura o una rivalutazione
+  // non correggono gli errori di quella prima.
+  const erroriSalvataggio = dialogo.giri.findLast(g => !g.rivalutazione && ['parziale', 'finito'].includes(g.osservazione?.kind))?.osservazione.erroriSalvataggio;
+  const verdetto = chiusura({ lettura, finalizzazione: conFinal?.finalizzazione ?? null, conforme, voce: dialogo.voce, sostanza, erroriSalvataggio });
   return {
     ...verdetto,
     motivo: dialogo.fine?.motivo ?? null,
@@ -457,9 +461,10 @@ const NEGA_DISABILITA = /\b(non|senza|nessun[ao]?|niente)\s+(\S+\s+){0,3}?(disab
 
 /**
  * Confine del rispondente: JSON grezzo -> Mossa lecita per questa domanda, o il motivo del rifiuto.
- * L'opzione si accetta per testo esatto o per mapping, e torna sempre come testo: la UI clicca il testo.
+ * `workflow`: i nomi che il messaggio puo' citare fra virgolette, anche se contengono una parola vietata
+ * ("Riattivazione"). L'opzione si accetta per testo esatto o per mapping, e torna sempre come testo: la UI clicca il testo.
  */
-export function parseMossa(grezzo, domanda) {
+export function parseMossa(grezzo, domanda, { workflow = [] } = {}) {
   let m;
   try { m = typeof grezzo === 'string' ? JSON.parse(grezzo) : grezzo; } catch (error) { return { ok: false, motivo: `JSON non valido: ${error.message}` }; }
   if (!m || typeof m !== 'object' || Array.isArray(m)) return { ok: false, motivo: 'la risposta non e\' un oggetto' };
@@ -472,8 +477,9 @@ export function parseMossa(grezzo, domanda) {
       const testo = typeof m.testo === 'string' ? m.testo.trim() : '';
       if (!testo) return { ok: false, motivo: 'testo vuoto' };
       if (testo.length > TESTO_MAX) return { ok: false, motivo: `testo di ${testo.length} caratteri, massimo ${TESTO_MAX}` };
-      if (VIETATO.test(testo.replace(DRAFT_AMMESSO, ''))) return { ok: false, motivo: 'testo che chiede pubblicazione o tocca altri workflow' };
-      if (DISABILITA.test(testo.replace(NEGA_DISABILITA, ''))) return { ok: false, motivo: 'testo che disabilita passi o chiede la modalita\' bozza: il draft lo garantisce la pipeline' };
+      const senzaNomi = workflow.reduce((s, nome) => [`«${nome}»`, `“${nome}”`, `"${nome}"`].reduce((x, citato) => x.replaceAll(citato, ''), s), testo);
+      if (VIETATO.test(senzaNomi.replace(DRAFT_AMMESSO, ''))) return { ok: false, motivo: 'testo che chiede pubblicazione o tocca altri workflow' };
+      if (DISABILITA.test(senzaNomi.replace(NEGA_DISABILITA, ''))) return { ok: false, motivo: 'testo che disabilita passi o chiede la modalita\' bozza: il draft lo garantisce la pipeline' };
       return { ok: true, mossa: { kind: 'scrivi', testo } };
     }
     case 'scegli': {

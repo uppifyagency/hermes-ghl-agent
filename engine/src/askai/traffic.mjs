@@ -18,7 +18,11 @@ export function exchangeFromResponse(record) {
     response: { body: record.b, status: record.s, complete: record.complete !== false, failure: record.failure } };
 }
 
-/** Errori del salvataggio UI del workflow nel turno corrente, senza payload o header. */
+/**
+ * Errori del salvataggio UI del workflow nel turno corrente, senza payload o header. `blocca` dice cosa:
+ * un auto-save rifiutato non ha scritto niente ('salvataggio'); un validate-workflows rifiutato riguarda
+ * un draft che si salva lo stesso e che cosi' non si pubblica ('pubblicazione').
+ */
 export function erroriSalvataggioDaExchanges(records, { locationId, workflowId, dopo }) {
   if (!locationId || !workflowId || !Number.isFinite(dopo)) return [];
   const base = `/workflow/${locationId}/${workflowId}/`;
@@ -32,7 +36,9 @@ export function erroriSalvataggioDaExchanges(records, { locationId, workflowId, 
   }
   const errori = new Map();
   const testo = (value, max) => typeof value === 'string' ? value.slice(0, max) : null;
-  for (const { response } of ultimi.values()) {
+  for (const [endpoint, blocca] of [['auto-save', 'salvataggio'], ['validate-workflows', 'pubblicazione']]) {
+    const response = ultimi.get(`${base}${endpoint}`)?.response;
+    if (!response) continue;
     if (response.status >= 200 && response.status < 300) continue;
     let body;
     try { body = JSON.parse(response.body); } catch { continue; }
@@ -40,7 +46,8 @@ export function erroriSalvataggioDaExchanges(records, { locationId, workflowId, 
     for (const e of body.errorMetadata.errors) {
       if (!e || typeof e.message !== 'string' || !e.message.trim()) continue;
       const errore = { stepId: testo(e.stepId, 200), stepName: testo(e.stepName, 300), stepType: testo(e.stepType, 100), message: testo(e.message, 1500) };
-      errori.set(JSON.stringify(errore), errore);
+      const chiave = JSON.stringify(errore);
+      if (!errori.has(chiave)) errori.set(chiave, { ...errore, blocca });
       if (errori.size >= 20) return [...errori.values()];
     }
   }

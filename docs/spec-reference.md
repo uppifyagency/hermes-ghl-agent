@@ -142,7 +142,7 @@ A workflow has `name`, one `trigger`, and `steps` (an ordered list).
 | `appointment` | `calendar` (or `"anyCalendar": true`), `status`: `new`, `confirmed`, `cancelled`, `showed`, `noshow`, `invalid`. Optional `enroll`: `contact` (default), `guests`, `contact_and_guests` |
 | `customer_appointment` | `calendar` (or `"anyCalendar": true`). `enroll` is an error |
 | `mailgun_email_event` | `event: "opened"` and `"any": true` |
-| `contact_changed` | `field: "assignedTo"` |
+| `contact_changed` | `field: "assignedTo"`, or the name of a contact `CHECKBOX` field with `option` and `event: "selected"` or `"deselected"`. One workflow per event |
 | `opportunity_changed` | none. It fires on every change, including other workflows' changes: filter with `if_else` or `wait_condition` |
 | `invoice` | `status: "paid"` |
 | `reputation_review_received` | `ratingRange`: two ordered integers from 1 to 5 |

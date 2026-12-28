@@ -1,0 +1,33 @@
+{
+  "voce": "contact_changed",
+  "tipo": "trigger",
+  "golden": null,
+  "trigger": {
+    "kind": "contact_changed",
+    "field": "{{inv.campoCaselle}}",
+    "option": "{{inv.opzioneCaselle}}",
+    "event": "deselected"
+  },
+  "passi": [
+    {
+      "type": "sms",
+      "name": "Prova",
+      "body": "PROVA, cancellabile"
+    }
+  ],
+  "deviazioni": [],
+  "degeneri": [
+    {
+      "togli": [
+        "option"
+      ],
+      "errore": "senza \"option\""
+    },
+    {
+      "togli": [
+        "event"
+      ],
+      "errore": "senza \"event\""
+    }
+  ]
+}

@@ -42,6 +42,9 @@ export function stato(v) {
 }
 const PIENO = v => ['valore', 'segnaposto'].includes(stato(v));
 
+/** contact_changed con has-changed guarda il cambio, non un valore: GHL lo scrive e lo rilegge vuoto. */
+const condizioneCompleta = (tipo, c) => PIENO(c.value) || (tipo === 'contact_changed' && c.operator === 'has-changed' && PIENO(c.field));
+
 /**
  * La normalizzazione di testo dichiarata, l'unica: spazi; una lista di scalari vale come insieme
  * ordinato; numero e stringa uguali. Solo in un campo HTML href e src restano nel testo e si tolgono
@@ -214,15 +217,6 @@ function struttura(expected, readback, out) {
     }
     if (a.parent !== undefined && a.parent !== b.parent && !equivalentBranchParent(a, b, azioni, tpl)) out.push({ elemento: 'azione', indice: i, tipo: a.type, classe: 'perdita', regola: 'struttura', percorso: 'parent', candidato: a.parent, server: b.parent, lato: 'confronto' });
   });
-  const restanti = [...(readback.triggers ?? [])];
-  const coppie = [];
-  for (const t of expected.triggers ?? []) {
-    const j = restanti.findIndex(x => x.type === t.type);
-    if (j < 0) { out.push({ elemento: 'trigger', tipo: t.type, classe: 'perdita', regola: 'trigger-assente', percorso: 'type', candidato: t.type, server: undefined, lato: 'confronto' }); continue; }
-    coppie.push([t, restanti.splice(j, 1)[0]]);
-  }
-  for (const x of restanti) out.push({ elemento: 'trigger', tipo: x.type, classe: 'perdita', regola: 'trigger-non-chiesto', percorso: 'type', candidato: undefined, server: x.type, lato: 'confronto' });
-  return coppie;
 }
 
 /**
@@ -244,6 +238,52 @@ function condizioni(t, s, out) {
     const percorso = f.percorso.replace(/^conditions\[\d+\]/, `conditions[${x.i}]`);
     out.push({ ...classifica({ ...f, percorso, elemento: 'trigger', tipo: t.type, ruolo: ruoloDi({ elemento: 'trigger', percorso }) }), lato: 'confronto' });
   }
+}
+
+/** Le differenze fra un trigger chiesto e uno riletto dello stesso tipo. */
+function differenzeTrigger(t, s) {
+  const out = [];
+  condizioni(t, s, out);
+  for (const f of foglie(t.filters, s.filters, 'filters', [])) {
+    const d = classifica({ ...f, elemento: 'trigger', tipo: t.type, ruolo: 'condizione' });
+    out.push({ ...d, ...(d.classe === 'aggiunta' ? { classe: 'perdita', regola: 'filtro-aggiunto' } : {}), lato: 'confronto' });
+  }
+  for (const k of ['name', 'schedule_config']) if (t[k] !== undefined) for (const f of foglie({ [k]: t[k] }, { [k]: s[k] }, '', [])) out.push({ ...classifica({ ...f, elemento: 'trigger', tipo: t.type, ruolo: 'altro' }), lato: 'confronto' });
+  return out;
+}
+
+/**
+ * Ogni trigger chiesto con la sua copia sul server. GHL li rilegge in un ordine suo, quindi due dello
+ * stesso tipo si riconoscono dall'id, che un ramo puo' citare, o dal contenuto: il candidato di una
+ * voce nuova non ha id. Fra i gemelli senza id si cerca l'abbinamento senza perdite, e se esiste si
+ * trova: `cerca` sposta una coppia gia' fatta quando serve la sua copia. Chi resta va in ordine.
+ */
+function trigger(chiesti, letti, out) {
+  const differenze = chiesti.map(t => letti.map(s => (s.type === t.type ? differenzeTrigger(t, s) : null)));
+  const uguali = (i, j) => differenze[i][j]?.every(d => d.classe !== 'perdita');
+  const chiestoDi = new Map();
+  const assegnati = () => new Set(chiestoDi.values());
+  chiesti.forEach((t, i) => {
+    const j = letti.findIndex((s, k) => t.id && s.id === t.id && s.type === t.type && !chiestoDi.has(k));
+    if (j >= 0) chiestoDi.set(j, i);
+  });
+  const conId = new Set(chiestoDi.keys());
+  const cerca = (i, visti) => letti.some((_, j) => {
+    if (conId.has(j) || visti.has(j) || !uguali(i, j)) return false;
+    visti.add(j);
+    if (chiestoDi.has(j) && !cerca(chiestoDi.get(j), visti)) return false;
+    chiestoDi.set(j, i);
+    return true;
+  });
+  chiesti.forEach((_, i) => { if (!assegnati().has(i)) cerca(i, new Set()); });
+  chiesti.forEach((_, i) => {
+    const j = assegnati().has(i) ? -1 : letti.findIndex((_s, k) => differenze[i][k] && !chiestoDi.has(k));
+    if (j >= 0) chiestoDi.set(j, i);
+  });
+  const copiaDi = new Map([...chiestoDi].map(([j, i]) => [i, j]));
+  chiesti.forEach((t, i) => out.push(...(copiaDi.has(i) ? differenze[i][copiaDi.get(i)]
+    : [{ elemento: 'trigger', tipo: t.type, classe: 'perdita', regola: 'trigger-assente', percorso: 'type', candidato: t.type, server: undefined, lato: 'confronto' }])));
+  letti.forEach((s, j) => { if (!chiestoDi.has(j)) out.push({ elemento: 'trigger', tipo: s.type, classe: 'perdita', regola: 'trigger-non-chiesto', percorso: 'type', candidato: undefined, server: s.type, lato: 'confronto' }); });
 }
 
 /**
@@ -325,7 +365,7 @@ export function passiDi(expected) {
 export const SENZA_RICHIESTA = Object.freeze({ sonda: true, destinatariAmmessi: null, servizio: null, passiVisti: Object.freeze([]) });
 
 const sha = v => createHash('sha256').update(JSON.stringify(v, (k, x) => x instanceof RegExp ? x.source : x instanceof Map ? [...x] : x instanceof Set ? [...x].sort() : x)).digest('hex').slice(0, 8);
-const REVISIONE_CONFRONTO = 5;
+const REVISIONE_CONFRONTO = 6;
 // La revisione copre i cambi di semantica; l'impronta include le tabelle derivate dal registro.
 export const VERSIONE_CONFRONTO = `sostanza-v${REVISIONE_CONFRONTO}-${sha([DERIVATI, RUOLI, REGOLE, CORPI, CONTENUTI, DESTINATARI_ATTESI, requisitiRegistro()])}`;
 
@@ -369,7 +409,7 @@ export function confrontaSostanza(expected, readback, richiesta) {
   const tpl = readback.templates;
   if (!(expected?.actions ?? []).length) return { ...base, esito: tpl.length ? 'senza-candidato' : 'vuoto' };
   const differenze = [];
-  const coppie = struttura(expected, readback, differenze);
+  struttura(expected, readback, differenze);
   expected.actions.forEach((a, i) => {
     const b = tpl[i];
     if (!b || b.type !== a.type) return;
@@ -381,14 +421,7 @@ export function confrontaSostanza(expected, readback, richiesta) {
     }
     if (a.name !== undefined && a.name !== b.name) differenze.push({ ...classifica({ elemento: 'azione', indice: i, tipo: a.type, percorso: 'name', candidato: a.name, server: b.name, ruolo: 'altro' }), lato: 'confronto' });
   });
-  for (const [t, s] of coppie) {
-    condizioni(t, s, differenze);
-    for (const f of foglie(t.filters, s.filters, 'filters', [])) {
-      const d = classifica({ ...f, elemento: 'trigger', tipo: t.type, ruolo: 'condizione' });
-      differenze.push({ ...d, ...(d.classe === 'aggiunta' ? { classe: 'perdita', regola: 'filtro-aggiunto' } : {}), lato: 'confronto' });
-    }
-    for (const k of ['name', 'schedule_config']) if (t[k] !== undefined) for (const f of foglie({ [k]: t[k] }, { [k]: s[k] }, '', [])) differenze.push({ ...classifica({ ...f, elemento: 'trigger', tipo: t.type, ruolo: 'altro' }), lato: 'confronto' });
-  }
+  trigger(expected.triggers ?? [], readback.triggers ?? [], differenze);
   if (expected.name !== undefined && expected.name !== readback.name) differenze.push({ ...classifica({ elemento: 'workflow', percorso: 'name', candidato: expected.name, server: readback.name, ruolo: 'altro' }), lato: 'confronto' });
   for (const f of foglie(expected.settings ?? {}, readback.settings ?? {}, '', [])) differenze.push({ ...classifica({ ...f, elemento: 'impostazioni', ruolo: 'altro' }), lato: 'confronto' });
 
@@ -416,12 +449,12 @@ export function confrontaSostanza(expected, readback, richiesta) {
     if (contenuti.length && !contenuti.some(f => PIENO(f.valore)) && !differenze.some(d => d.classe === 'perdita' && d.indice === i && contenuti.some(f => f.percorso === d.percorso)))
       daScegliere.push({ elemento: 'azione', indice: i, tipo: b.type, percorso: contenuti.map(f => f.percorso).join('/'), ruolo: 'testo', regola: 'contenuto-vuoto', motivo: `il passo ${b.type} senza ${contenuti.map(f => f.percorso).join(' ne\' ')} non fa niente` });
   });
-  for (const s of readback.triggers ?? []) for (const c of s.conditions ?? []) if (stato(c.value) === 'vuoto') daScegliere.push({ elemento: 'trigger', tipo: s.type, percorso: `conditions{${c.field}}.value`, ruolo: 'riferimento', regola: 'vuoto-sul-server' });
+  for (const s of readback.triggers ?? []) for (const c of s.conditions ?? []) if (stato(c.value) === 'vuoto' && !condizioneCompleta(s.type, c)) daScegliere.push({ elemento: 'trigger', tipo: s.type, percorso: `conditions{${c.field}}.value`, ruolo: 'riferimento', regola: 'vuoto-sul-server' });
 
   const { filtro, kindDi, suPratica } = requisitiRegistro();
   for (const s of readback.triggers ?? []) {
     const f = filtro.get(s.type);
-    if (f && !(s.conditions ?? []).some(c => PIENO(c.value) && (!f.field || c.field === f.field)))
+    if (f && !(s.conditions ?? []).some(c => condizioneCompleta(s.type, c) && (!f.field || c.field === f.field)))
       daScegliere.push({ elemento: 'trigger', tipo: s.type, percorso: 'conditions', ruolo: 'riferimento', regola: 'requisito-registro', motivo: f.motivo });
   }
   const portano = (readback.triggers ?? []).length > 0 && (readback.triggers ?? []).every(s => triggerPortaOpportunita(kindDi.get(s.type)) === true);
