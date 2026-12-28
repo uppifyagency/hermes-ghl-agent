@@ -52,6 +52,8 @@ export function promptRispondente(domanda, contesto) {
     '- Davanti a una card scegli: un\'opzione plausibile per la fonte vale piu\' di nessuna, il dubbio resta per la revisione umana. Chiudere su una card lascia il workflow senza passi: fallo solo se ogni opzione contraddice la fonte o le regole.',
     '- Con un risultato parziale, scrivi un messaggio corto che risolve i requisiti setup_required che una conversazione puo\' risolvere (canale, testi con [[DA CONFERMARE: ...]], scelta fra asset esistenti nell\'inventario). Un messaggio lungo tronca la generazione: punta al punto, in italiano.',
     '- Se erroriSalvataggio indica un nodo bloccante, chiedi ad Ask AI di correggere proprio quel nodo usando nome, tipo e messaggio dell\'errore. Non ripetere genericamente "crea i passi" e non proporre scritture o payload API. Non inventare destinatari o target e non chiedere allWorkflows: true per aggirare l\'errore. Se il nodo non e\' configurabile, chiedi una variante salvabile del resto, con quel requisito esplicitamente pendente per la review umana. Con 0 passi riletti non dichiarare il workflow conforme. La chiusura dipende sempre dalla rilettura e dai requisiti pendenti.',
+    '- Di ogni errore, `blocca` dice cosa impedisce. Se blocca "salvataggio" il server non ha scritto niente: correggi o togli quel nodo. Se blocca "pubblicazione" il passo e\' gia\' salvato nel draft: completa il valore se la fonte o l\'inventario lo danno, altrimenti non toglierlo e non sostituirlo con una nota. Un\'integrazione non collegata (Instagram, Facebook, Google) la collega una persona nel CRM: lascia il passo com\'e\', resta nella review.',
+    '- Un passo che aggiunge a un workflow o ne rimuove vuole un workflow esistente: scegli da inventario.workflow quello che la fonte descrive e nominalo per intero nel messaggio, fra «virgolette». Se nessuno corrisponde, dillo: non inventare un nome.',
     '- pendenzeAperte sono i requisiti dell\'ultima finalizzazione. Solo setup_required e unsupported possono restare alla revisione umana; ogni altra disposizione (not_applied, failed...) lascia la voce incompleta: prova prima a risolverla con un messaggio, anche con un passo segnaposto marcato [[DA CONFERMARE: ...]].',
     '- Se sostanza.esito è perdita, chiedi ad Ask AI di aggiungere il passo mancante o correggere il campo indicato da sostanza.perdite, usando nome e tipo in passiVisti e conservando gli altri passi. Prova il messaggio prima di chiudere: una perdita non è una configurazione da rinviare alla review.',
     '- Chiudi quando restano solo cose che si fanno a mano sul canvas o nel CRM (mittente, asset inesistenti, scelte che la fonte non da\'), o quando un altro messaggio non cambierebbe niente.',
@@ -78,7 +80,7 @@ export function promptRispondente(domanda, contesto) {
  * Il contesto per voce: righe della fonte attorno a `source_section`, inventario solo per nome,
  * utente di servizio. Le email non entrano nel pacchetto.
  */
-export function contestoVoce({ root, slug, voce, inventory, serviceUserId }) {
+export function contestoVoce({ root, slug, voce, inventory, serviceUserId, workflow = [] }) {
   let righeFonte = null;
   const m = String(voce.sourceSection ?? '').match(/(\d+)\s*-\s*(\d+)/);
   const doc = join(root, 'client-docs', slug, 'documento-operativo.md');
@@ -98,6 +100,7 @@ export function contestoVoce({ root, slug, voce, inventory, serviceUserId }) {
       pipeline: (inventory.pipelines ?? []).map(p => ({ nome: p.name, fasi: (p.stages ?? []).map(s => s.name) })),
       utenti: users.map(u => ({ id: u.id, nome: nome(u) })),
       campi: (inventory.customFields ?? []).map(f => f.name).slice(0, 120),
+      workflow: workflow.filter(nome => nome !== voce.nome),
     } : null,
     servizio: serviceUserId ? { id: serviceUserId, nome: servizio ? nome(servizio) : null } : null,
   };
@@ -115,7 +118,7 @@ export async function chiediMossa(domanda, { dirVoce, contesto, execute = runBou
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const chiave = createHash('sha256').update(promptRispondente(domanda, { ...contesto, outputFile: '<chiave>' })).digest('hex').slice(0, 24);
   const outputFile = join(dir, `${chiave}.json`);
-  const leggi = () => parseMossa(readFileSync(outputFile, 'utf8'), domanda);
+  const leggi = () => parseMossa(readFileSync(outputFile, 'utf8'), domanda, { workflow: contesto.inventario?.workflow });
   if (existsSync(outputFile)) {
     const r = leggi();
     if (r.ok) return { mossa: r.mossa, chiave, ms: 0, daCache: true };

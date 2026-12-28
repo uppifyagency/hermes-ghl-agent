@@ -248,3 +248,29 @@ test('ripresa con card aperta: l inspect waiting_for_clarification torna la card
   assert.equal(ignota.kind, 'card-non-supportata', 'card aperta che il giornale non conosce: si ferma senza scrivere');
   assert.equal(ignota.clarificationId, card.clarificationId);
 });
+
+/** Una generazione completa e conforme, dalla cattura parziale senza i suoi residui. */
+const readFinito = () => { const p = oss('partial-unsupported-only'); return { ...p, kind: 'finito', finalizzazione: { ...p.finalizzazione, outcome: 'complete', pendenze: [] } }; };
+
+test('esito: gli errori di pubblicazione dell\'ultima generazione restano pendenze da configurare', () => {
+  const errore = { stepId: 's9', stepName: 'Scrivi in chat', stepType: 'messenger', message: 'Required facebook integration is not connected for this location.', blocca: 'pubblicazione' };
+  const completo = readFinito();
+  const chiuso = o => esitoDialogo(avanza(nuovo(), o, { now: T0 }).dialogo);
+  assert.equal(chiuso(completo).stato, 'chiusa');
+  const con = chiuso({ ...completo, erroriSalvataggio: [errore] });
+  assert.equal(con.stato, 'chiusa-con-pendenze');
+  assert.deepEqual(con.pendenze, [{ id: null, testo: 'passo messenger "Scrivi in chat"', disposizione: 'setup_required', motivo: errore.message }]);
+});
+
+test('esito: un errore corretto da una generazione successiva non torna, uno ancora aperto sopravvive alla riapertura', () => {
+  const errore = { stepId: 's9', stepName: 'Scrivi in chat', stepType: 'messenger', message: 'non collegata', blocca: 'pubblicazione' };
+  const completo = readFinito();
+  const giro = (osservazione, mossa = null) => ({ osservazione, mossa });
+  const d = (...giri) => ({ ...nuovo(), workflowId: completo.lettura.id, fine: { motivo: 'finito', at: 'x' }, giri });
+  const rotto = { ...completo, erroriSalvataggio: [errore] };
+  assert.equal(esitoDialogo(d(giro(rotto), giro(completo))).stato, 'chiusa');
+  assert.equal(esitoDialogo(d(giro(completo), giro(rotto), giro({ ...completo, kind: 'inattivo' }))).stato, 'chiusa-con-pendenze');
+  for (const kind of ['risposta', 'domanda-testuale'])
+    assert.equal(esitoDialogo(d(giro(rotto), giro({ kind, testo: 'Fatto.', lettura: completo.lettura, verifica: completo.verifica }))).stato, 'chiusa-con-pendenze', kind);
+  assert.equal(esitoDialogo(d(giro(rotto), { ...giro(completo), rivalutazione: { operationId: 'o' } })).stato, 'chiusa-con-pendenze');
+});

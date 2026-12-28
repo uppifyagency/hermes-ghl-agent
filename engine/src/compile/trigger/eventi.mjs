@@ -13,7 +13,9 @@
 //                                senza calendario, T.appointmentBooked (cattura UI)
 //   mailgun_email_event          readback Ask AI di ERA, 22/09/2026:
 //                                artifacts/_archivio/northwind-realty-2026-09-22/askai/AI1/17-notifica-apertura-email/readback.json
-//   contact_changed              par-trigger.contact_changed.json
+//   contact_changed              par-trigger.contact_changed.json (assegnatario); la casella del
+//                                contatto spuntata o tolta e' la condizione che Ask AI ha scritto e il
+//                                server ha riletto su tre trigger di due workflow (28/12/2026)
 //   invoice                      par-trigger.invoice.json
 //   opportunity_created          par-trigger.opportunity_created.json
 //   opportunity_decay            par-trigger.opportunity_decay.json
@@ -99,10 +101,11 @@ const STATI_OPPORTUNITA = new Set(['open', 'won', 'lost']);
 const EVENTI_EMAIL = new Set(['opened']);
 // Fattura: solo "paid" e' stato scritto e riletto.
 const STATI_FATTURA = new Set(['paid']);
-// contact_changed: solo il campo assegnatario ha una forma catturata.
-const CAMPI_CONTATTO = {
-  assignedto: { field: 'contact.assignedTo', title: 'Assigned User', type: 'select' },
-};
+// contact_changed: hanno una forma catturata l'assegnatario e una casella (campo CHECKBOX) del
+// contatto spuntata o tolta.
+const ASSEGNATARIO = { field: 'contact.assignedTo', title: 'Assigned User', type: 'select' };
+const suAssegnatario = (t) => norm(t.field).replace(/^contact\./, '') === 'assignedto';
+const EVENTI_CASELLA = new Map([['selected', 'add-index-of-true'], ['deselected', 'remove-index-of-true']]);
 
 /**
  * "N giorni prima", la condizione che la UI scrive uguale per compleanno, data custom e
@@ -226,18 +229,29 @@ export const trigger = [
   {
     kind: 'contact_changed',
     ghl: ['contact_changed'],
-    nota: 'un campo del contatto cambia. Oggi solo l\'assegnatario.',
-    requisiti: (t) => (valorePresente(t.field) ? null : `senza "field": dichiara quale campo del contatto (${Object.values(CAMPI_CONTATTO).map((c) => c.field.split('.')[1]).join(', ')}).`),
+    nota: 'cambia l\'assegnatario, o una casella del contatto viene spuntata o tolta.',
+    requisiti: (t) => {
+      if (!valorePresente(t.field)) return 'senza "field": dichiara assignedTo o il nome di un campo CHECKBOX del contatto.';
+      if (suAssegnatario(t)) return null;
+      const manca = ['option', 'event'].find((k) => !valorePresente(t[k]));
+      return manca ? `contact_changed sul campo "${t.field}" senza "${manca}": una casella vuole "option" (l'opzione) ed "event" (${[...EVENTI_CASELLA.keys()].join(', ')}).` : null;
+    },
     compila(t, { r, ctx }) {
-      const campo = CAMPI_CONTATTO[norm(t.field).replace(/^contact\./, '')];
-      if (!campo) {
-        return r.fail(
-          `"${ctx.workflowName}": trigger contact_changed sul campo "${t.field}": la forma della condizione e' catturata solo per ` +
-          `${Object.values(CAMPI_CONTATTO).map((c) => c.field.split('.')[1]).join(', ')}.`,
-        );
+      if (suAssegnatario(t)) {
+        if (nonCatturati(t, ['option', 'event'], ctx, r, 'l\'assegnatario ha solo il cambio, senza valore.')) return null;
+        return busta('contact_changed', nomeTrigger(t, `Cambia ${ASSEGNATARIO.title}`), [
+          condizione(ASSEGNATARIO.field, 'has-changed', '', ASSEGNATARIO.title, ASSEGNATARIO.type),
+        ]);
       }
-      return busta('contact_changed', nomeTrigger(t, `Cambia ${campo.title}`), [
-        condizione(campo.field, 'has-changed', '', campo.title, campo.type),
+      const evento = uno(r, ctx, t, 'event', EVENTI_CASELLA);
+      const campo = r.customField(t.field);
+      if (!evento || !campo) return null;
+      const dove = `"${ctx.workflowName}": trigger contact_changed sul campo "${campo.name}"`;
+      if (campo.dataType !== 'CHECKBOX') return r.fail(`${dove} (${campo.dataType}): la forma e' catturata solo per i campi CHECKBOX.`);
+      const opzioni = campo.options || [];
+      if (!opzioni.includes(t.option)) return r.fail(`${dove}: "${t.option}" non e' fra le opzioni ${JSON.stringify(opzioni)}.`);
+      return busta('contact_changed', nomeTrigger(t, `${campo.name}: ${t.option} ${evento === 'selected' ? 'spuntata' : 'tolta'}`), [
+        condizione(`contact.${campo.id}`, EVENTI_CASELLA.get(evento), [t.option], campo.name, 'multiselect', campo.id),
       ]);
     },
     rilettura: stesseCondizioni,

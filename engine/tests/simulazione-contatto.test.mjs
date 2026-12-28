@@ -235,3 +235,11 @@ test('le tabelle della simulazione seguono il registro delle azioni', () => {
   const nomi = nomiAzioni();
   assert.deepEqual(Object.keys(EFFETTI).filter(tipo => !nomi.has(tipo)), []);
 });
+
+test('contact_changed su una casella parte da fuori: non finge un cambio di assegnatario', () => {
+  const casella = { kind: 'contact_changed', field: 'Vuole il promemoria', option: 'Acceso', event: 'selected' };
+  const assegna = { type: 'assign_contact', name: 'Assegna', user: 'Setter' };
+  assert.deepEqual(simulaContatto(spec([{ name: 'Casella', trigger: casella, steps: [assegna, sms] }])).cicli, []);
+  assert.ok(simulaContatto(spec([{ name: 'Casella', trigger: casella, steps: [sms] }, { name: 'Gemello', trigger: casella, steps: [sms] }])).doppioni.length > 0,
+    'due workflow sulla stessa casella mandano due messaggi');
+});

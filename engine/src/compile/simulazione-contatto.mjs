@@ -195,7 +195,8 @@ export const TRIGGER = {
   tag_added: { evento: 'tag_aggiunto', scatta: (t, e) => norm(t.tag) === e.tag,
     semi: t => [{ tag: t.tag, eventi: ['tag_aggiunto'] }] },
   contact_changed: { evento: 'assegnatario_cambiato', scatta: t => t.field === 'assignedTo',
-    semi: () => [{ assegnatario: true, eventi: ['assegnatario_cambiato'] }] },
+    // Una casella la cambia una persona: parte da fuori, come una risposta.
+    semi: t => (t.field === 'assignedTo' ? [{ assegnatario: true, eventi: ['assegnatario_cambiato'] }] : null) },
   pipeline_stage_entered: { evento: 'fase_entrata',
     scatta: (t, e) => stessa(t.pipeline, e.opp.pipeline) && stessa(t.stage, e.opp.stage) && (t.status === 'any' || norm(t.status ?? 'open') === e.opp.status),
     semi: t => [{ opp: { pipeline: t.pipeline, stage: t.stage, status: STATI.has(t.status) ? t.status : 'open' }, eventi: ['fase_entrata', 'opportunita_modificata'] }] },

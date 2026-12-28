@@ -112,7 +112,7 @@ test('packet completo contiene fonte, NOTE, inventario e tutte le voci e variant
   assert.deepEqual(capabilities.actions.map((a) => a.type), vociAzioni().map((a) => a.spec));
   assert.deepEqual(capabilities.triggers.map((a) => a.kind), vociTrigger().map((a) => a.kind));
   const fullCatalog = JSON.parse(readFileSync(packet.catalogPath));
-  assert.equal(fullCatalog.examples.length, 137);
+  assert.equal(fullCatalog.examples.length, 139);
   const ricette = ['ricetta-ancora-aperta-dopo-attesa.json', 'ricetta-calendario-condiviso.json', 'ricetta-crea-se-non-aperta.json', 'ricetta-fuori-orario.json', 'ricetta-nuova-prenotazione.json', 'ricetta-promemoria-data-opportunita.json', 'ricetta-referente-per-reparto.json'];
   assert.deepEqual(fullCatalog.examples.filter((example) => example.recipe).map((example) => example.case), ricette);
   assert.deepEqual(capabilities.examples.filter((example) => example.recipe).map((example) => example.case), ricette,

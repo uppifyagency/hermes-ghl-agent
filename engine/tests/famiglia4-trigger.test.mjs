@@ -263,3 +263,44 @@ test('famiglia 4: status "new" passa con auto_confirm false, autoConfirm false o
     assert.deepEqual(compilaCon(live, { kind: 'appointment', calendar: cal.name, status: 'new' }).errors, [], String(autoConfirm));
   }
 });
+
+// Una casella del contatto spuntata o tolta: la forma che Ask AI ha scritto e il server ha riletto
+// (28/12/2026, tre trigger su due workflow). Id e nomi qui sono del banco.
+const conCaselle = { ...inventario, customFields: [...inventario.customFields,
+  { id: 'CasellaFixture00001', name: 'Vuole il promemoria', dataType: 'CHECKBOX', model: 'contact', options: ['Acceso'] },
+  { id: 'SceltaFixture000001', name: 'Taglia', dataType: 'SINGLE_OPTIONS', model: 'contact', options: ['Uno', 'Due'] },
+  { id: 'CasellaFixture00002', name: 'Saldo', dataType: 'CHECKBOX', model: 'opportunity', options: ['Acceso'] }] };
+const casella = { kind: 'contact_changed', field: 'Vuole il promemoria', option: 'Acceso', event: 'selected' };
+
+test('famiglia 4: contact_changed su una casella del contatto, spuntata o tolta', () => {
+  const condizioni = (t, inv = conCaselle, setup) => {
+    const c = compilaCon(inv, t, setup);
+    assert.deepEqual(c.errors, []);
+    return c.plan[0].triggers[0].conditions;
+  };
+  const attesa = (operator) => [{ operator, field: 'contact.CasellaFixture00001', value: ['Acceso'], title: 'Vuole il promemoria', type: 'multiselect', id: 'CasellaFixture00001' }];
+  assert.deepEqual(condizioni(casella), attesa('add-index-of-true'));
+  assert.deepEqual(condizioni({ ...casella, event: 'deselected' }), attesa('remove-index-of-true'));
+  assert.deepEqual(condizioni({ kind: 'contact_changed', field: 'assignedTo' }).map((c) => [c.field, c.operator]), [['contact.assignedTo', 'has-changed']]);
+});
+
+test('famiglia 4: la casella che il setup crea nella stessa run si usa gia\' in dry-run', () => {
+  const setup = { custom_fields: [{ name: 'Da sentire', dataType: 'CHECKBOX', model: 'contact', options: ['Acceso'] }] };
+  const { inventory } = previewSetupInventory({ setup }, inventario);
+  assert.deepEqual(compilaCon(inventory, { ...casella, field: 'Da sentire' }, setup).errors, []);
+});
+
+test('famiglia 4: contact_changed su una casella vuole opzione ed evento, e solo un campo CHECKBOX del contatto', () => {
+  const sbagliato = (t, atteso) => {
+    const { errors } = compilaCon(conCaselle, t);
+    assert.ok(errors.some((e) => e.includes(atteso)), `${atteso} non in ${JSON.stringify(errors)}`);
+  };
+  sbagliato({ ...casella, option: undefined }, 'senza "option"');
+  sbagliato({ ...casella, event: undefined }, 'senza "event"');
+  sbagliato({ ...casella, event: 'changed' }, 'event "changed" non ammesso');
+  sbagliato({ ...casella, option: 'Spento' }, 'non e\' fra le opzioni');
+  sbagliato({ ...casella, field: 'Inesistente' }, 'non esiste sulla location');
+  sbagliato({ ...casella, field: 'Taglia', option: 'Uno' }, 'solo per i campi CHECKBOX');
+  sbagliato({ ...casella, field: 'Saldo' }, 'contact "Saldo"');
+  sbagliato({ kind: 'contact_changed', field: 'assignedTo', option: 'x', event: 'selected' }, 'con "option", "event"');
+});
